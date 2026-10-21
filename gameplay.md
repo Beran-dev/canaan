@@ -196,3 +196,40 @@ Tu peux répondre sous cette forme :
 - 10) MVP :
 
 Merci.
+
+## 13) Règles de référence du prototype jouable
+
+Cette section fixe le périmètre du prototype et prévaut sur les pistes exploratoires ou les propositions antérieures de ce questionnaire.
+
+### Mise en place et tour
+
+- Une partie comprend trois niveaux, de difficulté croissante. Le joueur commence le niveau 1 avec cinq cartes en main.
+- Au début de chaque tour, le joueur pioche jusqu’à avoir cinq cartes en main. Une récompense peut faire dépasser cette taille ; il n’y a pas de défausse automatique.
+- Pendant son tour, le joueur peut jouer autant de cartes de sa main qu’il le souhaite : affecter un minion à un objectif ou jouer un pouvoir. Il termine son tour avec l’action « Fin du tour ».
+- Les pouvoirs sont défaussés après leur effet. La pioche est remélangée seulement lorsqu’une pioche est nécessaire et que le deck est vide.
+
+### Objectifs et fin de tour
+
+- Chaque niveau présente un objectif principal et quatre objectifs secondaires actifs.
+- Les objectifs secondaires validés sont remplacés par de nouveaux objectifs. Un compteur cumulatif propre au niveau conserve le nombre de validations, même après ces remplacements.
+- Le principal nécessite deux secondaires validés aux niveaux 1 et 2, et trois au niveau 3. Il peut recevoir des minions avant son déblocage, mais ne peut pas être validé tant que ce quota n’est pas atteint.
+- À la fin du tour, les objectifs secondaires actifs sont évalués d’abord. Tous ceux qui satisfont leur condition sont résolus une seule fois : la récompense est appliquée, les cartes attachées vont à la défausse, puis le secondaire est remplacé. Par défaut, la récompense est de piocher une carte ; « Étude du camp » réduit le seuil principal de 1. Les objectifs nouvellement créés ne prennent effet qu’au tour suivant.
+- Le principal est évalué ensuite, en tenant compte des secondaires validés pendant cette résolution. S’il est débloqué et satisfait, il est résolu et termine le niveau ; toutes les cartes encore attachées aux objectifs vont à la défausse. Sa récompense est le passage au niveau suivant et la récupération des minions épuisés.
+- Enfin, chaque secondaire encore actif et non résolu applique une fois son effet de pression. Un objectif résolu pendant ce tour n’applique pas de pression. Les effets de pression sont négatifs ou absents ; les gains positifs sont des récompenses octroyées à la résolution, jamais des gains récurrents pour laisser un objectif incomplet.
+- Les blessures infligées réduisent les PV des minions. À 0 PV, un minion est épuisé et retiré du plateau.
+
+### Cartes et passage de niveau
+
+- Les cartes minion défaussées conservent leurs blessures. Les minions épuisés sont indisponibles pendant le niveau en cours.
+- Lorsqu’un niveau est terminé, les minions attachés aux objectifs vont à la défausse. Les minions épuisés sont restaurés à leurs PV maximum et ajoutés à la défausse. La main, la pioche et la défausse restantes sont conservées ; le niveau suivant commence avec une pioche jusqu’à cinq cartes en main.
+- Les cartes brûlées, la récupération de pouvoirs épuisés, les ressources, l’or, les boutiques, les sauvegardes et la progression permanente entre les runs ne font pas partie de ce prototype.
+
+### Fin de partie
+
+- La victoire est accordée après la résolution de l’objectif principal du niveau 3.
+- La défaite survient à la fin d’un tour si le principal n’est pas résolu et qu’il ne reste aucun minion vivant utilisable dans la main, la pioche, la défausse ou les objectifs actifs. Les minions épuisés ne comptent pas comme utilisables.
+- Après une victoire ou une défaite, la partie est terminée et le joueur peut lancer une nouvelle partie.
+
+### Paramètres de difficulté initiaux
+
+Les valeurs actuelles servent de base d’équilibrage : seuil principal de 18 au niveau 1, augmenté de 2 par niveau ; seuils secondaires de la réserve augmentés de 1 par niveau. Ces nombres pourront changer lors des parties de validation sans modifier les règles de résolution ci-dessus.

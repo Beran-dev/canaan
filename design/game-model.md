@@ -240,3 +240,9 @@ Pour garder le prototype lisible, je proposerais de limiter le MVP à :
 - conditions d’objectifs : sum-total, sum-domain, count-minions, count-rarity
 
 C’est suffisament riche pour tester la mécanique sans complexifier le code.
+
+## Cadrage confirmé pour le MVP jouable
+
+Ce document contient aussi des idées pour des versions ultérieures. Pour l’implémentation du prototype, le modèle de run doit au minimum conserver `completedSecondaryCount` pour le niveau courant, ainsi que `status` pour distinguer une partie en cours, une victoire et une défaite. Le nombre de secondaires validés est cumulatif même si un objectif est remplacé.
+
+La référence des règles et de l’ordre de résolution est `gameplay.md`, section 13. Le modèle cible du MVP comprend quatre secondaires actifs, deux validations requises aux niveaux 1–2 et trois au niveau 3 ; quatre zones de cartes jouables (pioche, main, objectifs, défausse) plus une zone d’épuisement temporaire. Les pouvoirs joués sont défaussés. Les effets avancés listés plus haut sont des pistes, pas des fonctions promises par le MVP.
