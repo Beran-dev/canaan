@@ -46,15 +46,16 @@ Les cartes brûlées, les pouvoirs épuisés, l’or, les boutiques, les sauvega
 
 **Critère de sortie : atteint pour la documentation.** Les règles de référence sont consignées dans `gameplay.md` section 13, `design/` et `specs/`. Le code reste à aligner pendant les étapes suivantes.
 
-### Étape 2 — Fiabiliser la boucle de tour et la résolution des objectifs
+### Étape 2 — Fiabiliser la boucle de tour et la résolution des objectifs [x]
 
-- Séparer les étapes « jouer des cartes », « terminer le tour », « vérifier les conditions », « résoudre les objectifs » et « appliquer la pression ».
-- Corriger le compteur cumulatif des objectifs secondaires validés.
-- Empêcher les résolutions et récompenses en double.
-- Choisir un ordre déterministe quand plusieurs objectifs sont atteints au même tour.
-- Afficher correctement la progression et l’état de chaque objectif.
+- [x] Séparer les étapes « jouer des cartes », « terminer le tour », « vérifier les conditions », « résoudre les objectifs » et « appliquer la pression ».
+- [x] Corriger le compteur cumulatif des objectifs secondaires validés.
+- [x] Empêcher les résolutions et récompenses en double.
+- [x] Choisir un ordre déterministe quand plusieurs objectifs sont atteints au même tour.
+- [x] Afficher la progression du principal et ses validations secondaires requises.
+- [x] Remplacer la pioche manuelle par la pioche automatique jusqu’à cinq cartes en début de tour.
 
-**Critère de sortie :** une partie peut valider les secondaires requis, débloquer et résoudre le principal sans état bloqué ni résolution répétée.
+**Critère de sortie : implémentation terminée.** La boucle applique l’ordre de résolution défini et conserve les validations cumulatives. Le parcours manuel complet reste prévu à l’étape 6 ; aucun test n’a été lancé pendant cette étape.
 
 ### Étape 3 — Rendre le deck et les cartes jouables
 

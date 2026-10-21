@@ -45,6 +45,10 @@ class ObjectiveComponent {
       return `+${reward.amount || 1} ${reward.domain || 'réseau'}`;
     }
 
+    if (reward.type === 'reduce-main') {
+      return reward.label || `−${reward.amount || 1} difficulté principale`;
+    }
+
     return reward.label || 'Récompense';
   }
 
@@ -83,16 +87,16 @@ class ObjectiveComponent {
     element.className = 'objective';
     element.id = 'obj-' + this.objective.id;
 
-    const objectiveThreshold = this.objective.condition && this.objective.condition.threshold ? this.objective.condition.threshold : this.objective.threshold;
+    const objectiveThreshold = this.objective.condition && Number.isFinite(this.objective.condition.threshold) ? this.objective.condition.threshold : this.objective.threshold;
     const targetText = this.objective.type === 'main'
-      ? `Total ≥ ${objectiveThreshold} • ${this.objective.requiredSecondaryCount || 2} second. requis`
+      ? `Total ≥ ${objectiveThreshold} • ${this.objective.completedSecondaryCount || 0}/${this.objective.requiredSecondaryCount || 2} second. validés`
       : (this.objective.condition && this.objective.condition.domain
         ? `${this.objective.condition.domain} ≥ ${this.objective.condition.threshold}`
         : `Total ≥ ${objectiveThreshold}`);
 
     const title = this.objective.type === 'main'
       ? 'OBJECTIF PRINCIPAL'
-      : (this.objective.meta && this.objective.meta.desc ? this.objective.meta.desc : 'Objectif secondaire');
+      : (this.objective.title || (this.objective.meta && this.objective.meta.desc) || 'Objectif secondaire');
 
     const rewardText = this.objective.reward
       ? `<div class="objective-reward">Récompense : ${this.getRewardLabel(this.objective.reward)}</div>`
@@ -174,7 +178,7 @@ class ObjectiveComponent {
     });
 
     const currentValue = objectiveProgressValue(this.objective);
-    const percentage = Math.min(100, Math.max(0, Math.round((currentValue / objectiveThreshold) * 100)));
+    const percentage = objectiveThreshold <= 0 ? 100 : Math.min(100, Math.max(0, Math.round((currentValue / objectiveThreshold) * 100)));
     element.querySelector('.meter > i').style.width = percentage + '%';
 
     return element;

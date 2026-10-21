@@ -9,7 +9,6 @@
     objectives: document.getElementById('objectives'),
     hand: document.getElementById('hand-cards'),
     log: document.getElementById('log'),
-    drawBtn: document.getElementById('draw-btn'),
     endTurnBtn: document.getElementById('end-turn-btn'),
     enableAudioBtn: document.getElementById('enable-audio'),
     popup: document.getElementById('popup')
@@ -25,6 +24,9 @@
     exhausted: [],
     hand: [],
     objectives: [],
+    completedSecondaryCount: 0,
+    secondaryObjectiveGeneration: 0,
+    status: 'playing',
     selectedCardIndex: -1,
     audioContext: null
   };
@@ -217,56 +219,63 @@
     };
   }
 
-  function createSecondaryObjective(level, index) {
+  function createSecondaryObjective(level, index, poolIndex = index) {
     const pool = [
       {
         title: 'Contrôle du champ',
         mode: 'sum-domain',
         domain: 'guerre',
         threshold: 7,
-        effect: { type: 'wound-random', amount: 1, label: '1 blessure aléatoire' }
+        effect: { type: 'wound-random', amount: 1, label: '1 blessure aléatoire' },
+        reward: { type: 'draw', count: 1 }
       },
       {
         title: 'Étude du camp',
         mode: 'sum-domain',
         domain: 'science',
         threshold: 7,
-        effect: { type: 'main-threshold', amount: 1, label: '+1 difficulté principale' }
+        effect: { type: 'main-threshold', amount: 1, label: '+1 difficulté principale' },
+        reward: { type: 'reduce-main', amount: 1, label: '−1 difficulté principale' }
       },
       {
         title: 'Forge du camp',
         mode: 'sum-domain',
         domain: 'travail',
         threshold: 7,
-        effect: { type: 'draw', amount: 1, label: '+1 carte' }
+        effect: null,
+        reward: { type: 'draw', count: 1 }
       },
       {
         title: 'Périmètre vital',
         mode: 'sum-hp',
         threshold: 12,
-        effect: { type: 'wound-random', amount: 1, label: '1 blessure aléatoire' }
+        effect: { type: 'wound-random', amount: 1, label: '1 blessure aléatoire' },
+        reward: { type: 'draw', count: 1 }
       },
       {
         title: 'Flux global',
         mode: 'sum-total',
         threshold: 12,
-        effect: { type: 'main-threshold', amount: 2, label: '+2 difficulté principale' }
+        effect: { type: 'main-threshold', amount: 2, label: '+2 difficulté principale' },
+        reward: { type: 'draw', count: 1 }
       },
       {
         title: 'Rangée de soldats',
         mode: 'count-minions',
         threshold: 4,
-        effect: { type: 'draw', amount: 1, label: '+1 carte' }
+        effect: null,
+        reward: { type: 'draw', count: 1 }
       }
     ];
 
-    const config = pool[index % pool.length];
+    const config = pool[poolIndex % pool.length];
     const levelOffset = Math.max(0, level - 1);
 
     return {
       id: 'sec' + index,
       type: 'secondary',
       title: config.title,
+      meta: { desc: config.title },
       condition: {
         mode: config.mode,
         domain: config.domain,
@@ -274,7 +283,7 @@
       },
       attached: [],
       status: 'active',
-      reward: { type: 'draw', count: 1 },
+      reward: config.reward || { type: 'draw', count: 1 },
       effect: config.effect
     };
   }
@@ -282,14 +291,17 @@
   async function loadLevel(level){
     state.level = level;
     state.turn = 1;
+    state.completedSecondaryCount = 0;
+    state.secondaryObjectiveGeneration = 4;
+    state.status = 'playing';
     state.objectives = [createMainObjective(level)];
-    for (let i = 0; i < 6; i += 1) {
+    for (let i = 0; i < 4; i += 1) {
       state.objectives.push(createSecondaryObjective(level, i));
     }
     log(`Niveau ${level} : la promesse se rapproche...`);
   }
 
-  function drawToHand(count){
+  function drawToHand(count, renderAfter = true){
     for(let i = 0; i < count; i += 1){
       if(state.deck.length === 0){
         if(state.discard.length === 0) break;
@@ -301,7 +313,7 @@
       const card = state.deck.shift();
       if(card) state.hand.push(card);
     }
-    render();
+    if (renderAfter) render();
   }
 
   function renderStats(){
@@ -375,6 +387,7 @@
     ui.objectives.innerHTML = '';
 
     state.objectives.forEach((objective) => {
+      if (objective.type === 'main') objective.completedSecondaryCount = state.completedSecondaryCount;
       const objectiveComponent = new ObjectiveComponent(objective, {
         onDrop: handleDrop
       });
@@ -383,7 +396,13 @@
   }
 
   function renderLog(){
-    ui.log.innerHTML = `<div>Tour ${state.turn} • Main: ${state.hand.length} • Deck: ${state.deck.length} • Défausse: ${state.discard.length}</div>`;
+    let summary = ui.log.querySelector('.log-summary');
+    if (!summary) {
+      summary = document.createElement('div');
+      summary.className = 'log-summary';
+    }
+    summary.textContent = `Tour ${state.turn} • Main: ${state.hand.length} • Deck: ${state.deck.length} • Défausse: ${state.discard.length}`;
+    ui.log.insertBefore(summary, ui.log.firstChild);
   }
 
   function render(){
@@ -403,10 +422,10 @@
   }
 
   function handleDrop(cardId, objectiveId){
-    if(!cardId || !objectiveId) return;
+    if (state.status !== 'playing' || !cardId || !objectiveId) return;
 
     const objective = getObjectiveById(objectiveId);
-    if(!objective) return;
+    if (!objective || objective.status !== 'active') return;
 
     const card = getCardById(cardId);
     if (!card) return;
@@ -428,10 +447,10 @@
       placedObjective.classList.add('is-card-drop');
       window.setTimeout(() => placedObjective.classList.remove('is-card-drop'), 560);
     }
-    checkObjectives();
   }
 
   function activateCard(cardId){
+    if (state.status !== 'playing') return;
     const card = getCardById(cardId);
     if(!card || card.type !== 'power') return;
 
@@ -471,68 +490,61 @@
     }
 
     render();
-    checkObjectives();
   }
 
   function countCompletedSecondaryObjectives(){
-    return state.objectives.filter((objective) => objective.type === 'secondary' && objective.status === 'completed').length;
+    return state.completedSecondaryCount;
   }
 
   function isObjectiveComplete(objective){
     const currentValue = objectiveProgressValue(objective);
-    const threshold = objective.condition && objective.condition.threshold ? objective.condition.threshold : objective.threshold;
+    const threshold = objective.condition && Number.isFinite(objective.condition.threshold) ? objective.condition.threshold : objective.threshold;
     return currentValue >= threshold;
   }
 
-  function checkObjectives(){
-    state.objectives.forEach((objective, index) => {
-      if (objective.status !== 'active') return;
+  function applyObjectiveReward(objective){
+    const reward = objective.reward;
+    if (!reward) return;
 
-      if (objective.type === 'main') {
-        const completedSecondaries = countCompletedSecondaryObjectives();
-        const neededSecondaries = objective.requiredSecondaryCount || 2;
-        if (completedSecondaries < neededSecondaries) return;
-      }
+    if (reward.type === 'draw') {
+      drawToHand(reward.count || 1, false);
+      log(`${objective.title} : pioche ${reward.count || 1} carte.`);
+      return;
+    }
 
-      if (isObjectiveComplete(objective)) {
-        objective.status = 'resolving';
-        const objectiveElement = document.getElementById('obj-' + objective.id);
-        if (objectiveElement) objectiveElement.classList.add('is-completing');
-        window.setTimeout(() => {
-          if (objective.type === 'secondary') {
-            onSecondaryComplete(index);
-          } else {
-            onMainComplete();
-          }
-        }, 700);
-      }
-    });
+    if (reward.type === 'reduce-main') {
+      const mainObjective = state.objectives.find((item) => item.type === 'main');
+      if (!mainObjective) return;
+      const amount = reward.amount || 1;
+      mainObjective.condition.threshold = Math.max(0, mainObjective.condition.threshold - amount);
+      log(`${objective.title} : difficulté principale −${amount}.`);
+    }
   }
 
-  function onSecondaryComplete(index){
-    const objective = state.objectives[index];
-    if (!objective || objective.status !== 'resolving') return;
-    objective.status = 'completed';
+  function resolveSecondaryObjective(objective){
+    if (!objective || objective.status !== 'active' || !isObjectiveComplete(objective)) return false;
 
+    objective.status = 'completed';
+    state.completedSecondaryCount += 1;
     const attached = objective.attached.slice();
     state.discard.push(...attached);
     objective.attached = [];
+    applyObjectiveReward(objective);
     log(`Objectif secondaire validé : ${objective.title}`);
     playSfx('secondary');
 
-    if (objective.reward && objective.reward.type === 'draw') {
-      drawToHand(objective.reward.count || 1);
+    const index = state.objectives.indexOf(objective);
+    if (index >= 0) {
+      const slot = index - 1;
+      state.objectives[index] = createSecondaryObjective(state.level, slot, state.secondaryObjectiveGeneration);
+      state.secondaryObjectiveGeneration += 1;
     }
-
-    state.objectives[index] = createSecondaryObjective(state.level, index);
-    render();
-    showPopup('Objectif validé', [{ label: 'Continuer', action: () => hidePopup() }]);
-    checkObjectives();
+    return true;
   }
 
   function onMainComplete(){
-    const main = state.objectives[0];
-    if (!main || main.status !== 'resolving') return;
+    const main = state.objectives.find((objective) => objective.type === 'main');
+    if (!main || main.status !== 'active') return;
     main.status = 'completed';
 
     state.objectives.forEach((objective) => {
@@ -542,83 +554,89 @@
       }
     });
 
-    log('Objectif principal validé ! La promesse est atteinte.');
+    state.exhausted.forEach((card) => {
+      card.hp = card.maxHp;
+      card.status = 'active';
+      state.discard.push(card);
+    });
+    state.exhausted = [];
+
+    log('Objectif principal validé ! La promesse se rapproche.');
     playSfx('main');
+
+    if (state.level >= 3) {
+      state.status = 'won';
+      render();
+      showPopup('Victoire !', [{ label: 'Continuer', action: () => hidePopup() }]);
+      return;
+    }
 
     state.level += 1;
     loadLevel(state.level).then(() => {
-      drawToHand(2);
+      drawToHand(Math.max(0, 5 - state.hand.length), false);
       render();
       showPopup('Niveau suivant !', [{ label: 'Avancer', action: () => hidePopup() }]);
     });
   }
 
-  function applyObjectivePenalty(objective){
-    if (!objective || !objective.attached.length) return;
+  function applyObjectiveEffect(objective){
+    if (!objective || objective.status !== 'active' || objective.type !== 'secondary') return;
+    if (!objective.attached.length || !objective.effect || isObjectiveComplete(objective)) return;
 
-    const target = objective.attached[Math.floor(Math.random() * objective.attached.length)];
-    if (target && target.type === 'minion') {
-      target.hp -= 1;
+    const effect = objective.effect;
+    if (effect.type === 'wound-random') {
+      const livingTargets = objective.attached.filter((card) => card && card.type === 'minion' && card.hp > 0);
+      if (!livingTargets.length) return;
+      const target = livingTargets[Math.floor(Math.random() * livingTargets.length)];
+      const amount = effect.amount || 1;
+      target.hp -= amount;
+      log(`${objective.title} : ${target.name} reçoit ${amount} blessure.`);
+
       if (target.hp <= 0) {
         target.status = 'exhausted';
         state.exhausted.push(target);
         objective.attached = objective.attached.filter((card) => card.id !== target.id);
-        log(`${target.name} a été épuisé par ${objective.title}`);
-      } else {
-        log(`${target.name} a pris 1 blessure sur ${objective.title}`);
+        log(`${target.name} est épuisé et retiré de l'objectif.`);
       }
+      return;
+    }
+
+    if (effect.type === 'main-threshold') {
+      const mainObjective = state.objectives.find((item) => item.type === 'main');
+      if (!mainObjective) return;
+      const amount = effect.amount || 1;
+      mainObjective.condition.threshold += amount;
+      log(`${objective.title} : difficulté principale +${amount}.`);
     }
   }
 
-  function applyObjectiveEffects(){
+  function resolveEndOfTurn(){
+    const turnLevel = state.level;
+    const activeSecondaries = state.objectives.filter((objective) => objective.type === 'secondary' && objective.status === 'active');
+
+    activeSecondaries.forEach((objective) => resolveSecondaryObjective(objective));
+
     const mainObjective = state.objectives.find((objective) => objective.type === 'main');
+    if (mainObjective
+      && mainObjective.status === 'active'
+      && countCompletedSecondaryObjectives() >= mainObjective.requiredSecondaryCount
+      && isObjectiveComplete(mainObjective)) {
+      onMainComplete();
+    }
 
-    state.objectives.forEach((objective) => {
-      if (!objective || objective.status !== 'active' || objective.type === 'main') return;
-      if (objective.attached.length === 0 || !objective.effect) return;
-      if (isObjectiveComplete(objective)) return;
-
-      const effect = objective.effect;
-
-      if (effect.type === 'wound-random') {
-        const livingTargets = objective.attached.filter((card) => card && card.type === 'minion' && card.hp > 0);
-        if (!livingTargets.length) return;
-        const target = livingTargets[Math.floor(Math.random() * livingTargets.length)];
-        target.hp -= effect.amount || 1;
-        log(`${objective.title} : ${target.name} reçoit ${effect.amount || 1} blessure.`);
-
-        if (target.hp <= 0) {
-          target.status = 'exhausted';
-          state.exhausted.push(target);
-          objective.attached = objective.attached.filter((card) => card.id !== target.id);
-          log(`${target.name} est épuisé et retiré de l'objectif.`);
-        }
-      }
-
-      if (effect.type === 'main-threshold') {
-        if (mainObjective) {
-          mainObjective.condition.threshold += effect.amount || 1;
-          log(`${objective.title} : difficulté principale +${effect.amount || 1}.`);
-        }
-      }
-
-      if (effect.type === 'draw') {
-        drawToHand(effect.amount || 1);
-        log(`${objective.title} : +${effect.amount || 1} carte.`);
-      }
-    });
+    if (state.status !== 'playing' || state.level !== turnLevel) return;
+    activeSecondaries.forEach((objective) => applyObjectiveEffect(objective));
   }
 
   function endTurn(){
+    if (state.status !== 'playing') return;
+    const turnLevel = state.level;
+    resolveEndOfTurn();
+    if (state.status !== 'playing' || state.level !== turnLevel) return;
+
     state.turn += 1;
-
-    if (state.hand.length < 5) {
-      drawToHand(1);
-    }
-
-    applyObjectiveEffects();
+    drawToHand(Math.max(0, 5 - state.hand.length), false);
     render();
-    checkObjectives();
   }
 
   function showPopup(title, choices){
@@ -717,7 +735,6 @@
   }
 
   function bindUI(){
-    ui.drawBtn.addEventListener('click', () => drawToHand(1));
     ui.endTurnBtn.addEventListener('click', () => endTurn());
     if (ui.enableAudioBtn) {
       ui.enableAudioBtn.addEventListener('click', () => {
@@ -738,6 +755,8 @@
     state.exhausted = [];
     state.hand = [];
     state.selectedCardIndex = -1;
+    state.completedSecondaryCount = 0;
+    state.status = 'playing';
 
     const themeSelect = document.getElementById('theme-select');
     if(themeSelect && window.ThemeManager){
