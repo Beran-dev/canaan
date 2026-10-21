@@ -187,7 +187,12 @@
       createMinion('m9', 'Forgeron du pont', { guerre: 0, science: 0, travail: 3 }, 3),
       createMinion('m10', 'Bâtisseur de cité', { guerre: 0, science: 0, travail: 4 }, 4),
       createMinion('m11', 'Collecteur de rails', { guerre: 1, science: 0, travail: 3 }, 2),
-      createMinion('m12', 'Scribe de la caravane', { guerre: 0, science: 2, travail: 2 }, 2)
+      createMinion('m12', 'Scribe de la caravane', { guerre: 0, science: 2, travail: 2 }, 2),
+      createPower('p1', 'Appel de la caravane', { action: 'draw', count: 2 }),
+      createPower('p2', 'Consigne des armes', { action: 'boost-domain', domain: 'guerre', value: 2 }),
+      createPower('p3', 'Analyse du terrain', { action: 'boost-domain', domain: 'science', value: 2 }),
+      createPower('p4', 'Rituel de la pierre', { action: 'boost-domain', domain: 'travail', value: 2 }),
+      createPower('p5', 'Renvoi au camp', { action: 'return-to-hand', count: 1 })
     ];
 
     return cards;
@@ -439,6 +444,7 @@
 
     const [removedCard] = state.hand.splice(cardIndex, 1);
     objective.attached.push(removedCard);
+    state.selectedCardIndex = -1;
     log(`${removedCard.name} affecté à ${objective.title}`);
     playSfx('play');
     render();
@@ -451,42 +457,55 @@
 
   function activateCard(cardId){
     if (state.status !== 'playing') return;
-    const card = getCardById(cardId);
-    if(!card || card.type !== 'power') return;
-
     const cardIndex = state.hand.findIndex((item) => item.id === cardId);
-    if(cardIndex !== -1) {
-      const [usedCard] = state.hand.splice(cardIndex, 1);
-      state.discard.push(usedCard);
+    if (cardIndex < 0) return;
+
+    const card = state.hand[cardIndex];
+    if (card.type !== 'power' || !card.effect) return;
+    const action = card.effect.action;
+    if (!['draw', 'boost-domain', 'return-to-hand'].includes(action)) {
+      log(`${card.name} : effet non disponible dans ce prototype.`);
+      return;
     }
 
-    if(card.effect.action === 'draw'){
-      drawToHand(card.effect.count || 1);
-      log(`${card.name} : pioche ${card.effect.count || 1}`);
+    const [usedCard] = state.hand.splice(cardIndex, 1);
+    state.discard.push(usedCard);
+    state.selectedCardIndex = -1;
+
+    if (action === 'draw') {
+      const count = card.effect.count || 1;
+      drawToHand(count, false);
+      log(`${card.name} : pioche ${count} carte${count > 1 ? 's' : ''}.`);
     }
 
-    if(card.effect.action === 'boost-domain'){
+    if (action === 'boost-domain') {
       const domain = card.effect.domain;
       const value = card.effect.value || 1;
-      state.hand.forEach((minion) => {
-        if(minion.type === 'minion') minion.domains[domain] += value;
-      });
+      let boostedCount = 0;
       state.objectives.forEach((objective) => {
         objective.attached.forEach((minion) => {
-          if (minion.type === 'minion') minion.domains[domain] += value;
+          if (minion.type === 'minion' && Object.prototype.hasOwnProperty.call(minion.domains, domain)) {
+            minion.domains[domain] += value;
+            boostedCount += 1;
+          }
         });
       });
-      log(`${card.name} : +${value} ${domain} sur les minions`);
+      log(boostedCount
+        ? `${card.name} : +${value} ${domain} sur ${boostedCount} minion${boostedCount > 1 ? 's' : ''} présent${boostedCount > 1 ? 's' : ''}.`
+        : `${card.name} : aucun minion sur le terrain à renforcer.`);
     }
 
-    if(card.effect.action === 'return-to-hand'){
-      const recoverable = state.discard.filter((item) => item.type === 'minion').slice(0, card.effect.count || 1);
+    if (action === 'return-to-hand') {
+      const count = card.effect.count || 1;
+      const recoverable = state.discard.filter((item) => item.type === 'minion').slice(0, count);
       recoverable.forEach((minion) => {
         const discardIndex = state.discard.findIndex((item) => item.id === minion.id);
         if (discardIndex >= 0) state.discard.splice(discardIndex, 1);
         state.hand.push(minion);
       });
-      log(`${card.name} : retour d'un minion dans la main`);
+      log(recoverable.length
+        ? `${card.name} : ${recoverable.length} minion${recoverable.length > 1 ? 's' : ''} revient dans la main.`
+        : `${card.name} : aucun minion dans la défausse à récupérer.`);
     }
 
     render();

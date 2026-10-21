@@ -57,15 +57,15 @@ Les cartes brûlées, les pouvoirs épuisés, l’or, les boutiques, les sauvega
 
 **Critère de sortie : implémentation terminée.** La boucle applique l’ordre de résolution défini et conserve les validations cumulatives. Le parcours manuel complet reste prévu à l’étape 6 ; aucun test n’a été lancé pendant cette étape.
 
-### Étape 3 — Rendre le deck et les cartes jouables
+### Étape 3 — Rendre le deck et les cartes jouables [x]
 
-- Ajouter un petit ensemble de pouvoirs réellement présent dans le deck, en plus des minions.
-- Conserver une seule implémentation de chaque effet nécessaire au prototype : piocher, renforcer un domaine, renvoyer un minion dans la main et appliquer des blessures si requis.
-- Défausser systématiquement les pouvoirs après usage dans le MVP.
-- Vérifier le cycle pioche → main → plateau/défausse/épuisées → remélange, ainsi que la conservation des PV.
-- Retirer les éléments d’interface qui ne correspondent pas encore à une action réelle.
+- [x] Ajouter cinq pouvoirs réellement présents dans le deck, en plus des douze minions.
+- [x] Implémenter les effets du MVP : piocher, renforcer un domaine des minions présents et renvoyer un minion de la défausse dans la main.
+- [x] Défausser systématiquement les pouvoirs après usage.
+- [x] Garder le cycle de pioche et de défausse, avec les blessures des minions conservées.
+- [x] Retirer le bouton de pioche manuelle et rendre les pouvoirs activables depuis la main.
 
-**Critère de sortie :** chaque type de carte peut être obtenu et joué, et les cartes circulent entre les zones conformément aux règles.
+**Critère de sortie : implémentation terminée.** Les deux types de cartes et leurs interactions sont codés ; le parcours manuel complet reste prévu à l’étape 6. Aucun test n’a été lancé pendant cette étape.
 
 ### Étape 4 — Terminer la progression, la victoire et la défaite
 
