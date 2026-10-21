@@ -100,6 +100,13 @@ class ObjectiveComponent {
     const targetText = this.objective.type === 'main'
       ? `${conditionLabel} • ${this.objective.completedSecondaryCount || 0}/${this.objective.requiredSecondaryCount || 2} secondaires validés`
       : conditionLabel;
+    const requiredSecondaryCount = this.objective.requiredSecondaryCount || 2;
+    const remainingSecondaries = Math.max(0, requiredSecondaryCount - (this.objective.completedSecondaryCount || 0));
+    const mainHint = this.objective.type === 'main' && this.objective.status === 'active'
+      ? `<div class="objective-hint">${remainingSecondaries > 0
+        ? `Encore ${remainingSecondaries} secondaire${remainingSecondaries > 1 ? 's' : ''} à valider.`
+        : 'Quota atteint : concentrez-vous sur le principal.'}</div>`
+      : '';
 
     const title = this.objective.type === 'main'
       ? 'OBJECTIF PRINCIPAL'
@@ -113,13 +120,14 @@ class ObjectiveComponent {
     const effectMeta = this.getEffectMeta(this.objective.effect);
     const effectText = this.objective.type === 'secondary'
       ? (effectMeta
-        ? `<div class="objective-effect ${effectMeta.tone}"><span class="objective-effect__badge">${effectMeta.symbol}</span><span>Pression si non validé : ${effectMeta.label}</span></div>`
+        ? `<div class="objective-effect ${effectMeta.tone}"><span class="objective-effect__badge">${effectMeta.symbol}</span><span>Pression si occupé et non validé : ${effectMeta.label}</span></div>`
         : '<div class="objective-effect neutral"><span class="objective-effect__badge">•</span><span>Pression : aucune</span></div>')
       : '';
 
     element.innerHTML = `
       <div class="title">${title}</div>
       <div class="objective-meta">${targetText}</div>
+      ${mainHint}
       ${effectText}
       ${rewardText}
       <div class="meter"><i style="width:0%"></i></div>

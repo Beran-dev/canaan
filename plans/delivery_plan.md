@@ -97,9 +97,12 @@ Les cartes brûlées, les pouvoirs épuisés, l’or, les boutiques, les sauvega
 
 **Simulations du moteur :**
 
-- [x] Trois parties avec des mélanges de deck déterministes ont atteint la victoire au niveau 3 (entre 6 et 10 tours au niveau 3).
+- [x] Trois parties post-ajustement avec des mélanges de deck déterministes ont atteint la victoire au niveau 3 (entre 6 et 11 tours au niveau 3).
 - [x] Une partie de sacrifice a épuisé les 12 minions, déclenché la défaite, puis redémarré au niveau 1 avec une main de cinq cartes.
 - [x] Ces parcours ont traversé le remélange, les pouvoirs, les blessures, l’épuisement, les récompenses et le remplacement des secondaires.
+- [x] Vérifier qu’une pression de +1 reste stable à +1 sur plusieurs tours, puis disparaît après validation d’« Étude du camp » (seuil de base réduit à 17 au niveau 1).
+- [x] Corriger l’escalade permanente du seuil principal : la pression des secondaires incomplets s’applique au seuil du tour suivant, puis disparaît quand sa source est résolue ou remplacée.
+- [x] Ajouter un rappel de quota et de priorité au principal sur la carte de l’objectif principal.
 - [ ] Parcours manuel dans le navigateur et vérification visuelle de l’interface : le navigateur intégré ne peut pas accéder au serveur local dans cet environnement.
 
 **Critère de sortie :** plusieurs parties peuvent être terminées sans intervention dans la console ou modification manuelle de l’état ; les règles sont lisibles et la difficulté permet de tester des décisions tactiques.

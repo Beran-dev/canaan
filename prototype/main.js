@@ -213,11 +213,13 @@
   }
 
   function createMainObjective(level) {
+    const baseThreshold = 18 + (level - 1) * 2;
     return {
       id: 'main',
       type: 'main',
       title: 'Périmètre sacré',
-      condition: { mode: 'sum-total', threshold: 18 + (level - 1) * 2 },
+      baseThreshold,
+      condition: { mode: 'sum-total', threshold: baseThreshold },
       attached: [],
       status: 'active',
       requiredSecondaryCount: Math.min(3, 2 + Math.max(0, level - 2))
@@ -239,7 +241,7 @@
         mode: 'sum-domain',
         domain: 'science',
         threshold: 7,
-        effect: { type: 'main-threshold', amount: 1, label: '+1 difficulté principale' },
+        effect: { type: 'main-threshold', amount: 1, label: '+1 pression sur le principal tant que l’objectif reste incomplet' },
         reward: { type: 'reduce-main', amount: 1, label: '−1 difficulté principale' }
       },
       {
@@ -261,7 +263,7 @@
         title: 'Flux global',
         mode: 'sum-total',
         threshold: 12,
-        effect: { type: 'main-threshold', amount: 2, label: '+2 difficulté principale' },
+        effect: { type: 'main-threshold', amount: 2, label: '+2 pression sur le principal tant que l’objectif reste incomplet' },
         reward: { type: 'draw', count: 1 }
       },
       {
@@ -537,6 +539,7 @@
       const mainObjective = state.objectives.find((item) => item.type === 'main');
       if (!mainObjective) return;
       const amount = reward.amount || 1;
+      mainObjective.baseThreshold = Math.max(0, mainObjective.baseThreshold - amount);
       mainObjective.condition.threshold = Math.max(0, mainObjective.condition.threshold - amount);
       log(`${objective.title} : difficulté principale −${amount}.`);
     }
@@ -630,12 +633,24 @@
     }
 
     if (effect.type === 'main-threshold') {
-      const mainObjective = state.objectives.find((item) => item.type === 'main');
-      if (!mainObjective) return;
       const amount = effect.amount || 1;
-      mainObjective.condition.threshold += amount;
-      log(`${objective.title} : difficulté principale +${amount}.`);
+      log(`${objective.title} : pression de +${amount} sur le principal tant que cet objectif reste incomplet.`);
     }
+  }
+
+  function updateMainPressure(pressuredObjectives){
+    const mainObjective = state.objectives.find((objective) => objective.type === 'main');
+    if (!mainObjective || mainObjective.status !== 'active') return;
+
+    const pressure = pressuredObjectives.reduce((total, objective) => {
+      if (objective.status !== 'active' || !objective.attached.length || isObjectiveComplete(objective)) return total;
+      if (objective.effect && objective.effect.type === 'main-threshold') {
+        return total + (objective.effect.amount || 1);
+      }
+      return total;
+    }, 0);
+
+    mainObjective.condition.threshold = Math.max(0, mainObjective.baseThreshold + pressure);
   }
 
   function hasUsableMinion(){
@@ -675,6 +690,7 @@
 
     if (state.status !== 'playing' || state.level !== turnLevel) return;
     activeSecondaries.forEach((objective) => applyObjectiveEffect(objective));
+    updateMainPressure(activeSecondaries);
     checkRunDefeat();
   }
 
