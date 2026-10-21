@@ -9,13 +9,13 @@
 <body>
   <div id="app">
     <header>
-      <h1>Proto - Card Roguelite</h1>
+      <h1>Canaan — prototype jouable</h1>
       <div class="header-tools">
-        <div class="info">
-          <span>Niveau: <strong id="level">1</strong></span>
-          <span> | Tour: <strong id="turn-count">1</strong></span>
-          <span> | Deck: <strong id="deck-count">0</strong></span>
-          <span> | Discard: <strong id="discard-count">0</strong></span>
+        <div class="info" aria-label="État de la partie">
+          <span>Niveau : <strong id="level">1</strong></span>
+          <span>Tour : <strong id="turn-count">1</strong></span>
+          <span>Pioche : <strong id="deck-count">0</strong></span>
+          <span>Défausse : <strong id="discard-count">0</strong></span>
         </div>
         <label class="theme-picker">
           <span>Thème</span>
@@ -32,7 +32,7 @@
     </header>
 
     <main>
-      <section id="board">
+      <section id="board" aria-label="Plateau et objectifs">
         <div id="objectives">
           <!-- Objectives created by JS -->
         </div>
@@ -41,15 +41,15 @@
       <aside id="side">
         <div id="deck-area">
           <button id="end-turn-btn" class="secondary">Fin du tour</button>
-          <div id="deck-count-display">Deck: <span id="deck-count-2">0</span></div>
+          <div id="deck-count-display">Pioche : <span id="deck-count-2">0</span></div>
         </div>
 
-        <div id="hand">
+        <section id="hand" aria-label="Votre main">
           <h3>Main</h3>
           <div id="hand-cards"></div>
-        </div>
+        </section>
 
-        <div id="log"></div>
+        <div id="log" aria-live="polite" aria-label="Journal de partie"></div>
       </aside>
     </main>
   </div>

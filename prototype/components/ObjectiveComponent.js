@@ -86,25 +86,35 @@ class ObjectiveComponent {
     const element = document.createElement('div');
     element.className = 'objective';
     element.id = 'obj-' + this.objective.id;
+    element.setAttribute('role', 'group');
 
     const objectiveThreshold = this.objective.condition && Number.isFinite(this.objective.condition.threshold) ? this.objective.condition.threshold : this.objective.threshold;
+    const condition = this.objective.condition || {};
+    const conditionLabel = condition.mode === 'sum-domain'
+      ? `${condition.domain || 'Domaine'} ≥ ${objectiveThreshold}`
+      : condition.mode === 'count-minions'
+        ? `Minions présents ≥ ${objectiveThreshold}`
+        : condition.mode === 'sum-hp'
+          ? `PV cumulés ≥ ${objectiveThreshold}`
+          : `Influence totale ≥ ${objectiveThreshold}`;
     const targetText = this.objective.type === 'main'
-      ? `Total ≥ ${objectiveThreshold} • ${this.objective.completedSecondaryCount || 0}/${this.objective.requiredSecondaryCount || 2} second. validés`
-      : (this.objective.condition && this.objective.condition.domain
-        ? `${this.objective.condition.domain} ≥ ${this.objective.condition.threshold}`
-        : `Total ≥ ${objectiveThreshold}`);
+      ? `${conditionLabel} • ${this.objective.completedSecondaryCount || 0}/${this.objective.requiredSecondaryCount || 2} secondaires validés`
+      : conditionLabel;
 
     const title = this.objective.type === 'main'
       ? 'OBJECTIF PRINCIPAL'
       : (this.objective.title || (this.objective.meta && this.objective.meta.desc) || 'Objectif secondaire');
+    element.setAttribute('aria-label', `${title}: ${targetText}`);
 
     const rewardText = this.objective.reward
       ? `<div class="objective-reward">Récompense : ${this.getRewardLabel(this.objective.reward)}</div>`
       : '';
 
     const effectMeta = this.getEffectMeta(this.objective.effect);
-    const effectText = effectMeta
-      ? `<div class="objective-effect ${effectMeta.tone}"><span class="objective-effect__badge">${effectMeta.symbol}</span><span>Effet : ${effectMeta.label}</span></div>`
+    const effectText = this.objective.type === 'secondary'
+      ? (effectMeta
+        ? `<div class="objective-effect ${effectMeta.tone}"><span class="objective-effect__badge">${effectMeta.symbol}</span><span>Pression si non validé : ${effectMeta.label}</span></div>`
+        : '<div class="objective-effect neutral"><span class="objective-effect__badge">•</span><span>Pression : aucune</span></div>')
       : '';
 
     element.innerHTML = `
@@ -179,7 +189,13 @@ class ObjectiveComponent {
 
     const currentValue = objectiveProgressValue(this.objective);
     const percentage = objectiveThreshold <= 0 ? 100 : Math.min(100, Math.max(0, Math.round((currentValue / objectiveThreshold) * 100)));
-    element.querySelector('.meter > i').style.width = percentage + '%';
+    const meter = element.querySelector('.meter');
+    meter.setAttribute('role', 'progressbar');
+    meter.setAttribute('aria-label', `Progression : ${targetText}`);
+    meter.setAttribute('aria-valuemin', '0');
+    meter.setAttribute('aria-valuemax', String(Math.max(0, objectiveThreshold)));
+    meter.setAttribute('aria-valuenow', String(Math.min(currentValue, objectiveThreshold)));
+    meter.querySelector('i').style.width = percentage + '%';
 
     return element;
   }

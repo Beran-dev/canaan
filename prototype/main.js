@@ -327,6 +327,8 @@
     ui.deckCount.textContent = String(state.deck.length);
     ui.discardCount.textContent = String(state.discard.length);
     ui.deckCount2.textContent = String(state.deck.length);
+    ui.endTurnBtn.disabled = state.status !== 'playing';
+    ui.endTurnBtn.setAttribute('aria-disabled', String(state.status !== 'playing'));
   }
 
   function renderHand(){
@@ -586,15 +588,22 @@
     if (state.level >= 3) {
       state.status = 'won';
       render();
-      showPopup('Victoire !', [{ label: 'Continuer', action: () => hidePopup() }]);
+      showPopup('Victoire ! La Terre promise est atteinte.', [{ label: 'Recommencer', action: restartRun }]);
       return;
     }
 
     state.level += 1;
     loadLevel(state.level).then(() => {
       drawToHand(Math.max(0, 5 - state.hand.length), false);
+      state.status = 'between-levels';
       render();
-      showPopup('Niveau suivant !', [{ label: 'Avancer', action: () => hidePopup() }]);
+      showPopup('Niveau suivant !', [{
+        label: 'Avancer',
+        action: () => {
+          state.status = 'playing';
+          hidePopup();
+        }
+      }]);
     });
   }
 
@@ -629,6 +638,27 @@
     }
   }
 
+  function hasUsableMinion(){
+    const isAvailable = (card) => card && card.type === 'minion' && card.hp > 0 && card.status !== 'exhausted';
+    const availableInZones = [state.hand, state.deck, state.discard].some((zone) => zone.some(isAvailable));
+    if (availableInZones) return true;
+
+    return state.objectives.some((objective) => objective.status === 'active'
+      && objective.attached.some(isAvailable));
+  }
+
+  function checkRunDefeat(){
+    if (state.status !== 'playing') return false;
+    const mainObjective = state.objectives.find((objective) => objective.type === 'main');
+    if (!mainObjective || mainObjective.status !== 'active' || hasUsableMinion()) return false;
+
+    state.status = 'lost';
+    log('Défaite : il ne reste aucun minion vivant pour poursuivre les objectifs.');
+    render();
+    showPopup('Défaite', [{ label: 'Recommencer', action: restartRun }]);
+    return true;
+  }
+
   function resolveEndOfTurn(){
     const turnLevel = state.level;
     const activeSecondaries = state.objectives.filter((objective) => objective.type === 'secondary' && objective.status === 'active');
@@ -645,6 +675,7 @@
 
     if (state.status !== 'playing' || state.level !== turnLevel) return;
     activeSecondaries.forEach((objective) => applyObjectiveEffect(objective));
+    checkRunDefeat();
   }
 
   function endTurn(){
@@ -660,6 +691,8 @@
 
   function showPopup(title, choices){
     ui.popup.innerHTML = '';
+    ui.popup.setAttribute('role', 'dialog');
+    ui.popup.setAttribute('aria-modal', 'true');
     const titleElement = document.createElement('div');
     titleElement.className = 'title';
     titleElement.textContent = title;
@@ -670,7 +703,7 @@
       choiceRow.className = 'choices';
 
       choices.forEach((choice) => {
-        const button = document.createElement('div');
+        const button = document.createElement('button');
         button.className = 'choice';
         button.textContent = choice.label;
         button.addEventListener('click', choice.action);
@@ -681,6 +714,8 @@
     }
 
     ui.popup.classList.add('show');
+    const firstChoice = ui.popup.querySelector('button.choice');
+    if (firstChoice) firstChoice.focus();
   }
 
   function hidePopup(){
@@ -722,15 +757,18 @@
 
   function bindKeyboardControls(){
     document.addEventListener('keydown', (event) => {
+      if (event.target.closest('input, select, textarea, button')) return;
       if(state.hand.length === 0) return;
 
       if(event.key === 'ArrowRight'){
+        event.preventDefault();
         if(state.selectedCardIndex < 0) state.selectedCardIndex = 0;
         else state.selectedCardIndex = Math.min(state.hand.length - 1, state.selectedCardIndex + 1);
         highlightSelected();
       }
 
       if(event.key === 'ArrowLeft'){
+        event.preventDefault();
         if(state.selectedCardIndex < 0) state.selectedCardIndex = 0;
         else state.selectedCardIndex = Math.max(0, state.selectedCardIndex - 1);
         highlightSelected();
@@ -767,6 +805,28 @@
     }
   }
 
+  function restartRun(){
+    state.level = 1;
+    state.turn = 1;
+    state.deck = createDeck();
+    shuffle(state.deck);
+    state.discard = [];
+    state.exhausted = [];
+    state.hand = [];
+    state.objectives = [];
+    state.completedSecondaryCount = 0;
+    state.secondaryObjectiveGeneration = 0;
+    state.selectedCardIndex = -1;
+    state.status = 'playing';
+    ui.log.innerHTML = '';
+    hidePopup();
+
+    loadLevel(1).then(() => {
+      drawToHand(5, false);
+      render();
+    });
+  }
+
   async function init(){
     state.deck = createDeck();
     shuffle(state.deck);
@@ -793,5 +853,5 @@
   }
 
   init();
-  window.__PROTO = { state, endTurn, activateCard };
+  window.__PROTO = { state, endTurn, activateCard, restartRun };
 })();

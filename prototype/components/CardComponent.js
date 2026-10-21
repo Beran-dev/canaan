@@ -30,6 +30,7 @@ class CardComponent {
     element.dataset.type = this.card.type;
     element.dataset.cardId = this.card.id;
     element.draggable = !isPower;
+    element.tabIndex = 0;
     element.id = 'card-' + this.card.id;
     element.classList.add(isPower ? 'is-power' : 'is-minion');
     element.classList.add(this.card.rarity === 'rare' ? 'is-rare' : 'is-common');
@@ -37,6 +38,7 @@ class CardComponent {
     if (isPower) {
       const description = this.getPowerDescription();
       element.classList.add('power-card');
+      element.setAttribute('role', 'button');
       element.title = `${this.card.name} • pouvoir • ${description}`;
       element.setAttribute('aria-label', `${this.card.name}. Pouvoir : ${description} Cliquer pour jouer.`);
       element.innerHTML = `
@@ -49,9 +51,18 @@ class CardComponent {
       `;
 
       element.addEventListener('click', () => this.onActivate(this.card.id));
+      element.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          event.stopPropagation();
+          this.onActivate(this.card.id);
+        }
+      });
       return element;
     }
 
+    element.setAttribute('role', 'button');
+    element.setAttribute('aria-label', `${this.card.name}, minion, ${Object.entries(this.card.domains || {}).filter(([, value]) => value).map(([domain, value]) => `${domain} ${value}`).join(', ')}, ${this.card.hp} PV. Cliquer ou appuyer sur Entrée pour sélectionner.`);
     element.title = `${this.card.name} • minion`;
     const domains = Object.entries(this.card.domains || {}).map(([key, value]) => {
       if (!value) return '';
@@ -94,6 +105,13 @@ class CardComponent {
     });
 
     element.addEventListener('click', () => this.onSelect(this.card.id));
+    element.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.onSelect(this.card.id);
+      }
+    });
     return element;
   }
 }

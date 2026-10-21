@@ -67,25 +67,25 @@ Les cartes brûlées, les pouvoirs épuisés, l’or, les boutiques, les sauvega
 
 **Critère de sortie : implémentation terminée.** Les deux types de cartes et leurs interactions sont codés ; le parcours manuel complet reste prévu à l’étape 6. Aucun test n’a été lancé pendant cette étape.
 
-### Étape 4 — Terminer la progression, la victoire et la défaite
+### Étape 4 — Terminer la progression, la victoire et la défaite [x]
 
-- Préparer trois niveaux avec des seuils et une pression croissants.
-- Donner +1 carte aux secondaires par défaut, réduire le seuil principal de 1 pour « Étude du camp », puis faire avancer le niveau et récupérer les minions épuisés après le principal.
-- Récupérer les cartes épuisées selon la règle définie au changement de niveau.
-- Ajouter des écrans ou messages explicites de victoire et de défaite, avec une option pour recommencer.
-- Éviter qu’un joueur puisse continuer à cliquer dans une partie déjà terminée.
+- [x] Préparer trois niveaux avec des seuils et une pression croissants.
+- [x] Donner +1 carte aux secondaires par défaut, réduire le seuil principal de 1 pour « Étude du camp », puis faire avancer le niveau et récupérer les minions épuisés après le principal.
+- [x] Récupérer les cartes épuisées selon la règle définie au changement de niveau.
+- [x] Ajouter des écrans ou messages explicites de victoire et de défaite, avec une option pour recommencer.
+- [x] Éviter qu’un joueur puisse continuer à cliquer dans une partie déjà terminée.
 
-**Critère de sortie :** une partie complète peut atteindre la victoire au niveau 3 ou se conclure par une défaite compréhensible, puis être relancée.
+**Critère de sortie : implémentation terminée.** Le parcours manuel de bout en bout reste à faire à l’étape 6.
 
-### Étape 5 — Rendre les interactions compréhensibles et accessibles
+### Étape 5 — Rendre les interactions compréhensibles et accessibles [x]
 
-- Afficher clairement les valeurs de domaines, les PV, la condition, le seuil, la récompense et la pression de chaque objectif.
-- Expliquer les changements importants dans le journal de jeu.
-- Permettre les actions principales au clavier et fournir des libellés accessibles aux contrôles.
-- Vérifier que la disposition reste utilisable sur une fenêtre de navigateur courante et que les cartes ne masquent pas les informations utiles.
-- Garder le changement de thème fonctionnel sans en faire un préalable à la jouabilité.
+- [x] Afficher clairement les valeurs de domaines, les PV, la condition, le seuil, la récompense et la pression de chaque objectif.
+- [x] Expliquer les changements importants dans le journal de jeu.
+- [x] Permettre les actions principales au clavier et fournir des libellés accessibles aux contrôles.
+- [x] Adapter la disposition aux fenêtres étroites et faire défiler la main sur petit écran.
+- [x] Garder le changement de thème fonctionnel sans en faire un préalable à la jouabilité.
 
-**Critère de sortie :** un joueur peut comprendre ses choix et les conséquences de la fin de tour sans lire le code ni les documents de conception.
+**Critère de sortie : implémentation terminée.** La mise en page et l’accessibilité devront être confirmées pendant la validation manuelle de l’étape 6.
 
 ### Étape 6 — Partie de validation et équilibrage
 
@@ -93,7 +93,7 @@ Les cartes brûlées, les pouvoirs épuisés, l’or, les boutiques, les sauvega
 - Vérifier le démarrage, les pouvoirs, le remélange, les blessures, l’épuisement, le remplacement des secondaires, les trois niveaux, la victoire, la défaite et le redémarrage.
 - Noter les blocages, les tours sans choix intéressant, les effets trop rentables et les seuils impossibles ou trivaux.
 - Ajuster le contenu et les nombres ; éviter d’ajouter de nouvelles mécaniques tant que la boucle reste instable.
-- Mettre à jour le README avec les instructions de lancement et les contrôles.
+- [x] Mettre à jour le README avec les instructions de lancement et les contrôles.
 
 **Critère de sortie :** plusieurs parties peuvent être terminées sans intervention dans la console ou modification manuelle de l’état ; les règles sont lisibles et la difficulté permet de tester des décisions tactiques.
 
