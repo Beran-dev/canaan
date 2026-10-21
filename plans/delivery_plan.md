@@ -95,6 +95,13 @@ Les cartes brûlées, les pouvoirs épuisés, l’or, les boutiques, les sauvega
 - Ajuster le contenu et les nombres ; éviter d’ajouter de nouvelles mécaniques tant que la boucle reste instable.
 - [x] Mettre à jour le README avec les instructions de lancement et les contrôles.
 
+**Simulations du moteur :**
+
+- [x] Trois parties avec des mélanges de deck déterministes ont atteint la victoire au niveau 3 (entre 6 et 10 tours au niveau 3).
+- [x] Une partie de sacrifice a épuisé les 12 minions, déclenché la défaite, puis redémarré au niveau 1 avec une main de cinq cartes.
+- [x] Ces parcours ont traversé le remélange, les pouvoirs, les blessures, l’épuisement, les récompenses et le remplacement des secondaires.
+- [ ] Parcours manuel dans le navigateur et vérification visuelle de l’interface : le navigateur intégré ne peut pas accéder au serveur local dans cet environnement.
+
 **Critère de sortie :** plusieurs parties peuvent être terminées sans intervention dans la console ou modification manuelle de l’état ; les règles sont lisibles et la difficulté permet de tester des décisions tactiques.
 
 ## Définition de « prototype jouable terminé »
