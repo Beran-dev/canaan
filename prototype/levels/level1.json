@@ -1,0 +1,12 @@
+{
+  "level": 1,
+  "objectives": [
+    { "id": "main", "type": "main", "threshold": 15, "meta": { "desc":"Déployer la domination" } },
+    { "id": "sec0", "type": "secondary", "threshold": 8, "meta": { "desc":"Contrôler la balise A" } },
+    { "id": "sec1", "type": "secondary", "threshold": 7, "meta": { "desc":"Renverser la tour" } }
+  ],
+  "rewards": {
+    "secondary": { "type": "draw", "count": 1 },
+    "main": { "type": "choices", "options": ["relic","draw2","gold"] }
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proto - Card Roguelite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Proto - Card Roguelite</h1>
+      <div class="header-tools">
+        <div class="info">
+          <span>Niveau: <strong id="level">1</strong></span>
+          <span> | Tour: <strong id="turn-count">1</strong></span>
+          <span> | Deck: <strong id="deck-count">0</strong></span>
+          <span> | Discard: <strong id="discard-count">0</strong></span>
+        </div>
+        <label class="theme-picker">
+          <span>Thème</span>
+          <select id="theme-select">
+            <option value="default">Default</option>
+            <option value="ember">Ember</option>
+            <option value="moon">Moon</option>
+            <option value="forest">Forest</option>
+            <option value="steampunk">Steampunk</option>
+            <option value="occult">Occult</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section id="board">
+        <div id="objectives">
+          <!-- Objectives created by JS -->
+        </div>
+      </section>
+
+      <aside id="side">
+        <div id="deck-area">
+          <button id="draw-btn">Piocher</button>
+          <button id="end-turn-btn" class="secondary">Fin du tour</button>
+          <div id="deck-count-display">Deck: <span id="deck-count-2">0</span></div>
+        </div>
+
+        <div id="hand">
+          <h3>Main</h3>
+          <div id="hand-cards"></div>
+        </div>
+
+        <div id="log"></div>
+      </aside>
+    </main>
+  </div>
+    <div id="popup" aria-live="polite"></div>
+
+  <script src="components/CardComponent.js"></script>
+  <script src="components/ObjectiveComponent.js"></script>
+  <script src="themes.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

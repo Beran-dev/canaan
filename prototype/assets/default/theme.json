@@ -1,0 +1,13 @@
+{
+  "name": "default",
+  "images": {
+    "cardBack": "",
+    "objectiveBg": ""
+  },
+  "audio": {},
+  "strings": {
+    "drawBtn": "Piocher",
+    "mainCompleted": "Objectif principal complété!",
+    "secondaryCompleted": "Objectif secondaire complété!"
+  }
+}
