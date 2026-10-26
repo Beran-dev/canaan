@@ -297,3 +297,9 @@ Contrôle isolé 1103/914/390 px, cas membre ordinaire/talent/équipement/pouvoi
 OU mis en évidence ; infobulle top-layer donnant conditions, gains, coût et blessures éventuelles de chaque approche. Phrase « Gains selon l’approche choisie » retirée. Menaces locales et échéances remplacées par des boutons avec icônes, quantités et explication individuelle au survol, focus ou toucher ; échéance affichée avec son effet (ex. T3, −2 vivres). Titres rentrés dans la zone sûre du parchemin, hauteur adaptée aux retours à la ligne. Stèle principale conservée.
 
 Preuves : app/work/objective-signals-2026-10-27/ (1103/1001/914/390 px, interactions OU et deux dangers, cadrage des titres, zéro erreur JS/HTTP) ; quatre tests reward-icons/objective-types réussis, syntaxe des composants vérifiée. Partie utilisateur non touchée ; règles inchangées.
+
+## Registre et lettrage ancien — 27 octobre
+
+IM Fell English remplace Alegreya pour les titres et noms, police locale OFL originale ; lecture des règles et nombres conservée. Quatre cadres SVG et symboles propres aux piles ; commandement en hexagone bronze. Récompenses : icônes nettes et quantités sur le plateau, illustration détaillée dans les infobulles. Documentation : design/art-direction/registre-et-lettrage-2026-10-27.md.
+
+Vérifications : quatre formats, fonte réellement rendue via navigateur, quatre symboles, infobulle illustrée, ouverture/fermeture des quatre piles sur téléphone, zéro erreur JS/HTTP ; deux tests reward-icons réussis. Preuves app/work/engraved-ledger-2026-10-27/. Règles/sauvegardes inchangées, ZIP 0.3.4 antérieur.

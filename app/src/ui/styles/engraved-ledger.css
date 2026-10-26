@@ -1,0 +1,85 @@
+@font-face {
+  font-family: 'IM Fell English';
+  src: url('../../../public/assets/fonts/im-fell-english/IMFeENrm28P.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Irregular letterpress forms for names; small rules retain their reading face. */
+.v2-shell .objective-title h2,
+.v2-shell .v2-region-heading,
+.v2-shell .journal h2,
+.bronze-token .card-name,
+.game-dialog h2,
+.journey-content h2,
+.caravan-name,
+.menu-copy h2 {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: .012em;
+}
+.v2-shell .secondary-objective .objective-title h2 {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  font-size: 17px;
+  line-height: 1.08;
+}
+.v2-shell .secondary-objective .objective-title { min-height: 62px; }
+.bronze-token .card-name { font-size: 17px; line-height: 1.1; }
+.v2-shell .v2-resources-values .command-counter {
+  background-image: url('../../../public/assets/ui/ledger-command.svg');
+}
+.v2-shell .resources .pile {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 22px 14px 19px;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  min-height: 78px;
+  padding: 9px 6px;
+  border: 0;
+  border-radius: 0;
+  background: url('../../../public/assets/ui/ledger-deck.svg') center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 2px #38251344);
+  color: #f9e6c4;
+}
+.v2-shell .resources .pile-discard { background-image: url('../../../public/assets/ui/ledger-discard.svg'); }
+.v2-shell .resources .pile-exhausted { background-image: url('../../../public/assets/ui/ledger-exhausted.svg'); }
+.v2-shell .resources .pile-burned { background-image: url('../../../public/assets/ui/ledger-burned.svg'); }
+.pile-symbol { display: flex; align-items: center; justify-content: center; }
+.pile-symbol .icon { width: 23px; height: 23px; stroke-width: 1.8; }
+.v2-shell .resources .pile-label { font-size: 11px; line-height: 1; }
+.v2-shell .resources .pile b { font-size: 17px; line-height: 1; }
+.v2-shell .resources .pile:hover { color: #fff5df; filter: drop-shadow(0 0 3px #ad824a); }
+.reward-icon .icon { width: 19px; height: 19px; stroke-width: 1.9; }
+.reward-icon b { font-size: 12px; }
+@media (min-width: 621px) and (max-width: 1000px) {
+  .v2-shell .resources .pile { min-height: 66px; grid-template-rows: 19px 12px 16px; padding: 8px 3px; }
+  .v2-shell .resources .pile-label { font-size: 9px; }
+  .pile-symbol .icon { width: 20px; height: 20px; }
+  .v2-shell .secondary-objective .objective-title h2 { font-size: 16px; }
+}
+@media (max-width: 620px) {
+  .v2-shell .secondary-objective .objective-title h2 { font-size: 16px; }
+  .v2-shell .resources .pile {
+    min-height: 23px;
+    padding: 3px 4px;
+    grid-template-columns: 14px auto;
+    grid-template-rows: 1fr;
+    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    background: #55402a;
+    border: 1px solid #b99154;
+    border-radius: 3px;
+  }
+  .pile-symbol .icon { width: 12px; height: 12px; }
+  .v2-shell .resources .pile-label { display: none; }
+  .v2-shell .resources .pile b { font-size: 10px; }
+  .v2-shell .secondary-objective .objective-title { min-height: 36px; }
+  .bronze-token .card-name { font-size: 15px; }
+}

@@ -87,7 +87,7 @@ export function RewardIcons(objective, turn) {
     const id = `reward-${objective.id}-${index}`;
     const art = illustrationUrl(r.domain ? `item-equipment-${r.domain}` : `item-${r.icon}`);
     const badge = html(
-      `<button type="button" class="reward-icon ${r.domain ? "reward-" + esc(r.domain) : ""}${r.expired ? " is-expired" : ""}" aria-label="${esc(r.text)}" aria-describedby="${esc(id)}">${art ? `<img class="reward-art" src="${art}" alt="" width="22" height="22">` : icon(r.icon)}<b>${esc(String(r.value))}</b>${r.conditional ? icon("hourglass", "reward-condition") : ""}</button>`,
+      `<button type="button" class="reward-icon ${r.domain ? "reward-" + esc(r.domain) : ""}${r.expired ? " is-expired" : ""}" aria-label="${esc(r.text)}" aria-describedby="${esc(id)}">${icon(r.icon)}<b>${esc(String(r.value))}</b>${r.conditional ? icon("hourglass", "reward-condition") : ""}</button>`,
     );
     const tooltip = html(
       `<span id="${esc(id)}" class="reward-tooltip" role="tooltip" popover="auto">${art ? `<img class="reward-illustration" src="${art}" alt="" width="160" height="100">` : ''}${esc(r.text)}</span>`,

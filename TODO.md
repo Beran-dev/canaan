@@ -60,3 +60,5 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Renommer les niveaux Facile / Normal / Difficile sans changer leurs réglages ni les sauvegardes.
 
 - [x] Mettre en évidence les approches alternatives et les dangers par icônes et infobulles ; protéger les titres des bords du parchemin.
+
+- [x] Lettrage ancien des noms, cadres/symboles des piles, commandement hexagonal et icônes de récompenses avec illustrations au survol.

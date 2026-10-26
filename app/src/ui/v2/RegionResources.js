@@ -11,7 +11,7 @@ export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {}
   const el = html(
     '<aside class="resources v2-resources"><button class="primary-button end-turn">Fin du tour →</button><div class="v2-resources-values"><span>Vivres<b><img class="resource-counter-art" src="' + illustrationUrl('item-vivres') + '" alt="" width="22" height="22">' +
       s.resources.supplies +
-      '</b></span><span>Commandement<b><img class="resource-counter-art" src="' + illustrationUrl('item-command') + '" alt="" width="22" height="22">' +
+      '</b></span><span>Commandement<b class="command-counter">' +
       s.resources.command +
       '</b></span></div><p class="turn-summary">Tour ' +
       s.turn +
@@ -34,7 +34,7 @@ export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {}
             zone +
             '" aria-label="Voir ' +
             label +
-            '"><span>' +
+            ' : ' + s.zones[zone].length + '"><span class="pile-symbol">' + icon(zone) + '</span><span class="pile-label">' +
             label +
             "</span><b>" +
             s.zones[zone].length +
