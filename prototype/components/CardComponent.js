@@ -1,3 +1,19 @@
+function getCardTypeGradient(card) {
+  const colors = { guerre: '#f87171', science: '#60a5fa', travail: '#4ade80' };
+  if (card.type === 'power') return 'linear-gradient(135deg, #cbd5e1, #64748b)';
+
+  const domains = Object.entries(card.domains || {})
+    .filter(([, value]) => Number(value) > 0)
+    .map(([domain]) => colors[domain])
+    .filter(Boolean);
+  if (!domains.length) return 'linear-gradient(135deg, #cbd5e1, #64748b)';
+
+  const stops = domains.length === 1
+    ? `${domains[0]}, ${domains[0]}`
+    : domains.map((color, index) => `${color} ${Math.round(index / (domains.length - 1) * 100)}%`).join(', ');
+  return `linear-gradient(135deg, ${stops})`;
+}
+
 class CardComponent {
   constructor(card, options = {}) {
     this.card = card;
@@ -14,13 +30,28 @@ class CardComponent {
       return `Pioche ${count} carte${count > 1 ? 's' : ''}.`;
     }
     if (effect.action === 'boost-domain') {
-      return `+${effect.value || 1} ${effect.domain || 'domaine'} à tous les minions présents.`;
+      return `+${effect.value || 1} ${effect.domain || 'domaine'} à tous les minions présents, jusqu’à la fin du niveau. Épuisé après usage ; récupéré au niveau suivant.`;
     }
     if (effect.action === 'return-to-hand') {
       const count = effect.count || 1;
       return `Récupère ${count} minion${count > 1 ? 's' : ''} de la défausse.`;
     }
     return 'Effet inconnu.';
+  }
+
+  getPowerKeyword() {
+    const effect = this.card.effect || {};
+    if (effect.action === 'draw') return `PIOCHE ×${effect.count || 1}`;
+    if (effect.action === 'boost-domain') {
+      const shortDomain = { guerre: 'GUE', science: 'SCI', travail: 'TRA' };
+      return `+${effect.value || 1} ${shortDomain[effect.domain] || 'DOM'}`;
+    }
+    if (effect.action === 'return-to-hand') return `REPRISE ×${effect.count || 1}`;
+    return 'POUVOIR';
+  }
+
+  getTypeGradient() {
+    return getCardTypeGradient(this.card);
   }
 
   render() {
@@ -34,9 +65,11 @@ class CardComponent {
     element.id = 'card-' + this.card.id;
     element.classList.add(isPower ? 'is-power' : 'is-minion');
     element.classList.add(this.card.rarity === 'rare' ? 'is-rare' : 'is-common');
+    element.style.setProperty('--card-type-gradient', this.getTypeGradient());
 
     if (isPower) {
       const description = this.getPowerDescription();
+      const keyword = this.getPowerKeyword();
       element.classList.add('power-card');
       element.setAttribute('role', 'button');
       element.title = `${this.card.name} • pouvoir • ${description}`;
@@ -46,8 +79,8 @@ class CardComponent {
           <div class="card-name">${this.card.name}</div>
         </div>
         <div class="card-art">POUVOIR</div>
-        <div class="card-power-description">${description}</div>
-        <div class="card-tag">Cliquer pour jouer</div>
+        <div class="card-power-description" title="${description}">${keyword}</div>
+        <div class="card-tag">${this.card.exhaustOnUse ? 'JOUER · ÉPUISE' : 'JOUER'}</div>
       `;
 
       element.addEventListener('click', () => this.onActivate(this.card.id));
@@ -62,8 +95,13 @@ class CardComponent {
     }
 
     element.setAttribute('role', 'button');
-    element.setAttribute('aria-label', `${this.card.name}, minion, ${Object.entries(this.card.domains || {}).filter(([, value]) => value).map(([domain, value]) => `${domain} ${value}`).join(', ')}, ${this.card.hp} PV. Cliquer ou appuyer sur Entrée pour sélectionner.`);
-    element.title = `${this.card.name} • minion`;
+    const domainDetails = Object.entries(this.card.domains || {})
+      .filter(([, value]) => value)
+      .map(([domain, value]) => `${domain} ${value}`)
+      .join(', ');
+    const cardRule = `${this.card.name} · Minion · ${domainDetails || 'aucune influence'} · ${this.card.hp}/${this.card.maxHp || this.card.hp} PV. Sélectionnez puis choisissez un objectif, ou glissez la carte sur celui-ci.`;
+    element.setAttribute('aria-label', cardRule);
+    element.title = cardRule;
     const domains = Object.entries(this.card.domains || {}).map(([key, value]) => {
       if (!value) return '';
       const label = key.slice(0, 3).toUpperCase();
@@ -123,3 +161,4 @@ function totalInfluence(card) {
 
 window.CardComponent = CardComponent;
 window.totalInfluence = totalInfluence;
+window.getCardTypeGradient = getCardTypeGradient;

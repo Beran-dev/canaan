@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Proto - Card Roguelite</title>
+  <title>Canaan — Prototype jouable</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="app">
     <header>
-      <h1>Canaan — prototype jouable</h1>
+      <h1>Canaan</h1>
       <div class="header-tools">
         <div class="info" aria-label="État de la partie">
           <span>Niveau : <strong id="level">1</strong></span>
           <span>Tour : <strong id="turn-count">1</strong></span>
           <span>Pioche : <strong id="deck-count">0</strong></span>
           <span>Défausse : <strong id="discard-count">0</strong></span>
+          <span title="Cartes indisponibles jusqu’au prochain niveau">Épuisées : <strong id="exhausted-count">0</strong></span>
         </div>
         <label class="theme-picker">
           <span>Thème</span>
@@ -28,11 +29,19 @@
             <option value="occult">Occult</option>
           </select>
         </label>
+        <button id="help-btn" class="help-button" type="button" aria-label="Afficher les règles du jeu">Règles</button>
       </div>
     </header>
 
     <main>
       <section id="board" aria-label="Plateau et objectifs">
+        <div class="turn-guide" aria-label="Déroulement d'un tour">
+          <span class="turn-guide__step is-current">1. Affectez vos minions</span>
+          <span class="turn-guide__arrow" aria-hidden="true">›</span>
+          <span class="turn-guide__step">2. Terminez le tour</span>
+          <span class="turn-guide__arrow" aria-hidden="true">›</span>
+          <span class="turn-guide__step">3. Résolvez les objectifs</span>
+        </div>
         <div id="objectives">
           <!-- Objectives created by JS -->
         </div>
@@ -44,16 +53,32 @@
           <div id="deck-count-display">Pioche : <span id="deck-count-2">0</span></div>
         </div>
 
+
+        <div id="log" aria-live="polite" aria-label="Journal de partie"></div>
+      </aside>
         <section id="hand" aria-label="Votre main">
           <h3>Main</h3>
           <div id="hand-cards"></div>
         </section>
-
-        <div id="log" aria-live="polite" aria-label="Journal de partie"></div>
-      </aside>
     </main>
   </div>
-    <div id="popup" aria-live="polite"></div>
+  <section id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <div class="welcome-kicker">Jeu de cartes tactique</div>
+      <h2 id="welcome-title">Bâtissez la route vers Canaan</h2>
+      <p>Répartissez vos minions entre les objectifs secondaires. Leurs récompenses vous aideront à ouvrir la voie vers l’objectif principal.</p>
+      <ol class="welcome-steps">
+        <li><strong>Choisissez une cible.</strong> Glissez un minion sur un objectif ou sélectionnez-le puis appuyez sur 1 à 5.</li>
+        <li><strong>Surveillez la pression.</strong> Un objectif occupé mais inachevé peut blesser vos minions ou renforcer le principal.</li>
+        <li><strong>Terminez le tour.</strong> Validez des secondaires, choisissez leur récompense, puis atteignez le principal.</li>
+      </ol>
+      <p class="welcome-note">Trois niveaux vous séparent de la victoire. Les pouvoirs se jouent en cliquant dessus.</p>
+      <button id="start-game-btn" class="welcome-start" type="button">Commencer la partie</button>
+    </div>
+  </section>
+  <div id="popup-backdrop" class="popup-backdrop" aria-hidden="true"></div>
+  <div id="popup" aria-live="polite"></div>
+  <div id="effect-feedback" class="effect-feedback" aria-live="polite" aria-atomic="false"></div>
 
   <script src="components/CardComponent.js"></script>
   <script src="components/ObjectiveComponent.js"></script>

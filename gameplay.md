@@ -1,3 +1,5 @@
+> **Référence de conception actuelle — 24 octobre 2026 :** [Règles de la refonte v2](design/regles-v2.md). Ce fichier conserve le questionnaire et les règles historiques du prototype. En cas de divergence, la v2 prévaut pour la conception future ; elle ne décrit pas encore les fonctionnalités implémentées.
+
 # Gameplay — questions de conception
 
 Merci de répondre directement dans ce fichier.
@@ -206,15 +208,15 @@ Cette section fixe le périmètre du prototype et prévaut sur les pistes explor
 - Une partie comprend trois niveaux, de difficulté croissante. Le joueur commence le niveau 1 avec cinq cartes en main.
 - Au début de chaque tour, le joueur pioche jusqu’à avoir cinq cartes en main. Une récompense peut faire dépasser cette taille ; il n’y a pas de défausse automatique.
 - Pendant son tour, le joueur peut jouer autant de cartes de sa main qu’il le souhaite : affecter un minion à un objectif ou jouer un pouvoir. Il termine son tour avec l’action « Fin du tour ».
-- Les pouvoirs sont défaussés après leur effet. La pioche est remélangée seulement lorsqu’une pioche est nécessaire et que le deck est vide.
+- Les pouvoirs de pioche et de rappel sont défaussés après leur effet. Les trois pouvoirs de renforcement sont épuisés après usage et indisponibles jusqu’au prochain niveau. La pioche est remélangée seulement lorsqu’une pioche est nécessaire et que le deck est vide.
 
 ### Objectifs et fin de tour
 
 - Chaque niveau présente un objectif principal et quatre objectifs secondaires actifs.
 - Les objectifs secondaires validés sont remplacés par de nouveaux objectifs. Un compteur cumulatif propre au niveau conserve le nombre de validations, même après ces remplacements.
 - Le principal nécessite deux secondaires validés aux niveaux 1 et 2, et trois au niveau 3. Il peut recevoir des minions avant son déblocage, mais ne peut pas être validé tant que ce quota n’est pas atteint.
-- À la fin du tour, les objectifs secondaires actifs sont évalués d’abord. Tous ceux qui satisfont leur condition sont résolus une seule fois : la récompense est appliquée, les cartes attachées vont à la défausse, puis le secondaire est remplacé. Par défaut, la récompense est de piocher une carte ; « Étude du camp » réduit le seuil principal de 1. Les objectifs nouvellement créés ne prennent effet qu’au tour suivant.
-- Le principal est évalué ensuite, en tenant compte des secondaires validés pendant cette résolution. S’il est débloqué et satisfait, il est résolu et termine le niveau ; toutes les cartes encore attachées aux objectifs vont à la défausse. Sa récompense est le passage au niveau suivant et la récupération des minions épuisés.
+- À la fin du tour, les objectifs secondaires actifs sont évalués d’abord. Tous ceux qui satisfont leur condition sont résolus une seule fois : les cartes attachées vont à la défausse, puis le secondaire est remplacé. Pour chaque secondaire validé, le joueur choisit une récompense : piocher une carte ou réduire de 1 le seuil de base du principal. Les objectifs nouvellement créés ne prennent effet qu’au tour suivant.
+- Le principal est évalué ensuite, en tenant compte des secondaires validés pendant cette résolution. S’il est débloqué et satisfait, il est résolu et termine le niveau ; toutes les cartes encore attachées aux objectifs vont à la défausse. Sa récompense est le passage au niveau suivant et la récupération des cartes épuisées.
 - Enfin, chaque secondaire encore actif et non résolu qui contient au moins un minion applique une fois son effet de pression. Un objectif résolu pendant ce tour n’applique pas de pression. Les effets de pression sont négatifs ou absents ; les gains positifs sont des récompenses octroyées à la résolution, jamais des gains récurrents pour laisser un objectif incomplet.
 - Les pressions qui augmentent la difficulté principale se cumulent entre elles, mais pas d’un tour à l’autre : le seuil effectif du tour suivant est le seuil de base (après les réductions de récompense) augmenté par les pressions des objectifs encore actifs, incomplets et occupés. La pression d’un objectif disparaît au tour suivant lorsqu’il est validé ou remplacé.
 - Les blessures infligées réduisent les PV des minions. À 0 PV, un minion est épuisé et retiré du plateau.
@@ -222,8 +224,8 @@ Cette section fixe le périmètre du prototype et prévaut sur les pistes explor
 ### Cartes et passage de niveau
 
 - Les cartes minion défaussées conservent leurs blessures. Les minions épuisés sont indisponibles pendant le niveau en cours.
-- Lorsqu’un niveau est terminé, les minions attachés aux objectifs vont à la défausse. Les minions épuisés sont restaurés à leurs PV maximum et ajoutés à la défausse. La main, la pioche et la défausse restantes sont conservées ; le niveau suivant commence avec une pioche jusqu’à cinq cartes en main.
-- Les cartes brûlées, la récupération de pouvoirs épuisés, les ressources, l’or, les boutiques, les sauvegardes et la progression permanente entre les runs ne font pas partie de ce prototype.
+- Lorsqu’un niveau est terminé, les minions attachés aux objectifs vont à la défausse. Les minions épuisés sont restaurés à leurs PV maximum et ajoutés à la défausse. Les pouvoirs épuisés sont également récupérés dans la défausse et redeviennent jouables. La main, la pioche et la défausse restantes sont conservées ; le niveau suivant commence avec une pioche jusqu’à cinq cartes en main.
+- Les cartes brûlées, les ressources, l’or, les boutiques, les sauvegardes et la progression permanente entre les runs ne font pas partie de ce prototype.
 
 ### Fin de partie
 
@@ -234,3 +236,9 @@ Cette section fixe le périmètre du prototype et prévaut sur les pistes explor
 ### Paramètres de difficulté initiaux
 
 Les valeurs actuelles servent de base d’équilibrage : seuil principal de 18 au niveau 1, augmenté de 2 par niveau ; seuils secondaires de la réserve augmentés de 1 par niveau. Ces nombres pourront changer lors des parties de validation sans modifier les règles de résolution ci-dessus.
+
+### Précision validée le 21 octobre 2026 — durée des renforcements
+
+Les bonus de domaine sont permanents pendant le niveau en cours : ils restent sur le minion lorsqu’il est défaussé et repioché. Au passage au niveau suivant, tous les minions retrouvent leurs valeurs de domaines initiales. Cette remise à zéro ne soigne pas les blessures des minions survivants ; la récupération des minions épuisés reste inchangée. Pour limiter leur fréquence, les trois pouvoirs de renforcement sont épuisés après usage et récupérés au niveau suivant, comme validé le 21 octobre 2026.
+
+Un pouvoir de renforcement sans minion affecté, ou de rappel sans minion dans la défausse, n’est pas consommé : le joueur doit disposer d’une cible avant de le jouer.

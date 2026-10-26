@@ -141,3 +141,8 @@ Cette section prévaut sur les options génériques et livrables futurs décrits
 - Les pouvoirs joués vont à la défausse. Les blessures des minions survivent à la défausse ; les minions à 0 PV sont épuisés jusqu’au prochain niveau, où ils sont restaurés et ajoutés à la défausse.
 - La victoire suit le principal du niveau 3. La défaite est déclenchée en fin de tour lorsqu’aucun minion vivant n’est accessible dans la main, la pioche, la défausse ou les objectifs actifs et que le principal reste à résoudre.
 - La configuration retenue est d’abord codée simplement. Le chargement de toutes les cartes/objectifs/thèmes depuis JSON, la sauvegarde, les tests automatisés et les systèmes de méta-progression ne sont pas des prérequis du prototype jouable.
+
+
+## Règle validée le 21 octobre 2026 — pouvoirs épuisés
+
+Les trois pouvoirs de renforcement (guerre, science, travail) portent la propriété exhaustOnUse et rejoignent la zone des cartes épuisées après usage. Ils ne sont ni défaussés ni remélangés pendant le niveau en cours. Au passage au niveau suivant, les pouvoirs épuisés redeviennent prêts et rejoignent la défausse, avec les minions récupérés. Les bonus de domaine sont remis à zéro sur tous les minions ; les blessures des survivants restent conservées. Les pouvoirs de pioche et de rappel continuent à être défaussés normalement. Cette décision prévaut sur les mentions antérieures excluant les pouvoirs épuisés du MVP.

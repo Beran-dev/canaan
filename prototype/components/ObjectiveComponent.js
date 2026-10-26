@@ -63,7 +63,17 @@ class ObjectiveComponent {
       return {
         tone: 'negative',
         symbol: '−',
-        label: effect.label
+        label: effect.label,
+        keyword: `−${effect.amount || 1} PV`
+      };
+    }
+
+    if (effect.type === 'main-threshold') {
+      return {
+        tone: 'negative',
+        symbol: '!',
+        label: effect.label,
+        keyword: `+${effect.amount || 1} PRINCIPAL`
       };
     }
 
@@ -84,44 +94,74 @@ class ObjectiveComponent {
 
   render() {
     const element = document.createElement('div');
-    element.className = 'objective';
+    const conditionMode = this.objective.condition && this.objective.condition.mode;
+    const objectiveClass = this.objective.type === 'main'
+      ? 'objective--main'
+      : conditionMode === 'sum-domain'
+        ? ({ guerre: 'objective--guerre', science: 'objective--science', travail: 'objective--travail' }[this.objective.condition.domain] || 'objective--neutral')
+        : conditionMode === 'sum-hp'
+          ? 'objective--health'
+          : conditionMode === 'count-minions'
+            ? 'objective--minions'
+            : conditionMode === 'sum-total'
+              ? 'objective--total'
+              : 'objective--neutral';
+    element.className = `objective ${objectiveClass}`;
     element.id = 'obj-' + this.objective.id;
     element.setAttribute('role', 'group');
 
     const objectiveThreshold = this.objective.condition && Number.isFinite(this.objective.condition.threshold) ? this.objective.condition.threshold : this.objective.threshold;
     const condition = this.objective.condition || {};
+    const domainShort = { guerre: 'GUE', science: 'SCI', travail: 'TRA' };
+    const domainName = { guerre: 'Guerre', science: 'Science', travail: 'Travail' };
     const conditionLabel = condition.mode === 'sum-domain'
-      ? `${condition.domain || 'Domaine'} ≥ ${objectiveThreshold}`
+      ? `${domainShort[condition.domain] || 'DOM'} ≥ ${objectiveThreshold}`
       : condition.mode === 'count-minions'
-        ? `Minions présents ≥ ${objectiveThreshold}`
+        ? `MINIONS ≥ ${objectiveThreshold}`
         : condition.mode === 'sum-hp'
-          ? `PV cumulés ≥ ${objectiveThreshold}`
-          : `Influence totale ≥ ${objectiveThreshold}`;
+          ? `PV ≥ ${objectiveThreshold}`
+          : `TOTAL ≥ ${objectiveThreshold}`;
+    const conditionRule = condition.mode === 'sum-domain'
+      ? `Influence ${domainName[condition.domain] || condition.domain} cumulée ≥ ${objectiveThreshold}`
+      : condition.mode === 'count-minions'
+        ? `Nombre de minions affectés ≥ ${objectiveThreshold}`
+        : condition.mode === 'sum-hp'
+          ? `PV cumulés des minions affectés ≥ ${objectiveThreshold}`
+          : `Influence totale des cartes affectées ≥ ${objectiveThreshold}`;
     const targetText = this.objective.type === 'main'
-      ? `${conditionLabel} • ${this.objective.completedSecondaryCount || 0}/${this.objective.requiredSecondaryCount || 2} secondaires validés`
+      ? `${conditionLabel} · SEC ${this.objective.completedSecondaryCount || 0}/${this.objective.requiredSecondaryCount || 2}`
       : conditionLabel;
     const requiredSecondaryCount = this.objective.requiredSecondaryCount || 2;
     const remainingSecondaries = Math.max(0, requiredSecondaryCount - (this.objective.completedSecondaryCount || 0));
     const mainHint = this.objective.type === 'main' && this.objective.status === 'active'
-      ? `<div class="objective-hint">${remainingSecondaries > 0
-        ? `Encore ${remainingSecondaries} secondaire${remainingSecondaries > 1 ? 's' : ''} à valider.`
-        : 'Quota atteint : concentrez-vous sur le principal.'}</div>`
+      ? `<div class="objective-hint" title="${remainingSecondaries > 0
+        ? `Validez encore ${remainingSecondaries} objectif${remainingSecondaries > 1 ? 's' : ''} secondaire${remainingSecondaries > 1 ? 's' : ''} avant de pouvoir terminer le principal.`
+        : 'Quota de secondaires atteint. Le principal peut maintenant être validé si son seuil est atteint.'}">${remainingSecondaries > 0
+        ? `SEC. RESTANTS · ${remainingSecondaries}`
+        : 'PRINCIPAL DÉBLOQUÉ'}</div>`
       : '';
 
     const title = this.objective.type === 'main'
       ? 'OBJECTIF PRINCIPAL'
       : (this.objective.title || (this.objective.meta && this.objective.meta.desc) || 'Objectif secondaire');
-    element.setAttribute('aria-label', `${title}: ${targetText}`);
+    const pressureRule = this.objective.effect
+      ? `Fin du tour, si occupé et incomplet : ${this.objective.effect.label}.`
+      : 'Aucun effet de pression à la fin du tour.';
+    const fullRule = `${conditionRule}.${this.objective.type === 'main'
+      ? ` Secondaires validés : ${this.objective.completedSecondaryCount || 0}/${requiredSecondaryCount}.`
+      : ` ${pressureRule} Récompense : +1 carte ou −1 au seuil principal.`}`;
+    element.setAttribute('aria-label', `${title}: ${fullRule}`);
+    element.title = fullRule;
 
-    const rewardText = this.objective.reward
-      ? `<div class="objective-reward">Récompense : ${this.getRewardLabel(this.objective.reward)}</div>`
+    const rewardText = this.objective.type === 'secondary'
+      ? '<div class="objective-reward" title="À la résolution, choisissez une carte à piocher ou réduisez de 1 le seuil de base du principal.">CHOIX · +1 CARTE / −1 PRINCIPAL</div>'
       : '';
 
     const effectMeta = this.getEffectMeta(this.objective.effect);
     const effectText = this.objective.type === 'secondary'
       ? (effectMeta
-        ? `<div class="objective-effect ${effectMeta.tone}"><span class="objective-effect__badge">${effectMeta.symbol}</span><span>Pression si occupé et non validé : ${effectMeta.label}</span></div>`
-        : '<div class="objective-effect neutral"><span class="objective-effect__badge">•</span><span>Pression : aucune</span></div>')
+        ? `<div class="objective-effect ${effectMeta.tone}" title="Fin du tour, si l’objectif est occupé et incomplet : ${effectMeta.label}."><span class="objective-effect__badge">${effectMeta.symbol}</span><span>PRESSION · ${effectMeta.keyword || effectMeta.label}</span></div>`
+        : '<div class="objective-effect neutral" title="Cet objectif n’applique aucun effet de pression."><span class="objective-effect__badge">•</span><span>PRESSION · AUCUNE</span></div>')
       : '';
 
     element.innerHTML = `
@@ -158,6 +198,10 @@ class ObjectiveComponent {
       attachedCard.innerHTML = `
         <div class="objective-card__label">${card.name}</div>
       `;
+      const attachedLabel = attachedCard.querySelector('.objective-card__label');
+      if (window.getCardTypeGradient) {
+        attachedLabel.style.setProperty('--card-type-gradient', window.getCardTypeGradient(card));
+      }
 
       const previewCard = document.getElementById('global-card-preview') || document.createElement('div');
       if (!previewCard.id) {

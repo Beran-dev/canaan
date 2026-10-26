@@ -11,7 +11,9 @@
     log: document.getElementById('log'),
     endTurnBtn: document.getElementById('end-turn-btn'),
     enableAudioBtn: document.getElementById('enable-audio'),
-    popup: document.getElementById('popup')
+    popup: document.getElementById('popup'),
+    popupBackdrop: document.getElementById('popup-backdrop'),
+    effectFeedback: document.getElementById('effect-feedback')
   };
 
   const DOMAINS = ['guerre', 'science', 'travail'];
@@ -27,8 +29,10 @@
     completedSecondaryCount: 0,
     secondaryObjectiveGeneration: 0,
     status: 'playing',
+    resolvingTurn: false,
     selectedCardIndex: -1,
-    audioContext: null
+    audioContext: null,
+    pendingFeedback: []
   };
 
   function cloneDomains(values = {}) {
@@ -86,8 +90,37 @@
   function playSfx(name, opts = {}){
     initAudio();
     if(!state.audioContext) return;
+    if (state.audioContext.state === 'suspended') state.audioContext.resume().catch(() => {});
 
     const now = state.audioContext.currentTime;
+
+    if (name === 'draw' || name === 'reward' || name === 'power' || name === 'damage' || name === 'pressure' || name === 'exhausted' || name === 'defeat') {
+      const profiles = {
+        draw: { notes: [660, 880], wave: 'sine', peak: 0.09, duration: 0.2 },
+        reward: { notes: [740, 988], wave: 'triangle', peak: 0.12, duration: 0.28 },
+        power: { notes: [420, 760], wave: 'sawtooth', peak: 0.07, duration: 0.22 },
+        damage: { notes: [190, 130], wave: 'triangle', peak: 0.1, duration: 0.24 },
+        pressure: { notes: [240, 180], wave: 'sawtooth', peak: 0.07, duration: 0.32 },
+        exhausted: { notes: [160], wave: 'triangle', peak: 0.1, duration: 0.34 },
+        defeat: { notes: [330, 247, 165], wave: 'triangle', peak: 0.12, duration: 0.62 }
+      };
+      const profile = profiles[name];
+      profile.notes.forEach((frequency, index) => {
+        const oscillator = state.audioContext.createOscillator();
+        const gain = state.audioContext.createGain();
+        const start = now + index * (profile.duration / (profile.notes.length + 0.2));
+        oscillator.type = profile.wave;
+        oscillator.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(profile.peak, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + profile.duration);
+        oscillator.connect(gain);
+        gain.connect(state.audioContext.destination);
+        oscillator.start(start);
+        oscillator.stop(start + profile.duration + 0.02);
+      });
+      return;
+    }
 
     if(name === 'play'){
       const oscillator = state.audioContext.createOscillator();
@@ -156,6 +189,7 @@
       type: 'minion',
       rarity,
       domains: cloneDomains(domains),
+      baseDomains: cloneDomains(domains),
       hp,
       maxHp: hp,
       status: 'active'
@@ -167,6 +201,7 @@
       id,
       name,
       type: 'power',
+      exhaustOnUse: effect.action === 'boost-domain',
       rarity,
       domains: cloneDomains(),
       effect,
@@ -204,6 +239,41 @@
     ui.log.prepend(entry);
   }
 
+  function queueEffectFeedback(type, message, targetIds = []) {
+    state.pendingFeedback.push({ type, message, targetIds: Array.isArray(targetIds) ? targetIds : [targetIds] });
+    initAudio();
+    if (state.audioContext && state.audioContext.state === 'suspended') state.audioContext.resume().catch(() => {});
+  }
+
+  function flushEffectFeedback() {
+    if (!state.pendingFeedback.length) return;
+    const effects = state.pendingFeedback.splice(0);
+    effects.forEach((effect, index) => {
+      while (ui.effectFeedback.children.length >= 3) ui.effectFeedback.firstElementChild.remove();
+      const toast = document.createElement('div');
+      toast.className = `effect-toast effect-toast--${effect.type}`;
+      toast.textContent = effect.message;
+      ui.effectFeedback.appendChild(toast);
+      window.setTimeout(() => toast.remove(), 2600);
+
+      effect.targetIds.filter(Boolean).forEach((targetId) => {
+        const target = targetId === 'board'
+          ? document.getElementById('board')
+          : targetId === 'hand'
+            ? document.getElementById('hand')
+            : document.getElementById('obj-' + targetId);
+        if (!target) return;
+        const className = `fx-${effect.type}`;
+        target.classList.remove(className);
+        void target.offsetWidth;
+        target.classList.add(className);
+        window.setTimeout(() => target.classList.remove(className), 950);
+      });
+
+      window.setTimeout(() => playSfx(effect.type), index * 150);
+    });
+  }
+
   function getCardById(id) {
     return state.hand.find((card) => card.id === id)
       || state.deck.find((card) => card.id === id)
@@ -233,45 +303,39 @@
         mode: 'sum-domain',
         domain: 'guerre',
         threshold: 7,
-        effect: { type: 'wound-random', amount: 1, label: '1 blessure aléatoire' },
-        reward: { type: 'draw', count: 1 }
+        effect: { type: 'wound-random', amount: 1, label: '1 blessure aléatoire' }
       },
       {
         title: 'Étude du camp',
         mode: 'sum-domain',
         domain: 'science',
         threshold: 7,
-        effect: { type: 'main-threshold', amount: 1, label: '+1 pression sur le principal tant que l’objectif reste incomplet' },
-        reward: { type: 'reduce-main', amount: 1, label: '−1 difficulté principale' }
+        effect: { type: 'main-threshold', amount: 1, label: '+1 pression sur le principal tant que l’objectif reste incomplet' }
       },
       {
         title: 'Forge du camp',
         mode: 'sum-domain',
         domain: 'travail',
         threshold: 7,
-        effect: null,
-        reward: { type: 'draw', count: 1 }
+        effect: null
       },
       {
         title: 'Périmètre vital',
         mode: 'sum-hp',
         threshold: 12,
-        effect: { type: 'wound-random', amount: 1, label: '1 blessure aléatoire' },
-        reward: { type: 'draw', count: 1 }
+        effect: { type: 'wound-random', amount: 1, label: '1 blessure aléatoire' }
       },
       {
         title: 'Flux global',
         mode: 'sum-total',
         threshold: 12,
-        effect: { type: 'main-threshold', amount: 2, label: '+2 pression sur le principal tant que l’objectif reste incomplet' },
-        reward: { type: 'draw', count: 1 }
+        effect: { type: 'main-threshold', amount: 2, label: '+2 pression sur le principal tant que l’objectif reste incomplet' }
       },
       {
         title: 'Rangée de soldats',
         mode: 'count-minions',
         threshold: 4,
-        effect: null,
-        reward: { type: 'draw', count: 1 }
+        effect: null
       }
     ];
 
@@ -290,12 +354,17 @@
       },
       attached: [],
       status: 'active',
-      reward: config.reward || { type: 'draw', count: 1 },
       effect: config.effect
     };
   }
 
   async function loadLevel(level){
+    // Reinforcements last for the current level, including in hand and discard.
+    [state.hand, state.deck, state.discard, state.exhausted].forEach((zone) => {
+      zone.forEach((card) => {
+        if (card.type === 'minion') card.domains = cloneDomains(card.baseDomains);
+      });
+    });
     state.level = level;
     state.turn = 1;
     state.completedSecondaryCount = 0;
@@ -305,22 +374,27 @@
     for (let i = 0; i < 4; i += 1) {
       state.objectives.push(createSecondaryObjective(level, i));
     }
-    log(`Niveau ${level} : la promesse se rapproche...`);
+    log(`NIVEAU ${level} · NOUVEL OBJECTIF`);
   }
 
   function drawToHand(count, renderAfter = true){
+    let drawn = 0;
     for(let i = 0; i < count; i += 1){
       if(state.deck.length === 0){
         if(state.discard.length === 0) break;
         state.deck = state.discard.splice(0);
         shuffle(state.deck);
-        log('Mélange du discard dans le deck');
+        log('PIOCHE · DÉFAUSSE MÉLANGÉE');
       }
 
       const card = state.deck.shift();
-      if(card) state.hand.push(card);
+      if(card) {
+        state.hand.push(card);
+        drawn += 1;
+      }
     }
     if (renderAfter) render();
+    return drawn;
   }
 
   function renderStats(){
@@ -328,9 +402,11 @@
     ui.turnCount.textContent = String(state.turn);
     ui.deckCount.textContent = String(state.deck.length);
     ui.discardCount.textContent = String(state.discard.length);
+    document.getElementById('exhausted-count').textContent = String(state.exhausted.length);
     ui.deckCount2.textContent = String(state.deck.length);
-    ui.endTurnBtn.disabled = state.status !== 'playing';
-    ui.endTurnBtn.setAttribute('aria-disabled', String(state.status !== 'playing'));
+    const canEndTurn = state.status === 'playing' && !state.resolvingTurn;
+    ui.endTurnBtn.disabled = !canEndTurn;
+    ui.endTurnBtn.setAttribute('aria-disabled', String(!canEndTurn));
   }
 
   function renderHand(){
@@ -352,43 +428,6 @@
     });
 
     applyHandTransforms();
-    bindHoverHandlers();
-  }
-
-  function bindHoverHandlers(){
-    const handContainer = ui.hand;
-    if(handContainer && !handContainer._hoverHandlerAdded){
-      handContainer._hoverHandlerAdded = true;
-      handContainer.addEventListener('pointermove', (event) => {
-        const cards = Array.from(handContainer.querySelectorAll('.card'));
-        if(cards.length === 0) return;
-
-        let bestIndex = 0;
-        let bestDistance = Infinity;
-
-        cards.forEach((card, index) => {
-          const rect = card.getBoundingClientRect();
-          const centerX = rect.left + rect.width / 2;
-          const distance = Math.abs(centerX - event.clientX);
-          if(distance < bestDistance){
-            bestDistance = distance;
-            bestIndex = index;
-          }
-        });
-
-        cards.forEach((card, index) => {
-          card.classList.toggle('hovered', index === bestIndex);
-        });
-
-        applyHandTransforms();
-      });
-
-      handContainer.addEventListener('pointerleave', () => {
-        const cards = Array.from(handContainer.querySelectorAll('.card'));
-        cards.forEach((card) => card.classList.remove('hovered'));
-        applyHandTransforms();
-      });
-    }
   }
 
   function renderObjectives(){
@@ -419,6 +458,7 @@
     renderHand();
     renderObjectives();
     renderLog();
+    flushEffectFeedback();
   }
 
   function getObjectiveById(objectiveId){
@@ -431,7 +471,7 @@
   }
 
   function handleDrop(cardId, objectiveId){
-    if (state.status !== 'playing' || !cardId || !objectiveId) return;
+    if (state.status !== 'playing' || state.resolvingTurn || !cardId || !objectiveId) return;
 
     const objective = getObjectiveById(objectiveId);
     if (!objective || objective.status !== 'active') return;
@@ -439,7 +479,7 @@
     const card = getCardById(cardId);
     if (!card) return;
     if (card.type !== 'minion') {
-      log('Un pouvoir ne peut pas être affecté à un objectif.');
+      log('ACTION IMPOSSIBLE · Un pouvoir ne se pose pas sur un objectif.');
       return;
     }
 
@@ -449,7 +489,7 @@
     const [removedCard] = state.hand.splice(cardIndex, 1);
     objective.attached.push(removedCard);
     state.selectedCardIndex = -1;
-    log(`${removedCard.name} affecté à ${objective.title}`);
+    log(`POSE · ${removedCard.name} → ${objective.title}`);
     playSfx('play');
     render();
     const placedObjective = document.getElementById('obj-' + objectiveId);
@@ -460,7 +500,7 @@
   }
 
   function activateCard(cardId){
-    if (state.status !== 'playing') return;
+    if (state.status !== 'playing' || state.resolvingTurn) return;
     const cardIndex = state.hand.findIndex((item) => item.id === cardId);
     if (cardIndex < 0) return;
 
@@ -468,35 +508,58 @@
     if (card.type !== 'power' || !card.effect) return;
     const action = card.effect.action;
     if (!['draw', 'boost-domain', 'return-to-hand'].includes(action)) {
-      log(`${card.name} : effet non disponible dans ce prototype.`);
+      log(`INDISPONIBLE · ${card.name}`);
+      return;
+    }
+
+    // Keep a power in hand when its effect has no legal target.
+    if (action === 'boost-domain' && !state.objectives.some((objective) =>
+      objective.status === 'active' && objective.attached.some((minion) =>
+        minion.type === 'minion' && Object.prototype.hasOwnProperty.call(minion.domains, card.effect.domain)))) {
+      log('POUVOIR CONSERVÉ · Affectez un minion avant de le renforcer.');
+      return;
+    }
+    if (action === 'return-to-hand' && !state.discard.some((item) => item.type === 'minion')) {
+      log('POUVOIR CONSERVÉ · Aucun minion dans la défausse.');
       return;
     }
 
     const [usedCard] = state.hand.splice(cardIndex, 1);
-    state.discard.push(usedCard);
+    if (usedCard.exhaustOnUse) {
+      usedCard.status = 'exhausted';
+      state.exhausted.push(usedCard);
+      log('POUVOIR ÉPUISÉ · ' + usedCard.name + ' · retour au prochain niveau');
+      queueEffectFeedback('exhausted', 'POUVOIR ÉPUISÉ · ' + usedCard.name, 'hand');
+    } else {
+      state.discard.push(usedCard);
+    }
     state.selectedCardIndex = -1;
 
     if (action === 'draw') {
       const count = card.effect.count || 1;
-      drawToHand(count, false);
-      log(`${card.name} : pioche ${count} carte${count > 1 ? 's' : ''}.`);
+      const drawn = drawToHand(count, false);
+      log(`PIOCHE · +${drawn}`);
+      queueEffectFeedback('draw', drawn ? `PIOCHE · +${drawn}` : 'PIOCHE · VIDE', 'hand');
     }
 
     if (action === 'boost-domain') {
       const domain = card.effect.domain;
       const value = card.effect.value || 1;
       let boostedCount = 0;
+      const boostedObjectives = [];
       state.objectives.forEach((objective) => {
+        let affected = false;
         objective.attached.forEach((minion) => {
           if (minion.type === 'minion' && Object.prototype.hasOwnProperty.call(minion.domains, domain)) {
             minion.domains[domain] += value;
             boostedCount += 1;
+            affected = true;
           }
         });
+        if (affected) boostedObjectives.push(objective.id);
       });
-      log(boostedCount
-        ? `${card.name} : +${value} ${domain} sur ${boostedCount} minion${boostedCount > 1 ? 's' : ''} présent${boostedCount > 1 ? 's' : ''}.`
-        : `${card.name} : aucun minion sur le terrain à renforcer.`);
+      log(boostedCount ? `POUVOIR · +${value} ${domainLabel(domain)} · ${boostedCount} minion${boostedCount > 1 ? 's' : ''}` : 'POUVOIR · AUCUNE CIBLE');
+      queueEffectFeedback('power', boostedCount ? `POUVOIR · +${value} ${domainLabel(domain)}` : 'POUVOIR · AUCUNE CIBLE', boostedObjectives);
     }
 
     if (action === 'return-to-hand') {
@@ -507,9 +570,10 @@
         if (discardIndex >= 0) state.discard.splice(discardIndex, 1);
         state.hand.push(minion);
       });
-      log(recoverable.length
-        ? `${card.name} : ${recoverable.length} minion${recoverable.length > 1 ? 's' : ''} revient dans la main.`
-        : `${card.name} : aucun minion dans la défausse à récupérer.`);
+      log(recoverable.length ? `REPRISE · ${recoverable.length} MINION${recoverable.length > 1 ? 'S' : ''}` : 'REPRISE · AUCUNE CIBLE');
+      queueEffectFeedback('power', recoverable.length
+        ? `REPRISE · ${recoverable.length} MINION${recoverable.length > 1 ? 'S' : ''}`
+        : 'Aucun minion à récupérer', recoverable.length ? 'hand' : []);
     }
 
     render();
@@ -525,23 +589,21 @@
     return currentValue >= threshold;
   }
 
-  function applyObjectiveReward(objective){
-    const reward = objective.reward;
-    if (!reward) return;
-
-    if (reward.type === 'draw') {
-      drawToHand(reward.count || 1, false);
-      log(`${objective.title} : pioche ${reward.count || 1} carte.`);
+  function applyObjectiveRewardChoice(objective, choice){
+    if (choice === 'draw') {
+      const drawn = drawToHand(1, false);
+      log(`RÉCOMPENSE · +${drawn} CARTE`);
+      queueEffectFeedback('reward', drawn ? 'RÉCOMPENSE · +1 CARTE' : 'RÉCOMPENSE · PIOCHE VIDE', 'hand');
       return;
     }
 
-    if (reward.type === 'reduce-main') {
+    if (choice === 'reduce-main') {
       const mainObjective = state.objectives.find((item) => item.type === 'main');
       if (!mainObjective) return;
-      const amount = reward.amount || 1;
-      mainObjective.baseThreshold = Math.max(0, mainObjective.baseThreshold - amount);
-      mainObjective.condition.threshold = Math.max(0, mainObjective.condition.threshold - amount);
-      log(`${objective.title} : difficulté principale −${amount}.`);
+      mainObjective.baseThreshold = Math.max(0, mainObjective.baseThreshold - 1);
+      mainObjective.condition.threshold = Math.max(0, mainObjective.condition.threshold - 1);
+      log('RÉCOMPENSE · PRINCIPAL −1');
+      queueEffectFeedback('reward', 'RÉCOMPENSE · PRINCIPAL −1', 'main');
     }
   }
 
@@ -553,9 +615,8 @@
     const attached = objective.attached.slice();
     state.discard.push(...attached);
     objective.attached = [];
-    applyObjectiveReward(objective);
-    log(`Objectif secondaire validé : ${objective.title}`);
-    playSfx('secondary');
+    log(`SECONDAIRE VALIDÉ · ${objective.title}`);
+    queueEffectFeedback('secondary', `SECONDAIRE · VALIDÉ · ${objective.title}`, 'board');
 
     const index = state.objectives.indexOf(objective);
     if (index >= 0) {
@@ -579,14 +640,14 @@
     });
 
     state.exhausted.forEach((card) => {
-      card.hp = card.maxHp;
-      card.status = 'active';
+      if (card.type === 'minion') card.hp = card.maxHp;
+      card.status = card.type === 'power' ? 'ready' : 'active';
       state.discard.push(card);
     });
     state.exhausted = [];
 
-    log('Objectif principal validé ! La promesse se rapproche.');
-    playSfx('main');
+    log(`PRINCIPAL VALIDÉ · NIVEAU ${state.level}`);
+    queueEffectFeedback('main', `PRINCIPAL · VALIDÉ · NIV ${state.level}`, 'board');
 
     if (state.level >= 3) {
       state.status = 'won';
@@ -621,26 +682,30 @@
       const target = livingTargets[Math.floor(Math.random() * livingTargets.length)];
       const amount = effect.amount || 1;
       target.hp -= amount;
-      log(`${objective.title} : ${target.name} reçoit ${amount} blessure.`);
+      log(`BLESSURE · ${target.name} −${amount} PV`);
+      queueEffectFeedback('damage', `BLESSURE · ${target.name} · −${amount} PV`, objective.id);
 
       if (target.hp <= 0) {
         target.status = 'exhausted';
         state.exhausted.push(target);
         objective.attached = objective.attached.filter((card) => card.id !== target.id);
-        log(`${target.name} est épuisé et retiré de l'objectif.`);
+        log(`ÉPUISÉ · ${target.name}`);
+        queueEffectFeedback('exhausted', `ÉPUISÉ · ${target.name}`, objective.id);
       }
       return;
     }
 
     if (effect.type === 'main-threshold') {
       const amount = effect.amount || 1;
-      log(`${objective.title} : pression de +${amount} sur le principal tant que cet objectif reste incomplet.`);
+      log(`PRESSION · ${objective.title} +${amount} PRINCIPAL`);
+      queueEffectFeedback('pressure', `PRESSION · ${objective.title} · +${amount} PRINCIPAL`, 'main');
     }
   }
 
   function updateMainPressure(pressuredObjectives){
     const mainObjective = state.objectives.find((objective) => objective.type === 'main');
     if (!mainObjective || mainObjective.status !== 'active') return;
+    const previousThreshold = mainObjective.condition.threshold;
 
     const pressure = pressuredObjectives.reduce((total, objective) => {
       if (objective.status !== 'active' || !objective.attached.length || isObjectiveComplete(objective)) return total;
@@ -651,6 +716,9 @@
     }, 0);
 
     mainObjective.condition.threshold = Math.max(0, mainObjective.baseThreshold + pressure);
+    if (mainObjective.condition.threshold < previousThreshold) {
+      queueEffectFeedback('reward', `PRESSION LEVÉE · ${previousThreshold} → ${mainObjective.condition.threshold}`, 'main');
+    }
   }
 
   function hasUsableMinion(){
@@ -668,18 +736,14 @@
     if (!mainObjective || mainObjective.status !== 'active' || hasUsableMinion()) return false;
 
     state.status = 'lost';
-    log('Défaite : il ne reste aucun minion vivant pour poursuivre les objectifs.');
+    log('DÉFAITE · AUCUN MINION DISPONIBLE');
+    queueEffectFeedback('defeat', 'DÉFAITE · AUCUN MINION', 'board');
     render();
     showPopup('Défaite', [{ label: 'Recommencer', action: restartRun }]);
     return true;
   }
 
-  function resolveEndOfTurn(){
-    const turnLevel = state.level;
-    const activeSecondaries = state.objectives.filter((objective) => objective.type === 'secondary' && objective.status === 'active');
-
-    activeSecondaries.forEach((objective) => resolveSecondaryObjective(objective));
-
+  function finishEndOfTurn(activeSecondaries, turnLevel){
     const mainObjective = state.objectives.find((objective) => objective.type === 'main');
     if (mainObjective
       && mainObjective.status === 'active'
@@ -692,20 +756,59 @@
     activeSecondaries.forEach((objective) => applyObjectiveEffect(objective));
     updateMainPressure(activeSecondaries);
     checkRunDefeat();
-  }
-
-  function endTurn(){
-    if (state.status !== 'playing') return;
-    const turnLevel = state.level;
-    resolveEndOfTurn();
     if (state.status !== 'playing' || state.level !== turnLevel) return;
 
     state.turn += 1;
-    drawToHand(Math.max(0, 5 - state.hand.length), false);
+    const drawn = drawToHand(Math.max(0, 5 - state.hand.length), false);
+    if (drawn) queueEffectFeedback('draw', `PIOCHE · +${drawn}`, 'hand');
     render();
   }
 
-  function showPopup(title, choices){
+  function resolveRewardChoices(objectives, index, onComplete){
+    if (index >= objectives.length) {
+      onComplete();
+      return;
+    }
+
+    const objective = objectives[index];
+    showPopup(`Objectif validé : ${objective.title}`, [
+      { label: 'PIOCHE +1', description: 'Piochez une carte. Si le deck est vide, la défausse est mélangée.', action: () => {
+        applyObjectiveRewardChoice(objective, 'draw');
+        hidePopup();
+        render();
+        resolveRewardChoices(objectives, index + 1, onComplete);
+      }},
+      { label: 'PRINCIPAL −1', description: 'Réduit de 1 le seuil de base du principal pour ce niveau.', action: () => {
+        applyObjectiveRewardChoice(objective, 'reduce-main');
+        hidePopup();
+        render();
+        resolveRewardChoices(objectives, index + 1, onComplete);
+      }}
+    ], 'RÉCOMPENSE · choisissez une option.');
+  }
+
+  function resolveEndOfTurn(){
+    const turnLevel = state.level;
+    const activeSecondaries = state.objectives.filter((objective) => objective.type === 'secondary' && objective.status === 'active');
+    const resolved = activeSecondaries.filter((objective) => resolveSecondaryObjective(objective));
+    if (resolved.length) {
+      state.resolvingTurn = true;
+      render();
+      resolveRewardChoices(resolved, 0, () => {
+        state.resolvingTurn = false;
+        finishEndOfTurn(activeSecondaries, turnLevel);
+      });
+      return;
+    }
+    finishEndOfTurn(activeSecondaries, turnLevel);
+  }
+
+  function endTurn(){
+    if (state.status !== 'playing' || state.resolvingTurn) return;
+    resolveEndOfTurn();
+  }
+
+  function showPopup(title, choices, description = ''){
     ui.popup.innerHTML = '';
     ui.popup.setAttribute('role', 'dialog');
     ui.popup.setAttribute('aria-modal', 'true');
@@ -713,6 +816,13 @@
     titleElement.className = 'title';
     titleElement.textContent = title;
     ui.popup.appendChild(titleElement);
+
+    if (description) {
+      const descriptionElement = document.createElement('p');
+      descriptionElement.className = 'popup-description';
+      descriptionElement.textContent = description;
+      ui.popup.appendChild(descriptionElement);
+    }
 
     if(choices && choices.length){
       const choiceRow = document.createElement('div');
@@ -722,6 +832,8 @@
         const button = document.createElement('button');
         button.className = 'choice';
         button.textContent = choice.label;
+        button.title = choice.description || choice.label;
+        button.setAttribute('aria-label', choice.description || choice.label);
         button.addEventListener('click', choice.action);
         choiceRow.appendChild(button);
       });
@@ -730,12 +842,20 @@
     }
 
     ui.popup.classList.add('show');
+    ui.popupBackdrop.classList.add('is-visible');
     const firstChoice = ui.popup.querySelector('button.choice');
     if (firstChoice) firstChoice.focus();
   }
 
   function hidePopup(){
     ui.popup.classList.remove('show');
+    ui.popupBackdrop.classList.remove('is-visible');
+    if (state.status === 'playing' && !state.resolvingTurn) focusGameControl();
+  }
+
+  function focusGameControl(){
+    const firstCard = ui.hand.querySelector('.card');
+    (firstCard || ui.endTurnBtn).focus();
   }
 
   function highlightSelected(){
@@ -750,24 +870,10 @@
 
   function applyHandTransforms(){
     const cards = Array.from(ui.hand.querySelectorAll('.card'));
-    const center = (cards.length - 1) / 2;
-    const offsetStep = 46;
-
     cards.forEach((card, index) => {
-      const offset = index - center;
-      const tx = offset * offsetStep;
-      let scale = 1;
-
-      if(card.classList.contains('dragging')){
-        scale = 1;
-      } else if(card.classList.contains('hovered') || card.classList.contains('selected') || index === state.selectedCardIndex){
-        scale = card.classList.contains('selected') ? 1.04 : 1.02;
-        card.style.zIndex = String(200 + index);
-      } else {
-        card.style.zIndex = String(100 + index);
-      }
-
-      card.style.transform = `translateX(${tx}px) scale(${scale})`;
+      const selected = card.classList.contains('selected') || index === state.selectedCardIndex;
+      card.style.zIndex = selected ? '2' : '1';
+      card.style.transform = selected ? 'translateY(-4px)' : '';
     });
   }
 
@@ -809,6 +915,16 @@
 
   function bindUI(){
     ui.endTurnBtn.addEventListener('click', () => endTurn());
+    document.getElementById('start-game-btn').addEventListener('click', () => {
+      document.getElementById('welcome-screen').classList.add('is-hidden');
+      state.status = 'playing';
+      render();
+      focusGameControl();
+    });
+    document.getElementById('help-btn').addEventListener('click', () => {
+      showPopup('Comment jouer', [{ label: 'Reprendre', action: hidePopup }],
+        'Affectez vos minions aux objectifs secondaires pour atteindre leurs conditions. Terminez le tour pour les résoudre : chaque secondaire validé vous laisse choisir entre piocher 1 carte et réduire de 1 le seuil du principal. Les secondaires occupés mais incomplets appliquent leur pression. Validez le quota de secondaires, puis remplissez l’objectif principal.');
+    });
     if (ui.enableAudioBtn) {
       ui.enableAudioBtn.addEventListener('click', () => {
         initAudio();
@@ -833,6 +949,7 @@
     state.completedSecondaryCount = 0;
     state.secondaryObjectiveGeneration = 0;
     state.selectedCardIndex = -1;
+    state.resolvingTurn = false;
     state.status = 'playing';
     ui.log.innerHTML = '';
     hidePopup();
@@ -865,6 +982,7 @@
     drawToHand(5);
     bindUI();
     bindKeyboardControls();
+    state.status = 'intro';
     render();
   }
 
