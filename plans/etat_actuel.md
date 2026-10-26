@@ -174,3 +174,9 @@ Contrôles : app/scripts/parchment-bounds-smoke.cjs et app/work/parchment-bounds
 Retouche du 27 octobre : actions des dialogues alignées, marge supérieure isolée du bouton principal neutralisée dans les groupes ; hauteur commune de 52 px. Contrôle navigateur isolé en 914 et 390 px, sans toucher à la sauvegarde (app/work/dialog-alignment.json).
 
 Renommage des difficultés (27 octobre) : Facile = 4 soins/+3 vivres, Normal = 2/+1, Difficile = 0/0. Identifiants internes normal/hard/extreme et réglages conservés, anciennes sauvegardes compatibles. Guides actualisés ; six tests run-options réussis.
+
+## Lisibilité des objectifs secondaires — 27 octobre
+
+OU mis en évidence ; infobulle top-layer donnant conditions, gains, coût et blessures éventuelles de chaque approche. Phrase « Gains selon l’approche choisie » retirée. Menaces locales et échéances remplacées par des boutons avec icônes, quantités et explication individuelle au survol, focus ou toucher ; échéance affichée avec son effet (ex. T3, −2 vivres). Titres rentrés dans la zone sûre du parchemin, hauteur adaptée aux retours à la ligne. Stèle principale conservée.
+
+Preuves : app/work/objective-signals-2026-10-27/ (1103/1001/914/390 px, interactions OU et deux dangers, cadrage des titres, zéro erreur JS/HTTP) ; quatre tests reward-icons/objective-types réussis, syntaxe des composants vérifiée. Partie utilisateur non touchée ; règles inchangées.

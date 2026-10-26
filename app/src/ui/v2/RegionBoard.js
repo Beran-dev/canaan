@@ -4,6 +4,7 @@ import { conditionText, score, talentLabels } from "./presenters.js";
 import { canTargetObjective, canPlayGlobalPower } from "./dragTargets.js";
 import { icon } from "../icons.js";
 import { objectiveType, preparationLegend } from "./objectiveTypes.js";
+import { approachSignals, threatSignals } from "./ObjectiveSignals.js";
 import { RewardIcons } from "./RewardIcons.js";
 import { objectiveThresholds } from "./ObjectiveThresholds.js";
 export function RegionBoard(
@@ -135,10 +136,11 @@ export function RegionBoard(
       if (notes.length) objective.querySelector(".objective-type-label").title = notes.join(" · ");
       objective.classList.toggle("has-ward", Boolean(o.ward || o.divertedTurn === s.turn));
     }
-    if (!main)
-      objective
-        .querySelector(".objective-reward")
-        .append(o.approaches && !o.approachId ? html('<span class="method-hint">Gains selon l’approche choisie</span>') : RewardIcons(o, s.turn));
+    if (!main) {
+      if (!o.approaches || o.approachId) objective.querySelector(".objective-reward").append(RewardIcons(o, s.turn));
+      approachSignals(objective, o, s.turn);
+      objective.querySelector(".v2-threat").replaceChildren(threatSignals(o, ready));
+    }
     const group = objective.querySelector(".attached-members");
     group.style.setProperty(
       "--member-count",

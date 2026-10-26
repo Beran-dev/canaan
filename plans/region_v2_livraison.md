@@ -291,3 +291,9 @@ Contrôle UI isolé en 1103 et 390 px : carte ordinaire, talent, équipement et 
 Intégrés au web : fond calcaire sans texte avec frise gravée et caravane en bas-relief pour le principal ; pouvoirs en bronze hexagonal, gravures bleues, illustration découpée en hexagone. Membres ronds conservés ; composant partagé main/offres et clones de glisser-déposer. Bords latéraux des illustrations secondaires fondus par masque CSS. Aucun changement de règles, sauvegarde ni données de rareté. Assets originaux conservés. Prompts image_gen : design/art-direction/stone-and-powers-2026-10-27.json.
 
 Contrôle isolé 1103/914/390 px, cas membre ordinaire/talent/équipement/pouvoir, sources des fonds, chargement et largeur du document ; zéro erreur JS/HTTP, captures inspectées. Preuves : app/work/stone-and-powers-2026-10-27/. Syntaxe TokenFace vérifiée. ZIP Windows 0.3.4 reste antérieur.
+
+## Lisibilité des objectifs secondaires — 27 octobre
+
+OU mis en évidence ; infobulle top-layer donnant conditions, gains, coût et blessures éventuelles de chaque approche. Phrase « Gains selon l’approche choisie » retirée. Menaces locales et échéances remplacées par des boutons avec icônes, quantités et explication individuelle au survol, focus ou toucher ; échéance affichée avec son effet (ex. T3, −2 vivres). Titres rentrés dans la zone sûre du parchemin, hauteur adaptée aux retours à la ligne. Stèle principale conservée.
+
+Preuves : app/work/objective-signals-2026-10-27/ (1103/1001/914/390 px, interactions OU et deux dangers, cadrage des titres, zéro erreur JS/HTTP) ; quatre tests reward-icons/objective-types réussis, syntaxe des composants vérifiée. Partie utilisateur non touchée ; règles inchangées.

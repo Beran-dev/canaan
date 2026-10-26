@@ -58,3 +58,5 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Intégrer le principal en stèle gravée, les pouvoirs hexagonaux et le fondu latéral des paysages secondaires (web, 27 octobre).
 
 - [x] Renommer les niveaux Facile / Normal / Difficile sans changer leurs réglages ni les sauvegardes.
+
+- [x] Mettre en évidence les approches alternatives et les dangers par icônes et infobulles ; protéger les titres des bords du parchemin.
