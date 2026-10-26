@@ -1,0 +1,9 @@
+{
+  "date": "2026-10-27",
+  "status": "proposal-only",
+  "tool": "image_gen.imagegen built-in",
+  "referenceImage": "design/art-direction/proposals/main-stele-2026-10-26.png",
+  "generatedSource": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17430-0191-7601-90e3-79572d038f5e\\exec-c774526d-94a8-4350-ba2b-f822272fcbda.png",
+  "file": "design/art-direction/proposals/main-stele-soft-edges-2026-10-27.png",
+  "prompt": "Precise image edit of the supplied Canaan game concept mockup. Change ONLY the LEFT AND RIGHT EDGES of the four small landscape illustrations in the lower part of the four parchment objective cards: Grenier de sel, Barrage des pillards, Pont suspendu, Tour de guet. Their current rectangular vertical edges are too sharp. Make the outermost 12–18 percent on each left and right side softly feather and fade into the surrounding ivory parchment, with a natural irregular watercolor/pigment transition. Preserve the central 65–75 percent of each image sharp, recognizable, and in exactly the same location and size. Retain the current soft top/bottom fade and do NOT blur the whole scene. The blend must be clearly visible on both lateral sides, eliminating the pasted-on rectangular edge. Preserve all four original landscape subjects and their colors. Keep the carved stone main-objective stele COMPLETELY unchanged, including engraved border, bas-relief, title, numbers and layout. Keep all other elements completely unchanged: every text and icon, parchment frames and rollers, fonts, progress bars, card portraits and coins, right-hand resource ledger, buttons, top header, landscape background, framing and proportions. No redesign, no new ornament, no added content."
+}

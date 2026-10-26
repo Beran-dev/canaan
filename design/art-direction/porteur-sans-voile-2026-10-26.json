@@ -1,0 +1,10 @@
+{
+  "key": "card-field-medic",
+  "name": "Porteur des blessés",
+  "kind": "portrait",
+  "source": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17430-0191-7601-90e3-79572d038f5e\\exec-1fb314da-a942-45e2-a1f9-29e06602e479.png",
+  "prompt": "Edit this exact portrait. Remove ONLY the white linen veil/hood draped over the red-haired man's head and behind his neck/shoulders. Show his uncovered short curly red hair and reconstruct the small newly exposed background areas naturally. Keep the exact same stocky freckled red-haired man, facial features and expression, hair color, body, pose, hands, rolled parchments/linen bundle, white shirt, green apron, leather satchel, background camp, composition, lighting, palette and matte painted style unchanged. No other changes, no text.",
+  "revision": "sans-voile-2026-10-26",
+  "tool": "image_gen.imagegen",
+  "editTarget": "app/public/assets/illustrations/card-field-medic.webp"
+}

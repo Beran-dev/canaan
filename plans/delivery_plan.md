@@ -2,7 +2,7 @@
 
 ## Objectif
 
-Livrer une version locale, jouable du début à la fin, qui permet de vérifier la boucle tactique de Canaan : répartir ses minions entre plusieurs objectifs, subir la pression des objectifs laissés en suspens, gagner des récompenses, puis progresser sur trois niveaux jusqu’à la victoire ou perdre la partie.
+Livrer un MVP local présentable à des joueurs : lancer une partie sans explication orale, comprendre les actions possibles, prendre des décisions tactiques, puis terminer un run de trois niveaux jusqu’à la victoire ou la défaite.
 
 Le prototype reste une application web simple (HTML, CSS, JavaScript), lançable dans un navigateur moderne. La priorité est la cohérence des règles et la jouabilité ; l’architecture restera volontairement légère.
 
@@ -13,7 +13,7 @@ Le prototype reste une application web simple (HTML, CSS, JavaScript), lançable
 - Deux familles de cartes : minion et pouvoir.
 - Trois domaines : guerre, science et travail.
 - Objectifs principaux et secondaires, avec conditions et effets de fin de tour.
-- Récompenses secondaires simples : +1 carte, ou −1 au seuil principal pour « Étude du camp ». Le principal fait avancer au niveau suivant et récupère les minions épuisés.
+- Au choix sur chaque secondaire validé : piocher une carte ou réduire de 1 le seuil principal. Le principal fait avancer au niveau suivant et récupère les minions épuisés.
 - Blessures conservées quand un minion passe par la défausse ; minions épuisés retirés jusqu’au niveau suivant.
 - Fin de partie en cas d’échec clairement détectable, notamment si le joueur ne peut plus progresser avec les cartes disponibles.
 - Thèmes visuels actuels conservés comme option de présentation.
@@ -107,6 +107,19 @@ Les cartes brûlées, les pouvoirs épuisés, l’or, les boutiques, les sauvega
 
 **Critère de sortie :** plusieurs parties peuvent être terminées sans intervention dans la console ou modification manuelle de l’état ; les règles sont lisibles et la difficulté permet de tester des décisions tactiques.
 
+### Étape 7 — Première tranche du MVP montrable [en cours]
+
+- [x] Ajouter un écran d’accueil qui explique le but, les contrôles et la pression des objectifs avant de laisser jouer.
+- [x] Garder un rappel des trois temps du tour et un bouton « Règles » accessible pendant la partie.
+- [x] Transformer la récompense secondaire en choix tactique entre piocher une carte et réduire le seuil principal.
+- [x] Associer aux actions principales un signal visuel et un son distincts, avec une annonce lisible des changements appliqués.
+- [ ] Faire un parcours manuel complet avec un nouveau joueur et noter les incompréhensions sans l’aider.
+- [ ] Vérifier dans le navigateur le niveau sonore, les enchaînements et les animations sur les résolutions multiples.
+- [ ] Améliorer la présentation visuelle après retour du parcours : densité, tailles de cartes et lisibilité sur l’écran cible.
+- [ ] Ajouter une mécanique de gameplay supplémentaire après validation du choix de récompense et du rythme par des joueurs.
+
+**Critère de sortie :** un joueur qui découvre Canaan peut lancer une partie et comprendre son prochain choix sans explication orale. Les retours utilisateurs confirment que le nouveau choix de récompense est clair et intéressant.
+
 ## Définition de « prototype jouable terminé »
 
 Le prototype est considéré comme terminé quand un nouveau joueur peut lancer le jeu, comprendre son tour, jouer minions et pouvoirs, résoudre les objectifs et leurs conséquences, progresser sur trois niveaux, gagner ou perdre, puis recommencer — sans blocage logique connu empêchant la partie d’aboutir.
@@ -114,3 +127,20 @@ Le prototype est considéré comme terminé quand un nouveau joueur peut lancer 
 ## Jalons Git
 
 Le dépôt contient déjà le commit de référence `ce164a8` (`chore: snapshot prototype before changes`). Créer un commit après chaque étape fonctionnelle importante, en gardant l’application lançable à chaque jalon. Les essais d’équilibrage peuvent être regroupés avant le jalon final.
+
+## Validation par simulations — 21 octobre 2026
+
+Le banc reproductible et ses limites sont décrits dans `work/simulations/README.md`. Il exécute le moteur réel sans interface et compare concentration tactique, dispersion aléatoire et inaction sur les mêmes mélanges. Les résultats ne représentent pas des taux de réussite de joueurs humains.
+
+La remise à zéro des renforcements au changement de niveau est validée et implémentée. Les variantes de plafonnement restent uniquement expérimentales, dans l’attente d’une décision. Les vérifications ciblées couvrent les pouvoirs sans cible, le renforcement, la pression non cumulative, le remplacement et la récompense secondaire, la défaite, la récupération des épuisés et la remise à zéro des domaines au passage de niveau. Une validation navigateur reste nécessaire.
+
+
+## Règle validée le 21 octobre 2026 — pouvoirs épuisés
+
+Les trois pouvoirs de renforcement (guerre, science, travail) portent la propriété exhaustOnUse et rejoignent la zone des cartes épuisées après usage. Ils ne sont ni défaussés ni remélangés pendant le niveau en cours. Au passage au niveau suivant, les pouvoirs épuisés redeviennent prêts et rejoignent la défausse, avec les minions récupérés. Les bonus de domaine sont remis à zéro sur tous les minions ; les blessures des survivants restent conservées. Les pouvoirs de pioche et de rappel continuent à être défaussés normalement. Cette décision prévaut sur les mentions antérieures excluant les pouvoirs épuisés du MVP.
+
+## Plan actif d’intégration artistique — 21 octobre 2026
+
+Le plan détaillé de la prochaine phase est `plans/mvp_assets_plan.md`. Il complète ce plan historique pour l’intégration de la DA validée, des illustrations et de la musique de menu, ainsi que la validation du MVP avec des testeurs. Les règles restent celles de gameplay.md et des décisions utilisateur validées.
+
+L’accès navigateur et le serveur local ont été rétablis : un parcours partiel a vérifié l’affectation clavier, la pioche, la fin du tour, les règles et l’épuisement d’un pouvoir. Les mentions précédentes d’impossibilité d’accès sont historiques ; la validation navigateur complète des trois niveaux reste à faire.

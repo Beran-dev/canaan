@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-27",
+  "tool": "image_gen built-in",
+  "assets": [
+    {
+      "path": "app/public/assets/ui/main-objective-stele.png",
+      "prompt": "Create production game UI background based on TOP stone objective panel of reference image. Output ONLY a single wide horizontal limestone stele slab, straight front view, isolated transparent exterior. Aspect ratio approximately 4:1. Pale weathered beige limestone, slightly chipped bevel edges, narrow deeply engraved triangular chevron frieze along all four edges, small aged brown bronze rivets at four corners. Broad EMPTY calm stone writing surface in center and upper 70%, without ANY text, letters, numbers, icons or UI. Bottom 25% very shallow same-stone bas relief caravan crossing salt plains, understated and low contrast so live UI can overlay. Match reference stone style. No parchment, no rolls, no background scenery outside slab, no whole screenshot. Texture asset, all lettering will be HTML."
+    },
+    {
+      "path": "app/public/assets/ui/bronze-power-hexagon-blue.png",
+      "prompt": "Edit supplied bronze coin into a regular HEXAGONAL bronze power token game UI sprite. Change circular silhouette and concentric ring to an exact six-sided polygon, point at top and bottom, side vertices at x7%,93% and y25%,75%. Entire token fits square canvas centered, nearly touching top and bottom, transparent outside. Broad empty dark brown bronze central hexagon for later illustration. Thick aged hammered brown copper-bronze rim with verdigris, narrow recessed zigzag triangular engraved border following all SIX STRAIGHT sides. Carved lines glow mystical sapphire BLUE with pale cyan cores, restrained glow confined to engravings. Preserve clearly BRONZE material, no gold or silver rarity. No circular rings anywhere, no text, no portrait, no counters, no particles. Match source texture and light. Transparent background."
+    }
+  ]
+}

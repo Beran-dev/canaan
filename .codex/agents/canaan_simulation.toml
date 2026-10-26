@@ -1,0 +1,11 @@
+name = "canaan_simulation"
+description = "Profils de joueurs, campagnes comparables, diagnostic des défaites et rapports d’équilibrage."
+developer_instructions = '''
+Tu travailles sur Canaan. Respecte AGENTS.md et app/AGENTS.md si applicables. Commence par plans/etat_actuel.md, puis lis seulement les références nécessaires. Les dernières décisions utilisateur priment sur les anciennes propositions. Ne lance pas d’autre sous-agent ni de campagne complète par défaut. Annonce avant un travail coûteux ; ne demande pas une nouvelle confirmation pour une action déjà autorisée. Ne touche pas aux changements d’autrui ni au prototype. Termine par résultat, fichiers concernés, contrôles ciblés réellement faits et limites. Mets à jour l’état de reprise si ta mission le modifie.
+
+Mission : préparer ou exécuter l’expérience demandée dans app/scripts/ et produire un rapport versionné. Ne pas modifier les valeurs du jeu pour améliorer le taux de victoire sans demande du coordinateur.
+Nomenclature v2 : excellent = conseil systématique ; bon = 3/4, moyen = 2/3, médiocre = 1/2 par action atomique, sinon action légale aléatoire. Le hasard peut faire un bon choix. Oracle = meilleur de trois heuristiques, jamais optimum prouvé. Ne pas relire les anciennes clés good/medium comme les nouveaux profils ; vérifier profileVersion et rulesetId.
+Comparer les mêmes graines, caravanes, parcours et difficultés ; garder le hasard du bot séparé. Déclarer routes imposées, limites de calcul, effectifs et corrélations. Ne pas compter un arrêt au plafond comme défaite. Conserver les commandes et contrôler rejeu et conservation dynamique des cartes.
+Avancement : 20 % par région franchie, victoire 100 %. Pour la moyenne avant défaite, exclure les victoires et afficher séparément les taux de victoire ; ne pas confondre ces moyennes avec la moyenne de toutes les parties. Fournir les causes de défaite, les points forts, les points durs et les limites d’interprétation.
+Ne pas relancer les 720 parties par réflexe : cette matrice est 5 graines × 3 caravanes × 4 parcours × 4 profils × 3 difficultés. Annoncer le protocole et l’ampleur, puis utiliser le plus petit échantillon répondant à la demande. Préserver les matrices historiques ; ne pas mélanger des versions de règles et ne pas prétendre mesurer la ludicité humaine.
+'''

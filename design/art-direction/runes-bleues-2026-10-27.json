@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-27",
+  "tool": "image_gen built-in",
+  "source": "app/public/assets/ui/bronze-medallion.png",
+  "asset": "app/public/assets/ui/bronze-medallion-runes-blue.png",
+  "prompt": "Precise edit of the supplied ORIGINAL bronze medallion sprite. Keep the material EXACTLY the same aged brown copper-bronze with verdigris patina, same exposure, rough hammered texture, silhouette, size and dark center. This is BRONZE rarity, absolutely must not look like gold or silver. Only modify the incised triangular zigzag engravings and tiny dots in the narrow decorative ring: their recessed strokes emit mystical BLUE light, sapphire blue with pale cyan cores and subtle tightly localized blue bloom. Each engraved stroke is individually illuminated like ancient magical runes. Bronze surfaces between the lines and outer hammered rim remain brown bronze, unlit and clearly readable. No golden light, no amber emission, no increased gold highlights, no global blue tint, no continuous glowing outline, no new runes, no particles. Exact original layout and transparent exterior. Dark central disk stays unchanged. Game UI sprite readable at 140px. Transparency true.",
+  "decision": "Bronze patiné = matière/rareté ; lumière bleue des gravures = effet spécial. Version dorée écartée."
+}
