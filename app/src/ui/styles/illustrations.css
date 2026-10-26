@@ -1,0 +1,95 @@
+/* Images live inside the existing bronze/parchment geometry. */
+.bronze-token .card-art.is-illustrated {
+  background-size: cover;
+  background-position: center;
+}
+.token-equipment-art {
+  position: absolute;
+  z-index: 2;
+  right: 7%;
+  bottom: 9%;
+  width: 24%;
+  aspect-ratio: 1;
+  border: 2px solid #c9a45a;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #0009;
+}
+.v2-shell .objective-landscape,
+.v2-shell .secondary-objective .objective-landscape,
+.v2-shell .main-objective .objective-landscape {
+  inset: auto 11% 7%;
+  height: 30%;
+  max-height: 105px;
+  opacity: .9;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(transparent, #000 30%, #000 80%, transparent);
+  border-radius: 3px;
+  filter: saturate(.8);
+}
+.v2-shell .main-objective .objective-landscape { inset: auto 12% 9%; height: 36%; opacity: .7; }
+.v2-shell .objective-content { z-index: 1; }
+.v2-shell .attached-members { position: relative; z-index: 1; }
+.reward-icon .reward-art {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #ab8649;
+}
+.reward-tooltip .reward-illustration {
+  display: block;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 8px;
+}
+.equipment-offer-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  color: #50361c;
+}
+.equipment-offer-art img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 2px solid #bc9655;
+  border-radius: 50%;
+}
+.v2-shell .v2-resources-values b { position: relative; }
+.resource-counter-art { position: absolute; left: -3px; bottom: -2px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid #bd9655; object-fit: cover; }
+.detail-illustration { display: block; width: 100%; height: min(160px, 24dvh); object-fit: cover; border-radius: 4px; margin: 8px 0 14px; }
+.detail-illustration.detail-portrait { width: 110px; height: 110px; border-radius: 50%; }
+/* Illustrated details keep the heading and close button inside stationary paper. */
+.game-dialog:has(.detail-illustration) {
+  border: 24px solid transparent;
+  border-image: url('../../../public/assets/ui/parchment-scroll.png') 150 180 150 180 fill stretch;
+  border-image-width: 24px;
+  background: none;
+  padding: 20px 24px;
+  overflow: hidden;
+}
+.game-dialog:has(.detail-illustration) > section {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 120px);
+}
+.game-dialog:has(.detail-illustration) :is(h2, .detail-illustration, .primary-button) { flex-shrink: 0; }
+.game-dialog:has(.detail-illustration) .v2-detail-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+.game-dialog:has(.detail-illustration) .primary-button { align-self: flex-start; }
+@media (max-width: 620px) {
+  .resource-counter-art { width: 11px; height: 11px; left: -2px; bottom: -1px; }
+  .equipment-offer-art img { width: 42px; height: 42px; }
+  .equipment-offer-art { margin-bottom: 4px; font-size: 12px; }
+}

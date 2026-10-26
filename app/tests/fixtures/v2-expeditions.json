@@ -1,0 +1,454 @@
+[
+  {
+    "options": {
+      "seed": 42,
+      "banner": "builders"
+    },
+    "commands": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m2",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-42",
+        "optionId": "m7"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-47",
+        "optionId": "m7"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m4",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m3",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p1"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m8",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-86",
+        "optionId": "m3"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p1"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p4",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m4",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PAY_OBJECTIVE",
+        "objectiveId": "altar"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-174",
+        "optionId": "traveler-balm"
+      }
+    ],
+    "turns": 5
+  },
+  {
+    "options": {
+      "seed": 42,
+      "banner": "watchers"
+    },
+    "commands": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m2",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-41",
+        "optionId": "m7"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-46",
+        "optionId": "m7"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m4",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m3",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p1"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m8",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-85",
+        "optionId": "m3"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p1"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p4",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m4",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PAY_OBJECTIVE",
+        "objectiveId": "altar"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-173",
+        "optionId": "traveler-balm"
+      }
+    ],
+    "turns": 5
+  },
+  {
+    "options": {
+      "seed": 42,
+      "banner": "conquerors"
+    },
+    "commands": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m2",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-41",
+        "optionId": "m7"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-46",
+        "optionId": "m7"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m4",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m3",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p1"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m8",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-85",
+        "optionId": "m3"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-91",
+        "optionId": "m2"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p4",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      }
+    ],
+    "turns": 4
+  }
+]

@@ -1,0 +1,32 @@
+/* Rotate only the decorative paper. The ledger's contents stay upright. */
+.v2-shell .resources {
+  --ledger-rim: 24px;
+  --ledger-side-rim: 22px;
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  border-image: none;
+  overflow: visible;
+}
+.v2-shell .resources::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100cqh + 2 * var(--ledger-rim));
+  height: calc(100cqw + 2 * var(--ledger-rim));
+  box-sizing: border-box;
+  border: var(--ledger-rim) solid transparent;
+  border-image: url('../../../public/assets/ui/parchment-scroll.png') 150 180 150 180 fill stretch;
+  border-image-width: var(--ledger-rim) var(--ledger-side-rim);
+  transform: translate(-50%, -50%) rotate(90deg);
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px #0004);
+}
+@media (min-width: 621px) and (max-width: 1000px) {
+  .v2-shell .resources { --ledger-rim: 18px; --ledger-side-rim: 16px; }
+}
+@media (max-width: 620px) {
+  .v2-shell .resources { --ledger-rim: 8px; --ledger-side-rim: 8px; }
+}

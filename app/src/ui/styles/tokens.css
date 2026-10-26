@@ -1,0 +1,21 @@
+:root {
+  --ink: #202b30;
+  --ink-deep: #13212a;
+  --ivory: #eee2c8;
+  --paper: #f4ead6;
+  --bronze: #ac8249;
+  --bronze-light: #d8b676;
+  --clay: #ae5742;
+  --indigo: #465a86;
+  --olive: #66713d;
+  --water: #408a86;
+  --wound: #793d48;
+  --line: rgba(172, 130, 73, 0.55);
+  --muted: #65716c;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink);
+}

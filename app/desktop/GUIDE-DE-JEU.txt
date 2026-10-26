@@ -1,0 +1,132 @@
+CANAAN — GUIDE DE JEU
+Version testeurs 0.2.0 — Règles journey.8 — 25 octobre 2026
+
+VOTRE BUT
+
+Mener une caravane jusqu'à Canaan en cinq régions : Salines ; Marais ou
+Défilé ; Oasis ou Cité ensevelie ; Hauts plateaux ; Canaan. Les quatre
+parcours sont fixes. À chaque région, le grand parchemin indique les
+préparatifs autorisés, leur nombre requis et l'influence à atteindre.
+
+AVANT LE DÉPART
+
+Choisissez une caravane et une difficulté. Une graine laissée vide produit
+un nouveau départ ; saisir un nombre permet de retrouver ce départ avec
+la même version des règles, la même caravane et la même difficulté.
+Les actions restent déterminantes : une graine ne garantit pas une issue.
+
+Le mode change les aides au camp, pas les récompenses des objectifs :
+  Facile          : 4 soins et +3 vivres.
+  Normal       : 2 soins et +1 vivre.
+  Difficile  : 0 soin et aucun vivre supplémentaire.
+Dans tous les modes, les membres épuisés reviennent à la région suivante
+avec 1 PV ; cela est distinct des soins à répartir.
+
+LIRE LE PLATEAU
+
+Les chiffres des membres et les seuils d'objectifs partagent les couleurs :
+Guerre rouge, Science bleue, Travail vert. Les symboles doublent les couleurs.
+L'influence est la somme des domaines des membres engagés sur le principal ;
+les talents conditionnels d'un ouvrage ne donnent pas d'influence générale.
+ET signifie que tous les critères sont nécessaires ; OU indique une alternative.
+Une tenue demande que son seuil soit atteint à plusieurs résolutions.
+
+Le bord gravé plus lumineux d'une pièce signale un effet spécial.
+Survolez ou donnez le focus à une carte pour lire son effet. Les noms
+peuvent être masqués lorsque les pièces se superposent ; le survol les révèle.
+Les récompenses sont expliquées au survol, au focus ou au clic sur leur icône.
+Le bouton i d'un objectif donne ses règles complètes.
+
+JOUER LES CARTES
+
+Membre : clic puis objectif, ou glisser-déposer sur l'objectif.
+Pouvoir ciblé : clic puis objectif valide, ou glisser-déposer.
+Pouvoir global : double-clic, ou dépôt sur le plateau.
+Les Présages ordonnent la pioche ; ils ne piochent pas de carte.
+Les cibles valides sont mises en évidence. Le commandement se renouvelle
+chaque tour ; il ne s'accumule pas. Affecter un membre ne le dépense pas.
+
+La carte soulevée disparaît de la main pendant le geste. Échap ou un dépôt
+hors cible la rend à la main. Un balayage horizontal tactile parcourt la main.
+Échap annule aussi une sélection. Une affectation déjà validée est irréversible :
+aucun repli, aucun transfert volontaire vers un autre groupe.
+Il n'y a pas de plafond de participants ; certains lieux demandent un minimum.
+
+APPROCHES ET NOUVEAUX OUTILS
+
+Certains lieux proposent deux approches au premier membre déposé. Ce membre
+reste en main jusqu'au choix. Annuler l'affectation revient en arrière avant
+l'engagement ; après validation, la méthode ne peut plus être changée.
+Le coût de vivres est payé à l'engagement. Les blessures d'un raccourci sont
+réparties à sa réussite, avant les récompenses ; elles peuvent épuiser un membre.
+
+Diversion couvre les menaces locales d'un lieu pour le tour. Une protection
+obtenue à la Tour de guet couvre une prochaine menace locale, puis disparaît.
+Ces effets ne couvrent ni les échéances régionales, ni la pression du principal,
+ni le coût d'un raccourci, ni la famine. Les protections de lieu ne se cumulent pas.
+
+Marche forcée coûte 1 vivre et donne +3 au total d'un domaine d'un objectif
+pour le tour, pas +3 par membre. Travail de nuit avance une tenue au prix
+d'une blessure ; si le groupe perd son seuil, la tenue est interrompue.
+Préparatifs minutieux réduit un seuil sur un lieu vide sans approche.
+Le texte de chaque carte précise son coût, sa durée et ses limites.
+
+Les autels proposent des soutiens. Les refuges proposent deux ou trois recrues.
+Ces offres sont facultatives : vous pouvez refuser ou consulter le plateau.
+Les cartes gagnées rejoignent la défausse et pourront être piochées plus tard.
+Au Marché, un échange retire l'ancien pouvoir du voyage ; le nouveau rejoint
+la défausse. Refuser l'offre ne retire aucune carte.
+
+FINIR UN TOUR
+
+Fin du tour est en bas du registre de droite. La résolution traite les lieux
+prêts de gauche à droite et applique leurs effets successivement. Les groupes
+victorieux rejoignent la défausse. Les nouveaux lieux n'appliquent pas de danger
+pendant leur tour d'arrivée.
+
+Le principal est vérifié après les réussites secondaires. S'il est accompli,
+vous quittez la région avant les dangers restants et la consommation.
+Sinon : les dangers annoncés surviennent, le principal inflige une blessure
+à un membre aléatoire vivant, puis un vivre est consommé.
+Deux secondaires réussis au même tour donnent +1 commandement au suivant,
+une seule fois, sans dépasser 3 ; cet élan ne passe pas à la région suivante.
+
+La main restante est défaussée, puis renouvelée à cinq cartes. Les récupérations
+gagnées pendant la résolution sont ajoutées après ce renouvellement.
+
+DANGERS ET FAMINE
+
+Chaque région annonce des événements aux fins de tours 3 et 5. Consultez
+le registre ou le détail du principal. Le Barrage des pillards porte aussi
+une menace ponctuelle qui peut survenir même sans membre engagé.
+Les échéances sont ponctuelles ; quitter la région annule les dangers restants.
+
+Un membre à 0 PV est épuisé. Les blessures des autres membres persistent.
+À court de vivres, une consommation impossible provoque une famine :
+pertes définitives de 1 membre, puis 2, puis 4, etc. Aucun avertissement
+des victimes avant la résolution. Retrouver des vivres suspend ces pertes
+sans remettre leur compteur à zéro. Seule l'entrée dans une nouvelle région
+remet la prochaine famine à une victime. Les pouvoirs ne meurent pas de faim.
+
+La caravane perd par disparition, épuisement sans issue ou blocage prouvé.
+Le détecteur de blocage est prudent : il ne sait pas démontrer tous les cas.
+
+AU CAMP ET ENTRE LES RÉGIONS
+
+Répartissez les soins disponibles ou partez sans tous les utiliser. Ils seront
+perdus au départ. Les équipements et les blessures restantes persistent.
+Les pouvoirs épuisés récupèrent ; les renforcements régionaux expirent.
+Choisir la prochaine région engage la caravane sur cette route.
+
+SAUVEGARDE ET RETOUR
+
+La sauvegarde est automatique et locale à cette installation Windows.
+Le navigateur utilise un autre emplacement. Le menu reprend une expédition
+en cours, y compris un choix en attente. Une ancienne version de règles peut
+exiger une nouvelle partie ; son ancienne sauvegarde est conservée séparément.
+
+Le bilan de fin permet de rejouer le départ ou d'exporter un fichier JSON
+contenant graine, difficulté, commandes et résultat. L'export et sa transmission
+sont volontaires ; aucun résultat n'est envoyé automatiquement.
+Paramètres règle le son et la vitesse des animations. Le petit bouton de musique
+du menu se trouve à côté de Paramètres. L'icône près du Journal ouvre son détail.

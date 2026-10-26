@@ -1,0 +1,945 @@
+/* Material skin for the active journey. Layout remains a fixed play surface. */
+.v2-shell {
+  --scroll: url("../../../public/assets/ui/parchment-scroll.png");
+  --medallion: url("../../../public/assets/ui/bronze-medallion.png");
+  gap: 12px;
+  padding: 10px 24px 8px;
+}
+.v2-shell .game-header {
+  margin: 0 3%;
+  padding: 10px 22px;
+  border: 1px solid #bd9659;
+  border-radius: 3px 3px 18px 18px;
+  background: linear-gradient(110deg, #2c241ce8, #54402de8 48%, #28251de8);
+  box-shadow:
+    inset 0 0 0 3px #6f542c,
+    inset 0 0 0 4px #b08a4b80,
+    0 5px 12px #101a2470;
+  color: #f0dfbc;
+}
+.v2-shell .wordmark {
+  color: #e9c889;
+  font-size: 31px;
+  text-shadow: 0 2px 2px #000;
+}
+.v2-shell .game-header .quiet-button {
+  color: #e7d6b5;
+}
+.v2-shell .v2-region-heading {
+  font-size: 20px;
+}
+.v2-shell .game-layout {
+  grid-template-columns: minmax(0, 1fr) 188px;
+  grid-template-rows: minmax(0, 1fr) clamp(240px, 31dvh, 290px);
+  gap: 14px;
+}
+.v2-shell .board {
+  padding: 10px 10px 18px;
+  gap: 22px;
+  grid-template-rows: 180px minmax(0, 1fr);
+}
+.v2-shell .secondary-grid {
+  gap: 16px;
+}
+.v2-shell .objective {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  isolation: isolate;
+}
+.v2-shell .objective::before {
+  content: "";
+  position: absolute;
+  inset: -18px -8px;
+  z-index: -1;
+  background: var(--scroll) center/100% 100% no-repeat;
+  filter: drop-shadow(0 5px 4px #0005);
+  pointer-events: none;
+}
+.v2-shell .objective-landscape,
+.v2-shell .main-objective .objective-landscape {
+  display: block;
+  position: absolute;
+  inset: 35% 9% 15%;
+  height: auto;
+  border: 0;
+  opacity: 0.14;
+  mask-image: linear-gradient(transparent, #000 50%, transparent);
+  pointer-events: none;
+}
+.v2-shell .objective-content,
+.v2-shell .objective.is-ready .objective-content {
+  padding: 18px 22px 12px;
+  background: transparent;
+  position: relative;
+}
+.v2-shell .objective-title {
+  flex-basis: 46px;
+  gap: 6px;
+}
+.v2-shell .objective-title h2 {
+  font-size: clamp(15px, 1.3vw, 20px);
+}
+.v2-shell .objective-type-mark {
+  flex-basis: 23px;
+  width: 23px;
+  height: 23px;
+  background: transparent;
+}
+.v2-shell .objective-type-mark .icon {
+  width: 16px;
+  height: 16px;
+}
+.v2-shell .objective-progress {
+  flex-basis: 24px;
+}
+.v2-shell .objective-rule {
+  flex-basis: 28px;
+  font-size: 10px;
+  color: #53452f;
+}
+.v2-shell .objective-reward {
+  display: flex;
+  flex: 0 0 36px;
+  padding: 3px 0;
+  margin: 0;
+  border-color: #8f6b3640;
+  align-items: center;
+}
+.v2-shell .v2-threat {
+  flex: 0 0 30px;
+  font-size: 10px;
+  margin: 4px 0 0;
+}
+.v2-shell .attached-members {
+  flex-wrap: nowrap;
+  overflow: visible;
+  gap: 0;
+  container-type: inline-size;
+  min-height: 34px;
+}
+.v2-shell .member-token {
+  width: 34px;
+  height: 34px;
+  max-width: 34px;
+  flex: 0 0 34px;
+  border: 3px solid #aa7b38;
+  box-shadow:
+    0 2px 4px #0006,
+    inset 0 0 0 1px #ebd6a0;
+}
+.v2-shell .member-token + .member-token {
+  margin-left: clamp(
+    -28px,
+    calc((100cqw - var(--member-count) * 34px) / var(--member-gaps)),
+    3px
+  );
+}
+.v2-shell .member-token:hover,
+.v2-shell .member-token:focus-visible {
+  z-index: 6;
+  transform: translateY(-4px);
+}
+.v2-shell .member-token span {
+  font-size: 8px;
+  background: #392c1d;
+}
+.v2-shell .v2-objective-info {
+  top: 7px;
+  right: 15px;
+  width: 20px;
+  height: 20px;
+  color: #735125;
+  background: #f1e4c9;
+}
+.v2-shell .objective-target {
+  border-radius: 16px;
+}
+.v2-shell .objective:has(.objective-target:not(:disabled)),
+.v2-shell .objective.is-ready {
+  background: transparent;
+  box-shadow: none;
+}
+.v2-shell .objective:has(.objective-target:not(:disabled))::before {
+  filter: drop-shadow(0 0 5px #e9c775);
+}
+.v2-shell .objective.is-ready::before {
+  filter: drop-shadow(0 0 5px #5b7b36);
+}
+.v2-shell .objective.is-over::before,
+.v2-shell .objective:has(.objective-target:not(:disabled):hover)::before {
+  filter: drop-shadow(0 0 9px #f0d18a);
+}
+.v2-shell .main-objective {
+  width: min(100%, 820px);
+}
+.v2-shell .main-objective .objective-content {
+  padding: 9px 30px;
+  grid-template-rows: 28px 21px 7px 15px 23px minmax(28px, 1fr);
+}
+.v2-shell .main-objective .objective-title h2 {
+  font-size: 25px;
+}
+.v2-shell .main-objective .objective-reward {
+  flex-basis: auto;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.v2-shell .main-pressure-label {
+  font-size: 10px;
+}
+.v2-shell .v2-payment {
+  position: absolute;
+  bottom: 7px;
+  right: 20px;
+  z-index: 4;
+  border-radius: 12px;
+}
+
+/* Reward seals keep condition and quantity visible. Explanations live in the top layer. */
+.reward-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 3;
+}
+.reward-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 29px;
+  height: 27px;
+  padding: 3px 5px;
+  border: 1px solid #9b773b;
+  border-radius: 50% / 42%;
+  background: linear-gradient(#f6e8c9, #d6bc86);
+  color: #59401d;
+  box-shadow: 0 1px 2px #52360e25;
+  font-family: var(--serif);
+}
+.reward-icon .icon {
+  width: 17px;
+  height: 17px;
+}
+.reward-icon b {
+  font-size: 14px;
+  font-weight: 500;
+}
+.reward-icon .reward-condition {
+  width: 11px;
+  height: 11px;
+}
+.reward-icon.is-expired {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.reward-guerre {
+  color: #813e30;
+}
+.reward-science {
+  color: #314d72;
+}
+.reward-travail {
+  color: #4d602f;
+}
+.reward-tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 12px 16px;
+  border: 1px solid #bc965d;
+  border-radius: 4px;
+  color: #f6e7c9;
+  background: #282b25f5;
+  box-shadow: 0 4px 16px #0008;
+  font-size: 13px;
+  font-family: var(--sans);
+  line-height: 1.5;
+  pointer-events: none;
+}
+.reward-tooltip::backdrop {
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Round bronze tokens: portraits and live values stay ordinary readable HTML. */
+.v2-shell .hand-panel {
+  border: 0;
+  border-radius: 12px 14px 3px 8px;
+  padding: 8px;
+  background:
+    repeating-linear-gradient(0deg, #a2c0cf09 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, #91a6b007 0 1px, transparent 1px 4px),
+    linear-gradient(115deg, #24394bec, #101f2df2);
+  box-shadow:
+    0 -3px 7px #111a2433,
+    inset 0 1px 0 #d7c7a126,
+    0 4px 8px #0005;
+}
+.v2-shell .hand-cards {
+  --card-width: clamp(140px, min(13vw, 19dvh), 172px);
+  padding: 10px 6px 6px;
+  align-items: start;
+}
+.bronze-token.hand-card {
+  --medallion: url("../../../public/assets/ui/bronze-medallion.png");
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  flex: 0 0 var(--card-width, 180px);
+  width: var(--card-width, 180px);
+  height: auto;
+  min-width: 0;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 50% 50% 8px 8px;
+  background: transparent;
+  color: #f2e4c6;
+  box-shadow: none;
+}
+.bronze-token .token-face {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  flex: none;
+  background: var(--medallion) center/contain no-repeat;
+  filter: drop-shadow(0 4px 3px #0007);
+}
+.bronze-token .card-art {
+  position: absolute;
+  display: block;
+  inset: 11%;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.bronze-token .power-art {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#9a763d44, #28281f44);
+}
+.bronze-token .power-seal {
+  width: 66%;
+  height: 66%;
+  border: 0;
+  background: transparent;
+  color: #dbba72;
+  box-shadow: none;
+}
+.bronze-token .power-seal .icon {
+  width: 75%;
+  height: 75%;
+}
+.bronze-token .card-domains {
+  position: absolute;
+  bottom: 6%;
+  left: 7%;
+  right: 7%;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+.bronze-token .domain-value {
+  flex: 1;
+  height: 29px;
+  max-width: 46px;
+  padding: 2px;
+  border: 2px solid #d2aa62;
+  border-radius: 50%;
+  color: #fbefcf;
+  background: #473825;
+  box-shadow:
+    0 2px 3px #0008,
+    inset 0 0 0 1px #0004;
+  font-family: var(--serif);
+}
+.bronze-token .domain-value.guerre {
+  background: #814431;
+}
+.bronze-token .domain-value.science {
+  background: #284d68;
+}
+.bronze-token .domain-value.travail {
+  background: #536038;
+}
+.bronze-token .domain-value .icon {
+  width: 13px;
+  height: 13px;
+}
+.bronze-token .domain-value b {
+  font-size: 16px;
+}
+.bronze-token .token-health {
+  position: absolute;
+  top: 6%;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  background: #493822;
+  color: #f6dfad;
+  border: 2px solid #c99d52;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #0007;
+  font-size: 12px;
+}
+.bronze-token .token-health .icon {
+  width: 13px;
+  height: 13px;
+}
+.bronze-token .token-health.is-wounded {
+  background: #753c30;
+}
+.bronze-token .card-name {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  min-height: 28px;
+  margin: -2px 3px 0;
+  padding: 4px 6px;
+  border-block: 1px solid #a3834c;
+  border-radius: 4% 4% 40% 40%;
+  color: #3e2c18;
+  background: linear-gradient(
+    95deg,
+    #c7ae7e,
+    #f8eacf 22%,
+    #e6cfa3 75%,
+    #b59962
+  );
+  font-size: 14px;
+  line-height: 1.15;
+  text-shadow: none;
+  box-shadow: 0 3px 4px #0005;
+}
+.bronze-token .token-caption {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 6px 3px 0;
+  min-height: 0;
+  font-size: 10px;
+  line-height: 1.25;
+  text-shadow: 0 1px 2px #000;
+}
+.bronze-token .token-caption.power-copy {
+  padding: 0;
+}
+.bronze-token .token-caption:empty {
+  display: none;
+}
+.bronze-token .card-footer {
+  min-height: 0;
+  padding: 3px 0 0;
+  font-size: 9px;
+  opacity: 0.8;
+}
+.v2-shell .bronze-token.power-card .card-footer {
+  color: #f0d7a0;
+}
+.v2-shell .hand-cards > .bronze-token:hover,
+.v2-shell .hand-cards > .bronze-token:focus-visible,
+.v2-shell .hand-cards > .bronze-token.is-selected {
+  box-shadow: none;
+  transform: translateY(-5px);
+}
+.bronze-token:hover .token-face,
+.bronze-token.is-selected .token-face {
+  filter: drop-shadow(0 0 5px #e6bd6c) drop-shadow(0 5px 3px #0008);
+}
+.bronze-token.is-selected {
+  outline: 0;
+}
+.bronze-token:focus-visible {
+  outline: 2px solid #f2dca5;
+  outline-offset: 3px;
+}
+.card-choice .reward-member-grid {
+  align-items: start;
+  gap: 18px;
+}
+.card-choice .bronze-token.reward-member-card {
+  --card-width: 190px;
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  color: #3f3020;
+}
+.card-choice .bronze-token .token-caption {
+  text-shadow: none;
+}
+.card-choice .bronze-token .reward-equipment {
+  display: block;
+  margin-top: 10px;
+  padding: 8px;
+  min-height: 0;
+  border: 1px solid #aa844c;
+  border-radius: 4px;
+  background: #d8bf8e44;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.card-choice .bronze-token:hover .reward-equipment {
+  background: #d8bf8e;
+}
+.v2-shell .resources {
+  border: 0;
+  border-radius: 16px 6px;
+  background: linear-gradient(100deg, #252f30e0, #14232bdd);
+  box-shadow: inset 1px 0 0 #c09a5544;
+  padding: 12px;
+}
+.v2-shell .end-turn {
+  justify-content: center;
+  min-height: 52px;
+  background: linear-gradient(#84683e, #473721);
+  color: #f6e3ba;
+  border: 2px solid #ac894c;
+  box-shadow:
+    inset 0 0 0 2px #3c3020,
+    0 3px 5px #0006;
+  border-radius: 24px 24px 12px 12px;
+}
+.v2-shell .v2-resources-values {
+  gap: 12px;
+  text-align: center;
+}
+.v2-shell .v2-resources-values b {
+  color: #efd298;
+}
+
+@media (max-height: 800px) and (min-width: 621px) {
+  .v2-shell {
+    gap: 8px;
+    padding: 6px 18px;
+  }
+  .v2-shell .game-header {
+    padding: 7px 18px;
+  }
+  .v2-shell .game-layout {
+    grid-template-rows: minmax(0, 1fr) 228px;
+    gap: 10px;
+  }
+  .v2-shell .board {
+    grid-template-rows: 150px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .v2-shell .objective-content {
+    padding: 10px 18px 2px;
+  }
+  .v2-shell .objective-title {
+    flex-basis: 34px;
+  }
+  .v2-shell .objective-title h2 {
+    font-size: 14px;
+  }
+  .v2-shell .objective-rule {
+    flex-basis: 20px;
+    font-size: 9px;
+  }
+  .v2-shell .objective-reward {
+    flex-basis: 29px;
+    padding-block: 1px;
+  }
+  .v2-shell .v2-threat {
+    flex-basis: 24px;
+    font-size: 9px;
+  }
+  .v2-shell .main-objective .objective-content {
+    grid-template-rows: 24px 18px 6px 13px 21px minmax(26px, 1fr);
+    padding: 7px 24px;
+  }
+  .v2-shell .main-objective .objective-title h2 {
+    font-size: 21px;
+  }
+  .v2-shell .hand-cards {
+    --card-width: 124px;
+  }
+  .bronze-token .token-caption {
+    -webkit-line-clamp: 2;
+    font-size: 9px;
+  }
+  .bronze-token .card-name {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1000px) and (min-width: 621px) {
+  .v2-shell {
+    padding-inline: 10px;
+  }
+  .v2-shell .game-layout {
+    grid-template-columns: minmax(0, 1fr) 150px;
+  }
+  .v2-shell .secondary-grid {
+    gap: 6px;
+  }
+  .v2-shell .objective-content {
+    padding-inline: 13px;
+  }
+  .v2-shell .objective-title {
+    gap: 4px;
+  }
+  .v2-shell .objective-type-label {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+  .v2-shell .objective-type-mark {
+    display: none;
+  }
+  .reward-icons {
+    gap: 2px;
+  }
+  .reward-icon {
+    padding: 2px 3px;
+    min-width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 620px) {
+  .v2-shell {
+    padding: 5px 8px;
+    gap: 6px;
+  }
+  .v2-shell .game-header {
+    margin: 0;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 4px 4px 12px 12px;
+  }
+  .v2-shell .wordmark {
+    font-size: 18px;
+  }
+  .v2-shell .v2-region-heading {
+    font-size: 11px;
+  }
+  .v2-shell .game-header nav button {
+    padding: 7px 3px;
+    font-size: 9px;
+  }
+  .v2-shell .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 196px 64px;
+    gap: 5px;
+  }
+  /* Phone-width exception approved by the project owner: scroll the board,
+     keeping the hand and end-turn control in reach. No objective pagination. */
+  .v2-shell .board {
+    display: block;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    padding: 10px 7px 16px;
+  }
+  .v2-shell .main-slot {
+    height: 132px;
+    margin-bottom: 15px;
+  }
+  .v2-shell .secondary-grid {
+    gap: 14px 6px;
+    grid-template-rows: repeat(2, 220px);
+  }
+  .v2-shell .objective::before {
+    inset: -11px -5px;
+  }
+  .v2-shell .objective-content {
+    padding: 9px 13px 5px;
+  }
+  .v2-shell .objective-title {
+    flex-basis: 30px;
+  }
+  .v2-shell .objective-title h2 {
+    font-size: 12px;
+    -webkit-line-clamp: 2;
+  }
+  .v2-shell .objective-type-label {
+    display: none;
+  }
+  .v2-shell .objective-type-mark {
+    width: 17px;
+    height: 17px;
+    flex-basis: 17px;
+  }
+  .v2-shell .objective-type-mark .icon {
+    width: 12px;
+    height: 12px;
+  }
+  .v2-shell .objective-progress {
+    flex-basis: 18px;
+    font-size: 9px;
+  }
+  .v2-shell .objective-progress strong {
+    font-size: 15px;
+  }
+  .v2-shell .objective-progress strong span {
+    font-size: 10px;
+  }
+  .v2-shell .objective-rule {
+    flex-basis: 21px;
+    font-size: 8px;
+  }
+  .v2-shell .objective-reward {
+    flex-basis: 28px;
+    padding: 1px 0;
+  }
+  .v2-shell .v2-threat {
+    flex-basis: 24px;
+    font-size: 8px;
+    margin: 1px 0 0;
+  }
+  .v2-shell .main-objective .objective-content {
+    grid-template-rows: 20px 16px 5px 13px 23px minmax(23px, 1fr);
+    padding: 6px 19px;
+  }
+  .v2-shell .main-objective .objective-title h2 {
+    font-size: 16px;
+  }
+  .v2-shell .main-objective .objective-reward {
+    padding: 0;
+  }
+  .v2-shell .main-pressure-label {
+    font-size: 7px;
+    padding: 0;
+  }
+  .v2-shell .v2-objective-info {
+    width: 16px;
+    height: 16px;
+    top: 5px;
+    right: 8px;
+    font-size: 10px;
+  }
+  .reward-icon {
+    height: 24px;
+    min-width: 24px;
+    padding: 2px 4px;
+  }
+  .reward-icon .icon {
+    width: 15px;
+    height: 15px;
+  }
+  .reward-icon b {
+    font-size: 12px;
+  }
+  .v2-shell .attached-members {
+    min-height: 23px;
+  }
+  .v2-shell .member-token,
+  .v2-shell .main-objective .member-token {
+    width: 23px;
+    height: 23px;
+    max-width: 23px;
+    flex-basis: 23px;
+    border-width: 2px;
+  }
+  .v2-shell .member-token + .member-token {
+    margin-left: clamp(
+      -19px,
+      calc((100cqw - var(--member-count) * 23px) / var(--member-gaps)),
+      2px
+    );
+  }
+  .v2-shell .hand-cards {
+    --card-width: 110px;
+    padding: 8px 4px 2px;
+  }
+  .v2-shell .hand-cards > .bronze-token + .bronze-token {
+    margin-left: 8px;
+  }
+  .bronze-token .card-name {
+    font-size: 11px;
+    min-height: 25px;
+    padding: 3px;
+  }
+  .bronze-token .token-caption {
+    font-size: 8px;
+    margin-top: 4px;
+    -webkit-line-clamp: 2;
+  }
+  .bronze-token .domain-value {
+    height: 23px;
+    gap: 1px;
+    border-width: 1px;
+  }
+  .bronze-token .domain-value .icon {
+    width: 10px;
+    height: 10px;
+  }
+  .bronze-token .domain-value b {
+    font-size: 13px;
+  }
+  .bronze-token .token-health {
+    font-size: 10px;
+    padding: 2px 4px;
+    border-width: 1px;
+  }
+  .bronze-token .token-health .icon {
+    width: 10px;
+    height: 10px;
+  }
+  .bronze-token .card-footer {
+    font-size: 7px;
+  }
+  .v2-shell .resources {
+    padding: 4px;
+    border-radius: 8px;
+    gap: 5px;
+  }
+  .v2-shell .end-turn {
+    font-size: 11px;
+    min-height: 36px;
+    padding: 7px;
+  }
+  .v2-shell .v2-resources-values {
+    gap: 5px;
+    font-size: 9px;
+  }
+  .v2-shell .v2-resources-values b {
+    font-size: 18px;
+  }
+  .v2-shell .pile {
+    font-size: 8px;
+  }
+  .v2-shell .pile b {
+    font-size: 12px;
+  }
+  .card-choice .bronze-token.reward-member-card {
+    --card-width: 132px;
+  }
+}
+.camp-screen .camp-portrait {
+  align-self: center;
+  width: 80px;
+  height: 80px;
+  flex-basis: 80px;
+  margin-left: 10px;
+  border: 5px solid #ae8443;
+  border-radius: 50%;
+  box-shadow:
+    0 2px 4px #0005,
+    0 0 0 1px #e4c686;
+}
+@media (max-width: 620px) {
+  .camp-screen .camp-member {
+    gap: 6px;
+  }
+  .camp-screen .camp-portrait {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+    margin-left: 5px;
+    border-width: 3px;
+  }
+}
+
+/* Keep live values in the exposed left edge of overlapping tokens. */
+.bronze-token .card-domains {
+  top: 20%;
+  bottom: auto;
+  left: 2%;
+  right: auto;
+  flex-direction: column;
+  gap: 2px;
+  width: 38px;
+}
+.bronze-token .domain-value {
+  flex: none;
+  width: 38px;
+  height: 25px;
+}
+/* Blue emission belongs to the carvings; bronze remains the rarity material. */
+.bronze-token .token-face.has-special-effect {
+  background-image: url("../../../public/assets/ui/bronze-medallion-runes-blue.png");
+}
+.bronze-token .token-special {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.v2-shell .hand-cards .token-caption,
+.v2-shell .hand-cards .card-footer { display: none; }
+@media (min-width: 0px) {
+  .v2-shell .hand-cards.has-overlap .bronze-token .card-name { visibility: hidden; }
+  .v2-shell .hand-cards .bronze-token:hover .card-name,
+  .v2-shell .hand-cards .bronze-token:focus-visible .card-name { visibility: visible; }
+}
+/* The scroll rolls occupy part of the image: reserve a safe writing area. */
+.v2-shell .main-objective .objective-content {
+  padding-inline: clamp(32px, 5%, 48px);
+}
+.v2-shell .main-objective .v2-objective-info { right: 28px; }
+@media (max-width: 620px) {
+  .bronze-token .card-domains { top: 20%; width: 30px; }
+  .bronze-token .domain-value { width: 30px; height: 20px; }
+
+  .v2-shell .main-objective .objective-content { padding-inline: 26px; }
+  .v2-shell .main-objective .v2-objective-info { right: 17px; }
+}
+
+@media (min-width: 621px) and (max-width: 1000px) {
+  .v2-shell .secondary-grid .objective-content { padding-block: 10px 4px; }
+  .v2-shell .secondary-grid .objective-title { flex-basis: 34px; }
+  .v2-shell .secondary-grid .objective-title h2 { font-size: 14px; }
+  .v2-shell .secondary-grid .objective-rule { flex-basis: 24px; font-size: 9px; }
+  .v2-shell .secondary-grid .objective-reward { flex-basis: 30px; }
+  .v2-shell .secondary-grid .v2-threat { flex-basis: 22px; font-size: 9px; }
+}
+
+
+
+
+/* Floating information sheets use the same rolled parchment as objectives. */
+.game-dialog:has(.v2-detail-list) {
+  width: min(660px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 42px 58px 44px;
+  border: 0;
+  border-radius: 0;
+  background: url('../../../public/assets/ui/parchment-scroll.png') center / 100% 100% no-repeat;
+  color: #44301b;
+  box-shadow: none;
+  filter: drop-shadow(0 12px 24px #0007);
+}
+.game-dialog:has(.v2-detail-list) h2 {
+  color: #44301b;
+  font-family: var(--serif);
+  font-size: clamp(21px, 3.2vw, 30px);
+  margin: 0 0 20px;
+}
+.game-dialog .v2-detail-list {
+  max-height: min(50dvh, 440px);
+  margin: 0 0 22px;
+  padding-left: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #a58249 transparent;
+}
+.game-dialog .v2-detail-list li::marker { color: #9a7037; }
+.game-dialog:has(.v2-detail-list) .primary-button {
+  border: 2px solid #a98449;
+  border-radius: 18px 18px 8px 8px;
+  background: linear-gradient(#84683e, #473721);
+  color: #f6e3ba;
+  box-shadow: inset 0 0 0 2px #3c3020, 0 3px 5px #0003;
+}
+@media (max-width: 620px) {
+  .game-dialog:has(.v2-detail-list) { padding: 30px 32px 34px; }
+  .game-dialog .v2-detail-list li { font-size: 12px; }
+}

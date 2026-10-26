@@ -1,0 +1,136 @@
+.screen-menu {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(19, 33, 42, 0.92),
+      rgba(19, 33, 42, 0.65) 40%,
+      rgba(19, 33, 42, 0.05)
+    ),
+    url("../../../public/assets/salines.png") center/cover no-repeat;
+  min-height: 100dvh;
+  color: var(--ivory);
+}
+.menu {
+  min-height: 100dvh;
+  max-width: 1600px;
+  margin: auto;
+  padding: 28px 5vw;
+  display: flex;
+  flex-direction: column;
+}
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.edition {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  opacity: 0.7;
+}
+.menu-copy {
+  margin: auto 0;
+  padding: 50px 0;
+  max-width: 550px;
+}
+.menu-copy > .eyebrow {
+  color: var(--bronze-light);
+}
+.menu-copy h1 {
+  font-size: clamp(64px, 9vw, 132px);
+  letter-spacing: 0.09em;
+  line-height: 1.05;
+  margin-top: 12px;
+}
+.route-ornament {
+  color: var(--bronze-light);
+  letter-spacing: 0.15em;
+  margin: 18px 0 32px;
+  font-size: 12px;
+}
+.menu-copy h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.18;
+  margin-bottom: 20px;
+}
+.menu-copy > p:not(.eyebrow) {
+  line-height: 1.8;
+  color: #e6dfd0;
+}
+.menu-actions {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+  margin: 30px 0;
+}
+.menu-actions .primary-button {
+  min-width: 260px;
+}
+.music-button {
+  font-size: 12px;
+  opacity: 0.85;
+  padding-left: 0;
+}
+.menu-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0.65;
+}
+.menu-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  border-top: 1px solid #ac824950;
+  padding-top: 20px;
+  font-family: var(--serif);
+}
+.menu-footer .icon {
+  color: var(--bronze-light);
+  margin-right: 6px;
+}
+.menu-footer small {
+  margin-left: auto;
+  font-family: var(--sans);
+  font-size: 10px;
+  opacity: 0.65;
+}
+.resume-summary {
+  display: block;
+  font-size: 11px;
+  font-family: var(--sans);
+  font-weight: 400;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+.save-status {
+  font-size: 12px;
+  max-width: 360px;
+  color: var(--ivory);
+}
+
+/* Leave room for Continue and the footer in short game windows. */
+@media (max-height: 760px) {
+  .menu {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .menu-copy {
+    padding: 12px 0;
+  }
+  .menu-copy h1 {
+    font-size: clamp(56px, 13dvh, 96px);
+  }
+  .menu-copy h2 {
+    font-size: clamp(26px, 5dvh, 38px);
+    margin-bottom: 12px;
+  }
+  .menu-actions {
+    margin: 16px 0;
+    gap: 8px;
+  }
+}

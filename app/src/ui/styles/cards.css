@@ -1,0 +1,204 @@
+.hand-panel {
+  background: linear-gradient(#213544eb, #14232bf5);
+  border: 1px solid #ac82497a;
+  border-radius: 6px;
+  padding: 12px 12px 4px;
+  min-width: 0;
+  color: var(--ivory);
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 0 4px 6px;
+}
+.section-heading h2 {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.section-heading h2 span {
+  font-family: var(--sans);
+  font-size: 10px;
+  color: #b6c0bc;
+  margin-left: 8px;
+}
+.section-heading p {
+  font-size: 10px;
+  color: #ccd1c7;
+}
+.hand-cards {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bronze) transparent;
+  padding: 8px 4px 14px;
+  min-height: 260px;
+  scroll-padding: 6px;
+}
+.hand-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 164px;
+  height: 240px;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--bronze);
+  border-radius: 4px;
+  box-shadow: 0 4px 10px #0005;
+  text-align: center;
+  color: var(--ink);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.hand-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px #0006;
+}
+.hand-card.is-selected {
+  outline: 3px solid var(--bronze-light);
+  outline-offset: 2px;
+  transform: translateY(-4px);
+}
+.hand-card[aria-disabled="true"] {
+  filter: saturate(0.6);
+}
+.hand-card.is-dragging {
+  opacity: 0.5;
+}
+.card-art {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 80px;
+  background-repeat: no-repeat;
+  background-color: #c5b28c;
+  border-bottom: 1px solid var(--line);
+}
+.portrait {
+  background-size: 300% 200%;
+}
+.card-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 5px 6px;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.05;
+}
+.card-domains {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 5px 6px;
+}
+.domain-value {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  justify-content: center;
+  border: 1px solid #b9aa8f7a;
+  border-radius: 2px;
+  padding: 3px 2px;
+}
+.domain-value .icon {
+  width: 13px;
+  height: 13px;
+}
+.domain-value b {
+  font-size: 13px;
+}
+.domain-value small {
+  font-size: 7px;
+}
+.domain-value.guerre {
+  color: #813e30;
+}
+.domain-value.science {
+  color: #364968;
+}
+.domain-value.travail {
+  color: #4e5c28;
+}
+.card-footer {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 2px 6px 6px;
+  font-size: 10px;
+}
+.card-footer .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--wound);
+}
+.wound-label {
+  color: var(--wound);
+  font-size: 9px;
+}
+.is-wounded {
+  border-color: var(--wound);
+}
+.power-art {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #bb9557 0, #896332 58%, #4a3428);
+  color: #f0d291;
+}
+.power-seal {
+  display: grid;
+  place-items: center;
+  border: 2px solid #e1c285;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  box-shadow:
+    inset 0 0 0 4px #66421d77,
+    0 4px 14px #31220f77;
+}
+.power-seal .icon {
+  width: 45px;
+  height: 45px;
+}
+.power-copy {
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 0 8px 6px;
+  min-height: 44px;
+}
+.power-card .card-footer {
+  font-style: italic;
+  color: #665337;
+}
+.empty-hand {
+  margin: auto;
+  color: #c8cfc6;
+  font-family: var(--serif);
+  padding: 25px;
+  font-size: 16px;
+}
+
+/* Fit domain indicators to the card itself, including dense hands. */
+.hand-card {
+  container-type: inline-size;
+}
+.domain-value {
+  min-width: 0;
+}
+.domain-value .icon {
+  flex-shrink: 0;
+}
+@container (max-width: 185px) {
+  .domain-value small {
+    display: none;
+  }
+}

@@ -1,0 +1,237 @@
+.objective {
+  --domain: var(--bronze);
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--bronze);
+  border-radius: 4px;
+  box-shadow: 0 3px 12px #14232b44;
+  color: var(--ink);
+}
+.domain-guerre {
+  --domain: var(--clay);
+}
+.domain-science {
+  --domain: var(--indigo);
+}
+.domain-travail {
+  --domain: var(--olive);
+}
+.domain-hp {
+  --domain: var(--wound);
+}
+.objective-content {
+  padding: 10px 11px;
+}
+.objective-landscape {
+  height: 56px;
+  background-image: url("../../../public/assets/salines.png");
+  background-size: cover;
+  background-position: center 40%;
+  border-bottom: 1px solid var(--bronze);
+}
+.scene-1 {
+  background-position: 10% 30%;
+  filter: hue-rotate(8deg);
+}
+.scene-2 {
+  background-position: 70% 50%;
+}
+.scene-3 {
+  background-position: 30% 75%;
+}
+.scene-4 {
+  background-position: right 65%;
+}
+.scene-5 {
+  background-position: left 55%;
+}
+.objective-title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.objective-title small {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #756c58;
+}
+.objective-title h2 {
+  font-size: 18px;
+  line-height: 1.15;
+}
+.objective-symbol {
+  color: var(--domain);
+}
+.objective-symbol .icon {
+  width: 25px;
+  height: 25px;
+}
+.objective-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 13px;
+}
+.objective-progress strong {
+  font-size: 20px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.objective-progress strong span {
+  font-size: 13px;
+  color: #6e705e;
+}
+progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  margin: 6px 0 9px;
+  border: 1px solid #9b895c80;
+  background: #c7b99866;
+  border-radius: 8px;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: #c7b99866;
+}
+progress::-webkit-progress-value {
+  background: var(--domain);
+  border-radius: 8px;
+}
+progress::-moz-progress-bar {
+  background: var(--domain);
+}
+.objective-rule {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 18px;
+  font-size: 10px;
+  color: #655c4d;
+  line-height: 1.4;
+}
+.objective-rule .icon {
+  width: 13px;
+  height: 13px;
+}
+.objective-reward {
+  border-top: 1px solid #ac82494d;
+  padding-top: 7px;
+  margin-top: 6px;
+  font-size: 9px;
+  color: #6a5736;
+  line-height: 1.4;
+}
+.ready-label {
+  color: var(--olive);
+  font-weight: 600;
+}
+.objective.is-ready {
+  border-color: var(--olive);
+  box-shadow:
+    inset 0 0 0 1px var(--olive),
+    0 3px 12px #14232b44;
+}
+.attached-members {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 29px;
+  margin: 6px 0;
+}
+.member-token {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--bronze);
+  position: relative;
+  background-color: #b3ab97;
+  background-repeat: no-repeat;
+}
+.member-token span {
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--ivory);
+  border-radius: 2px;
+  font-size: 7px;
+  padding: 1px 3px;
+}
+.member-token.is-wounded {
+  border: 2px solid var(--wound);
+}
+.assign-button {
+  width: 100%;
+  min-height: 29px;
+  border: 1px dashed #9d814d88;
+  background: transparent;
+  font-size: 10px;
+  color: #695839;
+  border-radius: 2px;
+}
+.assign-button:not(:disabled) {
+  background: #b59b672e;
+  border-style: solid;
+}
+.assignment-preview {
+  font-size: 10px;
+  color: var(--water);
+  line-height: 1.5;
+  min-height: 15px;
+}
+.objective.is-over {
+  outline: 3px solid var(--bronze-light);
+  outline-offset: -3px;
+}
+.main-objective {
+  width: min(100%, 720px);
+}
+.main-objective .objective-landscape {
+  height: 54px;
+  background-position: center 45%;
+}
+.main-objective .objective-content {
+  padding: 8px 16px;
+}
+.main-objective .objective-title h2 {
+  font-size: 23px;
+}
+.main-objective .objective-title small {
+  display: none;
+}
+.main-objective .objective-rule {
+  flex-wrap: wrap;
+}
+.main-objective .objective-rule span {
+  margin-left: auto;
+  color: #796746;
+}
+.main-objective .attached-members {
+  min-height: 0;
+}
+.main-objective .assign-button {
+  min-height: 23px;
+}
+.main-objective .objective-progress {
+  margin-top: 5px;
+}
+
+/* Empty previews should not reserve space above an unoccupied objective. */
+.assignment-preview:empty,
+.main-objective .attached-members:empty {
+  display: none;
+}
+.main-objective .objective-landscape {
+  height: 36px;
+}

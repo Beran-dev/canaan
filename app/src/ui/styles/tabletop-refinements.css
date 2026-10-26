@@ -1,0 +1,265 @@
+/* Engraving light stays behind the opaque counters. */
+.bronze-token .token-special { z-index: 1; }
+.bronze-token .card-domains,
+.bronze-token .token-health { z-index: 2; opacity: 1; }
+.bronze-token .domain-value { opacity: 1; }
+
+.v2-shell .main-objective .objective-content {
+  padding-inline: clamp(50px, 7%, 70px);
+}
+.v2-shell .main-objective .v2-objective-info { right: 34px; }
+
+/* A close row of pieces replaces the oversized rectangular hand tray. */
+.v2-shell .game-layout {
+  grid-template-rows: minmax(0, 1fr) clamp(172px, 24dvh, 210px);
+}
+.v2-shell .hand-panel {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.v2-shell .hand-cards {
+  --card-width: clamp(112px, min(12vw, 17dvh), 146px);
+  padding-block: 8px 4px;
+}
+
+/* A narrow caravan ledger with bronze counters, not a translucent sidebar. */
+.v2-shell .resources {
+  border: 24px solid transparent;
+  border-image: url('../../../public/assets/ui/parchment-scroll.png') 150 180 150 180 fill stretch;
+  border-image-width: 24px 22px;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  color: #49321b;
+  box-shadow: none;
+  overflow: hidden;
+}
+.v2-shell .v2-resources-values { gap: 6px; font-size: 11px; }
+.v2-shell .v2-resources-values > span { display: grid; justify-items: center; gap: 3px; }
+.v2-shell .v2-resources-values b {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  background: var(--medallion) center / contain no-repeat;
+  color: #fae5b5;
+  text-shadow: 0 1px 2px #000;
+  font-size: 25px;
+}
+.v2-shell .resources .end-turn { font-size: 17px; padding-inline: 4px; }
+.v2-shell .resources .turn-summary { color: #705333; font-size: 10px; }
+.v2-shell .resources .piles { gap: 8px; padding: 12px 0; border-color: #92704466; }
+.v2-shell .resources .pile {
+  padding: 5px 2px;
+  border: 1px solid #a17c43;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(120deg, #97703d, #513a20);
+  color: #fae5b5;
+  box-shadow: inset 0 0 0 1px #d2ae6a55, 0 2px 3px #0002;
+}
+.v2-shell .resources .journal h2 { color: #49321b; border-color: #92704455; }
+.v2-shell .resources .journal li { color: #60472b; }
+.v2-shell .resources .journal li::before { color: #9b7336; }
+.v2-shell .resources [data-log] {
+  background: linear-gradient(120deg, #97703d, #513a20);
+  color: #fae5b5;
+  border: 1px solid #b99558;
+  border-radius: 12px 12px 5px 5px;
+  padding: 8px 4px;
+}
+@media (min-width: 621px) and (max-width: 1000px) {
+  .v2-shell .resources { border-width: 18px; border-image-width: 18px 16px; }
+  .v2-shell .resources .end-turn { font-size: 14px; }
+  .v2-shell .v2-resources-values { font-size: 9px; }
+  .v2-shell .v2-resources-values b { width: 44px; height: 44px; font-size: 21px; }
+}
+@media (max-width: 620px) {
+  .v2-shell .game-layout { grid-template-rows: minmax(0, 1fr) 158px 64px; }
+  .v2-shell .hand-cards { --card-width: 104px; }
+  .v2-shell .main-objective .objective-content { padding-inline: 32px; }
+  .v2-shell .resources { border-width: 8px; border-image-width: 8px; padding: 0; }
+  .v2-shell .resources .end-turn { font-size: 11px; }
+  .v2-shell .v2-resources-values { font-size: 9px; gap: 5px; }
+  .v2-shell .v2-resources-values > span { display: flex; align-items: center; gap: 4px; }
+  .v2-shell .v2-resources-values b { width: 32px; height: 32px; font-size: 17px; }
+}
+@media (max-width: 620px) {
+  .v2-shell .resources { display: grid; grid-template-columns: 84px minmax(0, 1fr) 88px; gap: 4px; }
+  .v2-shell .resources .end-turn { font-size: 10px; min-height: 34px; }
+  .v2-shell .v2-resources-values { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; font-size: 7px; }
+  .v2-shell .v2-resources-values > span { flex-direction: column; gap: 0; }
+  .v2-shell .v2-resources-values b { width: 26px; height: 26px; font-size: 15px; }
+  .v2-shell .resources .piles { padding: 0; gap: 3px; border: 0; }
+  .v2-shell .resources .pile { flex-direction: row; justify-content: center; gap: 2px; padding: 3px 1px; font-size: 7px; }
+  .v2-shell .resources .pile b { font-size: 10px; }
+}
+
+/* Objective requirements repeat the opaque domain colours and symbols of pieces. */
+.v2-shell .objective-rule {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.threshold-domain,
+.threshold-neutral {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.threshold-domain {
+  padding: 2px 5px;
+  border: 1px solid #d2aa62;
+  border-radius: 12px;
+  color: #fbefcf;
+  line-height: 1;
+}
+.threshold-domain .icon,
+.threshold-neutral .icon { width: 12px; height: 12px; }
+.threshold-domain b,
+.threshold-neutral b { font-weight: 600; }
+.threshold-guerre { background: #814431; }
+.threshold-science { background: #284d68; }
+.threshold-travail { background: #536038; }
+.threshold-neutral { color: #60472b; }
+.threshold-operator { font-size: 8px; color: #705333; }
+@media (max-width: 620px) {
+  .threshold-domain { padding: 2px 4px; }
+  .threshold-domain .icon,
+  .threshold-neutral .icon { width: 10px; height: 10px; }
+  .threshold-operator { font-size: 7px; }
+}
+.v2-shell .main-objective .objective-rule { display: block; }
+@media (max-width: 620px) {
+  .v2-shell .resources .end-turn { grid-column: 1; grid-row: 1; }
+  .v2-shell .resources .v2-resources-values { grid-column: 2; grid-row: 1; }
+  .v2-shell .resources .piles { grid-column: 3; grid-row: 1; }
+}
+
+/* Physical pieces lifted above the play surface; the source keeps its slot. */
+.hand-cards .bronze-token.hand-card { touch-action: pan-x; user-select: none; cursor: grab; }
+.hand-cards .bronze-token[aria-disabled="true"] { cursor: not-allowed; }
+.is-pointer-drag-source,
+.is-pointer-drag-source * { visibility: hidden !important; }
+.bronze-token.hand-card.token-drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: 0;
+  min-height: 0;
+  z-index: 1000;
+  pointer-events: none;
+  transition: none;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 12px 9px #0008);
+  will-change: transform;
+}
+.token-drag-ghost .card-name { visibility: visible; }
+body.is-token-dragging,
+body.is-token-dragging * { cursor: grabbing !important; user-select: none; }
+@media (prefers-reduced-motion: reduce) {
+  .bronze-token.hand-card.token-drag-ghost { filter: drop-shadow(0 5px 4px #0007); }
+}
+.token-drag-ghost .token-caption,
+.token-drag-ghost .card-footer { display: none; }
+
+/* Readiness must never replace the main scroll's safe writing margins. */
+.v2-shell .main-objective .objective-content,
+.v2-shell .main-objective.is-ready .objective-content {
+  padding-inline: clamp(50px, 7%, 70px);
+}
+.hand-navigation .hand-page[hidden] {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+}
+.v2-shell .resources .journal h2 { display: flex; align-items: center; gap: 6px; }
+.v2-shell .resources .journal h2 > span { flex: 1; min-width: 0; }
+.v2-shell .resources .journal [data-log] {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  box-shadow: none;
+  color: #805e31;
+}
+.v2-shell .resources .journal [data-log]:hover { background: #9a70371a; }
+.v2-shell .resources .journal [data-log] .icon { width: 18px; height: 18px; }
+@media (max-width: 620px) {
+  .v2-shell .main-objective .objective-content,
+  .v2-shell .main-objective.is-ready .objective-content { padding-inline: 32px; }
+}
+.v2-shell .main-objective .objective-content,
+.v2-shell .main-objective.is-ready .objective-content { padding-block: 9px; }
+@media (max-height: 800px) and (min-width: 621px) {
+  .v2-shell .main-objective .objective-content,
+  .v2-shell .main-objective.is-ready .objective-content { padding-block: 7px; }
+}
+@media (max-width: 620px) {
+  .v2-shell .main-objective .objective-content,
+  .v2-shell .main-objective.is-ready .objective-content { padding-block: 6px; }
+}
+/* Real tactical decisions, styled as separate parchment offers. */
+.tactical-choice h2 { font-size: clamp(20px, 3vw, 27px); }
+.tactical-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.game-dialog .tactical-options button.tactical-option {
+  display: flex; flex-direction: column; gap: 12px; text-align: left;
+  padding: 18px; min-width: 0; min-height: 160px;
+  background: #f1dfb7; color: #49321b; border: 1px solid #9a7037;
+  text-shadow: none; box-shadow: inset 0 0 12px #b38b4540; border-radius: 4px;
+}
+.game-dialog .tactical-options button.tactical-option:hover { background: #f9ebcc; }
+.tactical-option strong { font: 22px var(--serif); }
+.tactical-option span { font-size: 12px; line-height: 1.45; }
+.tactical-option small { font-size: 10px; color: #81582b; margin-top: auto; }
+.tactical-option .icon { width: 28px; height: 28px; }
+.v2-shell .resources .regional-pressure {
+  border: 1px solid #aa793d; border-radius: 3px;
+  padding: 6px 4px; background: #dfc18a55; color: #795025;
+  font-size: 10px; line-height: 1.3; text-align: left; flex-shrink: 0;
+}
+.regional-pressure small { display: block; font-size: 9px; margin-top: 3px; }
+.method-hint { font-size: 9px; line-height: 1.25; color: #705333; }
+.v2-shell .objective.has-ward::before { filter: drop-shadow(0 0 4px #a5bed3); }
+@media (max-width: 620px) {
+  .tactical-options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .game-dialog .tactical-options button.tactical-option { min-height: 0; padding: 12px; gap: 7px; }
+  .tactical-option strong { font-size: 18px; }
+  .tactical-option span { font-size: 11px; }
+  .v2-shell .resources .regional-pressure { display: none; }
+}
+
+.game-dialog .tactical-options button.tactical-option:hover:not(:disabled) { background: #f9ebcc; }
+/* Offers expose the whole rule before acceptance, including on touch. */
+.card-choice .bronze-token .token-caption {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  font-size: 10px;
+  line-height: 1.35;
+}
+.game-dialog:has(.tactical-choice),
+.game-dialog:has(.card-choice) {
+  border: 24px solid transparent;
+  border-image: url('../../../public/assets/ui/parchment-scroll.png') 150 180 150 180 fill stretch;
+  border-image-width: 24px;
+  background: none;
+  padding: 22px;
+}
+@media (max-width: 620px) {
+  .game-dialog:has(.tactical-choice),
+  .game-dialog:has(.card-choice) { border-width: 18px; border-image-width: 18px; padding: 14px; }
+}
+.v2-shell .objective.has-alarm .v2-threat,
+.v2-shell .objective.has-escalation .v2-threat { flex-basis: 44px; }
+.objective-alarm { display: block; margin-top: 3px; font-size: 9px; font-weight: 600; color: #8b3e2b; }
+@media (max-width: 620px) { .objective-alarm { font-size: 8px; } }

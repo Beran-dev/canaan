@@ -1,0 +1,29 @@
+{
+  "name": "canaan",
+  "version": "0.3.4",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "author": "Canaan",
+  "config": { "forge": "./forge.config.cjs" },
+  "type": "module",
+  "description": "Canaan — Le bronze et le sel",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "desktop": "electron .",
+    "desktop:package": "electron-forge package --platform=win32 --arch=x64",
+    "desktop:make": "electron-forge make --platform=win32 --arch=x64",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "demo:v2": "node scripts/demo-v2.mjs",
+    "test:v2": "node --test tests/v2/engine.test.js tests/v2/region.test.js tests/v2/session.test.js",
+    "simulate:v2": "node scripts/simulate-v2.mjs"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^8.0.1",
+    "@electron-forge/maker-zip": "^8.0.1",
+    "electron": "^45.0.0"
+  }
+}

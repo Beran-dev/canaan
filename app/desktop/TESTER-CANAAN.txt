@@ -1,0 +1,68 @@
+CANAAN — FICHE DE TEST VOLONTAIRE
+Version testeurs 0.2.0 — Règles journey.8 — 25 octobre 2026
+
+Une partie interrompue, une défaite ou un passage incompris sont des retours
+utiles. Il n'est pas nécessaire de gagner. Vous pouvez arrêter quand vous voulez.
+N'inscrivez ni nom ni information personnelle dans cette fiche.
+
+PREMIER ESSAI, SANS ACCOMPAGNEMENT
+
+1. Extraire entièrement le ZIP, puis ouvrir Canaan.exe.
+2. Commencer en Facile ; choisir librement la caravane, graine laissée vide.
+3. Noter l'heure de début. Jouer sans aide d'une autre personne.
+   Les règles intégrées et GUIDE-DE-JEU.txt peuvent être consultés : noter quand.
+4. Si un passage est incompris, noter ce que vous pensiez qu'il allait se passer.
+   Poursuivre si possible, sans chercher à corriger les réponses ensuite.
+5. À la fin ou à l'arrêt, noter l'heure, le résultat et la raison d'arrêt.
+6. Si un bilan est affiché, Exporter le bilan permet d'enregistrer un JSON.
+   Le joindre à votre retour est facultatif. Aucun envoi automatique n'a lieu.
+
+Si vous fermez le jeu avant la fin, la partie peut être reprise depuis le menu.
+Ne remplacez pas une sauvegarde que vous souhaitez continuer.
+Une capture d'écran est facultative pour montrer un problème ; vérifiez qu'elle
+ne montre aucune information personnelle provenant d'une autre application.
+
+FICHE À COPIER OU À REMPLIR LIBREMENT
+
+Date :
+Version du jeu : 0.2.0 / règles journey.8
+Résolution de fenêtre approximative :
+Caravane / difficulté :
+Graine (visible dans Paramètres pendant le voyage ou dans le bilan) :
+Trajet choisi :
+Début / fin / pauses approximatives :
+Résultat : arrivée à Canaan / défaite / arrêt volontaire / problème technique
+Région et tour au moment de l'arrêt :
+Si arrêt volontaire, pourquoi ?
+
+1. Quel était, selon vous, le but d'une région ?
+2. Quel premier élément vous a fait hésiter ou consulter l'aide ?
+3. Avez-vous engagé une carte ou choisi une approche avec un résultat inattendu ?
+   Décrivez l'action, le résultat attendu et le résultat observé.
+4. Quel danger avez-vous anticipé ? Lequel vous a surpris ?
+5. Quel choix a changé votre plan ? Une carte vous a-t-elle semblé inutile
+   ou systématiquement meilleure que les autres ?
+6. Avez-vous rencontré un problème de lecture, de déplacement, de clic,
+   de défilement, d'animation, de son ou de reprise ? Où ?
+7. Difficulté ressentie : trop facile / accessible / exigeante / excessive.
+   Quel événement vous fait choisir cette réponse ?
+8. Avez-vous envie de recommencer ? Pour essayer quoi, ou pourquoi pas ?
+
+Bilan JSON joint volontairement : oui / non
+Autres remarques :
+
+ESSAIS DE COMPARAISON FACULTATIFS, APRÈS LE PREMIER ESSAI
+
+Ces essais servent à retrouver un départ, pas à imposer la bonne stratégie.
+Ne pas lire les commandes de référence des bots avant de jouer.
+Les Hauts plateaux puis Canaan terminent chaque parcours.
+
+A. Bâtisseurs, Facile, graine 42 : choisir Marais puis Oasis.
+B. Bâtisseurs, Facile, graine 42 : choisir Défilé puis Cité ensevelie.
+   Comparer à A en ne changeant que la route.
+C. Bâtisseurs, Normal, graine 42 : choisir Marais puis Oasis.
+   Comparer à A en ne changeant que le mode.
+
+Noter les décisions et la durée de chaque essai séparément. Une différence
+sur une seule partie ne prouve pas qu'une route ou une difficulté est équilibrée.
+Les réglages et les versions de règles doivent accompagner tout retour.

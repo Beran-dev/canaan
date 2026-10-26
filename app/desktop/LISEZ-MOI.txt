@@ -1,0 +1,29 @@
+CANAAN — Le bronze et le sel — Version testeurs 0.3.4 — Windows x64
+Règles du voyage : journey.8 — Illustrations et typographie du 26 octobre 2026
+
+1. Extraire entièrement l'archive ZIP dans un dossier.
+2. Ouvrir Canaan.exe depuis ce dossier (pas depuis l'archive).
+3. Choisir Commencer l'expédition, une caravane et une difficulté.
+
+Aucune installation de Node, aucun serveur et aucune connexion Internet
+ne sont nécessaires pour jouer. Conserver tous les fichiers du dossier.
+Cette version n'est pas signée numériquement.
+
+La partie est enregistrée automatiquement sur cet ordinateur, dans
+%APPDATA%\Canaan. Le menu permet de continuer une expédition en cours.
+Cette sauvegarde est distincte de celle de la version navigateur.
+Ne pas effacer ce dossier lors d'un remplacement de la version du jeu.
+Une nouvelle version des règles peut rendre une ancienne partie incompatible ;
+le jeu conserve alors la sauvegarde et demande une nouvelle expédition.
+Au remplacement de l'emplacement actif par les nouvelles règles, l'ancienne
+sauvegarde est archivée séparément, sans conversion. La partie du navigateur
+n'est pas importée automatiquement dans cette version Windows.
+
+Les règles sont consultables sur le plateau. À la fin, Exporter le bilan
+permet d'enregistrer un JSON avec la graine, la difficulté et les actions.
+Pour un retour de test : durée, passages incompris, difficulté ressentie
+et bilan exporté si vous souhaitez le transmettre. Aucun envoi automatique.
+
+GUIDE-DE-JEU.txt explique le voyage, les commandes et les nouveaux dangers.
+TESTER-CANAAN.txt propose un protocole court et une fiche de retour à remplir
+librement. Aucune donnée personnelle ni réponse n'est exigée pour jouer.

@@ -1,0 +1,28 @@
+/* Shape identifies card type; material remains available for rarity. */
+.bronze-token .token-face.is-power-token {
+  background-image: url('../../../public/assets/ui/bronze-power-hexagon-blue.png');
+}
+.bronze-token .is-power-token .card-art {
+  inset: 13% 16%;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+/* Only the principal is stone; all live labels and controls stay in HTML. */
+.v2-shell .main-objective::before {
+  inset: -32px -8px -18px;
+  background-image: url('../../../public/assets/ui/main-objective-stele.png');
+}
+.v2-shell .main-objective .objective-landscape { display: none; }
+.v2-shell .main-objective .objective-content {
+  padding-inline: clamp(30px, 5%, 48px);
+}
+.v2-shell .main-objective .v2-objective-info { right: 24px; }
+.v2-shell .secondary-objective .objective-landscape {
+  mask-image: linear-gradient(transparent, #000 30%, #000 80%, transparent),
+    linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 620px) {
+  .v2-shell .main-objective .objective-content { padding-inline: 24px; }
+  .v2-shell .main-objective .v2-objective-info { right: 14px; }
+}

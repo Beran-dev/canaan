@@ -1,0 +1,68 @@
+[
+  {
+    "family": "cinzeldecorative",
+    "file": "cinzel-decorative/CinzelDecorative-Regular.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzeldecorative/CinzelDecorative-Regular.ttf",
+    "sha256": "5b862be329103ad287a10f0a53e27a40e8cc519999253f1a0223e2dc330b10b8"
+  },
+  {
+    "family": "cinzeldecorative",
+    "file": "cinzel-decorative/OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzeldecorative/OFL.txt",
+    "sha256": "1e5d6660366ddcfca4f2fc10e2acfba9fa4d97d40aec80d7dbfd41d730a420ae"
+  },
+  {
+    "family": "alegreya",
+    "file": "alegreya/Alegreya[wght].ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreya/Alegreya%5Bwght%5D.ttf",
+    "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12"
+  },
+  {
+    "family": "alegreya",
+    "file": "alegreya/Alegreya-Italic[wght].ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreya/Alegreya-Italic%5Bwght%5D.ttf",
+    "sha256": "fa915eec76227935dc5fb678953c94b71287c360928013cfdb441dfe52f5a391"
+  },
+  {
+    "family": "alegreya",
+    "file": "alegreya/OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreya/OFL.txt",
+    "sha256": "f6f60d5d4cf4f4b1fc4e41353c897a2f5a16e6396c0cd8fa8bdfd2f4586a9a68"
+  },
+  {
+    "family": "alegreyasans",
+    "file": "alegreya-sans/AlegreyaSans-Regular.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreyasans/AlegreyaSans-Regular.ttf",
+    "sha256": "8fab634196007afca839f1e5a6fb300976daff55d8528b590ef032f01b14ea10"
+  },
+  {
+    "family": "alegreyasans",
+    "file": "alegreya-sans/AlegreyaSans-Medium.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreyasans/AlegreyaSans-Medium.ttf",
+    "sha256": "4b89fe7804fd1485ec2757795a53ffdb66e1206dd56f844c2d72b3c944815b43"
+  },
+  {
+    "family": "alegreyasans",
+    "file": "alegreya-sans/AlegreyaSans-Bold.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreyasans/AlegreyaSans-Bold.ttf",
+    "sha256": "a3055a1893759bdbd7504bb22abc583769e7974c49353176eac0b03792c9fb8e"
+  },
+  {
+    "family": "alegreyasans",
+    "file": "alegreya-sans/OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreyasans/OFL.txt",
+    "sha256": "0677891e6a143f297350d260ad766ad33bfc18ed5fa4f213acf648d6b597ec1a"
+  },
+  {
+    "family": "cinzel",
+    "file": "cinzel/Cinzel[wght].ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf",
+    "sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34"
+  },
+  {
+    "family": "cinzel",
+    "file": "cinzel/OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/OFL.txt",
+    "sha256": "f2b3029aba64c378bf0963b62945eee15e564fe4330b934c8f2eb058282b5e83"
+  }
+]

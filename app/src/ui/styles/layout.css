@@ -1,0 +1,240 @@
+.screen-game {
+  min-height: 100dvh;
+  background:
+    linear-gradient(#192a3526, #12212ac9 64%, #12212a),
+    url("../../../public/assets/salines.png") center top/cover fixed;
+}
+.game-shell {
+  height: 100dvh;
+  max-width: 1800px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 22px 8px;
+  gap: 14px;
+}
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--paper);
+  margin: 0 -22px;
+  padding: 14px 26px;
+  box-shadow: 0 3px 12px #14232b33;
+  border-bottom: 1px solid var(--bronze);
+}
+.wordmark {
+  border: 0;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 37px;
+  letter-spacing: 0.13em;
+  color: #78552e;
+  line-height: 1;
+}
+.wordmark small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 7px;
+  letter-spacing: 0.3em;
+  margin-top: 7px;
+}
+.journey {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  list-style: none;
+  padding: 0 20px;
+  justify-content: space-around;
+  gap: 25px;
+  font-family: var(--serif);
+}
+.journey li {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #7a796d;
+}
+.journey li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 65%;
+  width: 70%;
+  border-top: 1px dashed #ac82497a;
+}
+.journey-mark {
+  display: block;
+  margin: 0 auto 3px;
+  width: 30px;
+  background: var(--paper);
+  position: relative;
+  z-index: 1;
+}
+.journey .current {
+  color: #82541d;
+  font-weight: 700;
+}
+.journey .passed {
+  color: var(--olive);
+}
+.header-status {
+  display: flex;
+  gap: 16px;
+  font-family: var(--serif);
+  white-space: nowrap;
+  font-size: 15px;
+}
+.game-header nav {
+  display: flex;
+  gap: 3px;
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas: "board resources" "hand resources";
+  min-height: 0;
+  flex: 1;
+  gap: 14px;
+}
+.board-slot {
+  grid-area: board;
+  min-width: 0;
+  min-height: 0;
+}
+.hand-slot {
+  grid-area: hand;
+  min-width: 0;
+}
+.resources-slot {
+  grid-area: resources;
+  min-width: 0;
+  min-height: 0;
+}
+.board {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bronze) transparent;
+  padding: 2px 4px 8px;
+}
+.main-slot {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  color: #d5d8d0;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.resources {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #14232bcf;
+  border: 1px solid #ac824949;
+  border-radius: 6px;
+  padding: 16px;
+  color: var(--ivory);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.end-turn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.turn-summary {
+  font-size: 12px;
+  color: #d3c7af;
+  line-height: 1.8;
+}
+.piles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 18px 0;
+  border-block: 1px solid #ac82494a;
+}
+.pile {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-direction: column;
+  font-family: var(--serif);
+  font-size: 12px;
+}
+.pile b {
+  font-size: 18px;
+  font-weight: 400;
+}
+.pile-back {
+  display: grid;
+  place-items: center;
+  height: 66px;
+  width: 46px;
+  border: 1px solid var(--bronze);
+  outline: 1px solid #ac82494a;
+  outline-offset: 3px;
+  color: var(--bronze-light);
+  font-size: 28px;
+  background:
+    repeating-linear-gradient(45deg, #ffffff05 0 1px, transparent 1px 5px),
+    #223b50;
+  border-radius: 3px;
+}
+.pile-discard .pile-back {
+  background-color: #773f2d;
+}
+.pile-exhausted .pile-back {
+  background-color: #3b403b;
+}
+.journal {
+  min-height: 0;
+}
+.journal h2 {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ac82494a;
+}
+.journal ol {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+.journal li {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #d4d7cf;
+  padding-left: 12px;
+  position: relative;
+}
+.journal li:before {
+  content: "◇";
+  color: var(--bronze-light);
+  position: absolute;
+  left: 0;
+}

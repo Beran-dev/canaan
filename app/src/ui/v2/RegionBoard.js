@@ -1,0 +1,211 @@
+import { html, escapeHtml as esc } from "../dom.js";
+import { cardArtStyle, illustrationStyle, objectiveIllustrationKey } from "../../infrastructure/illustrations.js";
+import { conditionText, score, talentLabels } from "./presenters.js";
+import { canTargetObjective, canPlayGlobalPower } from "./dragTargets.js";
+import { icon } from "../icons.js";
+import { objectiveType, preparationLegend } from "./objectiveTypes.js";
+import { RewardIcons } from "./RewardIcons.js";
+import { objectiveThresholds } from "./ObjectiveThresholds.js";
+export function RegionBoard(
+  s,
+  engine,
+  {
+    selected,
+    onAssign,
+    onInspect,
+    onPay,
+    onDragPreview,
+    onDetails,
+    onGlobalDrop,
+  },
+) {
+  const board = html(
+    '<section class="board" aria-label="Plateau et objectifs"><div class="main-slot"></div><div class="secondary-grid"></div></section>',
+  );
+  board.ondragover = (e) => {
+    const card = s.zones.hand.find((c) => c.id === onDragPreview());
+    if (!canPlayGlobalPower(s, card)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    board.classList.add("is-global-over");
+  };
+  board.ondragenter = board.ondragover;
+  board.ondragleave = (e) => {
+    if (!board.contains(e.relatedTarget))
+      board.classList.remove("is-global-over");
+  };
+  board.ondrop = (e) => {
+    board.classList.remove("is-global-over");
+    const id = e.dataTransfer.getData("text/plain"),
+      card = s.zones.hand.find((c) => c.id === id);
+    if (!canPlayGlobalPower(s, card)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    onGlobalDrop?.(id);
+  };
+  for (const [index, o] of s.objectives.entries()) {
+    const main = o.kind === "main",
+      ready = o.status === "active" && engine.evaluate(s, o),
+      n = score(s, o),
+      card = s.zones.hand.find((c) => c.id === selected);
+    const possible = canTargetObjective(s, card, o);
+    const type = objectiveType(o);
+    const objective = html(
+      '<article class="objective ' +
+        (main ? "main-objective" : "secondary-objective") +
+        (ready ? " is-ready" : "") +
+        (o.status === "completed" ? " v2-completed" : "") +
+        (o.alarm ? " has-alarm" : "") +
+        (o.reinforcements ? " has-escalation" : "") +
+        '" id="objective-' +
+        esc(o.id) +
+        '"><button class="v2-objective-info" data-info aria-label="Détails de ' +
+        esc(o.title) +
+        '">i</button><div class="objective-landscape scene-' +
+        index +
+        '" style="' + illustrationStyle(objectiveIllustrationKey(s.region.id, o)) + '"></div><div class="objective-content"><div class="objective-title">' +
+        (main
+          ? ""
+          : '<span role="img" class="objective-type-mark type-' +
+            esc(type.id) +
+            '" title="' +
+            esc(type.label) +
+            '" aria-label="Type : ' +
+            esc(type.label) +
+            '">' +
+            icon(type.id) +
+            "</span>") +
+        '<div><small class="objective-type-label type-' +
+        esc(type.id) +
+        '">' +
+        (main ? "Route principale" : esc(o.approachName ?? type.label)) +
+        "</small><h2>" +
+        esc(o.title) +
+        '</h2></div></div><div class="objective-progress"><span>' +
+        esc(n.label) +
+        "</span><strong>" +
+        n.value +
+        (n.percent ? " <span>%" : " <span>/ " + (n.displayMax ?? n.max)) +
+        '</span></strong></div><progress max="' +
+        1 +
+        '" value="' +
+        n.ratio +
+        '" aria-valuetext="' +
+        esc(n.text) +
+        '" aria-label="Progression de ' +
+        esc(o.title) +
+        '"></progress><p class="objective-rule">' +
+        (main ? esc(n.text) : objectiveThresholds(s, o)) +
+        '</p><p class="objective-reward">' +
+        (main
+          ? preparationLegend(s, o) +
+            (o.threatLabel
+              ? '<span class="main-pressure-label">' +
+                esc(o.threatLabel) +
+                "</span>"
+              : "")
+          : "") +
+        "</p>" +
+        (main
+          ? ""
+          : '<p class="v2-threat' +
+            (ready ? " v2-ready-label" : "") +
+            '">' +
+            esc(ready ? "Prêt à résoudre" : (o.threatLabel ?? "")) +
+            (o.alarm && !o.alarmFired ? `<small class="objective-alarm">Fin T${o.bornTurn + o.alarm.after} : ${esc(o.alarm.shortLabel ?? o.alarm.label)}</small>` : "") +
+            "</p>") +
+        '<div class="attached-members" aria-label="Membres affectés"></div><button class="objective-target" data-objective="' +
+        esc(o.id) +
+        '" aria-label="Affecter à ' +
+        esc(o.title) +
+        '" ' +
+        (!possible ? "disabled" : "") +
+        "></button>" +
+        (o.payment && !o.paid && o.status === "active"
+          ? '<button class="v2-payment" data-pay aria-label="Offrir 2 vivres à l’autel" ' +
+            (s.phase !== "playing" || s.resources.supplies < o.payment
+              ? "disabled"
+              : "") +
+            ">Offrir 2 vivres</button>"
+          : "") +
+        "</div></article>",
+    );
+    if (!main) {
+      const notes = [o.ward ? "Prochaine menace protégée" : "", o.divertedTurn === s.turn ? "Diversion ce tour" : "", o.prepared ? "Préparé" : "", o.alarm && !o.alarmFired ? `Danger T${o.bornTurn + o.alarm.after}` : ""].filter(Boolean);
+      if (notes.length) objective.querySelector(".objective-type-label").title = notes.join(" · ");
+      objective.classList.toggle("has-ward", Boolean(o.ward || o.divertedTurn === s.turn));
+    }
+    if (!main)
+      objective
+        .querySelector(".objective-reward")
+        .append(o.approaches && !o.approachId ? html('<span class="method-hint">Gains selon l’approche choisie</span>') : RewardIcons(o, s.turn));
+    const group = objective.querySelector(".attached-members");
+    group.style.setProperty(
+      "--member-count",
+      String(Math.max(1, o.attached.length)),
+    );
+    group.style.setProperty(
+      "--member-gaps",
+      String(Math.max(1, o.attached.length - 1)),
+    );
+    objective.title =
+      conditionText(o.condition, o) +
+      "\n" +
+      (o.threatLabel ?? "") +
+      "\n" +
+      (o.rewardLabel ?? "");
+    for (const c of o.attached) {
+      const token = html(
+        '<button class="member-token" data-member-id="' +
+          esc(c.id) +
+          '" style="' +
+          cardArtStyle(c) +
+          '" aria-label="Voir ' +
+          esc(c.name) +
+          '" title="' +
+          esc(c.name + (c.talent ? " · " + talentLabels[c.talent] : "")) +
+          '"><span>' +
+          c.hp +
+          " PV" +
+          (c.shield ? " ◇" : "") +
+          "</span></button>",
+      );
+      token.onclick = () => onInspect(c);
+      objective.querySelector(".attached-members").append(token);
+    }
+    objective.querySelector("[data-info]").onclick = () => onDetails(o);
+    objective.querySelector(".objective-target").onclick = () => onAssign(o.id);
+    objective
+      .querySelector("[data-pay]")
+      ?.addEventListener("click", () => onPay(o.id));
+    objective.ondragover = (e) => {
+      const dragged = s.zones.hand.find((c) => c.id === onDragPreview());
+      if (!canTargetObjective(s, dragged, o)) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      objective.classList.add("is-over");
+    };
+    objective.ondragenter = objective.ondragover;
+    objective.ondragleave = (e) => {
+      if (!objective.contains(e.relatedTarget))
+        objective.classList.remove("is-over");
+    };
+    objective.ondrop = (e) => {
+      e.preventDefault();
+      objective.classList.remove("is-over");
+      const id = e.dataTransfer.getData("text/plain");
+      if (
+        canTargetObjective(
+          s,
+          s.zones.hand.find((c) => c.id === id),
+          o,
+        )
+      )
+        onAssign(o.id, id);
+    };
+    board
+      .querySelector(main ? ".main-slot" : ".secondary-grid")
+      .append(objective);
+  }
+  return board;
+}
