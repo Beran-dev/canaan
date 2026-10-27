@@ -214,3 +214,5 @@ Petits jetons affectés : badge PV rouge lorsque hp < maxHp, y compris sur le pr
 ## Illustrations régionales des stèles — 27 octobre
 
 La caravane unique était peinte dans le fond de pierre. Nouveau fond vide main-objective-stele-empty.png, original conservé, édité avec image_gen ; prompt/provenance : design/art-direction/main-regional-reliefs-2026-10-27.json. Illustration réelle de chaque principal réaffichée en couche séparée, masque doux et filtre SVG pierre/relief conservant les volumes. Sept images différentes chargées selon region.id + objectif.id. main-relief-smoke.cjs : sept régions, fonds chargés et affichés, contrôle mobile, zéro erreur JS/HTTP ; captures app/work/main-relief-*.png inspectées. Règles et sauvegardes inchangées.
+
+Proposition de remplacement du filtre de gravure (27 octobre) : design/art-direction/proposals/pass-sculpted-relief-2026-10-27.png et .json. Bas-relief du défilé réellement sculpté, trois ouvriers dégageant un rocher, volumes simples et même pierre ; fond sans texte et cadre conservé. Édition image_gen inspectée ; proposition seulement, non intégrée au jeu.
