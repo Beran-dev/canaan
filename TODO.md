@@ -73,3 +73,5 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Adoucir les bords des illustrations de détails et épaissir les rouleaux des grands dialogues.
 
 - [x] Aperçu agrandi au survol des membres affectés, effets à côté, petit jeton conservé.
+
+- [x] PV des membres affectés blessés en rouge et choix de route en blocs de pierre sous une carte sur parchemin.

@@ -1,0 +1,56 @@
+.v2-shell .member-token.is-wounded > span {
+  background: #8c3028;
+  color: #fff1dc;
+  box-shadow: 0 0 0 1px #e3a68c;
+}
+.route-screen .journey-content {
+  display: grid;
+  gap: 20px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-image: none;
+  filter: none;
+  max-height: 100%;
+  overflow-y: auto;
+}
+.route-parchment {
+  padding: 32px 42px 26px;
+  background: var(--menu-parchment) center / 100% 100% no-repeat;
+  color: #44301b;
+}
+.route-parchment > h1 {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(26px, 3.6vw, 40px);
+  margin-block: 8px;
+}
+.route-parchment > .eyebrow,
+.route-parchment > .journey-path { color: #705333; }
+.route-screen .route-card {
+  position: relative;
+  isolation: isolate;
+  padding: 27px 28px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #3c352b;
+  box-shadow: none;
+}
+.route-screen .route-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../../../public/assets/ui/route-stone-block.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4px 4px #0006);
+  pointer-events: none;
+}
+.route-screen .route-card h2 { font-family: 'IM Fell English', Georgia, serif; font-weight: 400; }
+.route-screen .route-card .eyebrow { color: #70604a; }
+.route-screen .route-card .route-risk { color: #8b382a; }
+@media (max-width: 620px) {
+  .route-screen .journey-content { gap: 12px; }
+  .route-parchment { padding: 28px 28px 22px; }
+  .route-screen .route-card { padding: 24px; }
+}

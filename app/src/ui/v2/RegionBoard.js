@@ -166,7 +166,7 @@ export function RegionBoard(
       (o.rewardLabel ?? "");
     for (const c of o.attached) {
       const token = html(
-        '<button class="member-token" data-member-id="' +
+        '<button class="member-token' + (c.hp < c.maxHp ? ' is-wounded' : '') + '" data-member-id="' +
           esc(c.id) +
           '" style="' +
           cardArtStyle(c) +

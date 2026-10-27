@@ -206,3 +206,7 @@ Retouche des grands dialogues (27 octobre) : illustration fondue sur les quatre 
 ## Aperçu des membres affectés — 27 octobre
 
 Survol/focus d’un petit jeton : copie agrandie du jeton avec portrait, domaines et PV réels ; effets de talent/équipement dans une bulle adjacente si présents. Petit jeton conservé sur l’objectif. Popover top-layer hors flux, borné à la fenêtre, sans interception du pointeur ; clic conserve la fiche de détail. Contrôle assigned-preview-smoke.cjs sur profil isolé : 1140/825/390 px, membre ordinaire et à effet, survol/focus/clic, absence de déplacement du plateau, zéro erreur JS. Captures app/work/assigned-preview-*.png inspectées. Règles et partie utilisateur inchangées.
+
+## PV blessés et choix de route en pierre — 27 octobre
+
+Petits jetons affectés : badge PV rouge lorsque hp < maxHp, y compris sur le principal ; valeurs et aperçu inchangés. Écran trajet : carte/parcours sur son parchemin, destinations candidates dans des blocs de pierre distincts avec boutons bronze. Fond vectoriel texturé créé pour le projet (route-stone-block.svg), sans texte peint ; camp conservé. Contrôle route-stones-smoke.cjs isolé en 1140/825/390 px : carte hors des blocs, cadrage des textes/boutons, choix de destination, membre blessé vs intact et zéro erreur JS/HTTP. Captures app/work/route-stones-*.png inspectées ; syntaxe des composants vérifiée. Règles et sauvegardes inchangées.

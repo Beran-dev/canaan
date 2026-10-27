@@ -19,7 +19,7 @@ export function RouteScreen(
 ) {
   const next = routeNode(s.region.id).next;
   const el = html(
-    '<main class="journey-screen"><header><button class="quiet-button" data-back>← ' +
+    '<main class="journey-screen route-screen"><header><button class="quiet-button" data-back>← ' +
       (choosing ? "Menu" : "Retour au jeu") +
       '</button><span class="eyebrow">Le chemin de Canaan</span><button class="quiet-button" data-settings>Paramètres</button></header><section class="journey-content"><p class="eyebrow">' +
       (choosing ? "Une décision pour la caravane" : "Votre itinéraire") +
@@ -60,6 +60,12 @@ export function RouteScreen(
         : "Canaan se trouve au terme de la cinquième étape.") +
       "</footer></main>",
   );
+  const content = el.querySelector(".journey-content");
+  const parchment = html('<div class="route-parchment"></div>');
+  for (const child of [...content.children]) {
+    if (!child.classList.contains("route-options")) parchment.append(child);
+  }
+  content.prepend(parchment);
   const candidates = choosing ? next : next.length ? next : [s.region.id];
   for (const id of candidates) {
     const node = routeNode(id),
