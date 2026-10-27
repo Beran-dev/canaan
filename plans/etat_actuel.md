@@ -4,6 +4,8 @@ Mis à jour le 27 octobre 2026. Point d’entrée court ; les anciens comptes re
 
 ## Ce qui est livré
 
+**Direction narrative cadrée, corpus partiellement intégré** : [principes des textes d’ambiance](../design/narration-principes.md) et [109 propositions](../design/narration-corpus.md) couvrant 30 personnages, 12 pouvoirs, trois familles d’équipements et 64 objectifs du voyage journey.8. Exode à la cause mystérieuse, danger et pesanteur mêlés d’espoir ; une à deux phrases incarnées, destinées aux détails près des illustrations. Couverture comparée aux définitions actives : 109/109, titres conformes, aucun identifiant ou texte dupliqué. Cartes et équipements intégrés aux panneaux de survol ; objectifs non intégrés. Le lot éditorial initial ne modifiait pas le code ; les contrôles UI de l’intégration sont consignés ci-dessous.
+
 **Campagne en conception, non implémentée** : décisions regroupées dans [design/campagne-decisions-2026-10-27.md](../design/campagne-decisions-2026-10-27.md). Référence pour héros/échec standard et Ironman, bénédictions persistantes, deux équipements, XP/promotions immédiates, famine révisée et halte à activité unique. Ces arbitrages ne décrivent pas encore les règles exécutées par le solo actuel.
 
 Code actif dans app/ : JavaScript ES natif, moteur pur, sessions et composants séparés. Voyage à cinq étapes : Salines → Marais ou Défilé → Oasis ou Cité ensevelie → Hauts plateaux → Canaan. Trois caravanes ; recrutement régional, équipements, talents et pouvoirs de soutien.
@@ -220,3 +222,13 @@ Proposition de remplacement du filtre de gravure (27 octobre) : design/art-direc
 Second essai de bas-relief (27 octobre) : design/art-direction/proposals/pass-bold-relief-2026-10-27.png et .json. Deux silhouettes massives, rocher unique, volumes et ombres renforcés, détails fins supprimés ; image_gen inspecté, proposition non intégrée. Première proposition conservée.
 
 Troisième essai de bas-relief, intermédiaire (27 octobre) : design/art-direction/proposals/pass-balanced-relief-2026-10-27.png et .json. Compromis entre anatomie détaillée et silhouettes trop brutes ; quelques grands plis et volumes naturels, scène taillée dans la pierre. image_gen, inspecté ; non intégré, variantes précédentes conservées.
+
+Intégration du bas-relief détaillé pour le défilé (27 octobre), sur demande : app/public/assets/ui/main-stele-pass-detailed.png. Couche filtrée désactivée uniquement pour pass ; textes et jauges conservés. Voir design/art-direction/detailed-pass-integration-2026-10-27.md. Contrôle desktop/mobile isolé réussi, captures inspectées ; autres régions non déclinées pour le moment.
+
+Lisibilité du survol des membres (27 octobre) : panneau opaque commun, nom en en-tête, jeton à gauche et valeurs/PV/effets séparés à droite. Documentation : design/art-direction/assigned-preview-layout-2026-10-27.md. Contrôle isolé trois tailles réussi, captures inspectées, petit jeton et consultation conservés.
+
+Aperçu de la main (27 octobre) : panneau opaque partagé avec les membres affectés, désormais pour membres et pouvoirs ; coût/effet/usage lisibles, ancien tooltip retiré. Survol/focus/Échap vérifiés en trois formats ; glisser-déposer souris et tactile, annulations, pouvoirs et aperçus affectés vérifiés. Voir design/art-direction/assigned-preview-layout-2026-10-27.md.
+
+## Textes d’ambiance dans les aperçus — 27 octobre
+
+Corpus de l’autre agent conservé sans réécriture : catalogue de 109 entrées dans app/src/content/v2/narrative.js. Affichage des textes des 42 cartes (30 membres/recrues, 12 pouvoirs) et des trois domaines d’équipements dans les panneaux de survol main/affectés. Paragraphes italiques séparés des effets par un filet, aucune règle modifiée. Les 64 textes d’objectifs sont conservés dans le catalogue mais pas encore affichés. Résolution par definitionId puis par nom pour les exemplaires/recrues. Vérification des 42 correspondances (identifiant/nom), trois équipements et repli inconnu ; contrôles hand-preview-smoke.cjs et assigned-preview-smoke.cjs réussis en 1140/825/390 px, captures inspectées, zéro erreur JS.

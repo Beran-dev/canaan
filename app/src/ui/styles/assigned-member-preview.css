@@ -53,6 +53,20 @@
   font-size: 15px;
   line-height: 1.45;
 }
+.assigned-preview-flavor {
+  display: block;
+  max-width: 418px;
+  padding-top: 10px;
+  border-top: 1px solid #af8c5555;
+  color: #645039;
+  font: italic 15px/1.4 'Alegreya', Georgia, serif;
+}
+.assigned-preview-flavor small {
+  display: block;
+  margin-bottom: 3px;
+  font: 11px/1.2 var(--sans);
+  letter-spacing: .06em;
+}
 @media (max-width: 620px) {
   .assigned-member-preview { padding: 12px; }
   .assigned-preview-title { font-size: 20px; }
@@ -63,4 +77,5 @@
   .assigned-preview-details .domain-value { width: 36px; height: 24px; }
   .assigned-preview-details .domain-value b { font-size: 13px; }
   .assigned-preview-effects { font-size: 12px; padding: 8px; }
+  .assigned-preview-flavor { max-width: 100%; font-size: 13px; line-height: 1.35; }
 }

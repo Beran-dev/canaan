@@ -1,5 +1,11 @@
 # Canaan — Première région v2 jouable
 
+## Cadrage narratif — 27 octobre 2026
+
+Premier corpus rédigé ensuite : [109 propositions](../design/narration-corpus.md), non intégrées. Comparaison exécutée par import des catalogues actifs : 109 entrées attendues/rédigées (30 personnages, 12 pouvoirs, trois familles d’équipements, 64 objectifs), titres conformes, aucun identifiant ni texte dupliqué. Relecture éditoriale et cohérence textuelle avec les définitions ; accord avec les illustrations à vérifier visuellement. Aucun code modifié, test UI ou simulation lancé.
+
+Principes et neuf exemples de ton consignés dans [design/narration-principes.md](../design/narration-principes.md), avec renvois dans l’état actuel et le TODO. Lot documentaire uniquement ; corpus et intégration à faire. Relecture de la référence et contrôle des différences documentaires ; aucun test moteur, simulation ou contrôle UI lancé.
+
 Date : 24 octobre 2026. Version d’essai, une région, graine de référence 42. Le voyage à embranchements, la campagne et le multijoueur ne sont pas inclus dans cette livraison.
 
 ## Accès
@@ -323,3 +329,7 @@ Petits jetons affectés : badge PV rouge lorsque hp < maxHp, y compris sur le pr
 ## Illustrations régionales des stèles — 27 octobre
 
 La caravane unique était peinte dans le fond de pierre. Nouveau fond vide main-objective-stele-empty.png, original conservé, édité avec image_gen ; prompt/provenance : design/art-direction/main-regional-reliefs-2026-10-27.json. Illustration réelle de chaque principal réaffichée en couche séparée, masque doux et filtre SVG pierre/relief conservant les volumes. Sept images différentes chargées selon region.id + objectif.id. main-relief-smoke.cjs : sept régions, fonds chargés et affichés, contrôle mobile, zéro erreur JS/HTTP ; captures app/work/main-relief-*.png inspectées. Règles et sauvegardes inchangées.
+
+## Textes d’ambiance dans les aperçus — 27 octobre
+
+Corpus de l’autre agent conservé sans réécriture : catalogue de 109 entrées dans app/src/content/v2/narrative.js. Affichage des textes des 42 cartes (30 membres/recrues, 12 pouvoirs) et des trois domaines d’équipements dans les panneaux de survol main/affectés. Paragraphes italiques séparés des effets par un filet, aucune règle modifiée. Les 64 textes d’objectifs sont conservés dans le catalogue mais pas encore affichés. Résolution par definitionId puis par nom pour les exemplaires/recrues. Vérification des 42 correspondances (identifiant/nom), trois équipements et repli inconnu ; contrôles hand-preview-smoke.cjs et assigned-preview-smoke.cjs réussis en 1140/825/390 px, captures inspectées, zéro erreur JS.

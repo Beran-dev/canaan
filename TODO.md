@@ -13,6 +13,11 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 
 ## Ensuite, selon le périmètre choisi
 
+- [x] Documenter la direction narrative et les principes des textes d’ambiance : [référence éditoriale](design/narration-principes.md).
+- [x] Recenser et rédiger un premier corpus de textes d’ambiance : [109 propositions](design/narration-corpus.md), couverture et titres comparés au catalogue actif journey.8, sans doublon.
+- [x] Intégrer les textes d’ambiance des cartes et équipements dans les panneaux de survol, avec contrôle bureau/mobile.
+- [ ] Intégrer les textes des objectifs et les autres fiches de détail ; poursuivre la relecture éditoriale et visuelle du corpus.
+
 - [x] Premier lot diversité/adversité : approches, outils tactiques, nouveaux talents, échéances régionales, menaces ponctuelles et raccourcis dangereux (journey.8).
 - [ ] Tester ces choix avec des humains et enrichir ensuite les synergies ; équipements à malus et recrues blessées restent proposés, non implémentés.
 - [ ] Générer des trajets déterministes et des accès conditionnels, avec contraintes de faisabilité ; le graphe actuel reste fixe.

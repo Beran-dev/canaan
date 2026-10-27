@@ -1,5 +1,6 @@
 import { html, escapeHtml as esc } from "../dom.js";
 import { tokenMarkup } from "./TokenFace.js";
+import { cardNarrative, equipmentNarrative } from "../../content/v2/narrative.js";
 
 /** A top-layer preview never changes the size or stacking of the board. */
 export function assignedMemberPreview(state, card, anchor, { context = "assigned", hint = "" } = {}) {
@@ -17,6 +18,10 @@ export function assignedMemberPreview(state, card, anchor, { context = "assigned
   body.append(preview.querySelector(".assigned-preview-token"), details);
   preview.prepend(html(`<span class="assigned-preview-title">${esc(card.name)}</span>`));
   preview.append(body);
+  const narrative = cardNarrative(card);
+  if (narrative) preview.append(html(`<span class="assigned-preview-flavor">${esc(narrative)}</span>`));
+  const equipmentText = equipmentNarrative(card.equipment);
+  if (equipmentText) preview.append(html(`<span class="assigned-preview-flavor equipment-flavor"><small>Équipement</small>${esc(equipmentText)}</span>`));
   anchor.title = "";
   anchor.setAttribute("aria-describedby", preview.id);
   const show = () => {
