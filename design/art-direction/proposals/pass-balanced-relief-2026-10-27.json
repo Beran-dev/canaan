@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-27",
+  "tool": "image_gen built-in",
+  "status": "Proposition intermédiaire, non intégrée",
+  "asset": "design/art-direction/proposals/pass-balanced-relief-2026-10-27.png",
+  "sources": [
+    "pass-bold-relief-2026-10-27.png",
+    "pass-sculpted-relief-2026-10-27.png"
+  ],
+  "prompt": "Edit the supplied two limestone stele proposals into a BALANCED MIDDLE VERSION. Image 1 is too blocky and pictographic. Image 2 is too finely detailed. Keep exact wide frame, geometric engraved border, bronze corner rivets, same warm limestone and transparent exterior. Keep upper writing surface completely EMPTY. Bottom band: two or three workers physically carved into the same stone push and lever a large boulder aside to open a mountain pass. Use natural expressive poses and recognisable human bodies, but broad simple readable silhouette masses. Restore modest modelling of shoulders, forearms, knees, hands and head profiles, plus only 2 or 3 broad draped garment folds. Hands can be mitten-shaped, faces have nose/brow plane only, no individual eyes, hair strands or finger detail. NO faceless geometric stickmen, NO muscular anatomical micro-detail. Rock faces have a few irregular broad facets, not perfect rectangular blocks and not gravel. Medium-depth rounded bas-relief with softly worn edges, convincing sculptural depth and warm side-lit shadows. A restrained handcrafted ancient Near Eastern stone frieze: elegant, alive, tactile and legible at small game UI size. Keep bottom scene within same lower 28% band and preserve empty upper 72% for live game text. Monochrome unpainted limestone throughout. No text, no new UI, no paint, no photographic scenery."
+}

@@ -218,3 +218,5 @@ La caravane unique était peinte dans le fond de pierre. Nouveau fond vide main-
 Proposition de remplacement du filtre de gravure (27 octobre) : design/art-direction/proposals/pass-sculpted-relief-2026-10-27.png et .json. Bas-relief du défilé réellement sculpté, trois ouvriers dégageant un rocher, volumes simples et même pierre ; fond sans texte et cadre conservé. Édition image_gen inspectée ; proposition seulement, non intégrée au jeu.
 
 Second essai de bas-relief (27 octobre) : design/art-direction/proposals/pass-bold-relief-2026-10-27.png et .json. Deux silhouettes massives, rocher unique, volumes et ombres renforcés, détails fins supprimés ; image_gen inspecté, proposition non intégrée. Première proposition conservée.
+
+Troisième essai de bas-relief, intermédiaire (27 octobre) : design/art-direction/proposals/pass-balanced-relief-2026-10-27.png et .json. Compromis entre anatomie détaillée et silhouettes trop brutes ; quelques grands plis et volumes naturels, scène taillée dans la pierre. image_gen, inspecté ; non intégré, variantes précédentes conservées.
