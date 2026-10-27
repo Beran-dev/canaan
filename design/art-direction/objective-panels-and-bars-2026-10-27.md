@@ -24,3 +24,5 @@ Les jauges natives conservent leur valeur réelle et leurs libellés accessibles
 - assigned-preview-smoke.cjs et hand-preview-smoke.cjs réussis après ajout des PV ; detailed-pass-smoke.cjs réussi après correction du contraste. Captures app/work/ inspectées.
 
 Aucune simulation ou reconstruction de distribution Windows pour ce lot visuel.
+
+Finition des matières : jauges d’objectifs en creux de pierre avec remplissage bronze biseauté ; segments de PV émaillés vert/rouge, sertis de bronze. Vides clairs en creux, reflets et ombres discrets ; couleurs d’état et ratios exacts conservés. health-bar-smoke, segmented-progress-smoke et assigned-preview-smoke relancés avec succès ; captures inspectées.

@@ -18,20 +18,20 @@
   display: block;
   flex: 1 1 12px;
   min-width: 0;
-  height: 13px;
-  border: 1px solid #ac946d;
-  border-radius: 2px;
-  background: #e5d8bf;
-  box-shadow: inset 0 1px 3px #59432344;
+  height: 15px;
+  border: 1px solid #9b7945;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(180deg, #a38c68, #d6c5a4 40%, #eee0c1);
+  box-shadow: inset 0 2px 3px #3d2b1666, inset 1px 0 #f7e8bc88, 0 1px #fff4d6;
 }
 .health-segment.is-filled {
-  background: linear-gradient(#96aa67, #627d3d);
-  border-color: #61773e;
-  box-shadow: inset 0 1px #d5e0ad;
+  background: linear-gradient(180deg, #d4d4a0, #8c9c60 25%, #48613a 62%, #9daa6c 90%);
+  border-color: #8d6d39;
+  box-shadow: inset 0 0 0 1px #e5ca83aa, inset 0 2px #fff5ca66, inset 0 -2px #23391b55, 0 1px #fff4d6;
 }
 .is-wounded .health-segment.is-filled {
-  background: linear-gradient(#c26a53, #923d30);
-  border-color: #8c392d;
-  box-shadow: inset 0 1px #e0a28a;
+  background: linear-gradient(180deg, #e4b58c, #b86a4e 28%, #7b3429 65%, #c67f59 90%);
+  border-color: #8d6d39;
+  box-shadow: inset 0 0 0 1px #e5ca83aa, inset 0 2px #ffe1af66, inset 0 -2px #59231666, 0 1px #fff4d6;
 }
 .game-dialog .segmented-health { max-width: 320px; margin: 4px 0 14px; flex-shrink: 0; }

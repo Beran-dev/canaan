@@ -1,25 +1,26 @@
 /* Keep native progress semantics and the exact live ratio, including partial cells. */
 .v2-shell .objective progress {
-  height: 8px;
+  height: 10px;
   border: 0;
   border-radius: 0;
-  background: #d7c9aa;
+  background: #b8a488;
   mask-image: repeating-linear-gradient(to right, #000 0 calc(100% / var(--progress-segments, 10) - 2px), transparent calc(100% / var(--progress-segments, 10) - 2px) calc(100% / var(--progress-segments, 10)));
 }
 .v2-shell .objective progress::-webkit-progress-bar {
-  background: #ded1b5;
+  background: linear-gradient(180deg, #8e7b60, #c7b89a 42%, #e6dbc0 85%, #9b8667);
   border-radius: 0;
-  box-shadow: inset 0 1px 2px #59432355;
+  box-shadow: inset 0 1px 2px #392a16aa, inset 0 -1px #f8edd0;
 }
 .v2-shell .objective progress::-webkit-progress-value {
   border-radius: 0;
-  background: linear-gradient(#c6a26a, #987039);
+  background: linear-gradient(180deg, #f1d498 0%, #b58b49 22%, #805b2e 55%, #bb9454 80%, #eed199 100%);
+  box-shadow: inset 0 0 0 1px #644721, inset 0 2px #fff0c055, inset 0 -2px #4c341d66;
 }
 .v2-shell .objective.is-ready progress::-webkit-progress-value {
-  background: linear-gradient(#96aa67, #627d3d);
+  background: linear-gradient(180deg, #d7d3a0, #82925a 28%, #4c6338 60%, #99aa6d 85%, #d5c996);
 }
 .v2-shell .objective progress::-moz-progress-bar {
-  background: linear-gradient(#c6a26a, #987039);
+  background: linear-gradient(180deg, #efd096, #a57a3e 30%, #78542c 65%, #d2ad6e);
   border-radius: 0;
 }
 .v2-shell .objective.is-ready progress::-moz-progress-bar { background: #627d3d; }
