@@ -1,6 +1,7 @@
 import { html, escapeHtml as esc } from "../dom.js";
 import { talentLabels, powerText } from "./presenters.js";
 import { tokenMarkup } from "./TokenFace.js";
+import { assignedMemberPreview } from "./AssignedMemberPreview.js";
 import { isGlobalPower, canPlayGlobalPower, canTargetObjective } from "./dragTargets.js";
 import { bindTokenDrag } from "./TokenDrag.js";
 import { minimumPowerCost } from "../../domain/v2/modifiers.js";
@@ -94,28 +95,12 @@ export function RegionHand(
         }
       };
     }
-    const description = [c.name, card.title,
-      !power && c.equipment ? `Équipement ${c.equipment.domain} +${c.equipment.amount}` : "",
-    ].filter(Boolean).join(". ");
-    const tooltip = html(`<span class="reward-tooltip token-tooltip" role="tooltip" popover="manual">${esc(description)}</span>`);
-    tooltip.id = `token-tip-${c.id}`;
-    card.setAttribute("aria-describedby", tooltip.id);
-    card.title = "";
+    const tooltip = assignedMemberPreview(state, c, card, {
+      context: "hand",
+      hint: isGlobalPower(c) ? "Double-clic ou glisser sur le plateau pour jouer" : "",
+    });
     const hideTip = () => { if (tooltip.isConnected) tooltip.hidePopover(); };
-    const showTip = () => {
-      if (!tooltip.isConnected) return;
-      tooltip.showPopover();
-      const r = card.getBoundingClientRect();
-      const b = tooltip.getBoundingClientRect();
-      tooltip.style.left = Math.max(8, Math.min(innerWidth - b.width - 8, r.left + r.width / 2 - b.width / 2)) + "px";
-      tooltip.style.top = Math.max(8, r.top - b.height - 8) + "px";
-    };
-    card.onmouseenter = showTip;
-    card.onmouseleave = hideTip;
-    card.onfocus = showTip;
-    card.onblur = hideTip;
-    card.addEventListener("keydown", (event) => { if (event.key === "Escape") hideTip(); });
-    card.append(tooltip);
+    el.append(tooltip);
     bindTokenDrag(card, {
       canStart: () => state.phase === "playing" && !unavailable && !card.closest("[inert]"),
       onStart: () => { hideTip(); onDrag(c.id); },

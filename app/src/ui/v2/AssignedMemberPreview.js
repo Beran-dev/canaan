@@ -2,15 +2,16 @@ import { html, escapeHtml as esc } from "../dom.js";
 import { tokenMarkup } from "./TokenFace.js";
 
 /** A top-layer preview never changes the size or stacking of the board. */
-export function assignedMemberPreview(state, card, anchor) {
-  const preview = html(`<span class="assigned-member-preview" id="assigned-preview-${esc(card.id)}" role="tooltip" popover="manual"><span class="bronze-token assigned-preview-token">${tokenMarkup(state, card)}</span></span>`);
-  const caption = preview.querySelector(".token-caption").textContent;
+export function assignedMemberPreview(state, card, anchor, { context = "assigned", hint = "" } = {}) {
+  const preview = html(`<span class="assigned-member-preview" id="${esc(context)}-preview-${esc(card.id)}" role="tooltip" popover="manual"><span class="bronze-token assigned-preview-token">${tokenMarkup(state, card)}</span></span>`);
+  const caption = [preview.querySelector(".token-caption").textContent, preview.querySelector(".card-footer")?.textContent, hint].filter(Boolean).join(" · ");
+  preview.querySelector(".card-footer")?.remove();
   preview.querySelector(".card-name").remove();
   const details = html('<span class="bronze-token assigned-preview-details"><span class="assigned-preview-stats"></span></span>');
-  details.querySelector(".assigned-preview-stats").append(
+  details.querySelector(".assigned-preview-stats").append(...[
     preview.querySelector(".card-domains"),
     preview.querySelector(".token-health"),
-  );
+  ].filter(Boolean));
   if (caption) details.append(html(`<span class="assigned-preview-effects">${esc(caption)}</span>`));
   const body = html('<span class="assigned-preview-body"></span>');
   body.append(preview.querySelector(".assigned-preview-token"), details);
@@ -29,5 +30,6 @@ export function assignedMemberPreview(state, card, anchor) {
   anchor.onmouseleave = () => { if (document.activeElement !== anchor) preview.hidePopover(); };
   anchor.onblur = () => preview.hidePopover();
   anchor.addEventListener("click", () => preview.hidePopover());
+  anchor.addEventListener("keydown", event => { if (event.key === "Escape") preview.hidePopover(); });
   return preview;
 }
