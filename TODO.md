@@ -69,3 +69,5 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [ ] Implémenter les bénédictions d’expédition après cadrage de leur attribution et de leur cumul (design/benedictions-expedition.md).
 
 - [x] Finir le centrage/les pièces bonus-danger, l’icône des vivres et le cadrage sans défilement de la sélection bureau.
+
+- [x] Adoucir les bords des illustrations de détails et épaissir les rouleaux des grands dialogues.

@@ -50,7 +50,24 @@
 .resource-counter-symbol { display: inline-flex; align-items: center; flex: none; }
 .resource-counter-symbol .icon { width: 17px; height: 17px; }
 .pile-symbol .icon { stroke-width: 1.9; }
+/* Preserve the illustration's sharp centre while dissolving its rectangular edges. */
+.game-dialog .detail-illustration:not(.detail-portrait) {
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(transparent, #000 12%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+.game-dialog:has(.v2-detail-list),
+.game-dialog:has(.detail-illustration) {
+  border-width: 24px 36px;
+  border-image-width: 24px 52px;
+}
 @media (max-width: 620px) {
+  .game-dialog:has(.v2-detail-list),
+  .game-dialog:has(.detail-illustration) {
+    border-width: 20px 26px;
+    border-image-width: 20px 36px;
+    padding-inline: 14px;
+  }
   .resource-counter-symbol .icon { width: 10px; height: 10px; }
   .v2-shell .v2-resources-values > span > b { gap: 1px; }
 }
