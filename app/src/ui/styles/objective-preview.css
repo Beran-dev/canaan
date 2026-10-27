@@ -1,0 +1,39 @@
+.objective-title h2 { position: relative; z-index: 5; }
+.objective-title .objective-name-details {
+  all: unset;
+  display: inline;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  pointer-events: auto;
+}
+.objective-name-details:focus-visible { outline: 2px solid #39798b; outline-offset: 3px; }
+.objective-preview {
+  width: min(520px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.objective-preview:popover-open { gap: 10px; }
+.objective-preview .assigned-preview-title { font-size: 24px; }
+.objective-preview-art {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+.objective-preview-section { display: flex; flex-direction: column; gap: 4px; flex: none; }
+.objective-preview-section > strong { font-size: 12px; letter-spacing: .04em; }
+.objective-preview-gains { color: #3d5425; }
+.objective-preview-dangers { color: #7b3527; }
+.objective-preview .assigned-preview-flavor { max-width: 100%; flex: none; }
+@media (max-width: 620px) {
+  .objective-preview { font-size: 12px; }
+  .objective-preview-art { height: 85px; }
+  .objective-preview .assigned-preview-title { font-size: 21px; }
+}

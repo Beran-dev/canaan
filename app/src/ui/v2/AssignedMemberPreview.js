@@ -1,5 +1,6 @@
 import { html, escapeHtml as esc } from "../dom.js";
 import { tokenMarkup } from "./TokenFace.js";
+import { HealthBar } from "./HealthBar.js";
 import { cardNarrative, equipmentNarrative } from "../../content/v2/narrative.js";
 
 /** A top-layer preview never changes the size or stacking of the board. */
@@ -8,6 +9,7 @@ export function assignedMemberPreview(state, card, anchor, { context = "assigned
   const caption = [preview.querySelector(".token-caption").textContent, preview.querySelector(".card-footer")?.textContent, hint].filter(Boolean).join(" · ");
   preview.querySelector(".card-footer")?.remove();
   preview.querySelector(".card-name").remove();
+  if (card.type !== "power") preview.querySelector(".token-health").replaceWith(HealthBar(card));
   const details = html('<span class="bronze-token assigned-preview-details"><span class="assigned-preview-stats"></span></span>');
   details.querySelector(".assigned-preview-stats").append(...[
     preview.querySelector(".card-domains"),

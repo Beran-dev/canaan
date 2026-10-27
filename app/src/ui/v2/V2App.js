@@ -1,4 +1,5 @@
 import { EndScreen } from "./EndScreen.js";
+import { HealthBar } from "./HealthBar.js";
 import { DIFFICULTIES } from "../../content/v2/difficulties.js";
 import { resolveRunSeed } from "../../application/v2/runSeed.js";
 import { JOURNEY_STAGES } from "../../content/v2/journey.js";
@@ -459,6 +460,7 @@ export class V2App {
     el.querySelector("button").onclick = () => this.dialog.close();
     const art = illustrationUrl(cardIllustrationKey(card));
     if (art) el.querySelector('h2').after(html(`<img class="detail-illustration detail-portrait" src="${art}" alt="" width="150" height="150">`));
+    el.querySelector("p").replaceWith(HealthBar(card));
     this.dialog.open("member-" + card.id, el);
   }
   list(zone) {

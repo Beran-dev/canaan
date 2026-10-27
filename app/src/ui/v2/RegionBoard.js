@@ -1,5 +1,6 @@
 import { html, escapeHtml as esc } from "../dom.js";
 import { assignedMemberPreview } from "./AssignedMemberPreview.js";
+import { objectivePreview } from "./ObjectivePreview.js";
 import { cardArtStyle, illustrationStyle, objectiveIllustrationKey } from "../../infrastructure/illustrations.js";
 import { conditionText, score, talentLabels } from "./presenters.js";
 import { canTargetObjective, canPlayGlobalPower } from "./dragTargets.js";
@@ -88,7 +89,7 @@ export function RegionBoard(
         "</span><strong>" +
         n.value +
         (n.percent ? " <span>%" : " <span>/ " + (n.displayMax ?? n.max)) +
-        '</span></strong></div><progress max="' +
+        '</span></strong></div><progress style="--progress-segments:' + (n.percent ? 10 : Math.max(1, Math.ceil(n.max))) + '" max="' +
         1 +
         '" value="' +
         n.ratio +
@@ -184,6 +185,12 @@ export function RegionBoard(
       objective.append(assignedMemberPreview(s, c, token));
       objective.querySelector(".attached-members").append(token);
     }
+    const heading = objective.querySelector(".objective-title h2");
+    const name = html('<button type="button" class="objective-name-details"></button>');
+    name.textContent = o.title;
+    heading.replaceChildren(name);
+    objective.append(objectivePreview(s, o, name));
+    name.onclick = event => { event.stopPropagation(); onDetails(o); };
     objective.querySelector("[data-info]").onclick = () => onDetails(o);
     objective.querySelector(".objective-target").onclick = () => onAssign(o.id);
     objective

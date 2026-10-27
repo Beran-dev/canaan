@@ -32,6 +32,13 @@
 }
 .v2-shell .main-objective[data-region="pass"] .objective-landscape { display: none; }
 .v2-shell .main-objective .v2-objective-info { right: 24px; }
+.v2-shell .main-objective .preparation-legend,
+.v2-shell .main-objective .main-pressure-label {
+  background: #f4e8d0;
+  border-radius: 3px;
+  padding: 2px 4px;
+}
+.v2-shell .main-objective .main-pressure-label { color: #702719; font-weight: 600; }
 .v2-shell .secondary-objective .objective-landscape {
   mask-image: linear-gradient(transparent, #000 30%, #000 80%, transparent),
     linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
