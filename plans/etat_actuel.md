@@ -190,3 +190,5 @@ Vérifications : quatre formats, fonte réellement rendue via navigateur, quatre
 ## Bonus et dangers séparés — 27 octobre
 
 Objectifs secondaires : bonus/récompenses et états sûrs à gauche sur fond vert (--good), blessures et échéances à droite sur fond rouge (--bad). Quantités, icônes et infobulles conservées ; pas de mutation des règles. Colonnes bornées, badges adaptables aux petits écrans. Contrôle dédié bonus-and-danger-smoke.cjs : 1103/1001/914/390 px, positions et couleurs réelles, absence de chevauchement, interactions et infobulles préservées, zéro erreur JS/HTTP. Preuves app/work/bonus-and-danger-2026-10-27/.
+
+Retouche du 27 octobre : échéance des dangers dans un petit badge sablier + numéro de tour, effet (panier −2) dans le corps de l’indicateur. Contrôle UI isolé quatre tailles et infobulles réussi, captures inspectées ; règles inchangées.

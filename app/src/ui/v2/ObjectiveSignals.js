@@ -50,12 +50,12 @@ export function threatSignals(objective, ready) {
     for (const effect of objective.alarm.effects ?? []) signals.push({
       symbol: effect.type === "lose-supplies" ? "vivres" : "hp",
       value: effect.amount ? `−${effect.amount}` : "!",
-      deadline: `T${objective.bornTurn + objective.alarm.after}`,
+      deadline: objective.bornTurn + objective.alarm.after,
       text: `Fin du tour ${objective.bornTurn + objective.alarm.after} : ${objective.alarm.label}. ${objective.alarm.shortLabel ?? ""}`,
     });
   }
   for (const [index, s] of signals.entries()) {
-    const b = html(`<button type="button" class="objective-threat-icon${s.safe ? " is-safe" : ""}">${s.deadline ? `${icon("hourglass")}<b>${esc(s.deadline)}</b>` : ""}${icon(s.symbol)}<b>${esc(s.value)}</b></button>`);
+    const b = html(`<button type="button" class="objective-threat-icon${s.safe ? " is-safe" : ""}${s.deadline != null ? " has-deadline" : ""}">${icon(s.symbol)}<b>${esc(s.value)}</b>${s.deadline != null ? `<span class="threat-deadline-badge" aria-hidden="true">${icon("hourglass")}<b>${esc(String(s.deadline))}</b></span>` : ""}</button>`);
     (s.safe ? benefits : dangers).append(b, explain(b, s.text ?? "Voir le détail du lieu.", `threat-${objective.id}-${index}`));
   }
   return row;
