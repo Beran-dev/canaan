@@ -307,3 +307,7 @@ Vérifications : quatre formats, fonte réellement rendue via navigateur, quatre
 ## Bonus et dangers séparés — 27 octobre
 
 Objectifs secondaires : bonus/récompenses et états sûrs à gauche sur fond vert (--good), blessures et échéances à droite sur fond rouge (--bad). Quantités, icônes et infobulles conservées ; pas de mutation des règles. Colonnes bornées, badges adaptables aux petits écrans. Contrôle dédié bonus-and-danger-smoke.cjs : 1103/1001/914/390 px, positions et couleurs réelles, absence de chevauchement, interactions et infobulles préservées, zéro erreur JS/HTTP. Preuves app/work/bonus-and-danger-2026-10-27/.
+
+## Finition responsive et petits symboles — 27 octobre
+
+Choix de caravane compacté sur bureau sans masquer le contenu ; zéro défilement vérifié en 825/1001/1162 × 850. Seuils centrés et jetons bonus/dangers rapprochés des bords, cerclage bronze et badge sablier patiné ; vert/rouge conservés. Vivres : pictogramme et quantité sur une ligne, miniature retirée. Symboles des piles simplifiés (cartes empilées, retour de carte, cœur épuisé, crâne). Captures inspectées et pile-help-smoke.cjs réussi en quatre formats avec infobulles/listes. Preuves : app/work/pile-help-2026-10-27/ et app/work/selection-polish-*.png. Règles/sauvegardes inchangées.

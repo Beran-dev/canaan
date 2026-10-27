@@ -196,3 +196,7 @@ Objectifs secondaires : bonus/récompenses et états sûrs à gauche sur fond ve
 Retouche du 27 octobre : échéance des dangers dans un petit badge sablier + numéro de tour, effet (panier −2) dans le corps de l’indicateur. Contrôle UI isolé quatre tailles et infobulles réussi, captures inspectées ; règles inchangées.
 
 Infobulles des quatre piles ajoutées (survol/focus, clic conservé pour consulter). Explications des retours, blessures persistantes et pertes définitives. Vérification isolée via pile-help-smoke.cjs. Proposition de bénédictions : design/benedictions-expedition.md ; durée de l’expédition validée, mécanique non implémentée.
+
+## Finition responsive et petits symboles — 27 octobre
+
+Choix de caravane compacté sur bureau sans masquer le contenu ; zéro défilement vérifié en 825/1001/1162 × 850. Seuils centrés et jetons bonus/dangers rapprochés des bords, cerclage bronze et badge sablier patiné ; vert/rouge conservés. Vivres : pictogramme et quantité sur une ligne, miniature retirée. Symboles des piles simplifiés (cartes empilées, retour de carte, cœur épuisé, crâne). Captures inspectées et pile-help-smoke.cjs réussi en quatre formats avec infobulles/listes. Preuves : app/work/pile-help-2026-10-27/ et app/work/selection-polish-*.png. Règles/sauvegardes inchangées.

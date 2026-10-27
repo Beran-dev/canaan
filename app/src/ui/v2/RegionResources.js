@@ -2,7 +2,6 @@ import { html, escapeHtml as esc } from "../dom.js";
 import { eventText } from "./presenters.js";
 import { icon } from "../icons.js";
 import { nextPressure } from "./pressure.js";
-import { illustrationUrl } from "../../infrastructure/illustrations.js";
 import { explain } from "./ObjectiveSignals.js";
 export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {} }) {
   const pressure = nextPressure(s);
@@ -10,7 +9,7 @@ export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {}
     (o) => o.kind !== "main" && o.status === "active",
   ).length;
   const el = html(
-    '<aside class="resources v2-resources"><button class="primary-button end-turn">Fin du tour →</button><div class="v2-resources-values"><span>Vivres<b><img class="resource-counter-art" src="' + illustrationUrl('item-vivres') + '" alt="" width="22" height="22">' +
+    '<aside class="resources v2-resources"><button class="primary-button end-turn">Fin du tour →</button><div class="v2-resources-values"><span>Vivres<b><span class="resource-counter-symbol" aria-hidden="true">' + icon("vivres") + '</span>' +
       s.resources.supplies +
       '</b></span><span>Commandement<b class="command-counter">' +
       s.resources.command +

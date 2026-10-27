@@ -1,8 +1,8 @@
 const paths = {
-  deck: "M5 5h14v16H5ZM8 2h13v16M9 9h6m-6 4h6m-3-5v10",
-  discard: "M3 8h12v13H3ZM10 3l11 4-4 12M6 12h6m-3 0v5m-2-2 2 2 2-2",
-  exhausted: "M3 18h18M5 18v-7h14v7M6 6h5l-5 4h5m4-8h6l-6 5h6",
-  burned: "M5 21h14M7 21V9a5 5 0 0 1 10 0v12M9 12l6 6m0-6-6 6",
+  deck: "M3 7h13v15H3ZM6 4h13v15M9 1h13v15M7 12h5m-5 4h5",
+  discard: "M4 11h11v11H4ZM10 4h8a4 4 0 0 1 4 4v5m0-1-3-3m3 3 2-4M10 4l3-3m-3 3 3 3",
+  exhausted: "M12 21 4 13C-2 6 7 1 12 7c5-6 14-1 8 6ZM8 12h8",
+  burned: "M7 16C1 13 3 3 12 3s11 10 5 13v5H7ZM8 10h1m6 0h1m-5 4h2m-3 4v3m4-3v3",
   journal: "M12 5C8 2 3 3 2 4v16c3-2 7-2 10 0 3-2 7-2 10 0V4c-3-2-7-2-10 1Zm0 0v15M5 7l4 1M5 11l4 1m6-4 4-1m-4 5 4-1",
   music: "M9 18V5l11-3v13M9 8l11-3M9 18a3 3 0 1 1-3-3c2 0 3 1 3 3Zm11-3a3 3 0 1 1-3-3c2 0 3 1 3 3Z",
   cards: "M3 6h12v16H3ZM8 2h13v16h-3M6 10h6m-6 4h6",
