@@ -4,7 +4,7 @@ import { conditionText } from "./presenters.js";
 import { rewardDescriptors } from "./RewardIcons.js";
 
 /** Top-layer explanations stay outside the fixed board layout. */
-function explain(button, text, id) {
+export function explain(button, text, id) {
   const tip = html(`<span id="${esc(id)}" class="reward-tooltip objective-signal-tooltip" role="tooltip" popover="auto">${esc(text)}</span>`);
   button.setAttribute("aria-label", text);
   button.setAttribute("aria-describedby", id);

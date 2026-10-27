@@ -64,3 +64,6 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Lettrage ancien des noms, cadres/symboles des piles, commandement hexagonal et icônes de récompenses avec illustrations au survol.
 
 - [x] Séparer les bonus verts à gauche et les malus/dangers rouges à droite des objectifs.
+
+- [x] Expliquer Pioche / Défausse / Épuisés / Perdus dans des infobulles.
+- [ ] Implémenter les bénédictions d’expédition après cadrage de leur attribution et de leur cumul (design/benedictions-expedition.md).

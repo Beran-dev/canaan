@@ -3,6 +3,7 @@ import { eventText } from "./presenters.js";
 import { icon } from "../icons.js";
 import { nextPressure } from "./pressure.js";
 import { illustrationUrl } from "../../infrastructure/illustrations.js";
+import { explain } from "./ObjectiveSignals.js";
 export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {} }) {
   const pressure = nextPressure(s);
   const ready = s.objectives.filter(
@@ -67,9 +68,18 @@ export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {}
   const endTurn = el.querySelector(".end-turn");
   el.append(endTurn);
   endTurn.onclick = onEnd;
-  el.querySelectorAll("[data-zone]").forEach(
-    (b) => (b.onclick = () => onZone(b.dataset.zone)),
-  );
+  const zoneHelp = {
+    deck: "Pioche : cartes disponibles pour les prochaines pioches. Quand elle est vide, la défausse est remélangée pour former une nouvelle pioche.",
+    discard: "Défausse : cartes qui pourront revenir lors d’un prochain mélange. Les membres conservent leurs blessures et leurs équipements.",
+    exhausted: "Épuisés : membres à 0 PV et pouvoirs épuisés après usage, indisponibles pour cette région. À la région suivante, les membres reviennent à 1 PV et les pouvoirs sont récupérés.",
+    burned: "Perdus : cartes retirées définitivement de cette expédition, notamment les membres morts de famine. Elles ne rejoignent plus la pioche.",
+  };
+  el.querySelectorAll("[data-zone]").forEach((b) => {
+    const zone = b.dataset.zone;
+    const tip = explain(b, `${zoneHelp[zone]} Actuellement : ${s.zones[zone].length}. Cliquer pour consulter la liste.`, `pile-help-${zone}`);
+    el.append(tip);
+    b.onclick = () => { tip.hidePopover(); onZone(zone); };
+  });
   el.querySelector("[data-log]").onclick = onLog;
   el.querySelector("[data-pressure]")?.addEventListener("click", onPressure);
   return el;
