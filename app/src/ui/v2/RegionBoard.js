@@ -61,7 +61,7 @@ export function RegionBoard(
         (o.reinforcements ? " has-escalation" : "") +
         '" id="objective-' +
         esc(o.id) +
-        '"><button class="v2-objective-info" data-info aria-label="Détails de ' +
+        '" data-region="' + esc(s.region.id) + '"><button class="v2-objective-info" data-info aria-label="Détails de ' +
         esc(o.title) +
         '">i</button><div class="objective-landscape scene-' +
         index +

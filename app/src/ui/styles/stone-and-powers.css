@@ -27,6 +27,10 @@
 .v2-shell .main-objective .objective-content {
   padding-inline: clamp(30px, 5%, 48px);
 }
+.v2-shell .main-objective[data-region="pass"]::before {
+  background-image: url('../../../public/assets/ui/main-stele-pass-detailed.png');
+}
+.v2-shell .main-objective[data-region="pass"] .objective-landscape { display: none; }
 .v2-shell .main-objective .v2-objective-info { right: 24px; }
 .v2-shell .secondary-objective .objective-landscape {
   mask-image: linear-gradient(transparent, #000 30%, #000 80%, transparent),
