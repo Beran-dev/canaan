@@ -39,6 +39,9 @@ export function approachSignals(element, objective, turn) {
 
 export function threatSignals(objective, ready) {
   const row = html('<span class="objective-threat-signals" aria-label="Dangers et effets du lieu"></span>');
+  const benefits = html('<span class="objective-safe-signals"></span>');
+  const dangers = html('<span class="objective-danger-signals"></span>');
+  row.append(benefits, dangers);
   const signals = [];
   if (ready) signals.push({ symbol: "shield", value: "✓", text: "Prêt à résoudre : les conditions de l’objectif sont remplies.", safe: true });
   else if (objective.threat) signals.push({ symbol: objective.threat.type === "increase-threshold" ? "hourglass" : "hp", value: objective.threat.amount ? `−${objective.threat.amount}` : "!", text: objective.threatLabel });
@@ -53,7 +56,7 @@ export function threatSignals(objective, ready) {
   }
   for (const [index, s] of signals.entries()) {
     const b = html(`<button type="button" class="objective-threat-icon${s.safe ? " is-safe" : ""}">${s.deadline ? `${icon("hourglass")}<b>${esc(s.deadline)}</b>` : ""}${icon(s.symbol)}<b>${esc(s.value)}</b></button>`);
-    row.append(b, explain(b, s.text ?? "Voir le détail du lieu.", `threat-${objective.id}-${index}`));
+    (s.safe ? benefits : dangers).append(b, explain(b, s.text ?? "Voir le détail du lieu.", `threat-${objective.id}-${index}`));
   }
   return row;
 }

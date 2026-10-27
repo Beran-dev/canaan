@@ -303,3 +303,7 @@ Preuves : app/work/objective-signals-2026-10-27/ (1103/1001/914/390 px, interact
 IM Fell English remplace Alegreya pour les titres et noms, police locale OFL originale ; lecture des règles et nombres conservée. Quatre cadres SVG et symboles propres aux piles ; commandement en hexagone bronze. Récompenses : icônes nettes et quantités sur le plateau, illustration détaillée dans les infobulles. Documentation : design/art-direction/registre-et-lettrage-2026-10-27.md.
 
 Vérifications : quatre formats, fonte réellement rendue via navigateur, quatre symboles, infobulle illustrée, ouverture/fermeture des quatre piles sur téléphone, zéro erreur JS/HTTP ; deux tests reward-icons réussis. Preuves app/work/engraved-ledger-2026-10-27/. Règles/sauvegardes inchangées, ZIP 0.3.4 antérieur.
+
+## Bonus et dangers séparés — 27 octobre
+
+Objectifs secondaires : bonus/récompenses et états sûrs à gauche sur fond vert (--good), blessures et échéances à droite sur fond rouge (--bad). Quantités, icônes et infobulles conservées ; pas de mutation des règles. Colonnes bornées, badges adaptables aux petits écrans. Contrôle dédié bonus-and-danger-smoke.cjs : 1103/1001/914/390 px, positions et couleurs réelles, absence de chevauchement, interactions et infobulles préservées, zéro erreur JS/HTTP. Preuves app/work/bonus-and-danger-2026-10-27/.

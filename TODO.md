@@ -62,3 +62,5 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Mettre en évidence les approches alternatives et les dangers par icônes et infobulles ; protéger les titres des bords du parchemin.
 
 - [x] Lettrage ancien des noms, cadres/symboles des piles, commandement hexagonal et icônes de récompenses avec illustrations au survol.
+
+- [x] Séparer les bonus verts à gauche et les malus/dangers rouges à droite des objectifs.

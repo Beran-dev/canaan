@@ -140,6 +140,13 @@ export function RegionBoard(
       if (!o.approaches || o.approachId) objective.querySelector(".objective-reward").append(RewardIcons(o, s.turn));
       approachSignals(objective, o, s.turn);
       objective.querySelector(".v2-threat").replaceChildren(threatSignals(o, ready));
+      const content = objective.querySelector(".objective-content");
+      const rewards = content.querySelector(".objective-reward");
+      const threats = content.querySelector(".v2-threat");
+      rewards.append(threats.querySelector(".objective-safe-signals"));
+      const effects = html('<div class="objective-effects" aria-label="Bonus à gauche, dangers à droite"></div>');
+      content.insertBefore(effects, rewards);
+      effects.append(rewards, threats);
     }
     const group = objective.querySelector(".attached-members");
     group.style.setProperty(
