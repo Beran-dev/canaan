@@ -75,3 +75,5 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Aperçu agrandi au survol des membres affectés, effets à côté, petit jeton conservé.
 
 - [x] PV des membres affectés blessés en rouge et choix de route en blocs de pierre sous une carte sur parchemin.
+
+- [x] Séparer le cadre de stèle et son illustration pour afficher un principal distinct dans chacune des sept régions.

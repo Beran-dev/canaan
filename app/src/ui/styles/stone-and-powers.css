@@ -10,9 +10,20 @@
 /* Only the principal is stone; all live labels and controls stay in HTML. */
 .v2-shell .main-objective::before {
   inset: -32px -8px -18px;
-  background-image: url('../../../public/assets/ui/main-objective-stele.png');
+  background-image: url('../../../public/assets/ui/main-objective-stele-empty.png');
 }
-.v2-shell .main-objective .objective-landscape { display: none; }
+.v2-shell .main-objective .objective-landscape {
+  display: block;
+  inset: auto 6% 7%;
+  height: 36%;
+  background-position: center 70% !important;
+  opacity: .8;
+  filter: url('../../../public/assets/ui/stone-relief.svg#relief');
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent),
+    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
 .v2-shell .main-objective .objective-content {
   padding-inline: clamp(30px, 5%, 48px);
 }

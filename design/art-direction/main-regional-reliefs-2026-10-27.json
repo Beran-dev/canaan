@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-27",
+  "tool": "image_gen built-in",
+  "source": "app/public/assets/ui/main-objective-stele.png",
+  "asset": "app/public/assets/ui/main-objective-stele-empty.png",
+  "prompt": "Precise edit of supplied limestone stele game UI background. Remove ONLY the figurative caravan bas relief and rocks across the lower part of the INNER surface. Replace them with quiet plain weathered pale limestone matching the upper writing surface. Keep the entire outer engraved triangular border, bronze corner rivets, chipped bevel edges, dimensions, composition, color and transparency exactly the same. Inner surface must be completely empty stone, NO figures, NO animals, NO landscape, NO writing or symbols inside. This is a reusable empty frame: regional pictures and live text will be overlaid by game code. Transparent exterior preserved.",
+  "integration": "Cadre vide, images existantes objective-<region>-main.webp en couche séparée avec filtre SVG monochrome/relief et masque doux."
+}

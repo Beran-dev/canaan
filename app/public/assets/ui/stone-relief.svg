@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="relief" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0" result="grey"/>
+    <feGaussianBlur stdDeviation=".35"/>
+    <feConvolveMatrix order="3" kernelMatrix="-1 -1 0 -1 1 1 0 1 1" divisor="1" bias=".35" preserveAlpha="true" result="engraving"/>
+    <feBlend in="grey" in2="engraving" mode="soft-light"/>
+    <feComponentTransfer><feFuncR type="linear" slope=".65" intercept=".3"/><feFuncG type="linear" slope=".61" intercept=".28"/><feFuncB type="linear" slope=".53" intercept=".24"/></feComponentTransfer>
+  </filter>
+</svg>

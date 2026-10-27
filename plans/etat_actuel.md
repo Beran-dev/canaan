@@ -210,3 +210,7 @@ Survol/focus d’un petit jeton : copie agrandie du jeton avec portrait, domaine
 ## PV blessés et choix de route en pierre — 27 octobre
 
 Petits jetons affectés : badge PV rouge lorsque hp < maxHp, y compris sur le principal ; valeurs et aperçu inchangés. Écran trajet : carte/parcours sur son parchemin, destinations candidates dans des blocs de pierre distincts avec boutons bronze. Fond vectoriel texturé créé pour le projet (route-stone-block.svg), sans texte peint ; camp conservé. Contrôle route-stones-smoke.cjs isolé en 1140/825/390 px : carte hors des blocs, cadrage des textes/boutons, choix de destination, membre blessé vs intact et zéro erreur JS/HTTP. Captures app/work/route-stones-*.png inspectées ; syntaxe des composants vérifiée. Règles et sauvegardes inchangées.
+
+## Illustrations régionales des stèles — 27 octobre
+
+La caravane unique était peinte dans le fond de pierre. Nouveau fond vide main-objective-stele-empty.png, original conservé, édité avec image_gen ; prompt/provenance : design/art-direction/main-regional-reliefs-2026-10-27.json. Illustration réelle de chaque principal réaffichée en couche séparée, masque doux et filtre SVG pierre/relief conservant les volumes. Sept images différentes chargées selon region.id + objectif.id. main-relief-smoke.cjs : sept régions, fonds chargés et affichés, contrôle mobile, zéro erreur JS/HTTP ; captures app/work/main-relief-*.png inspectées. Règles et sauvegardes inchangées.
