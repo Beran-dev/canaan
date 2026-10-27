@@ -1,5 +1,7 @@
 # Bénédictions de caravane — proposition du 27 octobre
 
+> Proposition historique du solo, antérieure au cadrage de campagne. Pour la campagne, les bénédictions persistent et peuvent se cumuler entre expéditions : la référence est désormais [Campagne — décisions du 27 octobre](campagne-decisions-2026-10-27.md). Les restrictions de durée et de cumul ci-dessous ne doivent pas être appliquées à la campagne.
+
 Durée validée par le porteur : jusqu’à la fin de l’expédition, sans transmission au voyage suivant. Mécanique proposée, pas encore implémentée.
 
 - Bronze des Braves : tous les membres dont la Guerre de base est au moins 1 gagnent +1 Guerre.

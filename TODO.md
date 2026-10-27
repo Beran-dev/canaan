@@ -17,7 +17,7 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [ ] Tester ces choix avec des humains et enrichir ensuite les synergies ; équipements à malus et recrues blessées restent proposés, non implémentés.
 - [ ] Générer des trajets déterministes et des accès conditionnels, avec contraintes de faisabilité ; le graphe actuel reste fixe.
 - [ ] Déblocages d’options entre les expéditions, sans bonus numériques de campagne dans le mode rapide.
-- [ ] Campagne persistante : camp, personnages, conséquences et progression séparés du voyage rapide.
+- [ ] Campagne persistante : suivre [les décisions du 27 octobre](design/campagne-decisions-2026-10-27.md), avec héros, bénédictions, deux équipements, XP/rareté et haltes à choix unique ; garder le voyage rapide séparé.
 - [ ] Prototype de concurrence entre caravanes, puis réseau seulement après validation de ses règles.
 
 ## Livré, ne pas refaire à la reprise

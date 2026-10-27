@@ -4,6 +4,8 @@ Mis à jour le 27 octobre 2026. Point d’entrée court ; les anciens comptes re
 
 ## Ce qui est livré
 
+**Campagne en conception, non implémentée** : décisions regroupées dans [design/campagne-decisions-2026-10-27.md](../design/campagne-decisions-2026-10-27.md). Référence pour héros/échec standard et Ironman, bénédictions persistantes, deux équipements, XP/promotions immédiates, famine révisée et halte à activité unique. Ces arbitrages ne décrivent pas encore les règles exécutées par le solo actuel.
+
 Code actif dans app/ : JavaScript ES natif, moteur pur, sessions et composants séparés. Voyage à cinq étapes : Salines → Marais ou Défilé → Oasis ou Cité ensevelie → Hauts plateaux → Canaan. Trois caravanes ; recrutement régional, équipements, talents et pouvoirs de soutien.
 
 Difficultés sélectionnables : Normal (camp 4 soins/+3 vivres), Difficile (2/+1), Très difficile (0/0). Récompenses de soins/vivres des lieux et récupération des épuisés à 1 PV conservées. Graine aléatoire par défaut, saisie facultative, sauvegarde du mode et de la graine, rejeu depuis le bilan. Bilan détaillé, groupes et préparatifs consultables, export JSON local. Sept soutiens proposés aux autels : Baume des voyageurs et Feu de veille, puis les cinq outils tactiques du lot décrit ci-dessous. Talent Intendant : +1 vivre au premier succès de ravitaillement avec un Intendant par région, bonus commun non cumulatif.
