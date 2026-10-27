@@ -311,3 +311,7 @@ Objectifs secondaires : bonus/récompenses et états sûrs à gauche sur fond ve
 ## Finition responsive et petits symboles — 27 octobre
 
 Choix de caravane compacté sur bureau sans masquer le contenu ; zéro défilement vérifié en 825/1001/1162 × 850. Seuils centrés et jetons bonus/dangers rapprochés des bords, cerclage bronze et badge sablier patiné ; vert/rouge conservés. Vivres : pictogramme et quantité sur une ligne, miniature retirée. Symboles des piles simplifiés (cartes empilées, retour de carte, cœur épuisé, crâne). Captures inspectées et pile-help-smoke.cjs réussi en quatre formats avec infobulles/listes. Preuves : app/work/pile-help-2026-10-27/ et app/work/selection-polish-*.png. Règles/sauvegardes inchangées.
+
+## Aperçu des membres affectés — 27 octobre
+
+Survol/focus d’un petit jeton : copie agrandie du jeton avec portrait, domaines et PV réels ; effets de talent/équipement dans une bulle adjacente si présents. Petit jeton conservé sur l’objectif. Popover top-layer hors flux, borné à la fenêtre, sans interception du pointeur ; clic conserve la fiche de détail. Contrôle assigned-preview-smoke.cjs sur profil isolé : 1140/825/390 px, membre ordinaire et à effet, survol/focus/clic, absence de déplacement du plateau, zéro erreur JS. Captures app/work/assigned-preview-*.png inspectées. Règles et partie utilisateur inchangées.

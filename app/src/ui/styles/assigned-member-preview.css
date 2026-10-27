@@ -1,0 +1,44 @@
+.assigned-member-preview {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+  max-width: calc(100vw - 16px);
+  color: #49321b;
+}
+.assigned-member-preview:popover-open { display: flex; align-items: center; gap: 12px; }
+.assigned-member-preview .assigned-preview-token {
+  --medallion: url('../../../public/assets/ui/bronze-medallion.png');
+  --card-width: 190px;
+  display: flex;
+  flex-direction: column;
+  width: 190px;
+  height: auto;
+  flex: 0 0 190px;
+  padding: 0;
+  background: none;
+  filter: drop-shadow(0 5px 8px #0008);
+}
+.assigned-member-preview .token-caption { display: none; }
+.assigned-member-preview .card-name { visibility: visible; }
+.assigned-preview-effects {
+  display: block;
+  width: 210px;
+  padding: 14px 16px;
+  border: 2px solid #a47d40;
+  border-radius: 9px;
+  background: #f1e2c5;
+  color: #49321b;
+  box-shadow: 0 4px 15px #0005, inset 0 0 0 2px #ddc394;
+  font-size: 15px;
+  line-height: 1.45;
+}
+@media (max-width: 620px) {
+  .assigned-member-preview .assigned-preview-token { width: 145px; flex-basis: 145px; --card-width: 145px; }
+  .assigned-preview-effects { width: min(170px, calc(100vw - 205px)); font-size: 12px; padding: 10px; }
+  .assigned-member-preview:popover-open { gap: 8px; }
+}

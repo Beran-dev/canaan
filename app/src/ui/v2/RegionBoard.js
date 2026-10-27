@@ -1,4 +1,5 @@
 import { html, escapeHtml as esc } from "../dom.js";
+import { assignedMemberPreview } from "./AssignedMemberPreview.js";
 import { cardArtStyle, illustrationStyle, objectiveIllustrationKey } from "../../infrastructure/illustrations.js";
 import { conditionText, score, talentLabels } from "./presenters.js";
 import { canTargetObjective, canPlayGlobalPower } from "./dragTargets.js";
@@ -180,6 +181,7 @@ export function RegionBoard(
           "</span></button>",
       );
       token.onclick = () => onInspect(c);
+      objective.append(assignedMemberPreview(s, c, token));
       objective.querySelector(".attached-members").append(token);
     }
     objective.querySelector("[data-info]").onclick = () => onDetails(o);

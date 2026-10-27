@@ -71,3 +71,5 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Finir le centrage/les pièces bonus-danger, l’icône des vivres et le cadrage sans défilement de la sélection bureau.
 
 - [x] Adoucir les bords des illustrations de détails et épaissir les rouleaux des grands dialogues.
+
+- [x] Aperçu agrandi au survol des membres affectés, effets à côté, petit jeton conservé.
