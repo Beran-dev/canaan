@@ -25,9 +25,14 @@ export class RegionEffects {
       }
       if (e.type === "objective-replaced") {
         const old = this.shared.objective(e.previousId);
-        rollObjective(old, ctx, cleanups);
+        const closing = [];
+        const clearClosing = () => closing.splice(0).forEach(cleanup => cleanup());
+        cleanups.push(clearClosing);
+        rollObjective(old, ctx, closing);
         await wait(matchMedia('(prefers-reduced-motion: reduce)').matches ? 160 : 480);
         if (signal.aborted) return;
+        // Remove the viewport rollers before committing/rendering the next card.
+        clearClosing();
       }
       commit();
       if (e.type === "assigned") {

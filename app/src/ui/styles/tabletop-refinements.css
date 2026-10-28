@@ -141,6 +141,8 @@
 
 /* Physical pieces lifted above the play surface; the source keeps its slot. */
 .hand-cards .bronze-token.hand-card { touch-action: pan-x; user-select: none; cursor: grab; }
+.v2-shell .hand-cards > .bronze-token:first-child { margin-left: auto; }
+.v2-shell .hand-cards > .bronze-token:last-child { margin-right: auto; }
 .hand-cards .bronze-token[aria-disabled="true"] { cursor: not-allowed; }
 .is-pointer-drag-source,
 .is-pointer-drag-source * { visibility: hidden !important; }
