@@ -1,3 +1,4 @@
+import { rememberTokenRelease } from "./TokenPlacement.js";
 /** Pointer-driven presentation only. The caller validates targets and dispatches commands. */
 export function bindTokenDrag(card, { canStart, onStart, onEnd, targetAt }) {
   let suppressClick = false;
@@ -36,6 +37,7 @@ export function bindTokenDrag(card, { canStart, onStart, onEnd, targetAt }) {
       document.body.classList.remove("is-token-dragging");
       onEnd();
       if (drop) {
+        rememberTokenRelease(card, (ghost.querySelector('.token-face') ?? ghost).getBoundingClientRect());
         card.classList.remove("is-pointer-drag-source");
         ghost.remove();
         drop.commit();

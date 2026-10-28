@@ -1,5 +1,6 @@
 import { EffectsView } from "../effects/EffectsView.js";
 import { eventText } from "./presenters.js";
+import { placeToken, tokenImpact } from "./TokenPlacement.js";
 export class RegionEffects {
   constructor(root, announce) {
     this.shared = new EffectsView(root, announce);
@@ -18,8 +19,7 @@ export class RegionEffects {
       }
       if (e.type === "assigned") {
         const target = this.shared.objective(e.objectiveId);
-        this.shared.fly(previous, target, 260, ctx, cleanups);
-        await wait(260);
+        await placeToken(previous, target, ctx, cleanups);
         if (signal.aborted) return;
       }
       if (e.type === "objective-replaced") {
@@ -29,6 +29,12 @@ export class RegionEffects {
         if (signal.aborted) return;
       }
       commit();
+      if (e.type === "assigned") {
+        tokenImpact(this.shared.objective(e.objectiveId), this.shared.card(e.cardId), ctx, cleanups);
+        this.announce(eventText(e, ctx.before));
+        await wait(330);
+        return;
+      }
       if (e.type === "region-started") {
         const nodes = [...this.root.querySelectorAll(".objective")];
         nodes.forEach((node, i) =>

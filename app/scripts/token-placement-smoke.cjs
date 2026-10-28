@@ -1,0 +1,31 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ try {
+  const page=await browser.newPage({viewport:{width:1001,height:850}});
+  await page.goto('http://127.0.0.1:5176/?engine=v2');
+  const result=await page.evaluate(async()=>{
+   const {placeToken,tokenImpact,rememberTokenRelease}=await import('/src/ui/v2/TokenPlacement.js');
+   const source=document.createElement('div'),target=document.createElement('div'),token=document.createElement('div');
+   source.innerHTML='<span class="token-face" style="display:block;width:120px;height:120px;background:#875b31;border-radius:50%"></span>';
+   source.style.cssText='position:fixed;left:30px;top:600px;width:120px;height:120px';
+   target.style.cssText='position:fixed;left:200px;top:200px;width:200px;height:300px';
+   token.style.cssText='width:32px;height:32px';target.append(token);document.body.append(source,target);
+   const cleanups=[],ctx={getSpeed:()=>1,isSkipping:()=>false,wait:ms=>new Promise(r=>setTimeout(r,ms))};
+   rememberTokenRelease(source,{left:250,top:350,width:120,height:120});
+   const flight=placeToken(source,target,ctx,cleanups);
+   const hidden=source.style.visibility==='hidden';
+   const releaseUsed=document.querySelector('.placement-token').style.left==='250px';
+   await flight;tokenImpact(target,token,ctx,cleanups);
+   const impact=target.getAnimations().length===1&&token.getAnimations().length===1;
+   await ctx.wait(340);cleanups.forEach(fn=>fn());
+   const cleaned=!document.querySelector('.placement-token')&&source.style.visibility==='';
+   source.remove();target.remove();return {hidden,releaseUsed,impact,cleaned};
+  });
+  assert.deepEqual(result,{hidden:true,releaseUsed:true,impact:true,cleaned:true});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await page.evaluate(async()=>{const {placeToken}=await import('/src/ui/v2/TokenPlacement.js');await placeToken(document.body,document.body,{},[]);return document.querySelectorAll('.placement-token').length;}),0);
+  console.log('Chute, origine du dépôt, impact, nettoyage et mouvement réduit : OK.');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});
