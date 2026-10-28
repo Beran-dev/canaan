@@ -1,6 +1,7 @@
 import { EffectsView } from "../effects/EffectsView.js";
 import { eventText } from "./presenters.js";
 import { placeToken, tokenImpact } from "./TokenPlacement.js";
+import { rollObjective } from "./RollObjective.js";
 export class RegionEffects {
   constructor(root, announce) {
     this.shared = new EffectsView(root, announce);
@@ -24,8 +25,8 @@ export class RegionEffects {
       }
       if (e.type === "objective-replaced") {
         const old = this.shared.objective(e.previousId);
-        this.shared.animateObjective(old, false, ctx, cleanups);
-        await wait(380);
+        rollObjective(old, ctx, cleanups);
+        await wait(matchMedia('(prefers-reduced-motion: reduce)').matches ? 160 : 480);
         if (signal.aborted) return;
       }
       commit();

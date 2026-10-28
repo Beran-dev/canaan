@@ -30,7 +30,7 @@
 .route-screen .route-card {
   position: relative;
   isolation: isolate;
-  padding: 27px 28px;
+  padding: 34px 36px;
   border: 0;
   border-radius: 0;
   background: none;
@@ -40,9 +40,9 @@
 .route-screen .route-card::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -24px -8px -18px;
   z-index: -1;
-  background: url('../../../public/assets/ui/route-stone-block.svg') center / 100% 100% no-repeat;
+  background: url('../../../public/assets/ui/main-objective-stele-empty.png') center / 100% 100% no-repeat;
   filter: drop-shadow(0 4px 4px #0006);
   pointer-events: none;
 }
@@ -52,5 +52,5 @@
 @media (max-width: 620px) {
   .route-screen .journey-content { gap: 12px; }
   .route-parchment { padding: 28px 28px 22px; }
-  .route-screen .route-card { padding: 24px; }
+  .route-screen .route-card { padding: 30px; }
 }
