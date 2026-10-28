@@ -23,9 +23,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    const valid=rollers.length===(reduced?0:2)&&rollers.every(n=>getComputedStyle(n).backgroundImage.includes('parchment-scroll'));
    const stable=JSON.stringify(node.getBoundingClientRect().toJSON())===JSON.stringify(before);
    await promise;
-   return {valid,stable,committed,cleanAtCommit,clean:!document.querySelector('.objective-closing-roller')&&node.getAnimations().length===0};
+   const clean=!document.querySelector('.objective-closing-roller')&&node.getAnimations().length===0;
+   const {rollObjective}=await import('/src/ui/v2/RollObjective.js');
+   const openingCleanup=[];rollObjective(node,{getSpeed:()=>1,isSkipping:()=>false},openingCleanup,{opening:true});
+   const openingRollers=[...document.querySelectorAll('.objective-opening-roller')];
+   const opening=reduced ? openingRollers.length===0 : openingRollers.length===2&&openingRollers.every(r=>r.getAnimations()[0].effect.getKeyframes()[1].transform.replace('0px','0')==='translateX(0)');
+   const revealed=node.getAnimations()[0].effect.getKeyframes().at(-1);
+   const opensOutward=reduced?revealed.opacity==='1':revealed.clipPath==='inset(-24px -12px)';
+   openingCleanup.forEach(fn=>fn());
+   return {valid,stable,committed,cleanAtCommit,clean,opening,opensOutward,openingClean:!document.querySelector('.objective-opening-roller')};
   },reduced);
-  assert.deepEqual(result,{valid:true,stable:true,committed:true,cleanAtCommit:true,clean:true});
+  assert.deepEqual(result,{valid:true,stable:true,committed:true,cleanAtCommit:true,clean:true,opening:true,opensOutward:true,openingClean:true});
  }
  console.log('Repli des rouleaux, emplacement stable, remplacement et mouvement réduit : OK.');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+

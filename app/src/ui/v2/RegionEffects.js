@@ -43,20 +43,19 @@ export class RegionEffects {
       }
       if (e.type === "region-started") {
         const nodes = [...this.root.querySelectorAll(".objective")];
-        nodes.forEach((node, i) =>
-          this.shared.animateObjective(node, true, ctx, cleanups, i * 180),
-        );
-        await wait(380 + (nodes.length - 1) * 180);
+        nodes.forEach((node, i) => {
+          if (node.classList.contains('main-objective')) {
+            this.shared.animateObjective(node, true, ctx, cleanups, i * 180);
+          } else {
+            rollObjective(node, ctx, cleanups, {opening:true,delay:i * 180});
+          }
+        });
+        await wait(480 + (nodes.length - 1) * 180);
         return;
       }
       if (e.type === "objective-replaced") {
-        this.shared.animateObjective(
-          this.shared.objective(e.objectiveId),
-          true,
-          ctx,
-          cleanups,
-        );
-        await wait(380);
+        rollObjective(this.shared.objective(e.objectiveId), ctx, cleanups, {opening:true});
+        await wait(matchMedia('(prefers-reduced-motion: reduce)').matches ? 160 : 480);
         return;
       }
       const text = eventText(e, ctx.before);

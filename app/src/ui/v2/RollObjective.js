@@ -1,9 +1,9 @@
-/** Close the two parchment rollers without changing the board's layout. */
-export function rollObjective(node, ctx, cleanups) {
+/** Roll parchment in either direction without changing the board's layout. */
+export function rollObjective(node, ctx, cleanups, {opening = false, delay = 0} = {}) {
   if (!node || ctx.isSkipping()) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animate = (element, frames, duration, easing = 'ease-in-out') => {
-    const animation = element.animate(frames, {duration:duration/ctx.getSpeed(),easing,fill:'forwards'});
+    const animation = element.animate(opening ? [...frames].reverse() : frames, {duration:duration/ctx.getSpeed(),delay:delay/ctx.getSpeed(),easing,fill:'both'});
     cleanups.push(() => animation.cancel());
   };
   if (reduced || node.classList.contains('main-objective')) {
@@ -26,7 +26,7 @@ export function rollObjective(node, ctx, cleanups) {
   if (content) animate(content,[{opacity:1},{opacity:0}],220);
   for (const right of [false,true]) {
     const roller = document.createElement('span');
-    roller.className = 'objective-closing-roller';
+    roller.className = opening ? 'objective-opening-roller' : 'objective-closing-roller';
     roller.setAttribute('aria-hidden','true');
     Object.assign(roller.style, {
       position:'fixed',left:(right ? b.right-rollerWidth : b.left)+'px',top:b.top+'px',
