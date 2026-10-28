@@ -13,7 +13,11 @@ export async function placeToken(source, target, ctx, cleanups) {
   const x = b.left + b.width / 2 - a.left - a.width / 2;
   const y = b.bottom - 48 - a.top - a.height / 2;
   const scale = size / a.width;
-  const ghost = face.cloneNode(true);
+  // Keep the styling ancestor: the coin frame, portrait clipping and counters
+  // all depend on `.bronze-token .token-face`, not on the face alone.
+  const ghost = document.createElement('div');
+  ghost.className = 'bronze-token hand-card placement-token';
+  ghost.append(face.cloneNode(true));
   ghost.removeAttribute('id');
   ghost.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
   ghost.classList.add('placement-token');
@@ -59,7 +63,7 @@ export function tokenImpact(target, token, ctx, cleanups) {
     cleanups.push(() => animation.cancel());
   };
   animate(target, [{transform:'translateY(0)'},{transform:'translateY(3px)',offset:.18},{transform:'translateY(-1px)',offset:.5},{transform:'translateY(0)'}], 230);
-  animate(token, [{transform:'scale(1.2,.82) rotate(-6deg)'},{transform:'translateY(-7px) scale(.96,1.06) rotate(2deg)',offset:.4},{transform:'translateY(0) scale(1) rotate(0)'}], 310);
+  animate(token, [{transform:'scale(1.08) rotate(-6deg)'},{transform:'translateY(-7px) scale(1.02) rotate(2deg)',offset:.4},{transform:'translateY(0) scale(1) rotate(0)'}], 310);
   const b = (token ?? target).getBoundingClientRect();
   const ring = document.createElement('span');
   ring.setAttribute('aria-hidden','true');
