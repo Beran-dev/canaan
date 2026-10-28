@@ -28,6 +28,12 @@ export function assignedMemberPreview(state, card, anchor, { context = "assigned
   anchor.setAttribute("aria-describedby", preview.id);
   const show = () => {
     if (!preview.isConnected) return;
+    // A selected hand card means the player is choosing an objective. Rendering
+    // or restoring focus must not reopen a panel over those targets.
+    if (context === "hand" && anchor.closest('.hand-panel')?.querySelector('[aria-pressed="true"]')) {
+      preview.hidePopover();
+      return;
+    }
     preview.showPopover();
     const r = anchor.getBoundingClientRect(), box = preview.getBoundingClientRect();
     preview.style.left = Math.max(8, Math.min(innerWidth - box.width - 8, r.left + r.width / 2 - box.width / 2)) + "px";
@@ -36,7 +42,7 @@ export function assignedMemberPreview(state, card, anchor, { context = "assigned
   anchor.onmouseenter = anchor.onfocus = show;
   anchor.onmouseleave = () => { if (document.activeElement !== anchor) preview.hidePopover(); };
   anchor.onblur = () => preview.hidePopover();
-  anchor.addEventListener("click", () => preview.hidePopover());
+  anchor.addEventListener("click", () => { if (preview.isConnected) preview.hidePopover(); }, {capture:true});
   anchor.addEventListener("keydown", event => { if (event.key === "Escape") preview.hidePopover(); });
   return preview;
 }
