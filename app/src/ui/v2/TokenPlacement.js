@@ -23,14 +23,31 @@ export async function placeToken(source, target, ctx, cleanups) {
   const visibility = source.style.visibility;
   source.style.visibility = 'hidden';
   document.body.append(ghost);
+  // The ground shadow stays on the objective while the piece rises above it.
+  const shadow = document.createElement('span');
+  shadow.className = 'placement-shadow';
+  shadow.setAttribute('aria-hidden', 'true');
+  Object.assign(shadow.style, {position:'fixed',left:b.left+b.width/2-size/2+'px',top:b.bottom-58+'px',width:size+'px',height:'20px',background:'#241b14',borderRadius:'50%',filter:'blur(9px)',pointerEvents:'none',zIndex:'9998'});
+  document.body.append(shadow);
+  const lift = Math.min(100, Math.max(60, b.height * .3));
+  const raised = Math.max(scale * 1.5, .95);
+  const shadowAnimation = shadow.animate([
+    {transform:'scale(.7)',opacity:0,offset:0},
+    {transform:'scale(1.35)',opacity:.2,offset:.55},
+    {transform:'scale(1.35)',opacity:.2,offset:.72},
+    {transform:'scale(.8)',opacity:.65,offset:1}
+  ], {duration:540/ctx.getSpeed(),fill:'forwards'});
   const animation = ghost.animate([
-    {transform:'translate(0,0) rotate(-5deg) scale(1)', filter:'drop-shadow(0 20px 10px #0008)', offset:0},
-    {transform:`translate(${x}px,${y-36}px) rotate(4deg) scale(${scale*1.15})`, filter:'drop-shadow(0 25px 12px #0007)', offset:.58},
+    {transform:'translate(0,0) rotate(-5deg) scale(1)', filter:'drop-shadow(0 12px 8px #0006)', offset:0,easing:'cubic-bezier(.16,.8,.25,1)'},
+    {transform:`translate(${x}px,${y-lift}px) rotate(7deg) scale(${raised})`, filter:'drop-shadow(0 30px 18px #0003)', offset:.55,easing:'ease-out'},
+    {transform:`translate(${x}px,${y-lift-5}px) rotate(5deg) scale(${raised*1.02})`, filter:'drop-shadow(0 32px 18px #0003)', offset:.72,easing:'cubic-bezier(.65,0,1,.55)'},
     {transform:`translate(${x}px,${y}px) rotate(-2deg) scale(${scale})`, filter:'drop-shadow(0 2px 1px #000b)', offset:1}
-  ], {duration:340/ctx.getSpeed(), easing:'cubic-bezier(.45,0,.8,.5)', fill:'forwards'});
-  cleanups.push(() => { animation.cancel(); ghost.remove(); source.style.visibility = visibility; });
-  await ctx.wait(340);
+  ], {duration:540/ctx.getSpeed(), fill:'forwards'});
+  cleanups.push(() => { animation.cancel(); shadowAnimation.cancel(); shadow.remove(); ghost.remove(); source.style.visibility = visibility; });
+  await ctx.wait(540);
   animation.cancel();
+  shadowAnimation.cancel();
+  shadow.remove();
   ghost.remove();
 }
 
