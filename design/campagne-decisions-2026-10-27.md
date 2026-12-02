@@ -2,15 +2,21 @@
 
 Note de référence issue des arbitrages avec le porteur du projet. **Conception validée, non implémentée** : cette note ne décrit pas le comportement actuel du moteur. Les propositions encore ouvertes sont regroupées à la fin. Les valeurs seront équilibrées après essais.
 
+## Complément narratif plus récent
+
+Lire [histoire et parcours — 29 octobre](campagne-histoire-et-parcours-2026-10-29.md). Namar → Canaan devient l’introduction ; fuite après l’attaque, quête d’alliés et de forces sacrées, puis libération. Ordre des confrontations choisi par le joueur, toutes à accomplir une fois avant le dénouement. Douze chapitres de durées variables envisagés : le passage ci-dessous sur toutes les missions de cinq régions décrit la structure initiale, désormais à distinguer des chapitres courts. Les décisions mécaniques restent applicables sauf nouvel arbitrage explicite.
+
 ## Intention et structure
 
-Une campagne est une succession d’expéditions vers la gloire ou la mort. **Canaan est la seule expédition disponible actuellement** ; ses cinq étapes/régions ne sont pas cinq expéditions distinctes.
+La campagne est un **nouveau mode de jeu**, distinct du voyage rapide actuel. Elle enchaîne des missions ; **chaque mission est un voyage complet de cinq régions**. On progresse vers la gloire ou la mort d’une mission à l’autre : les cinq régions forment une mission, elles ne sont pas cinq missions distinctes.
 
-L’accumulation de puissance est voulue : bénédictions, promotions et équipements doivent permettre de surmonter les épreuves finales. La croissance de l’adversité doit donner un sens à cette préparation. La campagne conserve la progression de la caravane entre les expéditions ; le solo rapide actuel reste un mode séparé.
+La première mission prévue est celle de Canaan. L’accumulation de puissance est voulue : bénédictions, promotions et équipements doivent permettre de surmonter les épreuves finales. La croissance de l’adversité doit donner un sens à cette préparation. La campagne conserve la progression de la caravane entre les missions ; le voyage rapide actuel reste un mode séparé et n’hérite pas automatiquement des règles de campagne.
 
 ## Héros, échec et nouvelle tentative
 
 Le héros est un personnage de la caravane. Son statut est distinct de la rareté bronze/argent/or.
+
+**Complément du 30 octobre** : héros choisi par le joueur, talent de caravane exprimé par **un passif et un actif**, en plus de la bannière. Voir [le cadrage héros](campagne-heros-2026-10-30.md) ; les cinq propositions et leurs valeurs restent à spécifier. Le report des héros dans la tranche expérimentale ne vaut pas abandon de cette évolution.
 
 - **Héros à 0 PV : échec immédiat de l’expédition.** Il ne suit pas le simple retour des membres épuisés.
 - **Mode standard de campagne** : possibilité de réessayer depuis l’état de la caravane au début de cette expédition. Les gains et pertes de la tentative échouée sont annulés.

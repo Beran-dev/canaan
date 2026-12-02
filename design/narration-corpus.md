@@ -1,6 +1,8 @@
 # Canaan — premier corpus de textes d’ambiance
 
-Rédaction du 27 octobre 2026. **Textes des cartes et équipements intégrés aux panneaux de survol le 27 octobre ; textes des objectifs encore à intégrer.** Référence : [principes narratifs](narration-principes.md).
+Rédaction du 27 octobre 2026. **Textes intégrés aux survols et fiches des cartes, équipements et objectifs ; version Windows 0.4.0 livrée le 28 octobre.** Références : [principes narratifs](narration-principes.md) et [clôture du lot](livraison-narrative-0.4.0.md). Les intitulés du tableau restent ceux des définitions historiques ; les noms affichés proviennent du catalogue de présentation.
+
+Relecture visuelle du même jour : 109 illustrations examinées, 63 textes corrigés et 46 conservés. Voir les [constats et contrôles](narration-relecture-visuelle-2026-10-27.md). Les corrections sont synchronisées avec le catalogue utilisé par le jeu.
 
 109 entrées : 30 personnages, 12 pouvoirs, trois familles d’équipements et 64 objectifs du voyage journey.8. Les identifiants servent au suivi de couverture ; ils ne sont pas destinés à l’affichage. Les exemplaires d’une même définition partagent leur texte. Les équipements +1 et +2 partagent le texte de leur domaine, sans créer de nouveaux objets nommés.
 
@@ -11,14 +13,14 @@ Rédaction du 27 octobre 2026. **Textes des cartes et équipements intégrés au
 | card:m1 | Gardienne de la caravane | Elle reconnaît chacun à sa démarche, même de dos, même dans la poussière. Lorsqu’une silhouette manque, elle s’arrête. |
 | card:m2 | Gardien du passage | Il se tient près des passages étroits et laisse les autres défiler devant lui. On lui garde toujours une place au feu. |
 | card:m3 | Champion de la route | Les enfants lui demandent de raconter ses combats. Il préfère leur expliquer comment faire une toupie avec un noyau. |
-| card:m4 | Héraut de la marche | Il cherche chaque matin une manière nouvelle d’annoncer le départ. Les jours difficiles, il reprend simplement les mots de sa mère. |
+| card:m4 | Héraut de la marche | Elle porte le cor à ses lèvres avant que les conversations ne s’éteignent. Elle aime entendre, au loin, une autre voix reprendre son appel. |
 | card:m5 | Archiviste du camp | Elle conserve les recettes avec les récits et les noms des anciens. Un peuple doit pouvoir se souvenir du goût des jours heureux. |
 | card:m6 | Veilleur des étoiles | Il connaît le ciel mieux que les visages autour du feu. Il apprend pourtant les noms des enfants qui viennent s’asseoir près de lui. |
 | card:m7 | Arpenteur des salines | Il mesure les distances en pas et les raconte en journées. Dans ses récits, il prévoit toujours un endroit où s’asseoir à l’ombre. |
 | card:m8 | Éclaireuse des lueurs | Elle sait distinguer une lampe d’un reflet à une distance qui fait discuter les autres. De près, elle a parfois besoin qu’on lui retrouve son couteau. |
 | card:m9 | Artisan du pont | Il passe le pouce sur chaque pièce qu’il assemble. Il dit que les mains reconnaissent les défauts dont les yeux se contentent. |
-| card:m10 | Bâtisseur de cité | Il dessine des cours ombragées dans la poussière des haltes. Il commence toujours par la place où les voisins pourront se retrouver. |
-| card:m11 | Collecteur de pierres | Il cherche une pierre plate et légère pour le jeu de sa petite sœur. Elle trouve chacune trop lourde, trop ronde ou beaucoup trop petite. |
+| card:m10 | Bâtisseur de cité | Elle dessine des cours ombragées dans la poussière des haltes. Elle commence toujours par la place où les voisins pourront se retrouver. |
+| card:m11 | Collecteur de pierres | Il choisit les pierres avec la patience de ceux qui en ont porté toute leur vie. Il espère que les plus belles trouveront un jour leur place autour d’une porte. |
 | card:m12 | Scribe de la caravane | On lui dicte des lettres pour ceux dont on ignore l’adresse. Elle les recopie soigneusement et réserve de la place pour les réponses. |
 
 ## Rencontres et recrues
@@ -33,7 +35,7 @@ Rédaction du 27 octobre 2026. **Textes des cartes et équipements intégrés au
 | card:pass-roper | Cordière des falaises | Avant chaque traversée, elle vérifie les nœuds en murmurant les noms de ses filles. Puis elle passe la première. |
 | card:oasis-guide | Guide des dunes | Il nomme les dunes comme de vieux voisins, avec leurs humeurs et leurs défauts. Il réserve son nom préféré à celle derrière laquelle il espère voir la mer. |
 | card:oasis-water | Porteuse d’eau | Elle se souvient de chaque personne qui lui a tendu une coupe. Elle espère avoir un jour assez de jarres pour leur rendre à toutes l’hospitalité. |
-| card:ruins-scribe | Scribe des ruines | Elle s’attarde sur les fautes gravées dans les pierres. Imaginer un autre scribe se tromper, si longtemps avant elle, la fait sourire. |
+| card:ruins-scribe | Scribe des ruines | Il s’attarde sur les fautes gravées dans les pierres. Imaginer un autre scribe se tromper, si longtemps avant lui, le fait sourire. |
 | card:ruins-mason | Maçon des vestiges | Il reconnaît les marques des outils sur les murs anciens. Devant un assemblage particulièrement beau, il retire un instant sa main de la pierre. |
 | card:heights-climber | Grimpeuse des crêtes | Elle prétend ne jamais avoir le vertige. Elle préfère tout de même qu’on admire le paysage après avoir posé les sacs. |
 | card:heights-watcher | Observateur des sommets | Il décrit les vallées à ceux qui ne peuvent pas encore les voir. Il prend soin de distinguer ce qu’il aperçoit de ce qu’il espère. |
@@ -48,125 +50,125 @@ Rédaction du 27 octobre 2026. **Textes des cartes et équipements intégrés au
 
 | Identifiant | Élément | Texte proposé |
 | --- | --- | --- |
-| card:p1 | Appel de la caravane | Le cri passe d’un bout à l’autre de la file. Des voix répondent encore derrière le dernier tournant. |
-| card:p2 | Consigne des armes | Autour du feu, les gestes sont repris lentement, jusqu’à ce que les mains cessent de trembler. Chacun apprend aussi à surveiller le flanc de son voisin. |
-| card:p3 | Lecture des signes | Une herbe couchée, un insecte, une ligne sombre dans la roche : ils comparent leurs observations. La discussion se poursuit longtemps après le coucher du soleil. |
-| card:p4 | Rituel de la pierre | Avant de soulever la charge, chacun pose une main sur la pierre. Le plus ancien donne le rythme, et tous reprennent le même souffle. |
+| card:p1 | Appel de la caravane | Le cor repose un instant sur les étoffes. Bientôt, son appel traversera le camp, et chacun cherchera les siens avant le départ. |
+| card:p2 | Consigne des armes | Les armes passent de main en main sur la pierre. Avant de confier la sienne, chacun se souvient de la personne qui lui en a appris le maniement. |
+| card:p3 | Lecture des signes | Autour du ciel recueilli dans la coupe, les pierres attendent leur interprétation. Chacun espère y trouver un signe qui l’aidera à partir demain. |
+| card:p4 | Rituel de la pierre | Elle pose la paume contre la pierre dressée. Les mots lui viennent de sa grand-mère ; elle se demande qui les murmurera après elle. |
 | card:p5 | Renvoi au camp | Du feu monte une odeur de soupe claire. Une place a été gardée près de la marmite. |
 | card:traveler-balm | Baume des voyageurs | La recette se transmet avec une recommandation : réchauffer le baume entre ses mains avant de toucher la peau. |
-| card:watchfire | Feu de veille | Ceux qui dorment distinguent sa lumière à travers leurs paupières. Près des braises, deux voix parlent à mi-voix pour rester éveillées. |
-| card:diversion | Diversion | Une silhouette agite sa lampe loin de la piste. Dans l’obscurité, les autres retiennent le tintement des ustensiles. |
+| card:watchfire | Feu de veille | Le jour baisse sur la vallée, et le veilleur reste près du feu. Derrière lui, on peut dénouer les charges et s’asseoir enfin. |
+| card:diversion | Diversion | Depuis les rochers, il désigne une direction bien loin de celle qu’il surveille du coin de l’œil. En contrebas, la caravane continue d’avancer. |
 | card:forced-march | Marche forcée | Il demande encore une heure de marche. Cette fois, personne ne lui demande ce qu’il a aperçu derrière eux. |
-| card:presages | Lecture des présages | Un vol d’oiseaux suffit à relancer la discussion. L’ancienne écoute chacun avant de retourner les petits os dans sa paume. |
-| card:night-work | Travail de nuit | Les enfants dorment enfin. À la lueur des braises, les outils passent de main en main. |
+| card:presages | Lecture des présages | Il cherche dans les replis les signes qu’on lui a appris à reconnaître. Autour de lui, on attend sa parole avec plus d’espoir qu’on ne veut l’avouer. |
+| card:night-work | Travail de nuit | À la lueur de la lanterne, il vérifie encore les liens du chargement. La lune éclaire ceux qui attendent derrière lui, trop fatigués pour parler. |
 | card:careful-preparation | Préparatifs minutieux | On déballe, on compte, on essaie les attaches. Un enfant vérifie très sérieusement que personne n’a oublié le nécessaire pour son petit frère. |
 
 ## Équipements
 
 | Identifiant | Élément | Texte proposé |
 | --- | --- | --- |
-| equipment:guerre | Équipement Guerre | Le cuir porte les marques de plusieurs réparations. Sous la dernière couture, quelqu’un a glissé un petit fil de couleur pour reconnaître son ouvrage. |
-| equipment:science | Équipement Science | Les instruments sont enveloppés séparément, avec des notes pour qui les utilisera ensuite. Plusieurs écritures se partagent les marges. |
-| equipment:travail | Équipement Travail | Le manche est poli par les mains qui l’ont tenu. Son dernier propriétaire y a ajouté une entaille pour compter les années d’apprentissage. |
+| equipment:guerre | Équipement Guerre | Les écailles de bronze ont été nettoyées une à une. Celui qui prépare les armes prend son temps, comme pour retarder l’heure où elles serviront. |
+| equipment:science | Équipement Science | Le disque et la tablette passent d’un voyageur à l’autre. À chaque halte, on compare l’ombre du jour aux indications de ceux qui ont appris à la lire. |
+| equipment:travail | Équipement Travail | La corde, le maillet et la lame attendent sur la pierre. Leur propriétaire sait déjà quel outil il prêtera volontiers et lequel il réclamera avant la nuit. |
 
 ## Plaine de sel
 
 | Identifiant | Élément | Texte proposé |
 | --- | --- | --- |
 | objective:salt-region:main | Franchir les salines | La blancheur se prolonge jusqu’au ciel. Sous les étoffes, chacun garde contre lui un objet qui vient d’un pays où les choses avaient une couleur. |
-| objective:salt-region:granary | Grenier de sel | Sous la croûte blanche, les jarres reposent sur des pierres sèches. Sur l’une d’elles, une main a dessiné un épi. |
-| objective:salt-region:passage | Barrage des pillards | Ils ont tendu une corde à travers la piste et disposé leurs armes bien en vue. Leur chef observe les sacs avant de regarder les visages. |
-| objective:salt-region:bridge | Pont suspendu | Au milieu du pont, une planche plus claire porte encore les traces de la scie. Quelqu’un est venu réparer ce passage depuis la dernière saison. |
-| objective:salt-region:stelae | Tour de guet | Du sommet, les pistes doivent se distinguer sous la poussière. En bas, une niche abrite les restes froids d’un repas solitaire. |
+| objective:salt-region:granary | Grenier de sel | Les jarres s’alignent dans l’ombre du grenier, au-dessus de la plaine blanche. Devant les marches, les bêtes attendent qu’on décide de leur chargement. |
+| objective:salt-region:passage | Barrage des pillards | Des troncs barrent la piste, sous les armes de ceux qui tiennent les hauteurs. Au milieu de la file, une main se referme sur l’attache d’un sac. |
+| objective:salt-region:bridge | Pont suspendu | Sous les pas des bêtes, le tablier fléchit au-dessus de l’eau. Sur l’autre rive, il y a assez de terre ferme pour poser enfin tous les sacs. |
+| objective:salt-region:stelae | Tour de guet | Du sommet, les pistes se séparent nettement dans la plaine. Le veilleur abrité sous le toit regarde déjà plus loin que la prochaine halte. |
 | objective:salt-region:quarry | Carrière instable | Des coins de bois dépassent encore des blocs entrouverts. La roche craque parfois sans que personne y touche. |
-| objective:salt-region:escort | Convoi des blessés | Une roue s’enfonce dans le sel et les porteurs s’arrêtent pour reprendre souffle. Sur la charrette, une femme tient un pan de toile au-dessus des visages. |
-| objective:salt-region:spring | Source éphémère | L’eau affleure dans une dépression grande comme deux mains. Tout autour, le sel humide commence déjà à blanchir. |
-| objective:salt-region:altar | Autel de l’aube | Des voyageurs ont déposé de petits objets sur la pierre tournée vers l’est. Entre deux tessons, une figurine attend le soleil. |
+| objective:salt-region:escort | Convoi des blessés | La charrette des blessés avance entre les pierres. À chaque cahot, ceux qui marchent près d’elle ralentissent d’instinct. |
+| objective:salt-region:spring | Source éphémère | L’eau se rassemble entre les pierres avant de repartir en un mince ruisseau. On s’attarde à son bruit, en essayant d’oublier toute la plaine sèche autour. |
+| objective:salt-region:altar | Autel de l’aube | La flamme se lève entre les étoffes suspendues, face au soleil naissant. Les voyageurs y confient tout bas ce qu’ils n’osent pas promettre à leurs proches. |
 
 ## Marais des exilés
 
 | Identifiant | Élément | Texte proposé |
 | --- | --- | --- |
 | objective:marsh:main | Trouver les digues sûres | Les chemins émergent par endroits, puis disparaissent sous une eau immobile. Des voix se répondent dans les roseaux, sans qu’on distingue les maisons. |
-| objective:marsh:granary | Réserve des roseaux | Des paniers pendent sous un toit de joncs. Une odeur de plantes séchées se mêle à celle du grain. |
-| objective:marsh:passage | Barque des naufragés | La barque s’est couchée contre une souche. Ceux qui s’y accrochent se passent un enfant pour lui garder la tête hors de l’eau. |
-| objective:marsh:bridge | Digues fragiles | De l’autre côté, des familles ont hissé leurs paillasses sur les tables. Elles regardent monter l’eau en attendant le jour. |
-| objective:marsh:stelae | Lueurs des passeurs | Les lampes bougent lentement entre les roseaux. Parfois l’une s’arrête, et les autres attendent qu’elle reparte. |
-| objective:marsh:quarry | Atelier sur pilotis | Les outils pendent assez haut pour échapper aux crues. Des marques sur un poteau indiquent jusqu’où l’eau est montée les années précédentes. |
-| objective:marsh:escort | Refuge des exilés | Des nattes de toutes les couleurs sèchent sur la même palissade. À l’entrée, on demande aux arrivants s’ils ont mangé. |
-| objective:marsh:spring | Eau des lentilles | Sous le tapis vert, une eau plus claire affleure près des racines. Une petite louche attend, attachée à un piquet. |
-| objective:marsh:altar | Sanctuaire des brumes | Des rubans humides entourent les branches basses. Certains portent des noms dont l’encre a commencé à couler. |
+| objective:marsh:granary | Réserve des roseaux | Les réserves attendent sur la berge, entre les roseaux et les bêtes chargées. Près des barques, on discute de ce qu’on pourra emporter sans trop les alourdir. |
+| objective:marsh:passage | Barque des naufragés | La coque abîmée penche dans les roseaux, ses voiles pendantes au-dessus de l’eau. Ceux qui l’entourent cherchent encore ce qu’ils pourront en sauver. |
+| objective:marsh:bridge | Digues fragiles | Des toiles pendent contre les pierres de la digue. Au-dessus de l’eau, le chemin reste juste assez large pour avancer à la suite les uns des autres. |
+| objective:marsh:stelae | Lueurs des passeurs | Les torches se reflètent dans l’eau autour du passage. On cherche du regard celle près de laquelle quelqu’un attend pour montrer la suite du chemin. |
+| objective:marsh:quarry | Atelier sur pilotis | Sous le toit de l’atelier, le métier à tisser fait face à l’eau. Quelqu’un a choisi ce coin de marais pour y reprendre un travail familier. |
+| objective:marsh:escort | Refuge des exilés | Des étoffes tendues entre les pierres donnent un peu d’ombre au bord de l’eau. À l’entrée, on demande aux arrivants s’ils ont mangé. |
+| objective:marsh:spring | Eau des lentilles | La jarre écarte doucement les lentilles d’eau. Sur la berge, les autres récipients attendent déjà leur tour. |
+| objective:marsh:altar | Sanctuaire des brumes | Une petite lumière veille au creux du vieil arbre. Il faut s’approcher entre les racines pour la distinguer dans la brume. |
 
 ## Défilé des veilleurs
 
 | Identifiant | Élément | Texte proposé |
 | --- | --- | --- |
-| objective:pass:main | Ouvrir le défilé | Entre les parois, les chargements raclent la pierre. Le bruit du premier pas revient vers ceux qui attendent encore à l’entrée. |
+| objective:pass:main | Ouvrir le défilé | Le rocher ferme presque tout le passage. Ceux qui poussent contre lui essaient d’imaginer le premier enfant qui pourra courir de l’autre côté. |
 | objective:pass:granary | Vivres sous escorte | Les sacs sont serrés au milieu du groupe. L’un des gardes porte aussi une petite marmite, qu’il protège avec le même soin. |
 | objective:pass:passage | Barrage des sentinelles | Le passage est assez étroit pour qu’une poignée d’hommes le ferme. Plus haut, des silhouettes se découpent sur le ciel. |
-| objective:pass:bridge | Passerelle brisée | Les deux moitiés pendent au-dessus du vide. Sur la rive opposée, une corde usée bat contre la pierre. |
-| objective:pass:stelae | Signaux du sommet | Un éclat de lumière paraît entre deux rochers, puis recommence. Quelqu’un, là-haut, cherche à se faire comprendre. |
-| objective:pass:quarry | Contreforts de pierre | La pente pèse sur des murs assemblés sans mortier. De petites pierres roulent à travers les joints. |
-| objective:pass:escort | Dernière cordée | Au bout de la corde, un homme tient son compagnon par le vêtement. Aucun des deux n’a de main libre pour faire signe. |
-| objective:pass:spring | Citerne de la paroi | Une rigole taillée dans la roche recueille les gouttes venues d’en haut. Le bord de la citerne est creusé par des générations de récipients. |
-| objective:pass:altar | Autel du col | Des cailloux empilés entourent une dalle noircie. Ici, même les offrandes sont assez lourdes pour résister au vent. |
+| objective:pass:bridge | Passerelle brisée | Là où le bois manque, le regard tombe jusqu’au fond du ravin. Sur la rive d’en face, les voyageurs paraissent déjà terriblement loin. |
+| objective:pass:stelae | Signaux du sommet | L’étoffe bleue se déploie au-dessus des pierres. Depuis les lacets du chemin, on peut encore lever les yeux pour la retrouver. |
+| objective:pass:quarry | Contreforts de pierre | La pierre et le bois se rejoignent au-dessus du chemin. Sous l’ouvrage, chaque conducteur fait avancer sa bête en surveillant la hauteur de sa charge. |
+| objective:pass:escort | Dernière cordée | La charge de pierre prend presque toute la largeur du sentier. Derrière les bêtes, un homme garde la main contre le bois, comme s’il pouvait retenir tout le convoi. |
+| objective:pass:spring | Citerne de la paroi | Des outres pendent contre la paroi, sous la toile qui recueille l’eau. Ceux qui passent tendent l’oreille pour savoir si elle coule encore. |
+| objective:pass:altar | Autel du col | Les rubans rouges se tendent dans le vent, au bord de l’étroite corniche. Quelqu’un est monté jusque-là pour déposer une offrande. |
 
 ## Oasis des mirages
 
 | Identifiant | Élément | Texte proposé |
 | --- | --- | --- |
-| objective:oasis:main | Retrouver la piste | À l’ombre des palmiers, il devient difficile de se remettre en marche. Au-delà du dernier tronc, le sable ne porte presque plus de traces. |
+| objective:oasis:main | Retrouver la piste | Sous la lune, quelques traces conduisent vers un tas de pierres. Au-delà, chacun croit reconnaître une direction dans les plis du sable. |
 | objective:oasis:granary | Récolte des palmiers | Des fruits mûrs se cachent encore sous les grandes feuilles. Les enfants discutent déjà de celui qui saura grimper le plus haut. |
-| objective:oasis:passage | Caravane des puits | Leurs outres portent des marques de puits inconnus. Les voyageurs se regroupent autour des bêtes dès qu’un étranger approche. |
-| objective:oasis:bridge | Canaux asséchés | Une rigole vide traverse ce qui fut un jardin. Au pied du mur, un arbre garde quelques feuilles. |
+| objective:oasis:passage | Caravane des puits | Autour du puits, les chargements se frôlent et les voix se mêlent. On espère apprendre des autres caravanes quel chemin garde encore de l’eau. |
+| objective:oasis:bridge | Canaux asséchés | Les canaux de pierre traversent le jardin sans y porter d’eau. Près des vannes, on imagine le bruit qu’ils feraient s’ils coulaient de nouveau. |
 | objective:oasis:stelae | Étoiles du désert | Les premières étoiles paraissent au-dessus des palmes. Plusieurs voyageurs tendent le doigt vers le même point du ciel. |
-| objective:oasis:quarry | Puits enseveli | Du sable glisse entre les pierres de la margelle. Tout en bas, le seau heurte encore quelque chose qui résonne. |
-| objective:oasis:escort | Nomades égarés | Ils ont tourné leur abri contre le vent et attendent près de leurs bêtes. Le plus jeune tient une carte dont les bords s’effritent. |
+| objective:oasis:quarry | Puits enseveli | Les cercles de pierre descendent bien plus bas que les voix. Sur les échelles, chacun cherche du pied le barreau suivant avant de quitter le précédent. |
+| objective:oasis:escort | Nomades égarés | Les bêtes s’arrêtent au bord de l’eau et les voyageurs regardent autour d’eux. Il faudra bientôt choisir par où repartir. |
 | objective:oasis:spring | Balise avant la tempête | Le ciel se ferme au ras des dunes. Sur la hauteur, quelques pierres dressées dépassent encore du sable. |
-| objective:oasis:altar | Sanctuaire du sable | Le seuil disparaît chaque nuit sous une nouvelle couche de sable. Quelqu’un revient pourtant le dégager. |
+| objective:oasis:altar | Sanctuaire du sable | La fumée monte de la coupe posée dans le sable. Près d’elle, une corne garde la courbe d’une vie qui a précédé ce voyage. |
 
 ## Cité ensevelie
 
 | Identifiant | Élément | Texte proposé |
 | --- | --- | --- |
-| objective:ruins:main | Ouvrir les portes oubliées | Les battants retiennent la poussière d’une rue entière. Au-dessus, des fenêtres donnent sur des pièces où personne n’allume plus de lampe. |
+| objective:ruins:main | Ouvrir les portes oubliées | Dans la pénombre, les hommes prennent appui contre le mécanisme de pierre. Une ouverture suffirait pour que ceux qui attendent derrière puissent enfin avancer. |
 | objective:ruins:granary | Réserves enfouies | Des sceaux d’argile ferment encore certaines jarres. Sur les couvercles, des signes distinguent les récoltes. |
-| objective:ruins:passage | Porte scellée | Une barre ferme la porte depuis l’intérieur. À travers la fente, on aperçoit une cour envahie de sable. |
-| objective:ruins:bridge | Galerie des artisans | Sous les gravats, une frise montre des mains occupées à travailler. L’une tient un outil presque semblable à ceux de la caravane. |
+| objective:ruins:passage | Porte scellée | Les traverses retiennent les grands battants de bois. Devant cette porte close, les voyageurs se rassemblent sans savoir qui les a précédés. |
+| objective:ruins:bridge | Galerie des artisans | Sous les étoffes tendues, les artisans se penchent sur leurs établis. Au milieu des murs anciens, le travail a retrouvé sa place. |
 | objective:ruins:stelae | Archives sous les décombres | Les tablettes parlent de récoltes, de mariages et de dettes. Ceux qui vivaient ici pensaient aussi au lendemain. |
 | objective:ruins:quarry | Atelier oublié | Une pièce inachevée repose encore sur l’établi. À côté, l’artisan avait disposé les outils dont il aurait besoin pour la suite. |
-| objective:ruins:escort | Survivants des ruines | De la fumée sort d’une maison dont le toit tient encore. Devant la porte, des chaussures ont été rangées à l’abri de la poussière. |
-| objective:ruins:spring | Citerne antique | Dans l’obscurité, les gouttes tombent avec une régularité paisible. Les marches usées continuent sous la surface de l’eau. |
-| objective:ruins:altar | Autel des anciens | Les noms gravés se lisent difficilement. La pierre est lisse à l’endroit où les mains venaient se poser. |
+| objective:ruins:escort | Survivants des ruines | Des voyageurs se fraient un chemin entre les décombres et les colonnes brisées. Chacun surveille celui qui marche devant lui pour ne pas perdre la file. |
+| objective:ruins:spring | Citerne antique | La lumière descend par l’ouverture de la voûte et se pose sur l’eau. Une coupe flotte sous les arches, presque immobile. |
+| objective:ruins:altar | Autel des anciens | Le visage brisé reçoit encore la lumière venue d’en haut. Devant lui, une petite flamme donne aux lieux l’air d’attendre quelqu’un. |
 | objective:ruins:market | Marché des caravanes | On y échange du grain, des outils et des nouvelles. Depuis l’aube, une femme demande si quelqu’un a croisé son frère. |
 
 ## Hauts plateaux
 
 | Identifiant | Élément | Texte proposé |
 | --- | --- | --- |
-| objective:highlands:main | Passer la crête | Le ciel paraît assez proche pour y tendre la main. Ceux qui atteignent le dernier lacet se retournent vers la longue file encore dans l’ombre. |
-| objective:highlands:granary | Provisions de la corniche | Des ballots sont calés sous une avancée de roche. Le givre dessine leurs liens avec une netteté trompeuse. |
-| objective:highlands:passage | Sentier des cordées | La piste se réduit à une rainure au flanc de la montagne. Des morceaux de corde restent noués aux passages les plus étroits. |
-| objective:highlands:bridge | Corniche fissurée | La fente coupe le sentier d’un bord à l’autre. Quand le vent tombe, on entend de l’eau quelque part dans la roche. |
-| objective:highlands:stelae | Balises des sommets | Chaque tas de pierres permet d’apercevoir le suivant. L’un d’eux porte une petite branche sèche, venue de beaucoup plus bas. |
-| objective:highlands:quarry | Abri de pierre | Le mur est bas, mais derrière lui la flamme cesse de se coucher. Des voyageurs ont laissé du bois sec sous une dalle. |
+| objective:highlands:main | Passer la crête | Dans la neige soulevée, la cordée se réduit à quelques silhouettes. Chacun avance en cherchant la trace du pas précédent. |
+| objective:highlands:granary | Provisions de la corniche | Les paniers pendent au-dessus de la pente, près des fruits mis à sécher. Pour les décrocher, il faudra regarder où poser les pieds. |
+| objective:highlands:passage | Sentier des cordées | La file suit le sentier entre le mur et le bord de la pente. Quand une bête s’arrête, tous ceux qui viennent derrière attendent aussi. |
+| objective:highlands:bridge | Corniche fissurée | La fissure court entre les pierres du chemin et le bord du vide. Les conducteurs gardent les bêtes du côté de la paroi. |
+| objective:highlands:stelae | Balises des sommets | Les coupes de métal couronnent les tas de pierres tournés vers la vallée. À cette hauteur, le moindre reflet peut donner à quelqu’un l’envie de continuer. |
+| objective:highlands:quarry | Abri de pierre | Sous la toile, le banc reste à l’abri du vent. Il suffit de le voir pour sentir combien les jambes sont lourdes. |
 | objective:highlands:escort | Dernière ascension | Les marcheurs du fond ne voient plus ceux qui ouvrent la voie. Une voix redescend la pente et demande qu’on les attende. |
-| objective:highlands:spring | Source des neiges | Un filet d’eau court sous une croûte de glace. Il faut se pencher tout près pour entendre son bruit. |
-| objective:highlands:altar | Autel des vents | Les étoffes attachées à la pierre ont perdu leurs couleurs. Leurs nœuds tiennent encore. |
+| objective:highlands:spring | Source des neiges | L’eau jaillit sous la glace bleue et tombe entre les rochers. Son bruit accompagne les voyageurs avant même qu’ils aperçoivent le bassin. |
+| objective:highlands:altar | Autel des vents | Les oiseaux tournent autour de la pierre dressée, seuls à paraître à l’aise dans le vent. Au pied des signes gravés, la neige se reforme sans cesse. |
 
 ## Portes de Canaan
 
 | Identifiant | Élément | Texte proposé |
 | --- | --- | --- |
-| objective:canaan:main | Atteindre Canaan | Des toits se dessinent au-delà des portes. Dans la file, les conversations s’arrêtent puis reprennent, comme si chacun cherchait enfin les mots de son arrivée. |
-| objective:canaan:granary | Greniers des portes | L’odeur du grain monte des bâtiments de pierre. Près du seuil, quelqu’un ramasse les épis tombés des chargements. |
+| objective:canaan:main | Atteindre Canaan | Au-delà de l’eau, la ville s’élève parmi les arbres. Les maisons semblent assez proches pour qu’on commence enfin à les imaginer de l’intérieur. |
+| objective:canaan:granary | Greniers des portes | L’odeur du grain emplit la longue salle entre les grandes jarres. Des mains y reprennent chaque jour les mêmes gestes pour nourrir la ville. |
 | objective:canaan:passage | Gardes de la porte | Les gardes se parlent à voix basse derrière leurs armes. Devant eux, les arrivants cherchent qui prendra la parole. |
-| objective:canaan:bridge | Réparer les remparts | La brèche laisse voir les maisons derrière le mur. Sur un toit, du linge sèche malgré la poussière des pierres tombées. |
-| objective:canaan:stelae | Archives du seuil | Des noms couvrent les tablettes alignées près de l’entrée. Une place reste libre sur celle que le scribe tient devant lui. |
-| objective:canaan:quarry | Dernier ouvrage | Les fondations dépassent à peine du sol. Déjà, des gens s’arrêtent pour demander ce qui s’élèvera ici. |
+| objective:canaan:bridge | Réparer les remparts | Le bloc monte lentement au-dessus de l’échafaudage. Sur le mur, les bâtisseurs tendent les mains vers la place qu’il doit prendre. |
+| objective:canaan:stelae | Archives du seuil | La caravane s’étire devant l’entrée monumentale. Chacun garde en tête les noms qu’il faudra donner pour que personne ne soit oublié. |
+| objective:canaan:quarry | Dernier ouvrage | Le grand bloc avance sur ses rouleaux, sous l’effort de ceux qui le poussent. On parle déjà de l’endroit où il restera quand tous pourront lâcher prise. |
 | objective:canaan:escort | Accueillir les réfugiés | D’autres familles attendent près des portes, avec leurs sacs et leurs questions. Un enfant regarde la caravane pour savoir où se mettre. |
 | objective:canaan:spring | Fontaine des portes | L’eau coule dans un bassin ouvert sur la rue. Autour, des gens parlent de choses ordinaires en attendant leur tour. |
-| objective:canaan:altar | Serment de l’aube | La pierre attend les paroles de ceux qui arrivent. Certains les répètent tout bas ; d’autres regardent les visages avec lesquels ils devront les tenir. |
+| objective:canaan:altar | Serment de l’aube | Au-dessus de la coupe, les mains se rejoignent. Le serment prend la voix de ceux avec qui il faudra le tenir. |
 
 ## Périmètre et relecture
 
@@ -176,4 +178,4 @@ Les talents restent des caractéristiques des personnages ; ils n’ont pas de c
 
 Relecture éditoriale : une à deux phrases par entrée, mystère du départ conservé, scènes non conditionnées par une réussite, aucune garantie surnaturelle ni nouveau gain mécanique. Les fragments des personnages constituent des propositions de personnalité, sans changement de leurs noms ou de leurs règles.
 
-La cohérence textuelle a été confrontée aux définitions actives. L’accord précis avec chaque illustration reste à vérifier visuellement avant intégration ; aucune revue exhaustive des images ni vérification UI n’est revendiquée pour ce lot.
+La cohérence textuelle a été confrontée aux définitions actives et les 109 textes relus devant les illustrations actuelles. Le bas-relief détaillé du défilé a également été inspecté. Contrôle du catalogue : 109/109, parité avec les textes du jeu et absence de doublons. Les survols ont été vérifiés pour les 42 cartes et les trois équipements en 1140/825/390 px, sans débordement ni erreur JS/HTTP ; l’affichage des objectifs reste à intégrer.

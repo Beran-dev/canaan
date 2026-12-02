@@ -1,3 +1,31 @@
+## Campagne exécutable — retour plus exigeant, 31 octobre 2026
+
+Le lot campaign.7-escalation-dev ajoute des conditions simultanées influence/domaines à Méren, Rémat, terres de Canaan et finale ; escalade annoncée et plafonnée sur les deux dernières étapes. Référence chiffrée : [contrat](campagne-escalade-contrat-v1.md). Les réductions affectent l’influence, pas les minimums de domaine. Les décisions générales et le voyage rapide ci-dessous sont conservés ; les anciennes directions de campagne ne décrivent pas toutes le prototype livré.
+
+# Règles courantes : journey.11 — 30 octobre 2026
+
+[Rapport](../plans/personnalite-regions-resultats-2026-10-30.md) et [catalogue actif](catalogue-objectifs-journey11-2026-10-30.md). Sarel : source de 4 soins pour toute la caravane révélée après une réussite. Tazir : puits initial, approche exclusive Science 4 + Travail 3 pour 4 soins à la place des vivres. Soins : vivants blessés seulement, maximum 2 par membre, surplus perdu. Méren : Porte Science 5 + Travail 2, offre Science +2 à un participant survivant, puis atelier Travail +2 dans la réserve. Équipements permanents de voyage : +2 domaine apporte aussi +2 influence générale, sans remplacer les exigences des autres domaines. Renforcements inchangés. Autres régions et dangers principaux de journey.10 conservés. Les paragraphes suivants restent l’historique des lots précédents.
+
+# Règles courantes : journey.10 — rééquilibrage du 29 octobre 2026
+
+[Rapport de rééquilibrage](../plans/reequilibrage-objectifs-resultats-2026-10-29.md) et [catalogue journey.10](catalogue-objectifs-journey10-2026-10-29.md).
+
+À Rémat, la vague de gel périodique vise désormais **le plus robuste de chaque groupe encore engagé**, selon ses PV actuels ; égalités par identifiant stable, cible recalculée à chaque effet. Première vague fin du tour 2, puis tous les deux tours ; 1 blessure. Passage supprime le coût d’entrée sur le principal ; Ouvrage protège les secondaires du gel, sans protéger le principal. Le danger propre de l’exceptionnel de Rémat continue à viser son participant le plus fragile.
+
+C’est la seule règle du joueur modifiée depuis journey.9. Les seuils principaux, conditions et gains des secondaires/exceptionnels, préparatifs facultatifs, ordre de résolution, engagements irréversibles, consommation, famine et difficultés restent ceux de journey.9 décrits ci-dessous. Anciennes sauvegardes préservées et refusées, sans migration silencieuse. Les valeurs testées pour alléger les protections et les exceptionnels n’ont pas été retenues.
+
+# Règles courantes : journey.9 — 29 octobre 2026
+
+La [livraison de la refonte](../plans/refonte-objectifs-resultats-2026-10-29.md#contrat-livré) et le [catalogue complet](catalogue-objectifs-journey9-2026-10-29.md) font autorité pour le voyage actif. Les sections historiques ci-dessous sur deux préparatifs obligatoires, pression aléatoire de la caravane, alarmes et échéances des tours 3/5 sont remplacées.
+
+Le principal exige seulement son influence courante : 18/16/20/19/20/21/22 selon Namar/Sarel/Kédran/Tazir/Méren/Rémat/Canaan. Les préparatifs facultatifs protègent des coûts d’entrée, des vagues ou de la croissance décrits dans le contrat. Les blessures des dangers restent sur le plateau ; les victimes sont recalculées à chaque effet selon leurs PV actuels, égalités par identifiant. L’interception reste dans le groupe. Les coûts d’entrée sont immédiats et restent payés même en cas de victoire.
+
+Tazir : première vague fin T2, puis +2 tours ; Itinéraire porte les intervalles futurs à +3 sans déplacer une échéance déjà annoncée. Méren conserve ses hausses acquises, plafond normal +4 et plafond des prochaines hausses +2 avec Itinéraire. Canaan gagne +2 après chaque échec, +1 avec Itinéraire. Les réductions ponctuelles −2 des Gardes et −6 de l’Audience se cumulent ; minimum zéro, croissance future maintenue.
+
+Les quatre secondaires initiaux comprennent protections pertinentes, ravitaillement et exceptionnel unique. Réserve finie de 64 secondaires répartis sur sept régions, dont sept exceptionnels. Menaces secondaires strictement locales. Soins de groupe réservés aux participants survivants, plafonnés aux PV maximums, surplus perdu. Deux équipements exceptionnels demandent deux porteurs distincts ; offres facultatives, refus sans compensation. Les recrutements/soutiens arrivent en défausse. Blessures, équipements, famine 1/2/4, engagements irréversibles, cinq étapes et ordre de résolution restent conservés.
+
+Les paragraphes suivants restent des références des versions antérieures lorsqu’ils contredisent ce contrat.
+
 # Canaan — Règles de la refonte v2
 
 > Mise à jour du 25 octobre : le voyage est implémenté. Le lot diversité/adversité validé et livré est décrit dans [diversite-et-adversite.md](diversite-et-adversite.md), règles journey.8. Ce document conserve le cadrage historique ; ses anciennes mentions de fonctionnalités non implémentées et ses valeurs d'exemple ne remplacent pas les décisions récentes.
@@ -334,3 +362,7 @@ Les autels donnent maintenant un pouvoir de soutien au choix, à la place de l�
 Quelques recrues portent des talents : Porteur des salines et Porteuse d’eau sont Intendants ; Guide des roseaux est Archiviste ; Veilleur du col est Gardienne au sens de la règle d’interception. L’Intendance accorde +1 vivre après le premier succès de ravitaillement accompli par un groupe comprenant un Intendant dans la région. Ce bonus est commun à la caravane et ne se cumule pas entre plusieurs Intendants. Les autres limites de déclenchement existantes sont conservées.
 
 Le bilan donne les régions franchies, tours, vivres, membres libres/engagés/épuisés/perdus et recrues. Un onglet présente les objectifs et leurs conditions au dernier tour ; leurs détails listent les membres et les préparatifs utiles obtenus. On peut exporter le bilan et les commandes au format JSON, lancer une nouvelle expédition ou rejouer la même graine avec la même caravane et difficulté.
+
+## Direction future — dangers des principaux, 28 octobre 2026
+
+[Décisions et propositions](dangers-principaux-2026-10-28.md) : se préparer coûte du temps, se précipiter coûte des forces. Blessures limitées au plateau, secondaires locaux, principaux pouvant combiner coût d’affectation et dangers globaux/locaux, préparatifs protecteurs et seuils croissants en fin de voyage. La tenue imposée sur deux résolutions est rejetée ; ordre de résolution conservé. Cette direction n’est pas encore intégrée : les règles journey.8 décrites plus haut restent celles du moteur courant.

@@ -1,6 +1,10 @@
 # Canaan — principes des textes d’ambiance
 
-Référence éditoriale du 27 octobre 2026, issue du cadrage validé avec le porteur du projet. Un [premier corpus de 109 propositions](narration-corpus.md) est rédigé ; les textes des cartes et équipements sont maintenant intégrés aux panneaux de survol. Les objectifs et autres fiches restent à traiter.
+Référence éditoriale du 27 octobre 2026, issue du cadrage validé avec le porteur du projet. Le [corpus de 109 textes](narration-corpus.md) est intégré aux survols et aux fiches des cartes, équipements et objectifs. [Clôture du lot en 0.4.0](livraison-narrative-0.4.0.md), le 28 octobre.
+
+## Qualité éditoriale et calendrier
+
+Lire [la référence pour éviter le contenu générique et artificiel](qualite-editoriale-et-slop.md). Une passe complète noms/textes/cohérence est prévue après stabilisation du gameplay. En attendant, éviter les ajouts génériques sans lancer de renommage ou réécriture globale.
 
 ## Intention et atmosphère
 
@@ -24,6 +28,7 @@ Le sacré peut se manifester discrètement dans des rites, des paroles transmise
 - Donner aux voyageurs une existence au-delà de leur fonction et de leur utilité mécanique.
 - Garder une langue simple, évocatrice et incarnée ; éviter les formules grandiloquentes répétées et les descriptions interchangeables.
 - Respecter le nom, l’illustration, la région et les effets réels de l’élément. Le texte ne promet aucun effet de règle supplémentaire.
+- Examiner l’illustration réellement utilisée avant de fixer une scène : personnage, pronoms, geste, objets et lieu. Les anciens prompts ne prouvent pas ce que montre l’image. Une histoire personnelle peut rester hors cadre, mais ne doit pas faire attendre une scène contradictoire.
 - Décrire une identité ou une situation générale ; ne pas affirmer qu’une action du joueur, une perte ou une rencontre a eu lieu si la partie ne l’établit pas.
 
 ## Angle selon l’élément
@@ -45,7 +50,7 @@ Le placement précis sera vérifié lors de l’intégration, notamment sur peti
 
 ## Exemples de ton
 
-Ces essais ont servi à valider la direction ; ils ne constituent pas encore un catalogue final.
+Ces essais ont servi à valider la direction ; ils ne constituent pas un catalogue final. Digues fragiles et Travail de nuit sont repris ci-dessous dans leur version corrigée après examen des illustrations ; le corpus courant est la référence pour les textes.
 
 | Élément | Proposition |
 | --- | --- |
@@ -53,10 +58,10 @@ Ces essais ont servi à valider la direction ; ils ne constituent pas encore un 
 | Cordière des falaises | Avant chaque traversée, elle vérifie les nœuds en murmurant les noms de ses filles. Puis elle passe la première. |
 | Chanteuse des veillées | Elle oublie parfois un couplet. Autour du feu, quelqu’un retrouve les paroles, et la chanson continue. |
 | Porteur des blessés | Il demande aux blessés de lui raconter ce qu’ils feront à l’arrivée. Il connaît déjà les plans de trois ateliers et d’un jardin. |
-| Digues fragiles | De l’autre côté, des familles ont hissé leurs paillasses sur les tables. Elles regardent monter l’eau en attendant le jour. |
+| Digues fragiles | Des toiles pendent contre les pierres de la digue. Au-dessus de l’eau, le chemin reste juste assez large pour avancer à la suite les uns des autres. |
 | Archives sous les décombres | Les tablettes parlent de récoltes, de mariages et de dettes. Ceux qui vivaient ici pensaient aussi au lendemain. |
 | Marché des caravanes | On y échange du grain, des outils et des nouvelles. Depuis l’aube, une femme demande si quelqu’un a croisé son frère. |
-| Travail de nuit | Les enfants dorment enfin. À la lueur des braises, les outils passent de main en main. |
+| Travail de nuit | À la lueur de la lanterne, il vérifie encore les liens du chargement. La lune éclaire ceux qui attendent derrière lui, trop fatigués pour parler. |
 | Marche forcée | Il demande encore une heure de marche. Cette fois, personne ne lui demande ce qu’il a aperçu derrière eux. |
 
 ## Suite du travail
@@ -66,3 +71,15 @@ Ces essais ont servi à valider la direction ; ils ne constituent pas encore un 
 3. Intégrer dans les détails et vérifier la couverture ainsi que la lecture sur bureau et petit écran, sans modifier la partie utilisateur.
 
 Lot présent : documentation uniquement, sans modification du code, des assets, des règles ou des sauvegardes. Pas de simulation ni de suite de tests nécessaire.
+
+## Ajustement des récits de voyage — 28 octobre
+
+À la demande du porteur du projet, accentuer légèrement la tragédie dans le prologue et les sept épilogues : déracinement, fatigue, difficulté à espérer et arrivée sans joie immédiate. Garder une issue concrète (eau, outils, graines, maison à bâtir). Ne pas inventer de morts, de pertes de ressources ou de cause au départ. Catalogue courant : app/src/content/v2/journey-stories.js.
+
+### Voix collective pour les récits de voyage — décision actuelle
+
+L’essai au « je » et le fil de la clé ont été abandonnés à la demande du porteur du projet. Raconter le peuple en marche depuis un regard collectif, sans narrateur individuel. Préférer les charges reprises, les sacs refermés, les voix à la halte et la difficulté à s’arrêter aux déclarations explicites de tristesse. La tragédie vient du déracinement et de la route qui continue ; l’espoir reste dans les gestes d’installation et les graines à semer. Chaque région doit garder sa scène propre, sans chute morale systématique.
+
+### Motif du départ — texte retenu par le porteur du projet
+
+« Rester était devenu impossible » suffit à motiver le départ. Les nuits inquiètes, les bruits et les portes fermées des essais précédents sont abandonnés. La cause reste mystérieuse ; le meilleur avenir des enfants porte l’espoir. Le texte utilisateur est conservé, y compris son passage de « on » à « nous » et « nous partîmes » ; seule la graphie « là-bas » est corrigée.

@@ -1,0 +1,675 @@
+{
+  "date": "2026-10-31",
+  "slots": 72,
+  "registered": 72,
+  "chapters": [
+    {
+      "id": "canaan-siege",
+      "name": "Canaan assiégée",
+      "objectives": [
+        {
+          "id": "evacuation",
+          "title": "Ouvrir le passage d’évacuation",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-canaan-siege-evacuation",
+          "registered": true
+        },
+        {
+          "id": "aram-siege",
+          "title": "Aram, maître de l’assaut",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-canaan-siege-aram-siege",
+          "registered": true
+        },
+        {
+          "id": "rooftops",
+          "title": "Le passage des toits",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-canaan-siege-rooftops",
+          "registered": true
+        },
+        {
+          "id": "warm-oven",
+          "title": "Le four encore chaud",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-canaan-siege-warm-oven",
+          "registered": true
+        },
+        {
+          "id": "wheelwright",
+          "title": "L’atelier du charron",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-canaan-siege-wheelwright",
+          "registered": true
+        },
+        {
+          "id": "canal-stores",
+          "title": "Les magasins du canal",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-canaan-siege-canal-stores",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "sarel-flight",
+      "name": "Les digues de Sarel",
+      "objectives": [
+        {
+          "id": "marsh-exit",
+          "title": "Faire sortir les derniers groupes",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-sarel-flight-marsh-exit",
+          "registered": true
+        },
+        {
+          "id": "sevra-pursuit",
+          "title": "Sévra, à la tête des poursuivants",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-sarel-flight-sevra-pursuit",
+          "registered": true
+        },
+        {
+          "id": "depth-stakes",
+          "title": "Les pieux de repérage",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-sarel-flight-depth-stakes",
+          "registered": true
+        },
+        {
+          "id": "stilt-house",
+          "title": "La maison sur pilotis",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-sarel-flight-stilt-house",
+          "registered": true
+        },
+        {
+          "id": "raised-nets",
+          "title": "Les filets relevés",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-sarel-flight-raised-nets",
+          "registered": true
+        },
+        {
+          "id": "great-ferry",
+          "title": "Le grand bac",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-sarel-flight-great-ferry",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "tazir-refuge",
+      "name": "Le refuge de Tazir",
+      "objectives": [
+        {
+          "id": "refuge-water",
+          "title": "Organiser l’eau et l’abri",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-tazir-refuge-refuge-water",
+          "registered": true
+        },
+        {
+          "id": "tazir-provost",
+          "title": "Le Prévôt des puits",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-tazir-refuge-tazir-provost",
+          "registered": true
+        },
+        {
+          "id": "silted-canal",
+          "title": "Le canal envasé",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-tazir-refuge-silted-canal",
+          "registered": true
+        },
+        {
+          "id": "wash-court",
+          "title": "La cour des lessives",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-tazir-refuge-wash-court",
+          "registered": true
+        },
+        {
+          "id": "garden-baskets",
+          "title": "Les paniers du jardin",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-tazir-refuge-garden-baskets",
+          "registered": true
+        },
+        {
+          "id": "waterskin-workshop",
+          "title": "L’atelier des outres",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-tazir-refuge-waterskin-workshop",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "quarry-captives",
+      "name": "La carrière des captifs",
+      "objectives": [
+        {
+          "id": "quarry-exit",
+          "title": "Ouvrir la carrière et organiser la sortie",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-quarry-captives-quarry-exit",
+          "registered": true
+        },
+        {
+          "id": "berak-quarry",
+          "title": "Bérak, maître de la carrière",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-quarry-captives-berak-quarry",
+          "registered": true
+        },
+        {
+          "id": "ramp-braces",
+          "title": "Les étais de la rampe",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-quarry-captives-ramp-braces",
+          "registered": true
+        },
+        {
+          "id": "tool-store",
+          "title": "La réserve des outils",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-quarry-captives-tool-store",
+          "registered": true
+        },
+        {
+          "id": "workers-cistern",
+          "title": "La citerne des ouvriers",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-quarry-captives-workers-cistern",
+          "registered": true
+        },
+        {
+          "id": "service-gallery",
+          "title": "La galerie de service",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-quarry-captives-service-gallery",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "water-sanctuary",
+      "name": "Le sanctuaire des eaux",
+      "objectives": [
+        {
+          "id": "sanctuary-shelter",
+          "title": "Mettre les arrivants à l’abri",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-water-sanctuary-sanctuary-shelter",
+          "registered": true
+        },
+        {
+          "id": "basin-angel",
+          "title": "L’ange du bassin",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-water-sanctuary-basin-angel",
+          "registered": true
+        },
+        {
+          "id": "small-channel",
+          "title": "Le petit canal",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-water-sanctuary-small-channel",
+          "registered": true
+        },
+        {
+          "id": "linen-room",
+          "title": "La salle des linges",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-water-sanctuary-linen-room",
+          "registered": true
+        },
+        {
+          "id": "settling-pool",
+          "title": "Le bassin de décantation",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-water-sanctuary-settling-pool",
+          "registered": true
+        },
+        {
+          "id": "cliff-conduits",
+          "title": "Les conduites de la paroi",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-water-sanctuary-cliff-conduits",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "pass-fortress",
+      "name": "La forteresse du col",
+      "objectives": [
+        {
+          "id": "fortress-supply",
+          "title": "Briser le siège et rouvrir le ravitaillement",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-pass-fortress-fortress-supply",
+          "registered": true
+        },
+        {
+          "id": "siege-chief",
+          "title": "Le chef des assiégeants",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-pass-fortress-siege-chief",
+          "registered": true
+        },
+        {
+          "id": "mule-postern",
+          "title": "La poterne des mulets",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-pass-fortress-mule-postern",
+          "registered": true
+        },
+        {
+          "id": "repair-forge",
+          "title": "La forge de réparation",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-pass-fortress-repair-forge",
+          "registered": true
+        },
+        {
+          "id": "fort-cistern",
+          "title": "La citerne du fort",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-pass-fortress-fort-cistern",
+          "registered": true
+        },
+        {
+          "id": "slope-convoy",
+          "title": "Le convoi du versant",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-pass-fortress-slope-convoy",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "oath-house",
+      "name": "La maison du serment",
+      "objectives": [
+        {
+          "id": "oath-trust",
+          "title": "Protéger la maison et obtenir la confiance",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-oath-house-oath-trust",
+          "registered": true
+        },
+        {
+          "id": "oath-depositary",
+          "title": "L’opposition du Dépositaire",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-oath-house-oath-depositary",
+          "registered": true
+        },
+        {
+          "id": "broken-door",
+          "title": "Le vantail disjoint",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-oath-house-broken-door",
+          "registered": true
+        },
+        {
+          "id": "wet-tablets",
+          "title": "Les tablettes humides",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-oath-house-wet-tablets",
+          "registered": true
+        },
+        {
+          "id": "courtyard-kitchen",
+          "title": "La cuisine de la cour",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-oath-house-courtyard-kitchen",
+          "registered": true
+        },
+        {
+          "id": "depositaries-store",
+          "title": "La réserve des dépositaires",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-oath-house-depositaries-store",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "pursuer-camp",
+      "name": "Le camp du poursuivant",
+      "objectives": [
+        {
+          "id": "pursuit-network",
+          "title": "Démanteler les relais et protéger les familles",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-pursuer-camp-pursuit-network",
+          "registered": true
+        },
+        {
+          "id": "pursuit-command",
+          "title": "Sévra et son état-major",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-pursuer-camp-pursuit-command",
+          "registered": true
+        },
+        {
+          "id": "horse-relay",
+          "title": "Le relais des chevaux",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-pursuer-camp-horse-relay",
+          "registered": true
+        },
+        {
+          "id": "supply-wagon",
+          "title": "Le fourgon de ravitaillement",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-pursuer-camp-supply-wagon",
+          "registered": true
+        },
+        {
+          "id": "map-tent",
+          "title": "La tente des cartes",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-pursuer-camp-map-tent",
+          "registered": true
+        },
+        {
+          "id": "wagon-yard",
+          "title": "Le parc des chariots",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-pursuer-camp-wagon-yard",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "meren-archives",
+      "name": "Les archives de Méren",
+      "objectives": [
+        {
+          "id": "archives-rescue",
+          "title": "Sauver les témoins et les preuves",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-meren-archives-archives-rescue",
+          "registered": true
+        },
+        {
+          "id": "edran",
+          "title": "Édran, gardien des archives",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-meren-archives-edran",
+          "registered": true
+        },
+        {
+          "id": "gallery-plans",
+          "title": "Les plans des galeries",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-meren-archives-gallery-plans",
+          "registered": true
+        },
+        {
+          "id": "copyists-workshop",
+          "title": "L’atelier des copistes",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-meren-archives-copyists-workshop",
+          "registered": true
+        },
+        {
+          "id": "archive-cistern",
+          "title": "La citerne de la cour",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-meren-archives-archive-cistern",
+          "registered": true
+        },
+        {
+          "id": "builders-depot",
+          "title": "Le dépôt des bâtisseurs",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-meren-archives-builders-depot",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "remat-crossing",
+      "name": "Les hauts de Rémat",
+      "objectives": [
+        {
+          "id": "alliance-crossing",
+          "title": "Faire passer les groupes et leurs charges",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-remat-crossing-alliance-crossing",
+          "registered": true
+        },
+        {
+          "id": "veilleuse",
+          "title": "La Veilleuse du col",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-remat-crossing-veilleuse",
+          "registered": true
+        },
+        {
+          "id": "rope-anchors",
+          "title": "Les prises de corde",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-remat-crossing-rope-anchors",
+          "registered": true
+        },
+        {
+          "id": "shepherd-shelter",
+          "title": "L’abri de bergers",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-remat-crossing-shepherd-shelter",
+          "registered": true
+        },
+        {
+          "id": "fallen-markers",
+          "title": "Les balises renversées",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-remat-crossing-fallen-markers",
+          "registered": true
+        },
+        {
+          "id": "ledge-winch",
+          "title": "Le treuil de la corniche",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-remat-crossing-ledge-winch",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "canaan-lands",
+      "name": "Les terres de Canaan",
+      "objectives": [
+        {
+          "id": "lands-access",
+          "title": "Établir les accès et les abris",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-canaan-lands-lands-access",
+          "registered": true
+        },
+        {
+          "id": "lands-command",
+          "title": "Le commandement des retranchements",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-canaan-lands-lands-command",
+          "registered": true
+        },
+        {
+          "id": "orchard-path",
+          "title": "Le chemin des vergers",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-canaan-lands-orchard-path",
+          "registered": true
+        },
+        {
+          "id": "walled-barn",
+          "title": "La grange murée",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-canaan-lands-walled-barn",
+          "registered": true
+        },
+        {
+          "id": "messengers-post",
+          "title": "Le poste des messagers",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-canaan-lands-messengers-post",
+          "registered": true
+        },
+        {
+          "id": "pump-house",
+          "title": "La maison des pompes",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-canaan-lands-pump-house",
+          "registered": true
+        }
+      ]
+    },
+    {
+      "id": "canaan-liberation",
+      "name": "Canaan occupée",
+      "objectives": [
+        {
+          "id": "city-liberation",
+          "title": "Rendre la ville à ses habitants",
+          "kind": "main",
+          "exceptional": false,
+          "key": "objective-canaan-liberation-city-liberation",
+          "registered": true
+        },
+        {
+          "id": "occupation-command",
+          "title": "Aram, à la tête de l’occupation",
+          "kind": "antagonist",
+          "exceptional": false,
+          "key": "objective-canaan-liberation-occupation-command",
+          "registered": true
+        },
+        {
+          "id": "inner-passage",
+          "title": "La traverse intérieure",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-canaan-liberation-inner-passage",
+          "registered": true
+        },
+        {
+          "id": "dressings-court",
+          "title": "La cour des pansements",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-canaan-liberation-dressings-court",
+          "registered": true
+        },
+        {
+          "id": "quarter-bells",
+          "title": "Les cloches du quartier",
+          "kind": "secondary",
+          "exceptional": false,
+          "key": "objective-canaan-liberation-quarter-bells",
+          "registered": true
+        },
+        {
+          "id": "workshops-gate",
+          "title": "La porte des ateliers",
+          "kind": "secondary",
+          "exceptional": true,
+          "key": "objective-canaan-liberation-workshops-gate",
+          "registered": true
+        }
+      ]
+    }
+  ],
+  "status": "integrated",
+  "integratedOn": "2026-10-31",
+  "manifest": "app/src/infrastructure/campaign-illustrations.js",
+  "variants": [
+    {
+      "key": "campaign-officers-camp",
+      "chapter": "pursuer-camp",
+      "registered": true
+    },
+    {
+      "key": "campaign-officers-lands",
+      "chapter": "canaan-lands",
+      "registered": true
+    },
+    {
+      "key": "campaign-officers-finale",
+      "chapter": "canaan-liberation",
+      "registered": true
+    }
+  ]
+}

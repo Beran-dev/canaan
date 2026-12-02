@@ -1,6 +1,60 @@
+## Ouvertures illustrées — 4 novembre 2026
+
+Les douze introductions reprennent chacune l’illustration existante de leur objectif principal. La présentation utilise la zone de lecture défilante des fiches. Le rendu des douze panneaux et la présence des fichiers ont été vérifiés avec un DOM simulé.
+
+## Introductions de campagne — 4 novembre 2026
+
+Les douze chapitres présentent leur ouverture narrative et leurs obstacles à l’arrivée. Le panneau revient au réessai d’un chapitre. Le branchement de présentation a été contrôlé sur douze événements d’arrivée, le réessai et la fermeture, avec un DOM simulé.
+
+## Voix des antagonistes — 4 novembre 2026
+
+Les fiches et survols des douze antagonistes donnent la parole à leur commandement, avec trois répliques distinctes lorsque les officiers remplacent Sévra ou Aram. Quinze textes vérifiés via le contenu présenté par les fiches.
+
+## Retour — coordination et escalade, 31 octobre 2026
+
+campaign.7-escalation-dev, 262 tests réussis, 90 comparaisons/rejeux et 18 checkpoints ; préfixes de huit chapitres mesurés identiques. Dix-huit vues UI puis quatre contrôles badges. Effet mesuré modéré ; nouveau cas de famine finale gagnable depuis le même checkpoint avec une autre priorité. [Rapport et limites](campagne-escalade-resultats-2026-10-31.md). Sauvegardes antérieures conservées, aucun ZIP.
+
+## Profils campagne — difficultés élevées, 31 octobre 2026
+
+60 nouveaux cas : difficile 9/10, 10/10, 6/10 ; extrême 8/10, 10/10, 4/10 (pressé/prudent/opportuniste). 60 rejeux et 13 checkpoints contrôlés, zéro erreur ; aucune famine. Règles inchangées, résultats de bots et non de joueurs humains. [Rapport](campagne-profils-difficultes-resultats-2026-10-31.md).
+
+## Playtest simulé campagne — 31 octobre 2026
+
+30 cas appariés : pressé 10/10, prudent 10/10, opportuniste 6/10 ; 30 rejeux identiques, quatre checkpoints restaurés, aucune erreur de commande/conservation. Défaut de couverture Eshara confirmé. [Rapport et limites](campagne-profils-resultats-2026-10-31.md). Règles inchangées.
+
+## Campagne complète — 31 octobre 2026
+
+Douze chapitres sous campaign.6-finale-dev. Suite 258/258 puis trois tests finaux ; cinq victoires/rejeux réels sur douze chapitres et douze vues UI sans erreur JS/HTTP. [Rapport](campagne-finale-resultats-2026-10-31.md). Valeurs expérimentales, aucun nouveau ZIP.
+
+## Personnalités régionales — journey.11, 30 octobre 2026
+
+## Campagne — retour, 31 octobre 2026
+
+Dix chapitres sous campaign.5-return-dev, 256 tests réussis, 120 ordres logiques et cinq parcours/rejeux réels jusqu’à Rémat et 42 vues UI en trois formats sans erreur JS/HTTP. [Rapport et limites](campagne-retour-resultats-2026-10-31.md). Aucun ZIP reconstruit.
+
+[rapport du 30 octobre](personnalite-regions-resultats-2026-10-30.md) : trois familles intégrées, formule d’influence conservée. 72 voyages appariés (8→10 victoires sur 36/version), zéro limite ; diagnostics isolés, bifurcations communes et témoins directs exposent aussi les régressions de Méren. 203/203 tests ; 36 rejeux production, quatre fixtures complètes, décisions restaurées. Preuves dans app/work/region-personalities-2026-10-29, sources et résultats hachés. Anciennes sauvegardes préservées ; pas de ZIP ni publication.
+
 # Canaan — Première région v2 jouable
 
+## Carte de production et Windows 0.4.1 — 28 octobre 2026
+
+[Rapport](../design/art-direction/production-map-2026-10-28.md). Fond cartographique image_gen avec transparence, intégré au parchemin ; labels/positions/routes restent natifs. Huit tests ciblés ; 21 vues web et 21 vues dans l’exécutable réel (sept régions, trois formats), capturées et inspectées, zéro erreur JS/HTTP ou requête externe. Sauvegarde de test inchangée, profil isolé. 326 fichiers conformes au manifeste ; ZIP CRC, ASAR/exécutable/documents comparés. Archive app/out/production-map-0.4.1/make/zip/win32/x64/Canaan-win32-x64-0.4.1.zip, 220 507 527 octets. Règles journey.8, partie utilisateur et anciennes archives préservées.
+
+## Clôture narrative et Windows 0.4.0 — 28 octobre 2026
+
+[Livraison](../design/livraison-narrative-0.4.0.md) : fiches cartes/pouvoirs/équipements/objectifs complètes, consultation depuis le plateau et le bilan, titre/fermeture fixes. 13 tests ciblés ; 327 fiches vérifiées en trois formats sur le web puis dans l’exécutable. Reprise journey.8 et relancement identiques, consultation sans mutation, affectation animée et 121 illustrations hors ligne ; zéro erreur JS/HTTP ou accès externe. 325 fichiers identiques au manifeste ; métadonnées de production conformes ; ZIP CRC et ASAR/exécutable/trois documents comparés. Archive finale : app/out/narrative-0.4.0-r1/make/zip/win32/x64/Canaan-win32-x64-0.4.0.zip, 219 718 606 octets. Preuves app/work/narrative-release-0.4.0/ (release-desktop/, package.json, zip-release.json). Anciennes archives et partie utilisateur conservées ; autres machines et tests humains à faire.
+
+## Noms et géographie intégrés — 28 octobre 2026
+
+[Rapport](../design/integration-noms-geographie-2026-10-28.md) : catalogue de 116 correspondances de présentation, 30 prénoms avec fonctions et carte géographique du trajet, sans modifier le moteur ou journey.8. 26 tests ciblés réussis, syntaxe des 103 modules valide ; UI isolée 1140/825/390 px : 135 aperçus de cartes/équipements, 192 objectifs, 21 vues de carte, 21 offres ; fiches, piles, destination au pointeur et rapport exporté vérifiés, zéro erreur JS/HTTP. Captures inspectées ; preuves app/work/names-geography-2026-10-28/. Partie utilisateur préservée, ZIP Windows non reconstruit. Anciennes mentions « non appliqué » ci-dessous historiques.
+
 ## Cadrage narratif — 27 octobre 2026
+
+Ébauche géographique ajoutée : [référence v0.1](../design/geographie-v0.1.md) et [carte](../design/geographie-v0.1.svg), avec positions relatives, deux bassins distincts, reliefs, six repères locaux et règles de continuité. Comparaison exécutée au graphe journey.8 : sept régions, neuf liaisons, quatre parcours de cinq étapes ; rattachements des six repères conformes. SVG XML valide, rendu inspecté. Preuves app/work/geography-2026-10-27/. Aucun code/asset du jeu/règle/sauvegarde changé, aucune simulation ni suite moteur lancée.
+
+Étude de dénomination ajoutée : [design/etude-noms-2026-10-27.md](../design/etude-noms-2026-10-27.md). Vérification par import du catalogue actif : 116 entrées distinctes et intitulés conformes (30 personnages, 12 pouvoirs, trois équipements, sept régions, 64 objectifs) ; trente prénoms proposés distincts, 31 objectifs conservés et 33 remplacements proposés. Étude seule, sans changement des noms exécutés ni nouveau contrôle UI, moteur ou simulation.
+
+Relecture visuelle effectuée ensuite : [rapport](../design/narration-relecture-visuelle-2026-10-27.md). 109 illustrations et bas-relief détaillé du défilé inspectés, 63 textes corrigés, 46 conservés. Corpus et catalogue narrative.js synchronisés, 109/109 et résolution par identifiant/nom conformes ; images inchangées par SHA256. 135 aperçus contrôlés sur navigateur/profil et serveur isolés en 1140/825/390 px, aucun débordement ni erreur JS/HTTP ; trois captures inspectées. Preuves : app/work/narrative-visual-review-2026-10-27/. Règles/sauvegardes inchangées, aucun test moteur général ou simulation. Les objectifs restent non affichés ; ZIP inchangé.
 
 Premier corpus rédigé ensuite : [109 propositions](../design/narration-corpus.md), non intégrées. Comparaison exécutée par import des catalogues actifs : 109 entrées attendues/rédigées (30 personnages, 12 pouvoirs, trois familles d’équipements, 64 objectifs), titres conformes, aucun identifiant ni texte dupliqué. Relecture éditoriale et cohérence textuelle avec les définitions ; accord avec les illustrations à vérifier visuellement. Aucun code modifié, test UI ou simulation lancé.
 
@@ -333,3 +387,140 @@ La caravane unique était peinte dans le fond de pierre. Nouveau fond vide main-
 ## Textes d’ambiance dans les aperçus — 27 octobre
 
 Corpus de l’autre agent conservé sans réécriture : catalogue de 109 entrées dans app/src/content/v2/narrative.js. Affichage des textes des 42 cartes (30 membres/recrues, 12 pouvoirs) et des trois domaines d’équipements dans les panneaux de survol main/affectés. Paragraphes italiques séparés des effets par un filet, aucune règle modifiée. Les 64 textes d’objectifs sont conservés dans le catalogue mais pas encore affichés. Résolution par definitionId puis par nom pour les exemplaires/recrues. Vérification des 42 correspondances (identifiant/nom), trois équipements et repli inconnu ; contrôles hand-preview-smoke.cjs et assigned-preview-smoke.cjs réussis en 1140/825/390 px, captures inspectées, zéro erreur JS.
+
+28 octobre — Dépôt pesant : token-placement-smoke.cjs (origine, source masquée, impact, nettoyage et mouvement réduit) et token-drag-smoke.cjs (souris/tactile, annulations, pouvoirs). Tests isolés, aucune règle changée.
+
+28 octobre : route-stones-smoke (1140/825/390, choix et marges) ; scroll-resolution-smoke (rouleaux, géométrie stable, commit/nettoyage, mouvement réduit). Règles et partie utilisateur inchangées.
+
+## 28 octobre — récits de voyage, Windows 0.4.2
+
+Prologue et sept épilogues intégrés aux écrans existants. Quatre tests ciblés, 24 vues web et 24 vues Windows, sauvegarde inchangée/reprise au camp, zéro erreur ou requête externe ; 330 fichiers conformes au manifeste. [Rapport](../design/recits-de-voyage-2026-10-28.md). Preuves : app/work/journey-stories-2026-10-28/.
+
+## 28 octobre — parchemin animé, Windows 0.4.3
+
+Ouverture 1,1 s et encre progressive ; espace réservé et mouvement réduit. Quatre tests ciblés, neuf animations + neuf vues sans mouvement, 24 vues narratives web puis Windows ; pagination sans relance, sauvegarde inchangée, zéro erreur/requête externe. 330 fichiers conformes au manifeste. [Rapport](../design/parchemin-anime-2026-10-28.md).
+
+28 octobre : assertion explicite sans rouleaux au commit du remplacement ; mains de 1/3/17 cartes en 1053/390 px, centrage et accès au premier jeton vérifiés.
+
+## 28 octobre — correction du parchemin, Windows 0.4.4
+
+Rouleaux artificiels et texte découpé supprimés ; cadre solidaire du papier, texte après ouverture. Neuf animations/neuf vues sans mouvement, 24 vues Windows et captures intermédiaires inspectées ; sauvegarde inchangée, zéro erreur ou requête externe. 330 fichiers conformes au manifeste. [Rapport](../design/parchemin-anime-2026-10-28.md). Preuves : app/work/scroll-animation-fix-2026-10-28/.
+
+28 octobre : scroll-resolution-smoke valide aussi rouleaux sortants, papier révélé et nettoyage de l’ouverture, avec mode réduit.
+
+
+## 29 octobre 2026 — refonte des objectifs journey.9
+
+[Rapport](refonte-objectifs-resultats-2026-10-29.md) et [catalogue des 64 secondaires](../design/catalogue-objectifs-journey9-2026-10-29.md). Suite complète 189/189 après intégration, tests complémentaires après ajout des sources au journal. Deux pilotes de 12 et deux matrices de 108 ; seconde matrice motivée par zéro tentative exceptionnelle dans le premier bot, politique objectives.2 corrigée. Dernière comparaison : rapide 18/36, prudent 12/36, opportuniste 6/36, zéro erreur/limite ; 36 relectures avec moteur ordinaire et relecture finale des 108 journaux. Diagnostics : 18 sorties Namar et cinq états naturels de Canaan, mêmes préfixes de commandes.
+
+UI isolée : sept régions en 1140/825/390 px, fiches, clic et geste pointeur, reprise sans changement, traces de préparatif acquis, cumul local/global et deux offres d’équipement ; mouvement réduit en 390 px. Preuves neuves : app/work/objectives-refactor-2026-10-29/. Référence journey.8 et manifeste conservés, fixtures historiques intactes, aucun asset validé modifié, partie utilisateur préservée. Aucun ZIP/publish/commit global. Essais humains et illustrations exceptionnelles dédiées restent à faire.
+
+
+## 29 octobre 2026 — rééquilibrage journey.10
+
+[Rapport](reequilibrage-objectifs-resultats-2026-10-29.md). Gel de Rémat : fragile → robuste, période 2 et dégât 1 conservés ; aucune autre règle du joueur modifiée. Variantes de protections et conditions exceptionnelles rejetées après diagnostics ; politique objectives.4 avec prévision visible de vivres/croissance. Les anciennes estimations Namar/Audience sont nuancées par l’usage corrigé des pouvoirs.
+
+198/198 tests, 36 journaux candidats rejoués à état de bilan/composition identique dans la production, 12 comparaisons au moteur ordinaire pendant l’élargissement ; neuf paires de vagues, 90 sorties protections et 76 sorties/fins exceptionnelles définitives. 36 voyages fixes : mêmes issues 5/2/2 par profil sur 12 ; épuisements dus au gel 21 → 9, contre-exemples de PV finaux consignés. UI Rémat en trois formats et trois traces, clic/glisser/reprise/écran final, zéro erreur. Preuves et SHA256 des sources figées sous app/work/objectives-rebalance-2026-10-29/. Sauvegardes et fixtures journey.9 conservées, aucune migration silencieuse ni ZIP/publication/commit global.
+## 31 octobre — illustrations des objectifs de campagne
+
+72 objectifs et trois variantes sans Aram/Sévra raccordés. 64 nouveaux WebP, réemplois explicites et portraits partagés ; [galerie, provenance et limites](../design/art-direction/campagne-illustrations-livraison-2026-10-31.md). Sept tests ciblés, syntaxe, 45 plateaux/trois fiches en trois formats puis 18 plateaux/trois fiches pour le dernier cadrage ; 75 clés décodées, aucune mutation d’état/stockage de test, aucune erreur JS/HTTP ni requête externe. Quatre planches inspectées. Pas de règles, simulation ou ZIP modifié dans ce lot ; carte/ambiances de finition séparées.
+
+## 30 octobre — première tranche de campagne expérimentale
+
+Héros reportés sur demande utilisateur. `campaign.1-dev`, menu/sauvegarde indépendants, Canaan assiégée → halte → Sarel, XP/promotions, deux objets, famine distincte, antagonistes, faits/digue et réessai de chapitre. [Contrat](../design/campagne-contrat-v1.md), [rapport et preuves](campagne-tranche-resultats-2026-10-30.md). Suite initiale 216/216 puis contrôles ciblés des dernières évolutions ; 36 fins de tranche/36 rejeux sans erreur ni limite, aucune famine/promotion naturelle (tests ciblés dédiés). Edge isolé : 12 vues en trois formats, clic/dépôt/reprise/soins/halte, voyage rapide de test conservé, zéro erreur JS/HTTP. Pas de ZIP ni d’asset produit. Héros, unités/objectifs de bénédiction, catalogue définitif et extension restent ouverts à cette livraison.
+
+## Tazir — troisième chapitre jouable
+
+`campaign.3-tazir-dev`, Canaan/Sarel/Tazir avec deux haltes, même caravane, refuge/principal à croissance, Prévôt facultatif et quatre secondaires. Choix de sortie vivres/soins ; gain unique automatique sans acquittement. Fin sauvegardée/exportable et cinq confrontations présentées sans départ possible. [Contrat](../design/campagne-tazir-contrat-v1.md), [rapport](tazir-resultats-2026-10-30.md). Suite 246/246 puis 48 ciblés ; dix parcours/trois chapitres et dix rejeux identiques, aucune erreur/limite/famine dans ce pilote. Douze vues UI en trois formats, transition/choix/reprise, sauvegarde voyage de test conservée, zéro erreur JS/HTTP et débordement. Preuves sous `app/work/tazir-2026-10-30/`. Anciennes campagnes et preuves préservées sans migration. Aucun nouveau portrait, asset de région, bonus sacré gratuit ou ZIP Windows ; paramètres expérimentaux et essais humains restent ouverts.
+
+## 30 octobre — cinq héros intégrés
+
+Portraits dédiés ajoutés ensuite : cinq appels intégrés image_gen, originaux PNG préservés, cinq WebP 768×960 avec SHA256 et prompts exacts dans [la provenance](../design/art-direction/heroes-portraits-2026-10-30.json). Résolution héroïque dans sélection/jetons/fiches, portraits ordinaires et règles inchangés. Six tests ciblés ; galerie et fiche en UI isolée, trois formats, clavier/retour/départ/sauvegarde voyage, zéro erreur JS/HTTP et débordement, captures inspectées sous `app/work/hero-portraits-2026-10-30/ui/`. [Rapport](../design/art-direction/heroes-portraits-2026-10-30.md). Aucune suite générale, simulation ou reconstruction Windows pour ce lot d’images.
+
+Retouche UI suivante : écran héros distinct après bannière/paramètres, grands portraits dans cadres bronze CSS, talents du héros choisi dans un panneau réservé, retour conservant les choix. Script `app/scripts/hero-selection-ui.cjs`, serveur/profil Edge isolés, trois formats 1140/825/390 et captures inspectées. Contrôles retour/clavier/départ avec bonnes options, aucune sauvegarde avant départ, voyage de test préservé, zéro erreur JS/HTTP ni débordement. Preuves sous `app/work/hero-selection-2026-10-30/`. Aucune règle, image validée ou archive Windows modifiée ; pas de suite générale ni de matrice relancée pour cette retouche.
+
+`campaign.2-heroes-dev`, sélection en cartes en plus de la bannière, cinq passifs/actifs, échec immédiat après protections, checkpoint par chapitre confirmé. Anciennes campagnes sans héros conservées sans conversion. [Contrat](../design/campagne-heros-contrat-v1.md), [rapport](heros-resultats-2026-10-30.md). Suite complète 235/235 puis 41 ciblés après les derniers cas de seuil/transition/réessai. Pilote 21 cas/21 rejeux, 15 fins de tranche/six défaites héros, six réessais vérifiés, aucune erreur/limite ; une seule graine et politiques limitées. Edge isolé : 19 vues, cinq actifs exécutés en trois formats, clavier et reprise pendant décision, sauvegarde voyage identique, zéro erreur JS/HTTP. Captures inspectées. Pas de modification des portraits ni de ZIP reconstruit ; valeurs expérimentales et essais humains ouverts.
+
+## 31 octobre 2026 — textes de campagne et Eshara
+
+Retrait ciblé des commentaires de conception dans campaign.js, confrontations.js, return-chapters.js et écran des routes. Aucun changement de seuil, danger ou récompense. Prévision corrigée : réserve locale prioritaire, embranchements libres identifiés, retour fixe complet, dernière confrontation vers Méren, finale sans avenir explicite ; nettoyage interrégional. Version campaign.8-foresight-dev, anciennes campagnes refusées sans migration et archivage existant conservé ; journey.11 inchangé.
+
+Contrôles : `node --test tests/v2/heroes.test.js tests/v2/campaign.test.js tests/v2/names.test.js` : 39/39 ; après ajout des cas affectation et rejeu Eshara, `node --test tests/v2/heroes.test.js tests/v2/campaign-session.test.js tests/v2/campaign-escalation.test.js` : 28/28. Le fichier héros commun comporte 20 tests au premier passage et 22 au second ; ces totaux ne représentent pas 67 tests distincts. `node --check` sur V2App.js, CampaignScreens.js, presenters.js : succès. Recherche des formulations ciblées : aucune occurrence restante dans les catalogues actifs concernés. Pas de test UI visuel (accès navigateur indisponible lors de l’audit), ni simulation, ni ZIP.
+
+## 31 octobre 2026 — affectations simultanées
+
+V2App applique et sauvegarde immédiatement une affectation si son seul événement est assigned et que la phase reste playing sans décision. AssignmentMotion anime les déplacements indépendamment, sans snapshot ni commande différée ; arrivée masquée jusqu’à la fin et resynchronisée après reconstruction du DOM. Vol de 540 ms à 1×, cible du membre plutôt que centre commun de l’objectif, pas de rebond bloquant. Source de dépôt conservée pour le repli séquentiel. Conséquences supplémentaires, choix et échec conservent le directeur existant ; END_TURN/pouvoir termine les vols avant sa présentation. Menu/annulation et onglet masqué nettoient les vols ; mouvement réduit sans vol ni délai. Aucun changement moteur/règles/sauvegarde.
+
+Preuves : `node --test tests/v2/assignment-motion.test.js` 4/4 (garde sur événements moteur réels, deux vols simultanés, remplacement DOM, nettoyage/annulation/mouvement réduit, contrôleur et END_TURN) ; `node --test tests/v2/resolution-order.test.js tests/v2/heroes.test.js` 24/24. `node --check` V2App.js, AssignmentMotion.js, TokenPlacement.js réussi. Vérifications automatisées avec doubles DOM ; trajectoires et fluidité à l’écran non vérifiées faute d’accès navigateur. Pas de suite générale, simulation ni ZIP.
+
+## 31 octobre 2026 — flèches temporaires
+
+EffectArrow crée un SVG fixe non interactif, avec trajectoire incurvée et pointe, coupé aux bords des objets. Affectation au clic pendant le vol (y compris parallèle), aucune flèche redondante au dépôt ; métadonnées du geste conservées dans les WeakMap de présentation. Pouvoir ciblé : lien depuis la carte vers l’objectif au lancement, avant ses effets. Dangers : entrée/local depuis leur objectif, vague depuis le principal, antagoniste retrouvé par titre exact enregistré. Interception : protecteur vers protégé ; protection d’entrée Hador : héros vers compagnon. Aucun effet moteur ni source causale inventée, aucune prévision des victimes de famine. Impact visuel du membre atteint activé pour les dangers identifiés. Flèches sous les panneaux, non focalisables et hors flux ; nettoyage avec les animations/annulations, repositionnement au défilement/redimensionnement, mouvement réduit statique pour les effets. Pas de prévisualisation de flèche pendant le choix de cible avant validation.
+
+Preuves : `node --test tests/v2/effect-arrow.test.js tests/v2/assignment-motion.test.js` 8/8 ; après ajustement de géométrie pour membres adjacents, `node --test tests/v2/effect-arrow.test.js` 4/4. Vérifient géométrie/directions, omission des sources inconnues, overlay/listeners/nettoyage/mouvement réduit, clic/dépôt après capture et compatibilité des vols. `node --check` RegionEffects.js, EffectArrow.js et TokenPlacement.js réussi. Tests avec doubles DOM ; aucun contrôle visuel navigateur dans ce lot, ni simulation ni paquet Windows.
+
+## 31 octobre 2026 — lisibilité et rythme de présentation
+
+Prévision avant pose via commande moteur sur copie : contribution contextualisée, conditions obtenues, blessures/protections immédiates, risque fatal et décisions suspendues. Pour les pouvoirs ciblés, validité vérifiée par le moteur et coût local affiché. Panneau hors flux avec lien ARIA temporaire, flèche prospective valide/invalide (invalide rouge pointillée) ; aperçu au drag sans flèche doublant le geste. Fermeture au clic, sélection globale, reconstruction, annulation et masquage. Aucun danger de fin de tour ou victime de famine prédit ; règles inchangées.
+
+Présentation : pertes et hausses de seuil en danger, victime de blessure mise en évidence même sans source identifiable, épuisement vers sa pile. Regroupement visuel des XP et mouvements adjacents ; défausse, nouvelle pioche, mélange éventuel et récupérations conservent leur ordre. Antagoniste neutralisé avec message/badge propres et menace inactive également dans les fiches. Promotion sur le membre, début de tour explicite, entrée de région moins échelonnée. Plateau de campagne conservé pendant la clôture, brève apparition de halte/bilan ensuite. Mode réduit : suppression des vols, cadence d’entrée groupée, pas de défilement animé de main.
+
+Preuves : contrôles initiaux affectations/flèches/ordre 10/10 ; `node scripts/check.mjs` : 253 modules, ressources présentes. `node --test > work/presentation-feedback-tests-2026-10-31.log 2>&1` : 285/285. Après finitions (antagoniste et accessibilité des aperçus), `node --test tests/v2/presentation-feedback.test.js` : 11/11 ; syntaxe ciblée BatchEffects, TargetPreview, RegionBoard, ObjectivePreview et V2App réussie. Tests sur états moteurs réels et doubles DOM : invariance de graine/état/checkpoint, blessures fatales/protection, approches/pouvoirs invalides, ordre des snapshots, nettoyage des overlays/listeners/descriptions, présentation groupée et cibles d’effets. Aucun changement domaine, règles ou protocole de sauvegarde.
+
+Limites : nouvel essai du navigateur intégré vers le serveur de test 127.0.0.1:5175 terminé en ERR_CONNECTION_TIMED_OUT. Tentative de démarrage sur ce port refusée EADDRINUSE ; aucun processus existant arrêté. Aucun contrôle visuel nouveau, aucune mesure de FPS, aucune partie utilisateur ouverte ou remplacée. La vérification bureau/mobile en mouvement et le ZIP Windows restent distincts.
+
+## 31 octobre 2026 — onglet et captures réelles
+
+Serveur de test lancé hors restriction réseau sur 127.0.0.1:5176 : accès IAB opérationnel, onglet marqué livrable. Campagne test distincte : Hador, Bâtisseurs, graine 42, tour 1. Captures 740×884 : `app/work/screenshots-improvements-2026-10-31/01-prevision-blessure.jpg` (Eshara entrée 2→1 PV), `02-prevision-contribution.jpg` (Aban Travail 3/5) et `03-cible-impossible.jpg` (pouvoir sur groupe vide, flèche rouge pointillée). Sélection et focus clavier réalisés dans le jeu, aucune injection DOM ni état moteur ; aucune affectation ni fin de tour. Ces captures valident l’affichage des aperçus/flèches à ce format, pas la fluidité générale. Les échecs locaux consignés plus haut précèdent ce lancement hors restriction.
+
+## 31 octobre 2026 — slop et coupures après retour utilisateur
+
+Constats reproduits sur le plateau de test : titre principal hors de sa ligne de 28 px ; participants d’objectifs secondaires à 630–671 px pour des cartes finissant à 610 px ; antagoniste débordant aussi à 1140 px. Mobile antérieur : objectifs inférieurs jusqu’à 1004 px pour un plateau finissant à 607 px. Correction de la grille interne et du mode mobile campagne (deux objectifs majeurs côte à côte, quatre secondaires dans le reste de la surface). Après correction : participants à 602 px pour cartes finissant à 610 px au format étroit ; sur mobile, dernière carte à 591 px et participants à 583 px, plateau à 607 px ; aucun groupe hors carte au contrôle bureau. Aucun défilement de plateau ajouté.
+
+Prévision raccourcie sans +0 ni rappel répétitif, blessure d’entrée explicite et prénom. Causes de refus distinctes : groupe vide, commandement insuffisant, aucun blessé ou objectif terminé. Position au-dessus si l’espace sous l’en-tête suffit, sinon en dessous de la cible avant recours au bord de fenêtre. Journal latéral et complet issus des mêmes lignes : événements adjacents regroupés, aucun remplissage pour événement technique. Accroche du menu remplacée par une consigne concrète, ancien libellé première tranche retiré ; titres génériques des effets supprimés lorsqu’un texte suffit.
+
+Vérifications : `node --test tests/v2/presentation-feedback.test.js` 14/14 ; syntaxe V2App, TargetPreview, RegionEffects, RegionResources et JournalEntries réussie. Navigateur réel : 390×844, 740×884 et 1140×884 ; captures `04-prevision-corrigee.jpg`, `05-mobile-sans-coupure.jpg`, `06-refus-explicite.jpg` dans `app/work/screenshots-improvements-2026-10-31/`. Connexion navigateur rétablie après réinitialisation de sa session de contrôle ; rechargement et reprise de la campagne test existante, aucune affectation ni fin de tour. Taille par défaut restaurée, onglet conservé. Pas de suite complète répétée ni de simulation : règles et domaine inchangés. Les scènes avec de nombreux participants, autres chapitres et résolutions complètes ne sont pas couvertes par ces seules captures.
+
+## 31 octobre 2026 — audit des menus
+
+Marges de parchemin et hauteurs rigides corrigées ; menus longs déroulés dans la page entière, camp à deux blessés par page sur mobile sans rangée vide ni découpe interne. Portrait sélectionné recentré au premier affichage, navigation clavier conservée. Boutons, statistiques et actions autorisent les retours à la ligne. Accroches décoratives de préparation supprimées, bannière présentée par son effet, paramètres fermés par « Fermer », reprise sans phase technique brute ; bilans et halte raccourcis sans changer les règles.
+
+Preuves : 15 états des composants réels, dont états tardifs synthétiques isolés sans stockage, en 320×690, 390×844, 740×690 et 1140×884. Les 60 contrôles DOM ne détectent ni débordement horizontal du document ni textes/boutons hors d’un ancêtre masquant ; le défilement naturel des longues pages est volontaire. Mesures : app/work/menu-audit-2026-10-31/layout-checks.json. Captures représentatives inspectées : accueil campagne, héros, route, camp, bilan et victoire ; captures conservées dans ce dossier. Navigation héros au clavier (End), pagination des blessés et des objectifs, fermeture des paramètres contrôlées. Tests run-options et heroes : 28/28 ; syntaxe ciblée CaravanSelection, HeroChoices, AudioSettings, CampaignScreens, JourneyScreens, EndScreen et V2App réussie. Pas de nouvelle suite générale ni simulation, domaine inchangé.
+
+Format navigateur restauré, onglet réel rechargé et laissé sur l’accueil campagne avec reprise disponible. Aucune affectation, aucun tour ni nouvelle campagne lancés. Les contrôles de géométrie et captures ne constituent pas une partie complète ni une mesure de fluidité. Assets et sauvegardes non modifiés par ce lot.
+
+## 4 novembre 2026 — offres de cartes et routes
+
+À 320 px, les colonnes des offres font 102 px chacune. Les médaillons adoptent cette largeur et les actions se répartissent sur deux lignes sans débordement horizontal. La carte seule est centrée. Le navigateur a confirmé la pagination et l’accès aux actions sur une offre isolée à 320×690 et 1140×690. Les boutons des deux premières destinations tiennent dans leurs cartes à 320 px. Capture dans app/work/menu-audit-2026-10-31/recrutement-320.jpg. 17 tests ciblés réussis (recruitment, skip-reward et journey). Le scénario de mise en page utilise les composants du jeu avec des actions de test et aucun stockage.
+
+## 4 novembre 2026 — revue visuelle
+
+Quinze états isolés de menus et fins de partie capturés à 390 et 1140 px. Campagne de test graine 42, Maïra, jouée jusqu’au tour 2 pour examiner le ciblage, une affectation, une fiche et le journal. Le [rapport illustré](../app/work/revue-visuelle-2026-11-04/revue.md) consigne les mesures et les priorités. Le bandeau coupé à 320 px, la taille des aperçus et le sixième raccourci sont les premiers sujets relevés.
+
+## Suite de la revue visuelle du 4 novembre 2026
+
+Les actions et le ciblage du plateau ont été vérifiés dans une campagne de test, dont l’affectation par la touche 6 aux Magasins du canal et l’accès au journal à 320 px. Le bandeau atteint au plus x=303 px pour ses boutons. Sur téléphone bas, les cartes d’objectif gardent leur hauteur minimale et défilent dans la zone existante. À 390 px, les boutons des routes commencent à y=420 et 693 au lieu de 868 et 1135. Le départ de la halte commence à y=401 au lieu de 999, le réessai à 167 au lieu de 765 et le départ avec le héros à 742 au lieu de 996. Sept vues isolées mesurées à 390 et 1140 px. Ouverture de la carte, du registre, du récit et des détails de confrontation vérifiée. Captures sous app/work/revue-visuelle-2026-11-04/corrections/. Contrôle de 256 modules et 50 tests ciblés réussis. Les états tardifs du banc ne simulent pas une campagne entière.
+
+## 4 novembre 2026 — parchemins de campagne
+
+À 390 px dans une campagne isolée, le panneau d’ouverture passe d’une révélation partielle avec texte transparent à un parchemin entièrement visible aux mêmes dimensions. Le bouton mène au plateau. Le banc de test montre le déploiement du récit de victoire et le panneau de reprise après défaite. Le CSS applique la préférence de mouvement réduit. Tests campaign et finale, 16/16, et syntaxe ciblée réussis.
+
+## 8 novembre 2026 — accueil
+
+Deux boutons de mode donnent la longueur du voyage et de la campagne. Accroches génériques et pied de page retirés. Reprise directe, nouveau voyage et détail dépliable de sauvegarde conservés dans le parcours. Neuf contrôles navigateur sur états neuf, reprise et erreur à 320, 390 et 1140 px, aucun débordement horizontal ou bouton tronqué. Les états de reprise et d’erreur utilisent un banc isolé. Navigation réelle vers campagne, choix de caravane et paramètres vérifiée sans lancer de partie. Syntaxe V2App réussie. Captures sous app/work/accueil-2026-11-08/. Format navigateur restauré.
+
+## 8 novembre 2026 — menu Campagne
+
+Menu ramené au titre Campagne, à ses actions et au retour vers l’accueil. La reprise est prioritaire lorsqu’elle existe. Le détail de sauvegarde est dépliable. Neuf vues contrôlées à 320, 390 et 1140 px, aucun débordement horizontal, toutes les actions dans le premier écran. États de reprise et d’erreur isolés. Nouvelle campagne vers la préparation et retour à l’accueil contrôlés par les commandes du jeu. Syntaxe CampaignScreens réussie. Captures campagne-*.jpg sous app/work/accueil-2026-11-08/. Format navigateur restauré.
+
+## 8 novembre 2026 — récapitulatif sauvegardé
+
+Panneau alimenté par l’état validé à la restauration et la dernière sauvegarde réussie. Chapitre, phase, héros, bannière, difficulté, vivres, membres, épuisés et compteurs de progression. Trois contrôles de disposition à 320, 390 et 1140 px sans débordement horizontal. Campagne de test sur port 5191, graine 42, Maïra. Récapitulatif identique avant et après rechargement, reprise vers le plateau vérifiée. Trois tests campaign-session et syntaxe V2App/CampaignScreens réussis. Capture de démonstration Hador dans app/work/accueil-2026-11-08/campagne-recap-1140.jpg.
+
+## 8 novembre 2026 — présentation antagoniste et fermeture des récits
+
+Les dialogues de présentation de chapitre se referment avant de rendre le plateau accessible. Gestion des doubles fermetures et de l’annulation par un nouveau dialogue, mouvement réduit immédiat. Ouverture observée en cours dans le navigateur puis fermeture par Continuer et dialogue effectivement fermé. Médaillon antagoniste à la place du parchemin, fiche conservée. Cadre exceptionnel retiré, sceau local renforcé. Contrôle 390 et 1140 px sur campagne isolée graine 42. Fiche d’Aram ouverte et fermée, enfants de sa carte dans ses limites au contrôle mobile. Syntaxe Dialog réussie. Capture antagoniste-detail.jpg sous app/work/accueil-2026-11-08/.
+
+## 8 novembre 2026 — halte remaniée
+
+Récit sur parchemin à bord fixe dans une colonne, trois activités dans l’autre. Gains et limites séparés, choix retenu marqué et activités restantes verrouillées. Destination au-dessus, départ près du choix, accomplissements et registre dépliables en dessous. À 800 px et moins, les colonnes s’empilent. Quatre contrôles à 320, 390, 740 et 1140 px sans débordement horizontal des documents ni des cartes. Banc de halte synthétique avec moteur réel, sans stockage. Fourrager active le départ puis LEAVE_CAMP entre aux digues de Sarel. Consultation des 12 membres et des faits vérifiée. 35 tests campaign/heroes et syntaxe CampaignScreens réussis. Captures sous app/work/halte-2026-11-08/.

@@ -1,0 +1,1061 @@
+{
+  "date": "2026-10-31",
+  "jobs": [
+    {
+      "id": "evacuation",
+      "title": "Ouvrir le passage d’évacuation",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-canaan-siege-evacuation",
+      "registered": false,
+      "chapter": "canaan-siege",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Canaan at first siege: lake on left, pale terraced houses, twin timber gate, irrigation channel through lower square, grey smoke with living gardens. Refugees leaving; local defenders in patched linen and sparse bronze, occupying troops in charcoal coats. Scene for 'Ouvrir le passage d’évacuation': Refugees evacuate through twin timber gate while two local defenders brace doors; city at risk still alive.",
+      "reuse": "design/art-direction/campagne-recherches-2026-10-29/01-chute-de-canaan-v2.png"
+    },
+    {
+      "id": "aram-siege",
+      "title": "Aram, maître de l’assaut",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-canaan-siege-aram-siege",
+      "registered": false,
+      "chapter": "canaan-siege",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Canaan at first siege: lake on left, pale terraced houses, twin timber gate, irrigation channel through lower square, grey smoke with living gardens. Refugees leaving; local defenders in patched linen and sparse bronze, occupying troops in charcoal coats. Scene for 'Aram, maître de l’assaut': Aram fallen male guardian, mature austere face, shoulder-length dark hair, broad weathered black feather wings, plain overlapping hammered bronze plates and dark cloth, no Roman armor. Threatening authority, not devil horns. Half-body portrait in city gate context.",
+      "reuse": null
+    },
+    {
+      "id": "rooftops",
+      "title": "Le passage des toits",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-canaan-siege-rooftops",
+      "registered": false,
+      "chapter": "canaan-siege",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Canaan at first siege: lake on left, pale terraced houses, twin timber gate, irrigation channel through lower square, grey smoke with living gardens. Refugees leaving; local defenders in patched linen and sparse bronze, occupying troops in charcoal coats. Scene for 'Le passage des toits': People cross between flat rooftops on secured ladders and low parapets, bowls and laundry below, composition looking along passage.",
+      "reuse": null
+    },
+    {
+      "id": "warm-oven",
+      "title": "Le four encore chaud",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-canaan-siege-warm-oven",
+      "registered": false,
+      "chapter": "canaan-siege",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Canaan at first siege: lake on left, pale terraced houses, twin timber gate, irrigation channel through lower square, grey smoke with living gardens. Refugees leaving; local defenders in patched linen and sparse bronze, occupying troops in charcoal coats. Scene for 'Le four encore chaud': Close view of a clay communal bread oven still warm; baker lifts flat breads onto reed baskets handed to a traveler, practical domestic work.",
+      "reuse": null
+    },
+    {
+      "id": "wheelwright",
+      "title": "L’atelier du charron",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-canaan-siege-wheelwright",
+      "registered": false,
+      "chapter": "canaan-siege",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Canaan at first siege: lake on left, pale terraced houses, twin timber gate, irrigation channel through lower square, grey smoke with living gardens. Refugees leaving; local defenders in patched linen and sparse bronze, occupying troops in charcoal coats. Scene for 'L’atelier du charron': Wheelwright works on a wooden cart wheel propped on trestles, bronze tools and spokes, helper steadies axle in crowded courtyard.",
+      "reuse": null
+    },
+    {
+      "id": "canal-stores",
+      "title": "Les magasins du canal",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-canaan-siege-canal-stores",
+      "registered": false,
+      "chapter": "canaan-siege",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Canaan at first siege: lake on left, pale terraced houses, twin timber gate, irrigation channel through lower square, grey smoke with living gardens. Refugees leaving; local defenders in patched linen and sparse bronze, occupying troops in charcoal coats. Scene for 'Les magasins du canal': Large canal-side stores: raised stone doors, sacks of grain passed to waiting pack animals, several distinct work stations, ambitious collective loading without battle.",
+      "reuse": null
+    },
+    {
+      "id": "marsh-exit",
+      "title": "Faire sortir les derniers groupes",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-sarel-flight-marsh-exit",
+      "registered": false,
+      "chapter": "sarel-flight",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Sarel freshwater marsh: low reed-lined channels, timber platforms, narrow earth dikes and stilt houses, wet wood and green-grey light, small boats. No sea or desert. Scene for 'Faire sortir les derniers groupes': Last refugee groups arrive by small boats at firm bank along narrow dikes, travelers assist landing from timber quay.",
+      "reuse": "app/public/assets/illustrations/objective-marsh-bridge.webp"
+    },
+    {
+      "id": "sevra-pursuit",
+      "title": "Sévra, à la tête des poursuivants",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-sarel-flight-sevra-pursuit",
+      "registered": false,
+      "chapter": "sarel-flight",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Sarel freshwater marsh: low reed-lined channels, timber platforms, narrow earth dikes and stilt houses, wet wood and green-grey light, small boats. No sea or desert. Scene for 'Sévra, à la tête des poursuivants': Sevra mortal woman commander about 45, dark hair in one close braid, strong angular face with small healed brow scar, charcoal wool coat with narrow plain bronze scales, rolled route cloth and messenger near her, no crown. Portrait in marsh pursuit context.",
+      "reuse": null
+    },
+    {
+      "id": "depth-stakes",
+      "title": "Les pieux de repérage",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-sarel-flight-depth-stakes",
+      "registered": false,
+      "chapter": "sarel-flight",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Sarel freshwater marsh: low reed-lined channels, timber platforms, narrow earth dikes and stilt houses, wet wood and green-grey light, small boats. No sea or desert. Scene for 'Les pieux de repérage': A reed-boat guide and worker reset wooden depth stakes in shallow marsh, low water-level framing, dike crossing visible.",
+      "reuse": null
+    },
+    {
+      "id": "stilt-house",
+      "title": "La maison sur pilotis",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-sarel-flight-stilt-house",
+      "registered": false,
+      "chapter": "sarel-flight",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Sarel freshwater marsh: low reed-lined channels, timber platforms, narrow earth dikes and stilt houses, wet wood and green-grey light, small boats. No sea or desert. Scene for 'La maison sur pilotis': Inside simple stilt house with open shutters, traveler has lower leg bandaged by a resident, dry cloth hung above raised floor.",
+      "reuse": "app/public/assets/illustrations/objective-marsh-quarry.webp"
+    },
+    {
+      "id": "raised-nets",
+      "title": "Les filets relevés",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-sarel-flight-raised-nets",
+      "registered": false,
+      "chapter": "sarel-flight",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Sarel freshwater marsh: low reed-lined channels, timber platforms, narrow earth dikes and stilt houses, wet wood and green-grey light, small boats. No sea or desert. Scene for 'Les filets relevés': Fishers lift a heavy net from freshwater channel onto a low platform, another sorts small fish into reed baskets.",
+      "reuse": null
+    },
+    {
+      "id": "great-ferry",
+      "title": "Le grand bac",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-sarel-flight-great-ferry",
+      "registered": false,
+      "chapter": "sarel-flight",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Sarel freshwater marsh: low reed-lined channels, timber platforms, narrow earth dikes and stilt houses, wet wood and green-grey light, small boats. No sea or desert. Scene for 'Le grand bac': Wide working timber ferry with ropes, repaired deck and broad loading ramp carries jars and pack loads across marsh; organized repair crew; no giant ship.",
+      "reuse": null
+    },
+    {
+      "id": "refuge-water",
+      "title": "Organiser l’eau et l’abri",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-tazir-refuge-refuge-water",
+      "registered": false,
+      "chapter": "tazir-refuge",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Tazir inhabited oasis refuge: palm shade, clay jars, modest maintained plaster courts, terracotta irrigation channels and vegetables, natural green and linen tones. Not lavish palace. Scene for 'Organiser l’eau et l’abri': Locals distribute water and erect cloth shade in open courtyard with irrigation channel; travelers put down packs, welcoming refuge not army.",
+      "reuse": null
+    },
+    {
+      "id": "tazir-provost",
+      "title": "Le Prévôt des puits",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-tazir-refuge-tazir-provost",
+      "registered": false,
+      "chapter": "tazir-refuge",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Tazir inhabited oasis refuge: palm shade, clay jars, modest maintained plaster courts, terracotta irrigation channels and vegetables, natural green and linen tones. Not lavish palace. Scene for 'Le Prévôt des puits': Mortal provost middle-aged broad-faced man in well-kept undyed linen and plain bronze seal at belt, holding water allocation tablets beside locked well gate; calculating civic official, no villain horns or lavish crown.",
+      "reuse": null
+    },
+    {
+      "id": "silted-canal",
+      "title": "Le canal envasé",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-tazir-refuge-silted-canal",
+      "registered": false,
+      "chapter": "tazir-refuge",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Tazir inhabited oasis refuge: palm shade, clay jars, modest maintained plaster courts, terracotta irrigation channels and vegetables, natural green and linen tones. Not lavish palace. Scene for 'Le canal envasé': Workers clear mud from terracotta irrigation channel with small wooden tools; water starts flowing under palm shade.",
+      "reuse": "app/public/assets/illustrations/objective-oasis-bridge.webp"
+    },
+    {
+      "id": "wash-court",
+      "title": "La cour des lessives",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-tazir-refuge-wash-court",
+      "registered": false,
+      "chapter": "tazir-refuge",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Tazir inhabited oasis refuge: palm shade, clay jars, modest maintained plaster courts, terracotta irrigation channels and vegetables, natural green and linen tones. Not lavish palace. Scene for 'La cour des lessives': Everyday wash court: clean linens over low lines, basin and fresh bandages, residents and traveler help wring cloth.",
+      "reuse": null
+    },
+    {
+      "id": "garden-baskets",
+      "title": "Les paniers du jardin",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-tazir-refuge-garden-baskets",
+      "registered": false,
+      "chapter": "tazir-refuge",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Tazir inhabited oasis refuge: palm shade, clay jars, modest maintained plaster courts, terracotta irrigation channels and vegetables, natural green and linen tones. Not lavish palace. Scene for 'Les paniers du jardin': Gardeners gather dates and vegetables into broad reed baskets, irrigated plots and palms, generous readable still-life foreground.",
+      "reuse": "app/public/assets/illustrations/objective-oasis-granary.webp"
+    },
+    {
+      "id": "waterskin-workshop",
+      "title": "L’atelier des outres",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-tazir-refuge-waterskin-workshop",
+      "registered": false,
+      "chapter": "tazir-refuge",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Tazir inhabited oasis refuge: palm shade, clay jars, modest maintained plaster courts, terracotta irrigation channels and vegetables, natural green and linen tones. Not lavish palace. Scene for 'L’atelier des outres': Ambitious waterskin workshop: makers stitch leather water bags, check seams over basin and fill vessels at raised channel, many finished bags on rack; no industrial machinery.",
+      "reuse": null
+    },
+    {
+      "id": "quarry-exit",
+      "title": "Ouvrir la carrière et organiser la sortie",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-quarry-captives-quarry-exit",
+      "registered": false,
+      "chapter": "quarry-captives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Captive quarry: pale limestone cut in terraces, wooden cranes and stone blocks, dust and rough ramps, tired workers in linen; not underground fantasy mine. Scene for 'Ouvrir la carrière et organiser la sortie': Captives organize exit from terraced quarry, one mason shares gate plans scratched into dust with caravan travelers, others support tired workers up ramp.",
+      "reuse": "design/art-direction/campagne-recherches-2026-10-30/01-carriere-des-captifs.png"
+    },
+    {
+      "id": "berak-quarry",
+      "title": "Bérak, maître de la carrière",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-quarry-captives-berak-quarry",
+      "registered": false,
+      "chapter": "quarry-captives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Captive quarry: pale limestone cut in terraces, wooden cranes and stone blocks, dust and rough ramps, tired workers in linen; not underground fantasy mine. Scene for 'Bérak, maître de la carrière': Berak mortal quarry superintendent, sturdy weathered man, cropped greying beard, rough dark vest and bronze clasp, stone chisel and tally tablet, hard watchful expression; quarry ramp behind. No whip spectacle or sadistic gore.",
+      "reuse": null
+    },
+    {
+      "id": "ramp-braces",
+      "title": "Les étais de la rampe",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-quarry-captives-ramp-braces",
+      "registered": false,
+      "chapter": "quarry-captives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Captive quarry: pale limestone cut in terraces, wooden cranes and stone blocks, dust and rough ramps, tired workers in linen; not underground fantasy mine. Scene for 'Les étais de la rampe': Two workers brace quarry ramp with heavy timber props wedged into stone; ropes and load safely supported, oblique working view.",
+      "reuse": null
+    },
+    {
+      "id": "tool-store",
+      "title": "La réserve des outils",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-quarry-captives-tool-store",
+      "registered": false,
+      "chapter": "quarry-captives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Captive quarry: pale limestone cut in terraces, wooden cranes and stone blocks, dust and rough ramps, tired workers in linen; not underground fantasy mine. Scene for 'La réserve des outils': A low stone tool store opened to reveal neatly worn chisels, wooden mallets, bronze wedges and measuring cord; craftsperson chooses tool.",
+      "reuse": null
+    },
+    {
+      "id": "workers-cistern",
+      "title": "La citerne des ouvriers",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-quarry-captives-workers-cistern",
+      "registered": false,
+      "chapter": "quarry-captives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Captive quarry: pale limestone cut in terraces, wooden cranes and stone blocks, dust and rough ramps, tired workers in linen; not underground fantasy mine. Scene for 'La citerne des ouvriers': Workers draw drinking water from round quarry cistern, clay jar passed along a ledge, shade cloth and dusty hands.",
+      "reuse": null
+    },
+    {
+      "id": "service-gallery",
+      "title": "La galerie de service",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-quarry-captives-service-gallery",
+      "registered": false,
+      "chapter": "quarry-captives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Captive quarry: pale limestone cut in terraces, wooden cranes and stone blocks, dust and rough ramps, tired workers in linen; not underground fantasy mine. Scene for 'La galerie de service': A deep old service gallery opened with carefully engineered timber shoring, workers haul dismantled equipment into daylight on small sledges; architectural depth and ambitious scale, no monsters.",
+      "reuse": null
+    },
+    {
+      "id": "sanctuary-shelter",
+      "title": "Mettre les arrivants à l’abri",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-water-sanctuary-sanctuary-shelter",
+      "registered": false,
+      "chapter": "water-sanctuary",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Water sanctuary: clear freshwater spring inside limestone ravine, modest open portico and low terraced basins, functional small channels, cool green reflections. Scene for 'Mettre les arrivants à l’abri': Weary travelers are offered water by elderly female keeper at clear spring, modest portico, tall bronze-winged guardian distant.",
+      "reuse": "design/art-direction/campagne-recherches-2026-10-29/02-sanctuaire-des-eaux.png"
+    },
+    {
+      "id": "basin-angel",
+      "title": "L’ange du bassin",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-water-sanctuary-basin-angel",
+      "registered": false,
+      "chapter": "water-sanctuary",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Water sanctuary: clear freshwater spring inside limestone ravine, modest open portico and low terraced basins, functional small channels, cool green reflections. Scene for 'L’ange du bassin': Angel of the basin: tall androgynous bronze-skinned guardian, smooth dark hair, long pale linen garment beneath green-patinated bronze plates, wings of muted pale-grey feathers, stern refusal; standing beside spring, no glowing eyes, not a statue.",
+      "reuse": null
+    },
+    {
+      "id": "small-channel",
+      "title": "Le petit canal",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-water-sanctuary-small-channel",
+      "registered": false,
+      "chapter": "water-sanctuary",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Water sanctuary: clear freshwater spring inside limestone ravine, modest open portico and low terraced basins, functional small channels, cool green reflections. Scene for 'Le petit canal': Close functional view of small limestone-lined water channel repaired by a worker setting a slab; clear spring feeds it.",
+      "reuse": null
+    },
+    {
+      "id": "linen-room",
+      "title": "La salle des linges",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-water-sanctuary-linen-room",
+      "registered": false,
+      "chapter": "water-sanctuary",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Water sanctuary: clear freshwater spring inside limestone ravine, modest open portico and low terraced basins, functional small channels, cool green reflections. Scene for 'La salle des linges': Quiet storeroom with folded clean undyed linens and bandage strips, a keeper tends a traveler's hand near open courtyard light.",
+      "reuse": null
+    },
+    {
+      "id": "settling-pool",
+      "title": "Le bassin de décantation",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-water-sanctuary-settling-pool",
+      "registered": false,
+      "chapter": "water-sanctuary",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Water sanctuary: clear freshwater spring inside limestone ravine, modest open portico and low terraced basins, functional small channels, cool green reflections. Scene for 'Le bassin de décantation': Layered settling basins: foreground clean basin with fine sand trap and clay scoop, resident clears silt, source water sparkling naturally.",
+      "reuse": null
+    },
+    {
+      "id": "cliff-conduits",
+      "title": "Les conduites de la paroi",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-water-sanctuary-cliff-conduits",
+      "registered": false,
+      "chapter": "water-sanctuary",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Water sanctuary: clear freshwater spring inside limestone ravine, modest open portico and low terraced basins, functional small channels, cool green reflections. Scene for 'Les conduites de la paroi': High cliff conduits channel water down a ravine wall; workers on timber scaffold repair stone spouts with ropes, impressive engineering tied to sanctuary, no futuristic aqueduct.",
+      "reuse": null
+    },
+    {
+      "id": "fortress-supply",
+      "title": "Briser le siège et rouvrir le ravitaillement",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-pass-fortress-fortress-supply",
+      "registered": false,
+      "chapter": "pass-fortress",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Mountain fortress community: squat dry-stone stronghold, timber postern and steep road, coarse grey wool, supply mules, cistern, blue-grey mountain air; no European castle. Scene for 'Briser le siège et rouvrir le ravitaillement': Mule loaded with grain enters mountain postern, female commander in grey wool greets caravan envoy, residents receive jars, siege road below.",
+      "reuse": "design/art-direction/campagne-recherches-2026-10-30/03-forteresse-du-col.png"
+    },
+    {
+      "id": "siege-chief",
+      "title": "Le chef des assiégeants",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-pass-fortress-siege-chief",
+      "registered": false,
+      "chapter": "pass-fortress",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Mountain fortress community: squat dry-stone stronghold, timber postern and steep road, coarse grey wool, supply mules, cistern, blue-grey mountain air; no European castle. Scene for 'Le chef des assiégeants': Mortal chief of besiegers, lean older man with cropped black hair and silver at temples, charcoal coat and narrow dark bronze scale shoulder guard, plain spear, stern tactical observation of mountain road. No Roman helmet or red cape.",
+      "reuse": null
+    },
+    {
+      "id": "mule-postern",
+      "title": "La poterne des mulets",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-pass-fortress-mule-postern",
+      "registered": false,
+      "chapter": "pass-fortress",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Mountain fortress community: squat dry-stone stronghold, timber postern and steep road, coarse grey wool, supply mules, cistern, blue-grey mountain air; no European castle. Scene for 'La poterne des mulets': A narrow stone postern opens at height of a loaded mule, driver turns animal carefully through gate, heavy timber latch detail.",
+      "reuse": "app/public/assets/illustrations/objective-pass-passage.webp"
+    },
+    {
+      "id": "repair-forge",
+      "title": "La forge de réparation",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-pass-fortress-repair-forge",
+      "registered": false,
+      "chapter": "pass-fortress",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Mountain fortress community: squat dry-stone stronghold, timber postern and steep road, coarse grey wool, supply mules, cistern, blue-grey mountain air; no European castle. Scene for 'La forge de réparation': Smith and helper repair dented bronze protection at compact stone forge; leather apron and practical bellows, muted firelight not fantasy lava.",
+      "reuse": null
+    },
+    {
+      "id": "fort-cistern",
+      "title": "La citerne du fort",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-pass-fortress-fort-cistern",
+      "registered": false,
+      "chapter": "pass-fortress",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Mountain fortress community: squat dry-stone stronghold, timber postern and steep road, coarse grey wool, supply mules, cistern, blue-grey mountain air; no European castle. Scene for 'La citerne du fort': Fortress cistern under small stone arcade, buckets on winding rope, residents maintain water distribution, cool restrained light.",
+      "reuse": null
+    },
+    {
+      "id": "slope-convoy",
+      "title": "Le convoi du versant",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-pass-fortress-slope-convoy",
+      "registered": false,
+      "chapter": "pass-fortress",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Mountain fortress community: squat dry-stone stronghold, timber postern and steep road, coarse grey wool, supply mules, cistern, blue-grey mountain air; no European castle. Scene for 'Le convoi du versant': Long supply convoy threads steep slope toward mountain fortress, pack animals with grain and blankets, guides coordinate dangerous turn; strategic scale and relief, not cavalry parade.",
+      "reuse": null
+    },
+    {
+      "id": "oath-trust",
+      "title": "Protéger la maison et obtenir la confiance",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-oath-house-oath-trust",
+      "registered": false,
+      "chapter": "oath-house",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. House of the Oath: modest inhabited limestone courtyard under timber and woven shade, cistern, fig leaf shadows, baskets of archive tablets, everyday utensils, calm dignity. Scene for 'Protéger la maison et obtenir la confiance': Female elderly Depositary across low stone table from traveler with open hands, small plain bronze gate seal between; community repairs a door behind.",
+      "reuse": "design/art-direction/campagne-recherches-2026-10-30/02-maison-du-serment.png"
+    },
+    {
+      "id": "oath-depositary",
+      "title": "L’opposition du Dépositaire",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-oath-house-oath-depositary",
+      "registered": false,
+      "chapter": "oath-house",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. House of the Oath: modest inhabited limestone courtyard under timber and woven shade, cistern, fig leaf shadows, baskets of archive tablets, everyday utensils, calm dignity. Scene for 'L’opposition du Dépositaire': Elderly female Depositary with lined expressive face and grey hair under plain indigo wrap, simple dark wool, hands resting protectively beside small bronze gate seal on low table; firm thoughtful gaze, no weapon, no magical menace, half-body.",
+      "reuse": null
+    },
+    {
+      "id": "broken-door",
+      "title": "Le vantail disjoint",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-oath-house-broken-door",
+      "registered": false,
+      "chapter": "oath-house",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. House of the Oath: modest inhabited limestone courtyard under timber and woven shade, cistern, fig leaf shadows, baskets of archive tablets, everyday utensils, calm dignity. Scene for 'Le vantail disjoint': Two residents repair a disjointed heavy wooden courtyard door, exposed hinge and old repair joins, practical close framing.",
+      "reuse": null
+    },
+    {
+      "id": "wet-tablets",
+      "title": "Les tablettes humides",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-oath-house-wet-tablets",
+      "registered": false,
+      "chapter": "oath-house",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. House of the Oath: modest inhabited limestone courtyard under timber and woven shade, cistern, fig leaf shadows, baskets of archive tablets, everyday utensils, calm dignity. Scene for 'Les tablettes humides': People carefully separate and dry damp clay tablets on straw-lined boards under soft shade, no legible letters or glowing inscriptions.",
+      "reuse": null
+    },
+    {
+      "id": "courtyard-kitchen",
+      "title": "La cuisine de la cour",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-oath-house-courtyard-kitchen",
+      "registered": false,
+      "chapter": "oath-house",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. House of the Oath: modest inhabited limestone courtyard under timber and woven shade, cistern, fig leaf shadows, baskets of archive tablets, everyday utensils, calm dignity. Scene for 'La cuisine de la cour': A cheerful modest courtyard kitchen with clay cooking pot, flat bread, chopped vegetables, residents and traveler prepare food together.",
+      "reuse": null
+    },
+    {
+      "id": "depositaries-store",
+      "title": "La réserve des dépositaires",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-oath-house-depositaries-store",
+      "registered": false,
+      "chapter": "oath-house",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. House of the Oath: modest inhabited limestone courtyard under timber and woven shade, cistern, fig leaf shadows, baskets of archive tablets, everyday utensils, calm dignity. Scene for 'La réserve des dépositaires': Large depositaries' reserve: baskets of tablet copies, sealed plain jars and craft tools, coordinated packing and passage into safe inner room; collective preservation, no treasure chest or magic hoard.",
+      "reuse": null
+    },
+    {
+      "id": "pursuit-network",
+      "title": "Démanteler les relais et protéger les familles",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-pursuer-camp-pursuit-network",
+      "registered": false,
+      "chapter": "pursuer-camp",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Pursuer military camp: plain charcoal cloth shelters, messenger routes, horse enclosures, supply wagons and rope, disciplined but not Roman army, dusty foothills and morning. Scene for 'Démanteler les relais et protéger les familles': Several military relay shelters dismantled by travelers, a courier map and surveillance lists safely removed, horses led away, broken command network not tent duel.",
+      "reuse": null
+    },
+    {
+      "id": "pursuit-command",
+      "title": "Sévra et son état-major",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-pursuer-camp-pursuit-command",
+      "registered": false,
+      "chapter": "pursuer-camp",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Pursuer military camp: plain charcoal cloth shelters, messenger routes, horse enclosures, supply wagons and rope, disciplined but not Roman army, dusty foothills and morning. Scene for 'Sévra et son état-major': Sevra same mortal woman commander: about45, close dark braid, angular face with small brow scar, charcoal wool and narrow bronze scales. She stands with two officers at plain map table in military camp, no readable text.",
+      "reuse": null,
+      "alias": "objective-sarel-flight-sevra-pursuit"
+    },
+    {
+      "id": "horse-relay",
+      "title": "Le relais des chevaux",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-pursuer-camp-horse-relay",
+      "registered": false,
+      "chapter": "pursuer-camp",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Pursuer military camp: plain charcoal cloth shelters, messenger routes, horse enclosures, supply wagons and rope, disciplined but not Roman army, dusty foothills and morning. Scene for 'Le relais des chevaux': Horse relay with tethered sturdy travel horses, simple saddles, messenger dismounts at plain shelter, charcoal-clad sentry isolated.",
+      "reuse": null
+    },
+    {
+      "id": "supply-wagon",
+      "title": "Le fourgon de ravitaillement",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-pursuer-camp-supply-wagon",
+      "registered": false,
+      "chapter": "pursuer-camp",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Pursuer military camp: plain charcoal cloth shelters, messenger routes, horse enclosures, supply wagons and rope, disciplined but not Roman army, dusty foothills and morning. Scene for 'Le fourgon de ravitaillement': Wooden military supply wagon loaded with grain sacks and water jars, travelers unload under watch, no European coach.",
+      "reuse": null
+    },
+    {
+      "id": "map-tent",
+      "title": "La tente des cartes",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-pursuer-camp-map-tent",
+      "registered": false,
+      "chapter": "pursuer-camp",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Pursuer military camp: plain charcoal cloth shelters, messenger routes, horse enclosures, supply wagons and rope, disciplined but not Roman army, dusty foothills and morning. Scene for 'La tente des cartes': Inside a plain map tent, hands examine route stones and unlettered folded route cloth on simple table, oil lamp and travel satchel, no readable writing.",
+      "reuse": null
+    },
+    {
+      "id": "wagon-yard",
+      "title": "Le parc des chariots",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-pursuer-camp-wagon-yard",
+      "registered": false,
+      "chapter": "pursuer-camp",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Pursuer military camp: plain charcoal cloth shelters, messenger routes, horse enclosures, supply wagons and rope, disciplined but not Roman army, dusty foothills and morning. Scene for 'Le parc des chariots': Wide military wagon yard, axles and wheels, grain loads, people recover useful equipment from several parked low carts, ambitious coordinated effort; no giant fantasy tank.",
+      "reuse": null
+    },
+    {
+      "id": "archives-rescue",
+      "title": "Sauver les témoins et les preuves",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-meren-archives-archives-rescue",
+      "registered": false,
+      "chapter": "meren-archives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Meren inhabited half-buried city archives: low limestone galleries, courtyards with baskets of clay tablets, repaired plaster and re-used ancient walls, dusty side-light; not glowing tomb. Scene for 'Sauver les témoins et les preuves': Human chain carries baskets of clay tablets and helps elders from cracked low archive gallery into bright courtyard, urgent rescue not battle.",
+      "reuse": null
+    },
+    {
+      "id": "edran",
+      "title": "Édran, gardien des archives",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-meren-archives-edran",
+      "registered": false,
+      "chapter": "meren-archives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Meren inhabited half-buried city archives: low limestone galleries, courtyards with baskets of clay tablets, repaired plaster and re-used ancient walls, dusty side-light; not glowing tomb.ACTIVE ANTAGONIST PORTRAIT. Edran, living fallen male archive guardian, standing bolt upright with eyes open and a severe direct gaze, close pale hair and rigid folded charcoal feather wings, long dark linen with plain bronze fittings. He firmly holds a closed basket of tablets against his chest and blocks a gallery doorway with his other hand. He is alert, conscious, commanding and obstructing access. Half-body centered frontal portrait. No bowed head, no sitting, no sleep, no wounds, no collapse, no depiction of defeat. Cool dusty interior light.",
+      "reuse": null
+    },
+    {
+      "id": "gallery-plans",
+      "title": "Les plans des galeries",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-meren-archives-gallery-plans",
+      "registered": false,
+      "chapter": "meren-archives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Meren inhabited half-buried city archives: low limestone galleries, courtyards with baskets of clay tablets, repaired plaster and re-used ancient walls, dusty side-light; not glowing tomb. Scene for 'Les plans des galeries': An archivist and guide compare wall gallery grooves and a clay plan model, lamp side-light on stone corridors, no text or glowing map.",
+      "reuse": null
+    },
+    {
+      "id": "copyists-workshop",
+      "title": "L’atelier des copistes",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-meren-archives-copyists-workshop",
+      "registered": false,
+      "chapter": "meren-archives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Meren inhabited half-buried city archives: low limestone galleries, courtyards with baskets of clay tablets, repaired plaster and re-used ancient walls, dusty side-light; not glowing tomb. Scene for 'L’atelier des copistes': Two copyists at low bench dry tablets and make measured impressions, organized tools and ordinary baskets, courtyard daylight.",
+      "reuse": null
+    },
+    {
+      "id": "archive-cistern",
+      "title": "La citerne de la cour",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-meren-archives-archive-cistern",
+      "registered": false,
+      "chapter": "meren-archives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Meren inhabited half-buried city archives: low limestone galleries, courtyards with baskets of clay tablets, repaired plaster and re-used ancient walls, dusty side-light; not glowing tomb. Scene for 'La citerne de la cour': Ancient courtyard cistern with cracked low rim, residents stabilize pulley and fill water jars; inhabited archive walls behind.",
+      "reuse": "app/public/assets/illustrations/objective-ruins-spring.webp"
+    },
+    {
+      "id": "builders-depot",
+      "title": "Le dépôt des bâtisseurs",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-meren-archives-builders-depot",
+      "registered": false,
+      "chapter": "meren-archives",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Meren inhabited half-buried city archives: low limestone galleries, courtyards with baskets of clay tablets, repaired plaster and re-used ancient walls, dusty side-light; not glowing tomb. Scene for 'Le dépôt des bâtisseurs': Builders' depot under layered stone vaults with bronze measuring tools, wooden templates and hoisting fittings on shelves, skilled workers recover heavy durable equipment, strong architectural depth.",
+      "reuse": null
+    },
+    {
+      "id": "alliance-crossing",
+      "title": "Faire passer les groupes et leurs charges",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-remat-crossing-alliance-crossing",
+      "registered": false,
+      "chapter": "remat-crossing",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Remat mountain crossing: vast steep limestone ridges, cornice and wool clothing, anchors and ropes and pack loads, cool sky and short grass. Ancient world not medieval snow castle. Scene for 'Faire passer les groupes et leurs charges': Long caravan of diverse allies and pack loads crosses exposed limestone cornice toward mountain shelter; immense natural height and hard-won cooperation.",
+      "reuse": null
+    },
+    {
+      "id": "veilleuse",
+      "title": "La Veilleuse du col",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-remat-crossing-veilleuse",
+      "registered": false,
+      "chapter": "remat-crossing",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Remat mountain crossing: vast steep limestone ridges, cornice and wool clothing, anchors and ropes and pack loads, cool sky and short grass. Ancient world not medieval snow castle. Scene for 'La Veilleuse du col': Veilleuse female ancient winged guardian, weathered stone-pale face, grey-white hair bound back, long dark wool over plain bronze plates, broad ash-grey feather wings, cold steady gaze at mountain ridge; not ornate fantasy queen.",
+      "reuse": null
+    },
+    {
+      "id": "rope-anchors",
+      "title": "Les prises de corde",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-remat-crossing-rope-anchors",
+      "registered": false,
+      "chapter": "remat-crossing",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Remat mountain crossing: vast steep limestone ridges, cornice and wool clothing, anchors and ropes and pack loads, cool sky and short grass. Ancient world not medieval snow castle. Scene for 'Les prises de corde': Close view of hands checking rope around sturdy bronze-and-wood anchor wedged in rock, travelers secured along cornice behind.",
+      "reuse": null
+    },
+    {
+      "id": "shepherd-shelter",
+      "title": "L’abri de bergers",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-remat-crossing-shepherd-shelter",
+      "registered": false,
+      "chapter": "remat-crossing",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Remat mountain crossing: vast steep limestone ridges, cornice and wool clothing, anchors and ropes and pack loads, cool sky and short grass. Ancient world not medieval snow castle. Scene for 'L’abri de bergers': Small shepherd's dry-stone shelter, wool blankets and low hearth, two travelers warm hands while resident offers water, mountain outside doorway.",
+      "reuse": "app/public/assets/illustrations/objective-highlands-quarry.webp"
+    },
+    {
+      "id": "fallen-markers",
+      "title": "Les balises renversées",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-remat-crossing-fallen-markers",
+      "registered": false,
+      "chapter": "remat-crossing",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Remat mountain crossing: vast steep limestone ridges, cornice and wool clothing, anchors and ropes and pack loads, cool sky and short grass. Ancient world not medieval snow castle. Scene for 'Les balises renversées': Guides reset fallen cairn stones and plain wooden route poles on windy ridge, low grass, cloud opening onto distant basin, no written sign.",
+      "reuse": null
+    },
+    {
+      "id": "ledge-winch",
+      "title": "Le treuil de la corniche",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-remat-crossing-ledge-winch",
+      "registered": false,
+      "chapter": "remat-crossing",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Remat mountain crossing: vast steep limestone ridges, cornice and wool clothing, anchors and ropes and pack loads, cool sky and short grass. Ancient world not medieval snow castle. Scene for 'Le treuil de la corniche': A massive yet credible timber winch anchored to cliff rock raises pack loads in a rope sling above cornice, workers turn capstan with coordinated effort, ancient engineering not steampunk.",
+      "reuse": null
+    },
+    {
+      "id": "lands-access",
+      "title": "Établir les accès et les abris",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-canaan-lands-lands-access",
+      "registered": false,
+      "chapter": "canaan-lands",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Countryside outside occupied Canaan: olive and fruit terraces, irrigation channels, barns and fortified farm doors; same lake and pale city behind, occupation sentries and intact crops. Scene for 'Établir les accès et les abris': Cultivators open a barn from within to caravan guides; olive terraces and irrigation channels lead toward occupied pale city and lake beyond.",
+      "reuse": null
+    },
+    {
+      "id": "lands-command",
+      "title": "Le commandement des retranchements",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-canaan-lands-lands-command",
+      "registered": false,
+      "chapter": "canaan-lands",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Countryside outside occupied Canaan: olive and fruit terraces, irrigation channels, barns and fortified farm doors; same lake and pale city behind, occupation sentries and intact crops. Scene for 'Le commandement des retranchements': Sevra same woman commander age45 close dark braid, brow scar, charcoal coat bronze scales, two officers at fortified farm doorway, walls of Canaan behind. Authority visibly under strain, no Roman costume.",
+      "reuse": null,
+      "alias": "objective-sarel-flight-sevra-pursuit"
+    },
+    {
+      "id": "orchard-path",
+      "title": "Le chemin des vergers",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-canaan-lands-orchard-path",
+      "registered": false,
+      "chapter": "canaan-lands",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Countryside outside occupied Canaan: olive and fruit terraces, irrigation channels, barns and fortified farm doors; same lake and pale city behind, occupation sentries and intact crops. Scene for 'Le chemin des vergers': Narrow path through productive olive and fig terraces, local guide gestures to distant city approach, woven baskets and irrigation furrow.",
+      "reuse": null
+    },
+    {
+      "id": "walled-barn",
+      "title": "La grange murée",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-canaan-lands-walled-barn",
+      "registered": false,
+      "chapter": "canaan-lands",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Countryside outside occupied Canaan: olive and fruit terraces, irrigation channels, barns and fortified farm doors; same lake and pale city behind, occupation sentries and intact crops. Scene for 'La grange murée': Two people open a carefully walled-up grain barn with owners present, sacks protected behind rough masonry, farm setting, no looting spectacle.",
+      "reuse": "app/public/assets/illustrations/objective-ruins-granary.webp"
+    },
+    {
+      "id": "messengers-post",
+      "title": "Le poste des messagers",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-canaan-lands-messengers-post",
+      "registered": false,
+      "chapter": "canaan-lands",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Countryside outside occupied Canaan: olive and fruit terraces, irrigation channels, barns and fortified farm doors; same lake and pale city behind, occupation sentries and intact crops. Scene for 'Le poste des messagers': A civilian messenger quietly meets traveler at a small farm gate, folded cloth signal, occupation sentry far down road, intimate clandestine scene.",
+      "reuse": null
+    },
+    {
+      "id": "pump-house",
+      "title": "La maison des pompes",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-canaan-lands-pump-house",
+      "registered": false,
+      "chapter": "canaan-lands",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Countryside outside occupied Canaan: olive and fruit terraces, irrigation channels, barns and fortified farm doors; same lake and pale city behind, occupation sentries and intact crops. Scene for 'La maison des pompes': Stone pump house with credible large wooden lifting wheel, trough and irrigation sluices, workers repair paddles and bronze fittings, city terraces nearby, ambitious useful water engineering.",
+      "reuse": null
+    },
+    {
+      "id": "city-liberation",
+      "title": "Rendre la ville à ses habitants",
+      "kind": "main",
+      "exceptional": false,
+      "key": "objective-canaan-liberation-city-liberation",
+      "registered": false,
+      "chapter": "canaan-liberation",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Occupied Canaan during liberation: same twin timber gate, lower square irrigation canal, limestone terraces and freshwater lake. Residents open passages from inside; charcoal occupation standards at isolated posts, not entirely ruined city. Scene for 'Rendre la ville à ses habitants': Residents pull timber crossbar from inside twin gate as allied travelers arrive; water channel and pale terraces, city being returned to inhabitants, no victory gore.",
+      "reuse": null
+    },
+    {
+      "id": "occupation-command",
+      "title": "Aram, à la tête de l’occupation",
+      "kind": "antagonist",
+      "exceptional": false,
+      "key": "objective-canaan-liberation-occupation-command",
+      "registered": false,
+      "chapter": "canaan-liberation",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Occupied Canaan during liberation: same twin timber gate, lower square irrigation canal, limestone terraces and freshwater lake. Residents open passages from inside; charcoal occupation standards at isolated posts, not entirely ruined city. Scene for 'Aram, à la tête de l’occupation': Aram same fallen guardian mature austere face shoulder-length dark hair, weathered broad black feather wings, plain overlapping bronze plate and charcoal cloth; standing in occupied Canaan gate overlooking lake, commanding and worn, no Roman muscle armor.",
+      "reuse": null,
+      "alias": "objective-canaan-siege-aram-siege"
+    },
+    {
+      "id": "inner-passage",
+      "title": "La traverse intérieure",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-canaan-liberation-inner-passage",
+      "registered": false,
+      "chapter": "canaan-liberation",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Occupied Canaan during liberation: same twin timber gate, lower square irrigation canal, limestone terraces and freshwater lake. Residents open passages from inside; charcoal occupation standards at isolated posts, not entirely ruined city. Scene for 'La traverse intérieure': Residents and travelers free a blocked passage through a modest courtyard door, interior view toward familiar city street, hands on timber crossbar.",
+      "reuse": null
+    },
+    {
+      "id": "dressings-court",
+      "title": "La cour des pansements",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-canaan-liberation-dressings-court",
+      "registered": false,
+      "chapter": "canaan-liberation",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Occupied Canaan during liberation: same twin timber gate, lower square irrigation canal, limestone terraces and freshwater lake. Residents open passages from inside; charcoal occupation standards at isolated posts, not entirely ruined city. Scene for 'La cour des pansements': Courtyard field aid station, clean folded bandages and clay water jars, residents treat a traveler's arm under woven shade, dignified no gore.",
+      "reuse": null
+    },
+    {
+      "id": "quarter-bells",
+      "title": "Les cloches du quartier",
+      "kind": "secondary",
+      "exceptional": false,
+      "key": "objective-canaan-liberation-quarter-bells",
+      "registered": false,
+      "chapter": "canaan-liberation",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Occupied Canaan during liberation: same twin timber gate, lower square irrigation canal, limestone terraces and freshwater lake. Residents open passages from inside; charcoal occupation standards at isolated posts, not entirely ruined city. Scene for 'Les cloches du quartier': A craftsperson repairs rope and bronze bell on modest timber belfry over inhabited limestone roofs, person below coordinates signal; no European cathedral.",
+      "reuse": null
+    },
+    {
+      "id": "workshops-gate",
+      "title": "La porte des ateliers",
+      "kind": "secondary",
+      "exceptional": true,
+      "key": "objective-canaan-liberation-workshops-gate",
+      "registered": false,
+      "chapter": "canaan-liberation",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Occupied Canaan during liberation: same twin timber gate, lower square irrigation canal, limestone terraces and freshwater lake. Residents open passages from inside; charcoal occupation standards at isolated posts, not entirely ruined city. Scene for 'La porte des ateliers': Large timber gate of artisans' quarter opened by workshop residents using winch and beams, allies approach through narrow street, tools and repaired shutters, ambitious physical opening not throne-room duel.",
+      "reuse": null
+    },
+    {
+      "key": "campaign-officers-camp",
+      "chapter": "pursuer-camp",
+      "kind": "antagonist",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Pursuer military camp: plain charcoal cloth shelters, messenger routes, horse enclosures, supply wagons and rope, disciplined but not Roman army, dusty foothills and morning.Two mortal officers alone at a military map table, older stocky man with greying beard and younger dark-skinned woman with short tightly curled hair, plain charcoal wool and small bronze fittings. No Sevra, no braided woman with brow scar, no winged angel. Group portrait of remaining command staff after their leader is gone."
+    },
+    {
+      "key": "campaign-officers-lands",
+      "chapter": "canaan-lands",
+      "kind": "antagonist",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Countryside outside occupied Canaan: olive and fruit terraces, irrigation channels, barns and fortified farm doors; same lake and pale city behind, occupation sentries and intact crops.Two mortal officers alone plan defense at fortified farm door, older stocky greying bearded man and young short-curly-haired woman, plain charcoal wool small bronze fittings. No Sevra, no woman with close braid and brow scar, no angel. Remaining local command has no resurrected commander."
+    },
+    {
+      "key": "campaign-officers-finale",
+      "chapter": "canaan-liberation",
+      "kind": "antagonist",
+      "prompt": "Narrative painted illustration for Canaan, ancient Levant-inspired fantasy caravan campaign. Landscape 3:2 full bleed, central subject clearly readable when cropped to a game objective card. Tactile gouache and oil brushwork, believable anatomy and working tools, hand-built pale limestone, linen, leather and repaired bronze. Varied ordinary people, fatigue with practical solidarity. No Roman legionaries, crested helmets, red military capes, anatomical cuirasses, medieval European castles, glowing runes, text, numerals, borders or watermark. Not all clothes torn; no generic golden haze. No major named hero present unless requested. Occupied Canaan during liberation: same twin timber gate, lower square irrigation canal, limestone terraces and freshwater lake. Residents open passages from inside; charcoal occupation standards at isolated posts, not entirely ruined city.A council of three mortal occupation officers at a stone table below a city gate, charcoal wool and restrained bronze, tired stern men and women of different ages, no Aram, no wings, no angel, no throne. A command council after the fallen guardian is gone."
+    }
+  ],
+  "generations": [
+    {
+      "key": "objective-canaan-siege-aram-siege",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-0ff45abf-0610-49a0-a30e-6ed54b9b68af.png"
+    },
+    {
+      "key": "objective-sarel-flight-sevra-pursuit",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-4976980a-cfab-47ce-8075-cd22613abbb9.png"
+    },
+    {
+      "key": "objective-tazir-refuge-refuge-water",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-7ed628b7-aed1-482d-a42b-d9d0e583fa1a.png"
+    },
+    {
+      "key": "objective-sarel-flight-great-ferry",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-df24823e-263d-4890-bfae-1621a6040bea.png"
+    },
+    {
+      "key": "objective-tazir-refuge-tazir-provost",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-8c3e5721-f702-47a4-977c-73432212da03.png"
+    },
+    {
+      "key": "objective-quarry-captives-berak-quarry",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-90e3edcc-7808-45b9-a522-9b47ff51e4da.png"
+    },
+    {
+      "key": "objective-water-sanctuary-basin-angel",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-e3ec1c56-2d96-44f4-bcb0-7e24514da2ab.png"
+    },
+    {
+      "key": "objective-pass-fortress-siege-chief",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-c482a7b4-36d6-4b0c-96fb-f1009db427d5.png"
+    },
+    {
+      "key": "objective-oath-house-oath-depositary",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-8a7f7e9e-278a-4900-bbce-287e011b0a1b.png"
+    },
+    {
+      "key": "objective-pursuer-camp-pursuit-network",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-682028f8-0f9e-4047-a2b8-6026eb0bdd3c.png"
+    },
+    {
+      "key": "objective-meren-archives-archives-rescue",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-4c0ba16b-5078-418d-85af-72e27f803d28.png"
+    },
+    {
+      "key": "objective-meren-archives-edran",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-119d031c-6a01-4ae2-9456-448420aefa66.png"
+    },
+    {
+      "key": "objective-remat-crossing-alliance-crossing",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-88017fed-ecf7-4d19-b931-4490c5368b5b.png"
+    },
+    {
+      "key": "objective-remat-crossing-veilleuse",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-d73c9703-76fc-46c0-90de-f0d393ee7e67.png"
+    },
+    {
+      "key": "objective-canaan-lands-lands-access",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-5f192473-6d70-4eb4-b866-d7bcb5555205.png"
+    },
+    {
+      "key": "objective-canaan-liberation-city-liberation",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-2b89a56e-5a12-46dc-a267-84faa22cc23f.png"
+    },
+    {
+      "key": "campaign-officers-camp",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-a7a62564-49cb-450f-a727-69082c22afe7.png"
+    },
+    {
+      "key": "campaign-officers-lands",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-c3604fdb-7d00-42c3-9b14-70266a2c3fd4.png"
+    },
+    {
+      "key": "campaign-officers-finale",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-52f6680f-4a45-45cd-88a8-147f40320200.png"
+    },
+    {
+      "key": "objective-canaan-siege-canal-stores",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-b1fa22d2-ac58-406a-ac71-bf06ae51ad3d.png"
+    },
+    {
+      "key": "objective-tazir-refuge-waterskin-workshop",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-01185556-7c0a-4b90-90a6-0bb50156a72b.png"
+    },
+    {
+      "key": "objective-quarry-captives-service-gallery",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-9564be24-a66c-4390-ab83-b746bf2fdc26.png"
+    },
+    {
+      "key": "objective-water-sanctuary-cliff-conduits",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-548232d7-d048-4097-8bc4-431f07a7d3e1.png"
+    },
+    {
+      "key": "objective-pass-fortress-slope-convoy",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-e1b2f5dc-2036-4f65-bb38-a0c212c8f1ad.png"
+    },
+    {
+      "key": "objective-oath-house-depositaries-store",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-e65cb1c1-b4e0-4e3e-a8ae-f11a1b1ae475.png"
+    },
+    {
+      "key": "objective-pursuer-camp-wagon-yard",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-6e5ff21c-bd03-4925-8bf7-aebafbbaccf3.png"
+    },
+    {
+      "key": "objective-meren-archives-builders-depot",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-b56aaac9-a819-46bf-b173-b4fe9c227276.png"
+    },
+    {
+      "key": "objective-remat-crossing-ledge-winch",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-7c000568-64fa-41a9-9d1e-1605bf623663.png"
+    },
+    {
+      "key": "objective-canaan-liberation-workshops-gate",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-fb8365d3-a631-4bed-a9c7-8195ff3e0da1.png"
+    },
+    {
+      "key": "objective-meren-archives-edran",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-e03f1028-2a44-4816-9de7-bc980934429f.png",
+      "revision": "v2"
+    },
+    {
+      "key": "objective-canaan-lands-pump-house",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-d3692502-7be9-41af-9215-8f9bb4495f03.png"
+    },
+    {
+      "key": "objective-canaan-siege-rooftops",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-2b4a1e28-4e55-42b7-9609-e59bd86bad74.png"
+    },
+    {
+      "key": "objective-canaan-siege-warm-oven",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-3289ecf7-2763-4b03-be68-e8381edbc3af.png"
+    },
+    {
+      "key": "objective-canaan-siege-wheelwright",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-786fb4c8-87a3-4fd0-bd27-62e55164d8b8.png"
+    },
+    {
+      "key": "objective-sarel-flight-depth-stakes",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-ea25b006-caa6-46d9-9df8-f4f985acccf1.png"
+    },
+    {
+      "key": "objective-sarel-flight-raised-nets",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-4c600edf-d9bd-48ff-928b-e98a5afa96b3.png"
+    },
+    {
+      "key": "objective-tazir-refuge-wash-court",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-a675ebfd-034b-4839-bf13-16d5e0e17e40.png"
+    },
+    {
+      "key": "objective-quarry-captives-ramp-braces",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-3cfb860a-5dda-4ebd-bd61-c25ab6330ee5.png"
+    },
+    {
+      "key": "objective-quarry-captives-tool-store",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-266ee89e-743b-43b5-bde0-9a40d13315f5.png"
+    },
+    {
+      "key": "objective-quarry-captives-workers-cistern",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-77d0c017-4b2f-46aa-9853-a99b1c53bb31.png"
+    },
+    {
+      "key": "objective-water-sanctuary-linen-room",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-42a37521-5871-4a73-944c-3b528249743a.png"
+    },
+    {
+      "key": "objective-water-sanctuary-small-channel",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-71069d77-8a7c-470d-91f2-848f02ff585f.png"
+    },
+    {
+      "key": "objective-water-sanctuary-settling-pool",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-c653f171-5bad-4d33-93ee-cbb5f7851e2b.png"
+    },
+    {
+      "key": "objective-pass-fortress-repair-forge",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-cc1de766-30bd-434f-bdeb-ddf071f8dad3.png"
+    },
+    {
+      "key": "objective-pass-fortress-fort-cistern",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-2eb81573-d58b-4162-85f2-7a3f0335cec6.png"
+    },
+    {
+      "key": "objective-oath-house-broken-door",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-60149c3c-8d66-4298-8016-d0a58357e446.png"
+    },
+    {
+      "key": "objective-oath-house-wet-tablets",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-a2f01794-640e-4ba2-a408-a280cbd7bae1.png"
+    },
+    {
+      "key": "objective-oath-house-courtyard-kitchen",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-0460981a-0536-438f-a26e-edadfe85ebc4.png"
+    },
+    {
+      "key": "objective-pursuer-camp-horse-relay",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-b8739c89-0b24-4d4d-b29f-b83437296ce3.png"
+    },
+    {
+      "key": "objective-pursuer-camp-supply-wagon",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-af07eb34-1234-4ccc-beae-1215f370a49b.png"
+    },
+    {
+      "key": "objective-meren-archives-gallery-plans",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-ecf7bf0a-9b51-4356-a709-494ace2cae57.png"
+    },
+    {
+      "key": "objective-pursuer-camp-map-tent",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-bdf9b690-5bdf-4467-8e80-c2ce61eb83c4.png"
+    },
+    {
+      "key": "objective-meren-archives-copyists-workshop",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-07050312-d93a-46cb-9cb1-84b39ab112a2.png"
+    },
+    {
+      "key": "objective-remat-crossing-rope-anchors",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-4a3f5a36-a80a-4af7-9d57-fa2a71cbb613.png"
+    },
+    {
+      "key": "objective-remat-crossing-fallen-markers",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-b9c38c94-b4be-4166-9d74-cbaf0893bbf7.png"
+    },
+    {
+      "key": "objective-canaan-lands-orchard-path",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-71846e98-37d8-43ec-9893-c65bfc94b4f3.png"
+    },
+    {
+      "key": "objective-canaan-lands-messengers-post",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-ba2a7d14-c7e8-4c6a-88d3-a070e447fa3d.png"
+    },
+    {
+      "key": "objective-canaan-liberation-inner-passage",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-674d3b15-2fd3-4529-99e2-5c5a82017dfd.png"
+    },
+    {
+      "key": "objective-canaan-liberation-dressings-court",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-3bbfbd04-189b-4047-9f09-2ac352e748b4.png"
+    },
+    {
+      "key": "objective-canaan-liberation-quarter-bells",
+      "path": "C:\\Users\\Pragma\\.codex\\generated_images\\01a17ed6-c4ec-75a0-a231-bd8f8afe4103\\exec-d4eca9d3-72be-4fce-bc14-696d0283f2db.png"
+    }
+  ]
+}

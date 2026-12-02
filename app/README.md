@@ -1,8 +1,37 @@
+## Retour : coordination et escalade — 31 octobre 2026
+
+Règles campaign.7-escalation-dev : minimums de domaine combinés à l’influence sur les quatre derniers principaux. Croissance à partir du tour 4 dans les terres, accélération au tour 6 en finale, plafonds respectifs +6/+10. main-condition.js cible l’influence dans un arbre all ; mainGrowthStep partage le calendrier entre effets et présentation. Aides et difficulté modifient seulement l’influence. Voyage inchangé ; anciennes sauvegardes conservées sans migration. Contrat à la racine : design/campagne-escalade-contrat-v1.md. Les sections suivantes sont historiques.
+
+## Campagne complète — 31 octobre 2026
+
+Douze chapitres jusqu’à la libération, règles campaign.6-finale-dev. finale.js fournit deux chapitres et les aides dérivées des faits ; CAMPAIGN_RETURN_PATH ordonne Méren/Rémat/terres/ville. Le domaine annonce les aides (journal et fiche), adapte les commandements et termine après le principal final. Checkpoints/sauvegarde versionnée préservés. Contrat : design/campagne-finale-contrat-v1.md ; preuves : plans/campagne-finale-resultats-2026-10-31.md (à la racine du dépôt). Les sections antérieures ci-dessous sont historiques.
+
+## Sources courantes — journey.11, 30 octobre 2026
+
+## Campagne — dix chapitres, 31 octobre 2026
+
+Règles campaign.5-return-dev : trois chapitres initiaux, cinq confrontations dans l’ordre libre, puis Méren et Rémat. Contenu supplémentaire dans content/v2/confrontations.js et return-chapters.js ; transitions, acquis et décisions restent dans le domaine. Halte avant chaque entrée, checkpoint après entrée effective, sauvegardes incompatibles conservées sans migration. Terres de Canaan et finale à venir. Référence : design/campagne-retour-contrat-v1.md (à la racine du dépôt). Les livraisons antérieures ci-dessous sont historiques.
+
+
+Soins de caravane à Sarel, choix soins/vivres à Tazir, investissement plus accessible à Méren. Équipement +2 domaine = aussi +2 influence générale. [Résultats, vérifications et limites](../plans/personnalite-regions-resultats-2026-10-30.md). 203 tests ; sauvegardes anciennes préservées et refusées sans migration. ZIP Windows 0.4.4 antérieur ; les sections de livraison ci-dessous sont historiques.
+
+## Sources courantes — journey.10, 29 octobre 2026
+
+Rééquilibrage ciblé : gel périodique de Rémat sur le plus robuste, autres paramètres de journey.9 conservés. Prévision de vivres du bot versionnée séparément en objectives.4. [Rapport, variantes rejetées et preuves](../plans/reequilibrage-objectifs-resultats-2026-10-29.md). Sauvegardes antérieures préservées et refusées sans migration. Aucun nouveau ZIP Windows : le 0.4.4 reste en journey.8.
+
+## État des sources — 29 octobre 2026
+
+Le voyage web utilise maintenant journey.9 : préparatifs facultatifs, sept dangers régionaux et un exceptionnel par région. Les sauvegardes journey.8 sont incompatibles et conservées, sans migration. La distribution Windows 0.4.4 reste antérieure à cette refonte ; aucun nouveau paquet n’est livré dans ce lot. [Résultats, règles et vérifications](../plans/refonte-objectifs-resultats-2026-10-29.md).
+
 # Canaan — Le bronze et le sel
 
-Application active du jeu, indépendante du prototype historique. Version testeurs 0.3.4, règles de voyage journey.8 : cinq étapes, sept régions, choix d'approches et adversité annoncée. Catalogue de 121 illustrations pour les cartes, objectifs et ressources, dont 38 reprises pour mieux différencier leurs compositions. Grand lettrage massif bronze/sel et typographie de lecture avec polices locales ; portrait roux sans voile inclus. Accroche « Forgez votre chemin. » et registre aux rouleaux en haut/bas. Les anciennes sections de fondation ci-dessous sont historiques ; les règles livrées sont dans ../design/diversite-et-adversite.md.
+Application active du jeu, indépendante du prototype historique. Version testeurs 0.4.4, règles de voyage journey.8 : cinq étapes, sept régions, choix d'approches et adversité annoncée. Catalogue de 121 illustrations pour les cartes, objectifs et ressources, dont 38 reprises pour mieux différencier leurs compositions. Grand lettrage massif bronze/sel et typographie de lecture avec polices locales ; portrait roux sans voile inclus. Accroche « Forgez votre chemin. » et registre aux rouleaux en haut/bas. Les anciennes sections de fondation ci-dessous sont historiques ; les règles livrées sont dans ../design/diversite-et-adversite.md.
+
+Carte de production intégrée au parchemin depuis Windows 0.4.1 : [direction et contrôles](../design/art-direction/production-map-2026-10-28.md). Noms et parcours restent lisibles dans l’interface.
 
 ## Lancer
+
+Version web et Windows du 28 octobre : prénoms et fonctions, lieux nommés, carte géographique et fiches narratives complètes. Les sauvegardes journey.8 restent rejouables. Détails et contrôles : [livraison 0.4.0](../design/livraison-narrative-0.4.0.md).
 
 Prérequis : Node.js 22 ou plus récent. Aucune installation de dépendances nécessaire.
 
@@ -16,15 +45,17 @@ Avec un gestionnaire npm disponible, npm run dev lance le même serveur.
 
 ## Version Windows avec Electron
 
-La version testeurs actuelle est dans `out/resource-parchment-0.3.4/make/zip/win32/x64/Canaan-win32-x64-0.3.4.zip`. Construction séparée en PowerShell : `$env:CANAAN_OUT_DIR='out/resource-parchment-0.3.4'; pnpm desktop:make`. Ce dossier évite de remplacer les anciennes distributions ou un exécutable utilisateur ouvert. Les commandes sans variable utilisent toujours out/.
+La version testeurs actuelle est dans `out/scroll-animation-fix-0.4.4/make/zip/win32/x64/Canaan-win32-x64-0.4.4.zip`. Construction séparée en PowerShell : `$env:CANAAN_OUT_DIR='out/narrative-0.4.0-future'; pnpm desktop:make`. Ce dossier évite de remplacer les anciennes distributions ou un exécutable utilisateur ouvert. Les commandes sans variable utilisent toujours out/.
 
-Pour jouer : extraire entièrement le ZIP 0.3.4, puis ouvrir `Canaan.exe`. Le dossier contient `LISEZ-MOI.txt`, `GUIDE-DE-JEU.txt` et `TESTER-CANAAN.txt` (protocole, questionnaire volontaire et parcours de comparaison). Fonctionne hors ligne, sans Node chez le testeur. La version n'est pas signée ; Windows peut afficher un avertissement. Les archives 0.1.0 à 0.3.3 restent historiques.
+Pour jouer : extraire entièrement le ZIP 0.4.4, puis ouvrir `Canaan.exe`. Le dossier contient `LISEZ-MOI.txt`, `GUIDE-DE-JEU.txt` et `TESTER-CANAAN.txt` (protocole, questionnaire volontaire et parcours de comparaison). Fonctionne hors ligne, sans Node chez le testeur. La version n'est pas signée ; Windows peut afficher un avertissement. Les archives 0.1.0 à 0.3.4 restent historiques.
 
-Pour construire depuis `app/` avec Node et pnpm :
+Pour générer le client Windows x64, installez Node.js 22 ou plus récent, pnpm et les dépendances une première fois (`pnpm install --frozen-lockfile`). Depuis PowerShell, dans `app/`, exécutez :
 
-    pnpm install --frozen-lockfile
-    pnpm desktop
-    pnpm desktop:make
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-electron.ps1
+
+L'option `-ExecutionPolicy Bypass` ne s'applique qu'à cette exécution ; elle ne change pas la politique du système.
+
+Le script lit la version de `package.json`, produit le ZIP et l'exécutable dans un nouveau dossier `out/release-<version>-<date-heure>/`, puis affiche le chemin de l'archive. Chaque exécution utilise un dossier distinct afin de préserver les distributions précédentes. Pour tester l'application avant de la distribuer, `pnpm desktop` la lance depuis `app/`.
 
 L'installation télécharge les outils de développement et Electron ; le jeu web conserve son fonctionnement sans dépendances à installer. `pnpm-workspace.yaml` autorise la construction du seul paquet Electron et utilise la disposition hoisted requise par Forge. L'archive embarque seulement `index.html`, `src/`, `public/`, `desktop/` et les métadonnées du paquet ; ni rapports, ni fixtures, ni sauvegardes locales.
 
@@ -96,3 +127,15 @@ La route /?engine=v2 ouvre la première région de refonte : huit rencontres fin
 ## Expédition v2
 
 Ouvrir /?engine=v2. Choisir caravane et difficulté avant le départ ; laisser la graine vide pour un tirage neuf ou saisir un entier entre 0 et 4294967295 pour reproduire le départ. Les paramètres affichent le mode et la graine du voyage en cours. Le bilan permet le rejeu et l’export local des commandes. Les offres de recrutement et de pouvoirs montrent les cartes et peuvent être refusées.
+
+Prologue et récits après les objectifs principaux : [livraison 0.4.2](../design/recits-de-voyage-2026-10-28.md).
+
+Ouverture animée des récits, sans déplacement du contenu, mouvement réduit respecté : [livraison 0.4.3](../design/parchemin-anime-2026-10-28.md).
+
+Animation corrigée en 0.4.4 : papier et cadre solidaires, texte après ouverture.
+
+## Campagne expérimentale
+
+Depuis l’accueil du moteur v2 : « Campagne · première tranche ». Choisir la bannière puis un héros parmi Maïra, Élem, Eshara, Hador et Tirsa. Canaan assiégée → Sarel → Tazir, avec une halte à activité unique entre chapitres, sauvegarde et reprise séparées du voyage rapide. Talent passif/actif, un actif par région ; héros à zéro PV : échec immédiat, réessai au début du chapitre avec même héros/bannière/graine. Les valeurs restent expérimentales ; les cinq confrontations sont présentées après Tazir mais ne sont pas encore jouables. Anciennes campagnes conservées sans conversion. Le ZIP Windows 0.4.4 est antérieur.
+
+Contrats : [Tazir](../design/campagne-tazir-contrat-v1.md), [héros](../design/campagne-heros-contrat-v1.md), [tranche initiale](../design/campagne-contrat-v1.md). [Rapport courant](../plans/tazir-resultats-2026-10-30.md). Outils : `node scripts/tazir-simulations.mjs` et `node scripts/tazir-ui-smoke.cjs` (Playwright via `CANAAN_PLAYWRIGHT_MODULE`, profil séparé). Les anciens outils et preuves des campagnes à un/deux chapitres sont historiques.

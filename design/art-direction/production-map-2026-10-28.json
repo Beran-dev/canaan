@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-28",
+  "tool": "built-in image_gen",
+  "purpose": "Production cartography terrain layer for existing parchment; labels and paths remain native SVG",
+  "prompt": "Use case: historical-scene / stylized-concept. Create a finished production GAME CARTOGRAPHY ART LAYER for Canaan, an ancient Bronze Age caravan journey, designed to be laid directly over an existing light limestone-ivory parchment UI.\n\nREFERENCE ROLES: Image 1 is ONLY a spatial layout guide: preserve its geographic arrangement, NOT its flat diagram style, lettering, dashed routes, circles or arrows. Image 2 is ONLY a material/palette reference for the existing parchment into which this artwork will be inserted. Do NOT redraw that parchment or its rollers.\n\nDELIVERABLE: one wide landscape map illustration, approximately 2.03:1 aspect ratio, on a GENUINELY TRANSPARENT BACKGROUND. No paper rectangle, no parchment sheet, no scrolls, no border, no frame, no drop shadow, no title, no letters or numbers, no place names, no legend, no symbols marking nodes, no roads or route dots. The app supplies every label and route separately. Keep the outer 5% soft and sparse, taper ink and pigment into transparency so no rectangular image edge appears on parchment.\n\nART DIRECTION: beautiful ancient hand-drawn travel atlas, fine sepia brown pen-and-ink contour linework, expressive little mountains with engraved hatching, restrained translucent mineral watercolor washes (pale dusty sage marsh, blue-grey water, ochre sand, olive cultivation), matte, delicate rather than photorealistic or cartoonish. Slight oblique pictorial map terrain but a stable mostly overhead geographic plan. Rich crafted detail in each region, clear silhouette at game UI size, quiet unpainted space around labels and routes. Natural harmonious continuous terrain, not seven colored boxes, not an island continent. No modern cartographic UI, fantasy monsters, ships, flags or big compass rose.\n\nMANDATORY GEOGRAPHY, positions expressed as percentages of full image:\n- WESTERN SALT BASIN: an enclosed elongated saline lake along far left (center about x=8%, y=56%); white salt pans and crystalline shores on its eastern bank. Namar settlement / salt storage cluster at x=16%, y=54%, understated small mudbrick granaries and salt terraces. This is a closed salt basin, no ocean coast.\n- SAREL MARSHES at x=29%, y=22%: a broad low area of reeds, irregular channels, subtle dikes and tiny stilt dwellings, NOT a forest.\n- KEDRAN DEFILE at x=29%, y=81%: dry rocky gorges and western foothills; tiny rope bridge / steep caravan pass, not high glaciers.\n- TAZIR OASIS at x=50%, y=23%: compact palm grove with a little circular well and small water pools, surrounded by pale desert and gently drawn dunes.\n- MEREN RUINED CITY at x=50%, y=75%: an ancient partly broken walled settlement with columns, broken rooflines and a few inhabited courtyards. Distinct from the oasis.\n- REMAT MOUNTAIN BARRIER: a north-south mountain chain centered on x=72%, spanning y=6% to 92%; imposing ink-hatched peaks, snowy higher ridges but dry flanks. The traversable high region is at x=72%, y=46%.\n- CANAAN at x=88%, y=59%: welcoming but ancient inhabited walled city, cultivation and trees in green eastern foothills. Separate FRESHWATER LAKE to its southeast at x=93%, y=82%, partly cropped at the lower-right edge is fine. This eastern lake must NOT connect directly to the western salt lake.\n- Fine western runoff / seasonal broken channels descend from the western slopes past Meren toward the marsh and western basin. A separate eastern stream descends from Remat to Canaan's lake. Do not draw an underwater dotted aquifer arrow. The two bodies of water are distinct.\n- Leave the four corners and spaces around settlement centers sufficiently quiet for typographic labels. Do not include people or caravan characters at a large scale.\n\nThe emotional impression is a difficult old country with a hopeful fertile destination, a believable map carried by travelers. Produce finished illustrated terrain ready for use inside the provided parchment, not a mockup of a screen.",
+  "references": [
+    {
+      "path": "app/work/production-map-2026-10-28/layout.png",
+      "role": "spatial reference only"
+    },
+    {
+      "path": "app/public/assets/ui/parchment-scroll.png",
+      "role": "existing material reference only"
+    }
+  ],
+  "source": "C:/Users/Pragma/.codex/generated_images/01a17ed6-c4ec-75a0-a231-bd8f8afe4103/exec-390de7dc-f13f-4159-8e9e-6f2ea58c3142.png",
+  "workspaceSource": "app/work/production-map-2026-10-28/terrain-original.png",
+  "asset": "app/public/assets/ui/journey-terrain-painted-v1.webp",
+  "transparentBackground": true,
+  "originalDimensions": [
+    1787,
+    880
+  ],
+  "conversion": "WebP quality 90, alphaQuality 100; no painted edits or cropping",
+  "preserved": [
+    "app/public/assets/ui/journey-geography.svg",
+    "existing parchment textures",
+    "runtime IDs and route graph"
+  ],
+  "bytes": 788030,
+  "sha256": "cd4bd7cdd2c73bff3075c0080ab639f2304296049b5cb4065a75ad7c24a50dd8"
+}

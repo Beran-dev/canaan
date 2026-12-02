@@ -1,3 +1,15 @@
+## Règle courante journey.11 — 30 octobre 2026
+
+Personnalités de Sarel/Tazir/Méren intégrées : [résultats](../plans/personnalite-regions-resultats-2026-10-30.md). Équipement +2 domaine donne aussi +2 influence générale. Cette règle ne change ni Marche forcée ni le bonus conditionnel de la Contremaîtresse. Le coût temporel des détours et la repioche persistent ; Gardes −2/Audience −6 inchangés. Sections suivantes historiques.
+
+## Règle courante journey.10 — 29 octobre 2026
+
+Le gel périodique du principal de Rémat vise le plus robuste, sans changement de fréquence/amplitude/protections. Danger local de son exceptionnel toujours sur le plus fragile. Aucune autre famille ajustée ; préparatifs, seuils, vivres et famine conservés. [Expériences, contre-exemples et décision](../plans/reequilibrage-objectifs-resultats-2026-10-29.md).
+
+## Mise à jour du 29 octobre 2026 — journey.9
+
+Les sections de ce document définissant préparatifs obligatoires, alarmes secondaires globales, renforts automatiques et échéances régionales journey.8 sont historiques et remplacées par la [refonte intégrée](../plans/refonte-objectifs-resultats-2026-10-29.md) et le [catalogue actif](catalogue-objectifs-journey9-2026-10-29.md). Approches facultatives, pouvoirs tactiques, talents et réserve finie sont conservés avec leurs portées explicites. Les nouveaux dangers ne se superposent pas aux anciennes sanctions.
+
 # Diversité et adversité — lot du 25 octobre 2026
 
 Implémenté dans le voyage web, règles `canaan.v2.journey.8`. Ce document décrit le lot livré après les propositions validées ; les anciennes sections de regles-v2.md restent historiques lorsqu'elles divergent.
