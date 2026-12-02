@@ -1,13 +1,17 @@
+import { regionName, objectiveName } from "./names.js";
 import { html, escapeHtml as esc } from "../dom.js";
 import { runOutcome } from "../../application/v2/runOutcome.js";
 import { DIFFICULTIES } from "../../content/v2/difficulties.js";
 import { score } from "./presenters.js";
+import { JourneyStory } from "./JourneyStory.js";
 export function EndScreen(
   state,
   options,
   { onNew, onReplay, onMenu, onExport, onObjective },
 ) {
   const r = runOutcome(state, options);
+  r.path = state.journey.path.map(regionName);
+  r.goals = r.goals.map(o => ({...o, title: objectiveName(state.region, o)}));
   const title = r.won
     ? "Vous avez atteint Canaan"
     : r.reason === "blocked"
@@ -33,6 +37,8 @@ export function EndScreen(
       esc(reason) +
       '</p><nav class="result-tabs" aria-label="Bilan de l’expédition"><button data-tab="summary" aria-pressed="true">Bilan</button><button data-tab="goals" aria-pressed="false">Objectifs au dernier tour</button></nav><div class="result-body"></div><div class="dialog-actions"><button class="primary-button" data-new>Nouvelle expédition</button><button class="secondary-button" data-replay>Rejouer cette graine</button><button class="secondary-button" data-export>Exporter le bilan</button><button class="quiet-button" data-menu>Menu</button></div></section></main>',
   );
+  const story = JourneyStory(state);
+  if (r.won && story) el.querySelector(".result-tabs").before(story);
   let goalPage = 0;
   const render = (tab) => {
     el.querySelectorAll("[data-tab]").forEach((b) =>
@@ -75,7 +81,7 @@ export function EndScreen(
               '<button class="result-goal" data-goal="' +
               esc(o.id) +
               '"><strong>' +
-              esc(o.title) +
+              esc(objectiveName(state.region, o)) +
               "</strong><span>" +
               esc(score(state, o).text) +
               "</span><small>" +
@@ -97,7 +103,7 @@ export function EndScreen(
           : "") +
         (r.won
           ? "<p>Les préparatifs nécessaires au voyage sont accomplis.</p>"
-          : '<p class="result-note">Les chiffres indiquent ce qui était accompli au dernier tour. Les affectations sont irréversibles.</p>');
+          : '<p class="result-note">État du plateau au dernier tour.</p>');
       const prev = body.querySelector("[data-goal-prev]"),
         next = body.querySelector("[data-goal-next]");
       if (prev)

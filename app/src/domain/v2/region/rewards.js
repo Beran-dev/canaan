@@ -122,7 +122,7 @@ export const rewardEffects = {
   },
   "equip-offer"(ctx, e) {
     const options = allMembers(ctx.state)
-      .filter((c) => c.hp > 0 && e.eligibleCardIds?.includes(c.id))
+      .filter((c) => c.hp > 0 && e.eligibleCardIds?.includes(c.id) && (!e.distinct || !(ctx.state.objectives.find(o=>o.id===e.objectiveId)?.equippedParticipants ?? []).includes(c.id)))
       .map((c) => ({
         id: c.id,
         cardId: c.id,
@@ -135,6 +135,7 @@ export const rewardEffects = {
             domain: e.domain,
             amount: e.amount,
             eligibleCardIds: e.eligibleCardIds,
+            distinct: e.distinct, objectiveId: e.objectiveId,
           },
         ],
       }));
@@ -156,6 +157,12 @@ export const rewardEffects = {
         e.eligibleCardIds?.includes(card.id),
       "Seul un survivant de cet objectif peut porter cet équipement.",
     );
+    if (e.distinct) {
+      const o = ctx.state.objectives.find(o=>o.id===e.objectiveId);
+      o.equippedParticipants ??= [];
+      requireRule(!o.equippedParticipants.includes(card.id), 'Deux porteurs distincts requis.');
+      o.equippedParticipants.push(card.id);
+    }
     integer(e.amount, "Équipement", 1);
     ctx.state.modifiers = ctx.state.modifiers.filter(
       (m) => !(m.cardId === card.id && m.source === "equipment"),
@@ -179,7 +186,7 @@ export const rewardEffects = {
     if (!e.remaining) return;
     const options = allMembers(ctx.state)
       .filter(
-        (c) => c.hp > 0 && c.hp < c.maxHp && (e.allocations[c.id] ?? 0) < 2,
+        (c) => c.hp > 0 && c.hp < c.maxHp && (e.allocations[c.id] ?? 0) < (e.perMemberCap ?? 2) && (!e.participantsOnly || e.eligibleCardIds?.includes(c.id)),
       )
       .map((c) => ({
         id: c.id,
@@ -189,6 +196,7 @@ export const rewardEffects = {
         effects: [
           { type: "heal", cardId: c.id, amount: 1 },
           {
+            ...e,
             type: "heal-offer",
             remaining: e.remaining - 1,
             allocations: {

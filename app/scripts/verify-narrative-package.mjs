@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import * as asar from '../node_modules/@electron/asar/lib/asar.js';
+const root=path.resolve(import.meta.dirname,'..'),release=path.join(root,process.env.CANAAN_RELEASE_DIR||'out/narrative-0.4.0-r1','Canaan-win32-x64'),archive=path.join(release,'resources/app.asar');
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const files=[];
+function walk(dir){for(const e of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){const p=dir+'/'+e.name;if(e.isDirectory())walk(p);else files.push(p);}}
+for(const dir of ['src','public','desktop'])walk(dir);files.push('index.html');
+const manifestPath=path.resolve(root,process.env.CANAAN_SOURCE_MANIFEST||'work/narrative-release-0.4.0/source-manifest.json');
+const manifest=fs.existsSync(manifestPath)?JSON.parse(fs.readFileSync(manifestPath,'utf8')):null;
+if(manifest)assert.deepEqual(files.slice().sort(),Object.keys(manifest.files).sort(),"runtime file coverage");
+for(const file of files)assert.equal(hash(asar.extractFile(archive,file.split('/').join(path.sep))),manifest?.files[file]??hash(fs.readFileSync(path.join(root,file))),file);
+const entries=asar.listPackage(archive).map(p=>p.replaceAll('\\','/'));
+assert.ok(!entries.some(p=>/^\/(work|tests|scripts|out|node_modules)(\/|$)/.test(p)));
+for(const name of ['LISEZ-MOI.txt','GUIDE-DE-JEU.txt','TESTER-CANAAN.txt'])assert.equal(hash(fs.readFileSync(path.join(release,name))),hash(fs.readFileSync(path.join(root,'desktop',name))));
+const packed=JSON.parse(asar.extractFile(archive,'package.json')),source=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
+for(const key of ['name','version','main','author','type','description','engines'])assert.deepEqual(packed[key],source[key],key);
+assert.equal(packed.scripts,undefined);assert.equal(packed.devDependencies,undefined);assert.equal(packed.config?.forge,undefined);
+const laterSourceChanges=manifest?files.filter(file=>manifest.files[file]!==hash(fs.readFileSync(path.join(root,file)))):[];
+const result={version:packed.version,filesChecked:files.length,allRuntimeFilesMatch:true,sourceSnapshot:manifest?.capturedAt??null,laterSourceChanges,packagedMetadataSanitized:true,developmentFilesExcluded:true,documentsMatch:true,asarSha256:hash(fs.readFileSync(archive))};assert.equal(result.version,process.env.CANAAN_RELEASE_VERSION||'0.4.0');
+const out=path.resolve(root,process.env.CANAAN_RELEASE_PROOFROOT||'work/narrative-release-0.4.0');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'package.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

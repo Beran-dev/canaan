@@ -1,7 +1,24 @@
 import { ASSETS } from "../assets.js";
 import { loadAudioPreferences, saveAudioPreferences } from "../preferences.js";
 const bank = new URL("../../../public/assets/audio/", import.meta.url);
+const scenes = new URL("../../../public/assets/scenes/", import.meta.url);
+const sceneSounds = {
+  departure: "departure",
+  recruited: "welcome",
+  famine: "famine",
+  "ending-win": "ending-win",
+  "ending-loss": "ending-loss",
+};
+const regionalAmbience = {
+  "salt-region": "salt", highlands: "salt",
+  marsh: "water", oasis: "water", "water-sanctuary": "water",
+  pass: "stone", ruins: "stone", "quarry-captives": "stone", "pass-fortress": "stone",
+  "tazir-refuge": "shelter", "oath-house": "shelter", "pursuer-camp": "shelter",
+  canaan: "city", "canaan-siege": "city", "meren-archives": "city",
+  "canaan-lands": "shelter", "canaan-liberation": "city",
+};
 const sounds = {
+  ...sceneSounds,
   assign: "assign",
   draw: "draw",
   discard: "discard",
@@ -29,6 +46,13 @@ export class AudioManager {
     this.tracks = {
       menu: new Audio(ASSETS.menuMusic),
       game: new Audio(new URL("journey.wav", bank).href),
+      camp: new Audio(new URL("camp.wav", scenes).href),
+      sarel: new Audio(new URL("sarel.wav", scenes).href),
+      wind: new Audio(new URL("wind.wav", scenes).href),
+      water: new Audio(new URL("water.wav", scenes).href),
+      ...Object.fromEntries(["salt", "stone", "shelter", "city"].map((name) =>
+        [name, new Audio(new URL(name + ".wav", scenes).href)],
+      )),
     };
     for (const t of Object.values(this.tracks)) {
       t.loop = true;
@@ -36,6 +60,7 @@ export class AudioManager {
       t.volume = 0;
     }
     this.mode = "menu";
+    this.ambience = null;
     this.unlocked = false;
     this.hidden = document.hidden;
     this.context = null;
@@ -60,7 +85,7 @@ export class AudioManager {
         "science",
         "work",
       ]))
-        fetch(new URL(name + ".wav", bank))
+        fetch(new URL(name + ".wav", Object.values(sceneSounds).includes(name) ? scenes : bank))
           .then((r) => {
             if (!r.ok) throw Error("Audio unavailable");
             return r.arrayBuffer();
@@ -89,7 +114,10 @@ export class AudioManager {
       targets = {};
     for (const [id, t] of Object.entries(this.tracks)) {
       starts[id] = t.volume;
-      targets[id] = active && id === this.mode ? this.preferences.music : 0;
+      const ambient = id === this.ambience;
+      targets[id] = !active ? 0 : ambient
+        ? this.preferences.effects * 0.35
+        : id === this.mode ? this.preferences.music : 0;
       if (targets[id] > 0) t.play().catch(() => {});
     }
     const start = performance.now();
@@ -118,12 +146,19 @@ export class AudioManager {
   }
   setMenu(active) {
     this.mode = active ? "menu" : "game";
+    this.ambience = null;
+    this.syncMusic();
+  }
+  setScene(mode, regionId) {
+    const ambience = mode === "camp" ? "wind" : mode === "sarel" ? "water" :
+      mode === "game" ? regionalAmbience[regionId] ?? null : null;
+    if (this.mode === mode && this.ambience === ambience) return;
+    this.mode = mode;
+    this.ambience = ambience;
     this.syncMusic();
   }
   setFinished() {
-    if (this.mode === "end") return;
-    this.mode = "end";
-    this.syncMusic();
+    this.setScene("end");
   }
   setHidden(hidden) {
     this.hidden = hidden;

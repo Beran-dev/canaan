@@ -1,3 +1,5 @@
+import { mainDangerSummary } from '../../domain/v2/region/objective-dangers.js';
+import { objectiveName, cardLabel } from "./names.js";
 import { html, escapeHtml as esc } from "../dom.js";
 import { assignedMemberPreview } from "./AssignedMemberPreview.js";
 import { objectivePreview } from "./ObjectivePreview.js";
@@ -25,6 +27,7 @@ export function RegionBoard(
   const board = html(
     '<section class="board" aria-label="Plateau et objectifs"><div class="main-slot"></div><div class="secondary-grid"></div></section>',
   );
+  if (s.campaign) board.classList.add("campaign-board");
   board.ondragover = (e) => {
     const card = s.zones.hand.find((c) => c.id === onDragPreview());
     if (!canPlayGlobalPower(s, card)) return;
@@ -46,7 +49,11 @@ export function RegionBoard(
     e.stopPropagation();
     onGlobalDrop?.(id);
   };
-  for (const [index, o] of s.objectives.entries()) {
+  for (const [index, original] of s.objectives.entries()) {
+    const display = original.kind === "antagonist" && original.status === "completed"
+      ? { ...original, threatLabel: "Opposition neutralisée : sa menace ne s’applique plus.", threat: null, globalThreat: false }
+      : original;
+    const o = display.dangers ? {...display, threatLabel:mainDangerSummary(s, display)} : display;
     const main = o.kind === "main",
       ready = o.status === "active" && engine.evaluate(s, o),
       n = score(s, o),
@@ -55,15 +62,16 @@ export function RegionBoard(
     const type = objectiveType(o);
     const objective = html(
       '<article class="objective ' +
-        (main ? "main-objective" : "secondary-objective") +
+        (main ? "main-objective" : "secondary-objective") + (o.kind === "antagonist" ? " antagonist-objective" : "") +
         (ready ? " is-ready" : "") +
         (o.status === "completed" ? " v2-completed" : "") +
+        (o.exceptional ? " is-exceptional" : "") +
         (o.alarm ? " has-alarm" : "") +
         (o.reinforcements ? " has-escalation" : "") +
         '" id="objective-' +
         esc(o.id) +
         '" data-region="' + esc(s.region.id) + '"><button class="v2-objective-info" data-info aria-label="Détails de ' +
-        esc(o.title) +
+        esc(objectiveName(s.region, o)) +
         '">i</button><div class="objective-landscape scene-' +
         index +
         '" style="' + illustrationStyle(objectiveIllustrationKey(s.region.id, o)) + '"></div><div class="objective-content"><div class="objective-title">' +
@@ -81,9 +89,9 @@ export function RegionBoard(
         '<div><small class="objective-type-label type-' +
         esc(type.id) +
         '">' +
-        (main ? "Route principale" : esc(o.approachName ?? type.label)) +
+        (main ? "Route principale" : o.kind === "antagonist" ? "Antagoniste · facultatif" : o.exceptional ? "Exceptionnel · facultatif" : esc(o.approachName ?? type.label)) +
         "</small><h2>" +
-        esc(o.title) +
+        esc(objectiveName(s.region, o)) +
         '</h2></div></div><div class="objective-progress"><span>' +
         esc(n.label) +
         "</span><strong>" +
@@ -96,9 +104,9 @@ export function RegionBoard(
         '" aria-valuetext="' +
         esc(n.text) +
         '" aria-label="Progression de ' +
-        esc(o.title) +
+        esc(objectiveName(s.region, o)) +
         '"></progress><p class="objective-rule">' +
-        (main ? esc(n.text) : objectiveThresholds(s, o)) +
+        (main && o.condition.type === "total" ? "" : main && !(s.campaign && o.condition.type === "all") ? esc(n.text) : objectiveThresholds(s, o)) +
         '</p><p class="objective-reward">' +
         (main
           ? preparationLegend(s, o) +
@@ -120,7 +128,7 @@ export function RegionBoard(
         '<div class="attached-members" aria-label="Membres affectés"></div><button class="objective-target" data-objective="' +
         esc(o.id) +
         '" aria-label="Affecter à ' +
-        esc(o.title) +
+        esc(objectiveName(s.region, o)) +
         '" ' +
         (!possible ? "disabled" : "") +
         "></button>" +
@@ -149,6 +157,11 @@ export function RegionBoard(
       const effects = html('<div class="objective-effects" aria-label="Bonus à gauche, dangers à droite"></div>');
       content.insertBefore(effects, rewards);
       effects.append(rewards, threats);
+      if (o.kind === "antagonist" && o.status === "completed") {
+        objective.classList.add("antagonist-neutralized");
+        threats.replaceChildren(html('<span class="neutralized-label">✓ Menace neutralisée</span>'));
+        rewards.querySelector(".objective-safe-signals")?.replaceChildren();
+      }
     }
     const group = objective.querySelector(".attached-members");
     group.style.setProperty(
@@ -172,9 +185,9 @@ export function RegionBoard(
           '" style="' +
           cardArtStyle(c) +
           '" aria-label="Voir ' +
-          esc(c.name) +
+          esc(cardLabel(c)) +
           '" title="' +
-          esc(c.name + (c.talent ? " · " + talentLabels[c.talent] : "")) +
+          esc(cardLabel(c) + (c.talent ? " · " + talentLabels[c.talent] : "")) +
           '"><span>' +
           c.hp +
           " PV" +
@@ -187,7 +200,7 @@ export function RegionBoard(
     }
     const heading = objective.querySelector(".objective-title h2");
     const name = html('<button type="button" class="objective-name-details"></button>');
-    name.textContent = o.title;
+    name.textContent = objectiveName(s.region, o);
     heading.replaceChildren(name);
     objective.append(objectivePreview(s, o, name));
     name.onclick = event => { event.stopPropagation(); onDetails(o); };
@@ -222,7 +235,7 @@ export function RegionBoard(
         onAssign(o.id, id);
     };
     board
-      .querySelector(main ? ".main-slot" : ".secondary-grid")
+      .querySelector(main || o.kind === "antagonist" ? ".main-slot" : ".secondary-grid")
       .append(objective);
   }
   return board;

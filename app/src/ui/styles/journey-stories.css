@@ -1,0 +1,59 @@
+.journey-story { margin:14px 0; padding:12px 0; border-block:1px solid #a88a5c55; color:#5b4631; }
+.journey-story h2 { margin:0 0 6px; font:22px/1.2 'IM Fell English',Georgia,serif; font-weight:400; }
+.journey-story p { margin:0; font:italic 18px/1.5 'Alegreya',Georgia,serif; }
+.prologue-screen { align-items:center; }
+.prologue-screen > header,.prologue-screen > footer { width:100%; }
+.prologue-screen .journey-content { width:min(690px,100%); }
+.prologue-screen .journey-content > h1 { margin:12px 0 24px; font-size:clamp(30px,5vw,46px); }
+.prologue-screen .journey-content .prologue-text { font:italic 23px/1.65 'Alegreya',Georgia,serif; color:#5b4631; }
+.prologue-screen > footer { justify-content:center; }
+.result-screen .journey-story { margin:12px 0 18px; }
+@media(max-width:620px) {
+  .prologue-screen .journey-content .prologue-text {font-size:21px;line-height:1.55;}
+  .journey-story h2 {font-size:20px;}
+  .journey-story p {font-size:16px;line-height:1.45;}
+}
+
+/* Only the paper moves. Text keeps its final size and appears after opening. */
+.journey-story {position:relative;padding:24px 30px;border:0;background:var(--menu-parchment) center / 100% 100% no-repeat;}
+.story-unfurl {position:relative;isolation:isolate;background:none !important;}
+.story-unfurl::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--menu-parchment) center / 100% 100% no-repeat;
+  transform-origin:center;
+  animation:story-paper-open 900ms cubic-bezier(.25,.65,.3,1) both;
+}
+.story-unfurl > * {animation:story-ink-appear 400ms ease-out 900ms both;}
+@keyframes story-paper-open {from {transform:scaleX(.035);}to {transform:scaleX(1);}}
+@keyframes story-ink-appear {from {opacity:0;}to {opacity:1;}}
+@media(max-width:620px) {.journey-story {padding:22px;}}
+@media(prefers-reduced-motion:reduce) {
+  .story-unfurl > *,.story-unfurl::before {animation:none;}
+}
+
+/* The prologue uses a border-image frame: move that frame with the sheet too. */
+.prologue-screen .story-unfurl {border-image:none;overflow:visible;}
+.prologue-screen .story-unfurl::before {
+  inset:-28px;border:28px solid transparent;
+  border-image:url('../../../public/assets/ui/parchment-scroll.png') 150 180 150 180 fill stretch;
+  background:none;
+}
+@media(max-width:620px) {
+  .prologue-screen .story-unfurl::before {inset:-20px;border-width:20px;}
+}
+
+.journey-story.campaign-chapter-ending { padding-inline: clamp(32px, 5vw, 48px); }
+
+/* Reveal the illustrated sheet without scaling its type or moving its buttons. */
+@media (prefers-reduced-motion: no-preference) {
+  .game-dialog[open]:has(> .campaign-briefing) {
+    animation: chapter-paper-open 560ms cubic-bezier(.25,.65,.3,1);
+  }
+  .campaign-briefing .detail-sheet-body {
+    animation: story-ink-appear 220ms ease-out 200ms both;
+  }
+}
+@keyframes chapter-paper-open {
+  from { clip-path: inset(-40px 48%); }
+  to { clip-path: inset(-40px -40px); }
+}

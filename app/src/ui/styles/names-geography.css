@@ -1,0 +1,32 @@
+.assigned-preview-role { display:block; margin-top:4px; font:16px/1.25 var(--sans); color:#70583d; }
+.detail-card-role { color:#70583d; font-style:italic; }
+.reward-role { display:block; max-width:100%; font:13px/1.2 var(--sans); color:#5c432a; text-wrap:balance; }
+.route-place { font-style:italic; color:#625842; }
+.route-parchment {
+  background:none;
+  border:28px solid transparent;
+  border-image:url('../../../public/assets/ui/parchment-scroll.png') 150 180 150 180 fill stretch;
+  border-image-width:28px;
+  padding:18px 24px;
+}
+.journey-geography { margin:12px 0 0; }
+.geography-viewport { overflow-x:auto; border:0; background:none; }
+.journey-geography .geographic-route-map { display:block; width:100%; min-width:780px; height:auto; max-height:400px; aspect-ratio:1320/650; padding:0; margin:0; background:none; border:0; }
+.geography-road { fill:none; stroke:#6e553f66; stroke-width:3; stroke-dasharray:5 8; stroke-linecap:round; }
+.geography-road.available { stroke:#527462; stroke-width:5; stroke-dasharray:9 7; }
+.geography-road.visited { stroke:#6d4a29; stroke-width:6; stroke-dasharray:none; }
+.geography-node circle {fill:#ead8b8;stroke:#806443;stroke-width:3;}
+.geography-node.available circle {stroke:#56725e;}.geography-node.visited circle {stroke:#6d4a29;}
+.geography-node.current circle {stroke:#b57628;stroke-width:6;}
+.geography-name { font:700 32px 'IM Fell English',Georgia,serif; fill:#4b3523; paint-order:stroke; stroke:#f4e8cde6; stroke-width:6px; stroke-linejoin:round; }
+.geography-landscape { font:20px 'Alegreya Sans',Arial,sans-serif; fill:#64533b; paint-order:stroke; stroke:#f4e8cde6; stroke-width:4px; stroke-linejoin:round; }
+.journey-geography figcaption {display:flex;flex-wrap:wrap;gap:5px 16px;margin:6px 0 0;font:12px/1.35 var(--sans);color:#665136;}
+.journey-geography figcaption span::before {content:'';display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#6d4a29;}
+.journey-geography .map-legend-next::before {background:#56725e;}
+.journey-geography figcaption small {margin-left:auto;}
+@media (max-width:620px) {
+  .assigned-preview-role {font-size:13px;}
+  .journey-geography .geographic-route-map {height:auto;max-height:none;}
+  .route-parchment {border-width:20px;border-image-width:20px;padding:14px;}
+  .journey-geography figcaption small {margin-left:0;flex-basis:100%;}
+}

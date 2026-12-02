@@ -1,3 +1,4 @@
+import { objectiveDangerEffects, objectiveDangerRules } from '../../domain/v2/region/objective-dangers.js';
 import { getCaravan } from "../../content/v2/caravans.js";
 import { SALT_BALANCE } from "../../content/v2/balance.js";
 import { checkRegionBlockage } from "../../domain/v2/region/progression.js";
@@ -50,6 +51,7 @@ export function createRegionEngine({
         ...rewardEffects,
         ...talentEffects,
         ...(journey ? diversityEffects : {}),
+        ...(journey ? objectiveDangerEffects : {}),
         ...(journey ? createJourneyEffects(camp) : {}),
         "check-region-blockage": checkRegionBlockage,
       },
@@ -99,6 +101,7 @@ export function createRegionEngine({
         },
         ...regionRules,
         ...(journey ? diversityRules : []),
+        ...(journey ? objectiveDangerRules : []),
         ...(journey ? journeyRules : []),
       ],
     },

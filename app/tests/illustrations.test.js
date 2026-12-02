@@ -9,7 +9,7 @@ import { SUPPORT_POWERS } from '../src/content/v2/support-powers.js';
 import { ILLUSTRATIONS } from '../src/infrastructure/illustration-manifest.js';
 import { cardIllustrationKey, objectiveIllustrationKey, illustrationUrl } from '../src/infrastructure/illustrations.js';
 
-test('every current card, recruit and objective has its own registered illustration', () => {
+test('ordinary content retains its registered illustrations; new exceptionals await dedicated art', () => {
   const cards = [...CARD_DEFINITIONS, ...SUPPORT_POWERS, ...Object.keys(JOURNEY_REGIONS).flatMap(id=>recruitPool(id,true))];
   const keys = cards.map(c=>cardIllustrationKey(c));
   assert.equal(new Set(keys).size,cards.length);
@@ -19,6 +19,7 @@ test('every current card, recruit and objective has its own registered illustrat
   }
   for (const [id,r] of Object.entries(JOURNEY_REGIONS)) for(const o of [r.main,...r.encounters]) {
     const key = objectiveIllustrationKey(id,o);
+    if(o.exceptional) { assert.equal(illustrationUrl(key),null); continue; }
     assert.ok(illustrationUrl(key),key);
     keys.push(key);
   }

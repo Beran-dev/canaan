@@ -43,6 +43,18 @@
 }
 .assigned-preview-details .domain-value { width: 48px; height: 28px; }
 .assigned-preview-details .token-health { position: static; align-self: flex-start; }
+.member-xp {
+  display: grid;
+  gap: 4px;
+  font: 11px/1.2 var(--sans);
+  color: #654721;
+}
+.member-xp progress {
+  --domain: #93662f;
+  width: 100%;
+  height: 6px;
+  margin: 0;
+}
 .assigned-preview-effects {
   display: block;
   width: 100%;

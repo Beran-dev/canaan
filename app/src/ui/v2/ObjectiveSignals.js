@@ -45,7 +45,8 @@ export function threatSignals(objective, ready) {
   const signals = [];
   if (ready) signals.push({ symbol: "shield", value: "✓", text: "Prêt à résoudre : les conditions de l’objectif sont remplies.", safe: true });
   else if (objective.threat) signals.push({ symbol: objective.threat.type === "increase-threshold" ? "hourglass" : "hp", value: objective.threat.amount ? `−${objective.threat.amount}` : "!", text: objective.threatLabel });
-  else if (objective.threatLabel) signals.push({ symbol: "scout", value: "", text: objective.threatLabel, safe: true });
+  else if (objective.successDamage) signals.push({symbol:"hp",value:`−${objective.successDamage}`,text:`À la réussite : répartir ${objective.successDamage} blessure(s) sur les participants.`});
+  else if (objective.threatLabel) signals.push({ symbol: objective.pressure === "doubt" ? "hourglass" : objective.globalThreat ? "hp" : "scout", value: objective.pressure === "doubt" ? "+1" : objective.globalThreat ? "−1" : "", text: objective.threatLabel, safe: !objective.globalThreat });
   if (objective.alarm && !objective.alarmFired) {
     for (const effect of objective.alarm.effects ?? []) signals.push({
       symbol: effect.type === "lose-supplies" ? "vivres" : "hp",

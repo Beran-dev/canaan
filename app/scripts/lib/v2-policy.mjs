@@ -26,7 +26,7 @@ export function plan(engine, s, policy) {
   for (const o of s.objectives.filter(
     (o) => o.status === "active" && !ready.includes(o.id),
   )) {
-    if (o.kind === "main" && preparations.size < 2) continue;
+    if (o.kind === "main" && o.condition.type !== "total" && preparations.size < 2) continue;
     if (
       o.condition.type === "hold" &&
       engine.evaluate(s, { ...o, condition: o.condition.rule })
@@ -147,7 +147,7 @@ export function plan(engine, s, policy) {
   };
   let partial = null;
   for (const o of s.objectives.filter(
-    (o) => o.status === "active" && !ready.includes(o.id) && o.kind !== "main",
+    (o) => o.status === "active" && !ready.includes(o.id) && (o.kind !== "main" || o.condition.type === "total"),
   )) {
     const before = fitness(o, o.condition);
     if (before >= 1) continue;

@@ -1,0 +1,4282 @@
+[
+  {
+    "branch": "marsh",
+    "route": "marsh/oasis",
+    "turns": 41,
+    "save": {
+      "format": "canaan-region",
+      "version": 1,
+      "rulesetId": "canaan.v2.journey.9",
+      "options": {
+        "seed": 42,
+        "banner": "builders",
+        "config": {},
+        "difficulty": "normal"
+      },
+      "commands": [
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-19",
+          "optionId": "m2"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-32",
+          "optionId": "negotiate"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-101",
+          "optionId": "m10"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-145",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-151",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-173",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-196",
+          "optionId": "salt-porter"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "marsh"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-278",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "oasis"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-370",
+          "optionId": "quick"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-397",
+          "optionId": "m3"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "highlands"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-457",
+          "optionId": "force"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-465",
+          "optionId": "m3"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-472",
+          "optionId": "m3"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p5"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "support-148",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m3"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m11"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m4"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "canaan"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p4",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-681",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-765",
+          "optionId": "m11"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-811",
+          "optionId": "canaan-guard"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-836",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-858",
+          "optionId": "m11"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "support-839",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-814",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        }
+      ]
+    },
+    "firstCamp": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p2",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-19",
+        "optionId": "m2"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-32",
+        "optionId": "negotiate"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m8",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-101",
+        "optionId": "m10"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "altar"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "altar"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-145",
+        "optionId": "traveler-balm"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-151",
+        "optionId": "m6"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-173",
+        "optionId": "m6"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "escort"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m3",
+        "objectiveId": "escort"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-196",
+        "optionId": "salt-porter"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p1"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "recruit-199",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      }
+    ]
+  },
+  {
+    "branch": "marsh",
+    "route": "marsh/ruins",
+    "turns": 45,
+    "save": {
+      "format": "canaan-region",
+      "version": 1,
+      "rulesetId": "canaan.v2.journey.9",
+      "options": {
+        "seed": 42,
+        "banner": "builders",
+        "config": {},
+        "difficulty": "normal"
+      },
+      "commands": [
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-19",
+          "optionId": "m2"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-32",
+          "optionId": "negotiate"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-101",
+          "optionId": "m10"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-145",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-151",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-173",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-196",
+          "optionId": "salt-porter"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "marsh"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-278",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "ruins"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-397",
+          "optionId": "m2"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-427",
+          "optionId": "ruins-mason"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-430",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-470",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-476",
+          "optionId": "m3"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "market"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "highlands"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-564",
+          "optionId": "repair"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-577",
+          "optionId": "support-473"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p5"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p5"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-687",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-693",
+          "optionId": "support-148"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "support-148",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m11"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "recruit-199"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m9"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "canaan"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p5"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-821",
+          "optionId": "recruit-430"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-430",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-886",
+          "optionId": "m11"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-430",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-912",
+          "optionId": "m10"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-935",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-960",
+          "optionId": "canaan-guard"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p5"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "support-690",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-430",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        }
+      ]
+    },
+    "firstCamp": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p2",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-19",
+        "optionId": "m2"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-32",
+        "optionId": "negotiate"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m8",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-101",
+        "optionId": "m10"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "altar"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "altar"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-145",
+        "optionId": "traveler-balm"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-151",
+        "optionId": "m6"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-173",
+        "optionId": "m6"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "escort"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m3",
+        "objectiveId": "escort"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-196",
+        "optionId": "salt-porter"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p1"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "recruit-199",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      }
+    ]
+  },
+  {
+    "branch": "pass",
+    "route": "pass/oasis",
+    "turns": 46,
+    "save": {
+      "format": "canaan-region",
+      "version": 1,
+      "rulesetId": "canaan.v2.journey.9",
+      "options": {
+        "seed": 42,
+        "banner": "builders",
+        "config": {},
+        "difficulty": "normal"
+      },
+      "commands": [
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-19",
+          "optionId": "m2"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-32",
+          "optionId": "negotiate"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-101",
+          "optionId": "m10"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-145",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-151",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-173",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-196",
+          "optionId": "salt-porter"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "pass"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-249",
+          "optionId": "repair"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m9"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m2"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "oasis"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-415",
+          "optionId": "m3"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-438",
+          "optionId": "quick"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-469",
+          "optionId": "oasis-water"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-472",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p5"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-536",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m11"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m6"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m3"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "highlands"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-572",
+          "optionId": "force"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-580",
+          "optionId": "m3"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-587",
+          "optionId": "m3"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-472",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-472",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-711",
+          "optionId": "m1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-733",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-472",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "support-736",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m9"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m6"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "canaan"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p5"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-870",
+          "optionId": "m4"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-472",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-918",
+          "optionId": "recruit-472"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-945",
+          "optionId": "canaan-guard"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-472",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-1007",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-472",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        }
+      ]
+    },
+    "firstCamp": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p2",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-19",
+        "optionId": "m2"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-32",
+        "optionId": "negotiate"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m8",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-101",
+        "optionId": "m10"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "altar"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "altar"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-145",
+        "optionId": "traveler-balm"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-151",
+        "optionId": "m6"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-173",
+        "optionId": "m6"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "escort"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m3",
+        "objectiveId": "escort"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-196",
+        "optionId": "salt-porter"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p1"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "recruit-199",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      }
+    ]
+  },
+  {
+    "branch": "pass",
+    "route": "pass/ruins",
+    "turns": 45,
+    "save": {
+      "format": "canaan-region",
+      "version": 1,
+      "rulesetId": "canaan.v2.journey.9",
+      "options": {
+        "seed": 42,
+        "banner": "builders",
+        "config": {},
+        "difficulty": "normal"
+      },
+      "commands": [
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-19",
+          "optionId": "m2"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-32",
+          "optionId": "negotiate"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-101",
+          "optionId": "m10"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-145",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-151",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-173",
+          "optionId": "m6"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-196",
+          "optionId": "salt-porter"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "pass"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-249",
+          "optionId": "repair"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m9"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m2"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "ruins"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-356",
+          "optionId": "m11"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-425",
+          "optionId": "m9"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-452",
+          "optionId": "ruins-mason"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-478",
+          "optionId": "m1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-499",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-455",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "highlands"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-568",
+          "optionId": "force"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-576",
+          "optionId": "m2"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-582",
+          "optionId": "m3"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-613",
+          "optionId": "m10"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "exceptional"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "exceptional"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "exceptional"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "exceptional"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-199",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-713",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-737",
+          "optionId": "m3"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-762",
+          "optionId": "m2"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-455",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m9"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "canaan"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-862",
+          "optionId": "p2"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "support-716",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-455",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-930",
+          "optionId": "canaan-guard"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p5"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        }
+      ]
+    },
+    "firstCamp": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p2",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "stelae"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-19",
+        "optionId": "m2"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-32",
+        "optionId": "negotiate"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "passage"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "granary"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m8",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "quarry"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-101",
+        "optionId": "m10"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "spring"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m7",
+        "objectiveId": "altar"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "altar"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-145",
+        "optionId": "traveler-balm"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-151",
+        "optionId": "m6"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m10",
+        "objectiveId": "bridge"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-173",
+        "optionId": "m6"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m11",
+        "objectiveId": "escort"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m3",
+        "objectiveId": "escort"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "CHOOSE_DECISION",
+        "decisionId": "decision-196",
+        "optionId": "salt-porter"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p1"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "recruit-199",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      }
+    ]
+  }
+]

@@ -1,8 +1,10 @@
+import { cardName, equipmentLabel } from "./names.js";
 import { escapeHtml as esc } from "../dom.js";
 import { cardArtStyle, cardIllustrationKey, illustrationStyle } from "../../infrastructure/illustrations.js";
 import { domainValue, minimumPowerCost } from "../../domain/v2/modifiers.js";
 import { icon } from "../icons.js";
 import { labels, powerText, talentLabels } from "./presenters.js";
+import { HEROES } from "../../content/v2/heroes.js";
 
 /** Pure presentation shared by the hand and card offers. */
 export function tokenMarkup(state, card) {
@@ -27,15 +29,16 @@ export function tokenMarkup(state, card) {
   const caption = power
     ? powerText(card)
     : [
+        card.heroId ? HEROES[card.heroId].talent : "",
         card.talent ? talentLabels[card.talent] : "",
         card.equipment
-          ? `Équipement ${labels[card.equipment.domain]} +${card.equipment.amount}`
+          ? (card.equipments ?? [card.equipment]).map(equipmentLabel).join(" · ")
           : "",
       ]
         .filter(Boolean)
         .join(" · ");
   const illustrated = Boolean(cardIllustrationKey(card));
-  const face = `<span class="token-face${power ? " is-power-token" : ""}${caption ? " has-special-effect" : ""}"><span class="card-art ${power ? "power-art" : "portrait"}${illustrated ? " is-illustrated" : ""}" style="${cardArtStyle(card)}">${power && !illustrated ? `<span class="power-seal">${icon(symbol)}</span>` : ""}</span>${card.equipment ? `<span class="token-equipment-art" style="${illustrationStyle('item-equipment-' + card.equipment.domain)}" role="img" aria-label="${esc('Équipement ' + labels[card.equipment.domain])}"></span>` : ''}`;
+  const face = `<span class="token-face${power ? " is-power-token" : ""}${caption ? " has-special-effect" : ""}"><span class="card-art ${power ? "power-art" : "portrait"}${illustrated ? " is-illustrated" : ""}" style="${cardArtStyle(card)}">${power && !illustrated ? `<span class="power-seal">${icon(symbol)}</span>` : ""}</span>${card.equipment ? `<span class="token-equipment-art" style="${illustrationStyle('item-equipment-' + card.equipment.domain)}" role="img" aria-label="${esc(equipmentLabel(card.equipment))}"></span>` : ''}`;
   const domains = power
     ? ""
     : `<span class="card-domains">${["guerre", "science", "travail"].map((domain) => `<span class="domain-value ${domain}" title="${labels[domain]}" aria-label="${labels[domain]} ${domainValue(state, card, domain)}">${icon(domain)}<b>${domainValue(state, card, domain)}</b></span>`).join("")}</span>`;
@@ -47,7 +50,7 @@ export function tokenMarkup(state, card) {
     domains +
     health +
     (caption ? '<span class="token-special" role="img" aria-label="Gravures lumineuses : effet spécial"></span>' : "") +
-    `</span><span class="card-name">${esc(card.name)}</span><span class="token-caption${power ? " power-copy" : ""}">${esc(caption)}</span>` +
+    `</span><span class="card-name">${esc(cardName(card))}</span><span class="token-caption${power ? " power-copy" : ""}">${esc(caption)}</span>` +
     (power
       ? `<span class="card-footer">${card.exhaustOnUse ? "Épuisé pour la région" : "Défaussé après usage"}</span>`
       : "")

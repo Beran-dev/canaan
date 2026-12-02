@@ -1,5 +1,5 @@
 import { html, escapeHtml as esc } from "../dom.js";
-import { eventText } from "./presenters.js";
+import { journalLines } from "./JournalEntries.js";
 import { icon } from "../icons.js";
 import { nextPressure } from "./pressure.js";
 import { explain } from "./ObjectiveSignals.js";
@@ -41,27 +41,9 @@ export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {}
             "</b></button>",
         )
         .join("") +
-      '</div><section class="journal"><h2><span>Journal du voyage</span><button type="button" class="journal-open" data-log aria-label="Lire le journal" title="Lire le journal">' +
-      icon("journal") + '</button></h2><ol>' +
-      s.log
-        .slice(0, 7)
-        .map(
-          (e) =>
-            "<li>" +
-            esc(
-              eventText(e, s) ||
-                {
-                  assigned: "Un membre rejoint un objectif.",
-                  "turn-started": "Un nouveau tour commence.",
-                  "power-played": "Un pouvoir est joué.",
-                  draw: "Une carte rejoint la main.",
-                  upkeep: "Un vivre est consommé.",
-                }[e.type] ||
-                "La caravane poursuit son voyage.",
-            ) +
-            "</li>",
-        )
-        .join("") +
+      '</div><section class="journal"><h2><span>Journal</span><button type="button" class="journal-open" data-log aria-label="Lire le journal" title="Lire le journal">' +
+      icon("journal") + '<span class="mobile-journal-label">Journal</span></button></h2><ol>' +
+      journalLines(s).map(line => "<li>" + esc(line) + "</li>").join("") +
       '</ol></section></aside>',
   );
   const endTurn = el.querySelector(".end-turn");
@@ -73,6 +55,7 @@ export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {}
     exhausted: "Épuisés : membres à 0 PV et pouvoirs épuisés après usage, indisponibles pour cette région. À la région suivante, les membres reviennent à 1 PV et les pouvoirs sont récupérés.",
     burned: "Perdus : cartes retirées définitivement de cette expédition, notamment les membres morts de famine. Elles ne rejoignent plus la pioche.",
   };
+  if (s.campaign) zoneHelp.burned = "Cartes retirées de la campagne. La famine de campagne blesse puis défausse ; elle ne retire pas définitivement les victimes.";
   el.querySelectorAll("[data-zone]").forEach((b) => {
     const zone = b.dataset.zone;
     const tip = explain(b, `${zoneHelp[zone]} Actuellement : ${s.zones[zone].length}. Cliquer pour consulter la liste.`, `pile-help-${zone}`);

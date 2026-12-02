@@ -1,3 +1,4 @@
+import { equipmentLabel } from "./names.js";
 import { html, escapeHtml as esc } from "../dom.js";
 import { icon } from "../icons.js";
 import { labels } from "./presenters.js";
@@ -8,6 +9,8 @@ export function rewardDescriptors(objective, turn) {
   return (objective.rewards ?? []).map((reward) => {
     const r = reward;
     switch (r.type) {
+      case "campaign-fact":
+        return { icon: "journal", value: "✓", text: "Cet accomplissement est conservé dans l’histoire de la caravane." };
       case "preparation":
         return {
           icon: r.tag,
@@ -33,13 +36,15 @@ export function rewardDescriptors(objective, turn) {
           icon: "equipment",
           domain: r.domain,
           value: `+${r.amount}`,
-          text: `Équipement ${labels[r.domain]} +${r.amount} : choisir un membre ayant accompli cet objectif. Remplace son équipement précédent.`,
+          text: `${equipmentLabel(r)} : choisir un membre ayant accompli cet objectif. ${r.slots === 2 ? "Deux emplacements ; si pleins, remplacer un seul objet ou refuser." : "Remplace son équipement précédent."}${r.distinct ? " Les deux offres exigent des porteurs distincts ; aucun remplacement de gain si refus." : ""}`,
         };
+      case "reduce-main":
+        return {icon:"route",value:`−${r.amount}`,text:`Réduire le seuil courant du principal de ${r.amount}, minimum zéro. La croissance reprend normalement.`};
       case "heal-offer":
         return {
           icon: "hp",
           value: `+${r.remaining}`,
-          text: `${r.remaining} soin(s) à répartir parmi les membres blessés de la caravane, au maximum 2 par membre.`,
+          text: `${r.remaining} soin(s) à répartir ${r.participantsOnly ? "entre les participants survivants, plafonnés aux PV maximums" : "parmi les membres blessés de la caravane, au maximum 2 par membre"}. Les soins inutilisables sont perdus.`,
         };
       case "recruit-offer":
         return {

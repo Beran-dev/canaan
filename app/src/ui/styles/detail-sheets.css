@@ -1,0 +1,25 @@
+/* A voluntary detail view: fixed heading/close button, one scrollable reading area. */
+.game-dialog:has(> .detail-sheet) { width:min(700px,calc(100vw - 24px)); padding:16px 20px; overflow:hidden; }
+.game-dialog > .detail-sheet { display:flex; flex-direction:column; min-height:0; max-height:calc(100dvh - 140px); }
+.detail-sheet-heading,.detail-sheet > footer { flex:none; }
+.game-dialog .detail-sheet h2 { margin:0 0 6px; line-height:1.15; font-size:28px; }
+.game-dialog .detail-sheet .detail-card-role { margin:0 0 12px; line-height:1.3; }
+.detail-sheet-body { flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; padding:0 6px 0 0; scrollbar-width:thin; }
+.detail-sheet-body:focus-visible { outline:1px solid #a17c43; outline-offset:-1px; }
+.detail-sheet .detail-illustration { margin:0 0 12px; }
+.detail-sheet .detail-portrait { width:110px; height:110px; }
+.game-dialog .detail-flavor { margin:8px 0 16px; padding:10px 0; border-block:1px solid #af8c5544; font:italic 17px/1.5 'Alegreya',Georgia,serif; color:#645039; }
+.detail-information { margin:14px 0; }
+.detail-sheet h3 { font:600 16px/1.3 var(--sans); color:#5c422a; margin:0 0 6px; }
+.detail-information ul { margin:0; padding-left:18px; font:14px/1.5 var(--sans); }
+.detail-information li + li { margin-top:6px; }
+.detail-equipment { margin-top:18px; }
+.detail-equipment > img { width:80px; height:80px; object-fit:cover; border-radius:50%; margin:8px 0; }
+.detail-sheet > footer .primary-button { margin-top:14px; }
+@media(max-width:620px) {
+  .game-dialog:has(> .detail-sheet) { padding:12px 14px; }
+  .game-dialog > .detail-sheet { max-height:calc(100dvh - 116px); }
+  .game-dialog .detail-sheet h2 { font-size:24px; }
+  .game-dialog .detail-flavor { font-size:16px; }
+  .detail-information ul { font-size:13px; }
+}

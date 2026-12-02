@@ -1,0 +1,128 @@
+/* Menu sheets grow with their text. Only the game board keeps a fixed surface. */
+.screen-menu { overflow: visible; }
+.menu .menu-copy {
+  border: 24px solid transparent;
+  border-image: url('../../../public/assets/ui/parchment-scroll.png') 150 180 150 180 fill stretch;
+  background: none;
+  padding: 24px 28px;
+  margin-block: 18px;
+  min-width: 0;
+}
+.menu .menu-actions { max-width: 100%; }
+.menu .menu-actions > button {
+  height: auto; min-height: 60px; padding: 12px 16px;
+  white-space: normal; overflow-wrap: break-word;
+}
+.menu .menu-copy h2 { font-size: clamp(24px, 3vw, 34px); }
+.menu .menu-copy p { line-height: 1.5; }
+.home-menu .menu-header { justify-content: flex-end; }
+.home-menu .menu-copy { max-width: 570px; }
+.home-menu .menu-actions { margin-top: 24px; gap: 16px; }
+.home-menu .menu-actions > button { width: 100%; min-width: 0; text-align: left; }
+.home-menu .menu-mode { padding: 14px 20px; font-size: 24px; line-height: 1.15; }
+.home-menu .menu-mode small {
+  display: block;
+  margin-top: 6px;
+  font: 14px/1.35 var(--sans);
+  color: #f0dfbd;
+}
+.menu .menu-save-status { margin-top: 22px; font: 13px/1.4 var(--sans); color: #705333; }
+.menu .menu-save-status summary { cursor: pointer; padding-block: 6px; }
+.menu .menu-save-status .save-status { margin-top: 6px; }
+.campaign-menu .menu-copy { max-width: 510px; margin-block: auto; }
+.campaign-menu .menu-copy h1 {
+  font: 500 clamp(30px, 5vw, 40px)/1.2 var(--serif);
+  letter-spacing: 0;
+  background: none;
+  color: var(--menu-ink);
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
+  filter: none;
+}
+.campaign-menu .menu-copy h1::after { display: none; }
+.campaign-menu .menu-actions { margin-top: 24px; }
+.campaign-menu .menu-actions > button { width: 100%; min-width: 0; }
+.campaign-menu .menu-actions button.secondary-button {
+  background: transparent;
+  color: var(--menu-ink);
+  border: 1px solid #a68451;
+  box-shadow: none;
+  text-shadow: none;
+}
+.menu.campaign-menu button.campaign-menu-back {
+  margin-top: 24px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  color: var(--menu-ink);
+}
+.menu.campaign-menu button.campaign-menu-back:hover:not(:disabled) { background: none; text-decoration: underline; }
+.menu.campaign-menu .menu-actions button.secondary-button:hover:not(:disabled) { background: #a6845122; }
+.menu-copy > *, .caravan-select-content > *, .hero-selected-details > * { min-width: 0; }
+.hero-choice-stats { flex-wrap: wrap; gap: 5px 8px; }
+.hero-selected-details { overflow-wrap: break-word; }
+.journey-screen {
+  height: auto; min-height: 100dvh;
+  grid-template-rows: auto 1fr auto;
+  overflow: visible;
+}
+.journey-screen .journey-content { max-height: none; overflow: visible; }
+.journey-content > :is(.route-options, .camp-members) { flex: none; overflow: visible; }
+.camp-members { grid-template-rows: none; grid-auto-rows: minmax(112px, auto); }
+.camp-member { height: auto; min-height: 112px; }
+.journey-screen > header, .journey-screen > footer { flex-wrap: wrap; }
+.journey-screen > footer > button { max-width: 100%; white-space: normal; }
+.result-screen { height: auto; min-height: 100dvh; }
+.result-screen > section {
+  border: 24px solid transparent;
+  border-image: url('../../../public/assets/ui/parchment-scroll.png') 150 180 150 180 fill stretch;
+  background: none;
+  padding: 24px 28px;
+}
+.result-screen .result-body { height: auto; min-height: 220px; }
+.result-screen .result-tabs, .campaign-screen .dialog-actions { flex-wrap: wrap; }
+.campaign-screen .dialog-actions { display: flex; gap: 10px; }
+.campaign-screen button { max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+.campaign-roster > button { min-width: 0; }
+.campaign-activities > button { flex: 1 1 160px; }
+.game-dialog .volume-control > :is(input, select) { min-width: 0; max-width: 100%; margin-inline: 0; }
+.game-dialog h3 { margin-block: 16px 8px; font-size: 16px; }
+@media (max-width: 620px) {
+  .menu .menu-copy, .result-screen > section { border-width: 18px; padding: 20px 16px; }
+  .menu .menu-copy .eyebrow { font-size: 10px; letter-spacing: .08em; }
+  .hero-selection-header { flex-wrap: wrap; gap: 10px; }
+  .hero-selected-details { padding: 18px; }
+  .journey-screen { padding-inline: 12px; }
+  .journey-content { margin-block: 0; }
+  .journey-screen > footer { align-items: stretch; }
+  .journey-screen > footer > button { width: 100%; }
+  .game-dialog .volume-control { gap: 8px; }
+  .campaign-screen { padding: 18px; }
+}
+.campaign-menu:has(.campaign-save-panel) { flex-direction: row; align-items: center; gap: 24px; }
+.campaign-menu:has(.campaign-save-panel) .menu-copy { flex: 0 1 510px; margin: 0; }
+.campaign-save-panel {
+  flex: 0 1 340px;
+  min-width: 0;
+  padding: 28px 32px;
+  color: var(--menu-ink);
+  border: 18px solid transparent;
+  border-image: url('../../../public/assets/ui/parchment-scroll.png') 150 180 150 180 fill stretch;
+}
+.campaign-save-panel .eyebrow { font-size: 10px; color: #705333; }
+.campaign-save-panel h2 { font: 500 28px/1.15 var(--serif); margin: 8px 0; }
+.campaign-save-phase { font-size: 14px; color: #705333; }
+.campaign-save-panel dl { display: grid; gap: 8px; margin: 20px 0; }
+.campaign-save-panel dl > div { display: flex; justify-content: space-between; gap: 14px; }
+.campaign-save-panel dt { color: #705333; }
+.campaign-save-panel dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+.campaign-save-progress { border-top: 1px solid #a6845166; padding-top: 12px; font-size: 13px; line-height: 1.5; }
+@media (max-width: 800px) {
+  .campaign-menu:has(.campaign-save-panel) { flex-direction: column; align-items: stretch; justify-content: center; padding-block: 20px; gap: 16px; }
+  .campaign-menu:has(.campaign-save-panel) .menu-copy,
+  .campaign-menu .campaign-save-panel { flex: none; width: 100%; max-width: 510px; margin-inline: auto; }
+  .campaign-save-panel { padding: 18px 24px; }
+}

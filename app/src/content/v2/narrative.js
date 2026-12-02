@@ -1,4 +1,5 @@
-// Textes du corpus éditorial du 27 octobre 2026, reproduits sans réécriture.
+// Textes du corpus éditorial du 27 octobre 2026, relus contre les illustrations actuelles.
+import { cardDefinitionId } from "./named-content.js";
 const entries = {
   "card:m1": {
     "name": "Gardienne de la caravane",
@@ -14,7 +15,7 @@ const entries = {
   },
   "card:m4": {
     "name": "Héraut de la marche",
-    "text": "Il cherche chaque matin une manière nouvelle d’annoncer le départ. Les jours difficiles, il reprend simplement les mots de sa mère."
+    "text": "Elle porte le cor à ses lèvres avant que les conversations ne s’éteignent. Elle aime entendre, au loin, une autre voix reprendre son appel."
   },
   "card:m5": {
     "name": "Archiviste du camp",
@@ -38,11 +39,11 @@ const entries = {
   },
   "card:m10": {
     "name": "Bâtisseur de cité",
-    "text": "Il dessine des cours ombragées dans la poussière des haltes. Il commence toujours par la place où les voisins pourront se retrouver."
+    "text": "Elle dessine des cours ombragées dans la poussière des haltes. Elle commence toujours par la place où les voisins pourront se retrouver."
   },
   "card:m11": {
     "name": "Collecteur de pierres",
-    "text": "Il cherche une pierre plate et légère pour le jeu de sa petite sœur. Elle trouve chacune trop lourde, trop ronde ou beaucoup trop petite."
+    "text": "Il choisit les pierres avec la patience de ceux qui en ont porté toute leur vie. Il espère que les plus belles trouveront un jour leur place autour d’une porte."
   },
   "card:m12": {
     "name": "Scribe de la caravane",
@@ -82,7 +83,7 @@ const entries = {
   },
   "card:ruins-scribe": {
     "name": "Scribe des ruines",
-    "text": "Elle s’attarde sur les fautes gravées dans les pierres. Imaginer un autre scribe se tromper, si longtemps avant elle, la fait sourire."
+    "text": "Il s’attarde sur les fautes gravées dans les pierres. Imaginer un autre scribe se tromper, si longtemps avant lui, le fait sourire."
   },
   "card:ruins-mason": {
     "name": "Maçon des vestiges",
@@ -122,19 +123,19 @@ const entries = {
   },
   "card:p1": {
     "name": "Appel de la caravane",
-    "text": "Le cri passe d’un bout à l’autre de la file. Des voix répondent encore derrière le dernier tournant."
+    "text": "Le cor repose un instant sur les étoffes. Bientôt, son appel traversera le camp, et chacun cherchera les siens avant le départ."
   },
   "card:p2": {
     "name": "Consigne des armes",
-    "text": "Autour du feu, les gestes sont repris lentement, jusqu’à ce que les mains cessent de trembler. Chacun apprend aussi à surveiller le flanc de son voisin."
+    "text": "Les armes passent de main en main sur la pierre. Avant de confier la sienne, chacun se souvient de la personne qui lui en a appris le maniement."
   },
   "card:p3": {
     "name": "Lecture des signes",
-    "text": "Une herbe couchée, un insecte, une ligne sombre dans la roche : ils comparent leurs observations. La discussion se poursuit longtemps après le coucher du soleil."
+    "text": "Autour du ciel recueilli dans la coupe, les pierres attendent leur interprétation. Chacun espère y trouver un signe qui l’aidera à partir demain."
   },
   "card:p4": {
     "name": "Rituel de la pierre",
-    "text": "Avant de soulever la charge, chacun pose une main sur la pierre. Le plus ancien donne le rythme, et tous reprennent le même souffle."
+    "text": "Elle pose la paume contre la pierre dressée. Les mots lui viennent de sa grand-mère ; elle se demande qui les murmurera après elle."
   },
   "card:p5": {
     "name": "Renvoi au camp",
@@ -146,11 +147,11 @@ const entries = {
   },
   "card:watchfire": {
     "name": "Feu de veille",
-    "text": "Ceux qui dorment distinguent sa lumière à travers leurs paupières. Près des braises, deux voix parlent à mi-voix pour rester éveillées."
+    "text": "Le jour baisse sur la vallée, et le veilleur reste près du feu. Derrière lui, on peut dénouer les charges et s’asseoir enfin."
   },
   "card:diversion": {
     "name": "Diversion",
-    "text": "Une silhouette agite sa lampe loin de la piste. Dans l’obscurité, les autres retiennent le tintement des ustensiles."
+    "text": "Depuis les rochers, il désigne une direction bien loin de celle qu’il surveille du coin de l’œil. En contrebas, la caravane continue d’avancer."
   },
   "card:forced-march": {
     "name": "Marche forcée",
@@ -158,11 +159,11 @@ const entries = {
   },
   "card:presages": {
     "name": "Lecture des présages",
-    "text": "Un vol d’oiseaux suffit à relancer la discussion. L’ancienne écoute chacun avant de retourner les petits os dans sa paume."
+    "text": "Il cherche dans les replis les signes qu’on lui a appris à reconnaître. Autour de lui, on attend sa parole avec plus d’espoir qu’on ne veut l’avouer."
   },
   "card:night-work": {
     "name": "Travail de nuit",
-    "text": "Les enfants dorment enfin. À la lueur des braises, les outils passent de main en main."
+    "text": "À la lueur de la lanterne, il vérifie encore les liens du chargement. La lune éclaire ceux qui attendent derrière lui, trop fatigués pour parler."
   },
   "card:careful-preparation": {
     "name": "Préparatifs minutieux",
@@ -170,15 +171,15 @@ const entries = {
   },
   "equipment:guerre": {
     "name": "Équipement Guerre",
-    "text": "Le cuir porte les marques de plusieurs réparations. Sous la dernière couture, quelqu’un a glissé un petit fil de couleur pour reconnaître son ouvrage."
+    "text": "Les écailles de bronze ont été nettoyées une à une. Celui qui prépare les armes prend son temps, comme pour retarder l’heure où elles serviront."
   },
   "equipment:science": {
     "name": "Équipement Science",
-    "text": "Les instruments sont enveloppés séparément, avec des notes pour qui les utilisera ensuite. Plusieurs écritures se partagent les marges."
+    "text": "Le disque et la tablette passent d’un voyageur à l’autre. À chaque halte, on compare l’ombre du jour aux indications de ceux qui ont appris à la lire."
   },
   "equipment:travail": {
     "name": "Équipement Travail",
-    "text": "Le manche est poli par les mains qui l’ont tenu. Son dernier propriétaire y a ajouté une entaille pour compter les années d’apprentissage."
+    "text": "La corde, le maillet et la lame attendent sur la pierre. Leur propriétaire sait déjà quel outil il prêtera volontiers et lequel il réclamera avant la nuit."
   },
   "objective:salt-region:main": {
     "name": "Franchir les salines",
@@ -186,19 +187,19 @@ const entries = {
   },
   "objective:salt-region:granary": {
     "name": "Grenier de sel",
-    "text": "Sous la croûte blanche, les jarres reposent sur des pierres sèches. Sur l’une d’elles, une main a dessiné un épi."
+    "text": "Les jarres s’alignent dans l’ombre du grenier, au-dessus de la plaine blanche. Devant les marches, les bêtes attendent qu’on décide de leur chargement."
   },
   "objective:salt-region:passage": {
     "name": "Barrage des pillards",
-    "text": "Ils ont tendu une corde à travers la piste et disposé leurs armes bien en vue. Leur chef observe les sacs avant de regarder les visages."
+    "text": "Des troncs barrent la piste, sous les armes de ceux qui tiennent les hauteurs. Au milieu de la file, une main se referme sur l’attache d’un sac."
   },
   "objective:salt-region:bridge": {
     "name": "Pont suspendu",
-    "text": "Au milieu du pont, une planche plus claire porte encore les traces de la scie. Quelqu’un est venu réparer ce passage depuis la dernière saison."
+    "text": "Sous les pas des bêtes, le tablier fléchit au-dessus de l’eau. Sur l’autre rive, il y a assez de terre ferme pour poser enfin tous les sacs."
   },
   "objective:salt-region:stelae": {
     "name": "Tour de guet",
-    "text": "Du sommet, les pistes doivent se distinguer sous la poussière. En bas, une niche abrite les restes froids d’un repas solitaire."
+    "text": "Du sommet, les pistes se séparent nettement dans la plaine. Le veilleur abrité sous le toit regarde déjà plus loin que la prochaine halte."
   },
   "objective:salt-region:quarry": {
     "name": "Carrière instable",
@@ -206,15 +207,15 @@ const entries = {
   },
   "objective:salt-region:escort": {
     "name": "Convoi des blessés",
-    "text": "Une roue s’enfonce dans le sel et les porteurs s’arrêtent pour reprendre souffle. Sur la charrette, une femme tient un pan de toile au-dessus des visages."
+    "text": "La charrette des blessés avance entre les pierres. À chaque cahot, ceux qui marchent près d’elle ralentissent d’instinct."
   },
   "objective:salt-region:spring": {
     "name": "Source éphémère",
-    "text": "L’eau affleure dans une dépression grande comme deux mains. Tout autour, le sel humide commence déjà à blanchir."
+    "text": "L’eau se rassemble entre les pierres avant de repartir en un mince ruisseau. On s’attarde à son bruit, en essayant d’oublier toute la plaine sèche autour."
   },
   "objective:salt-region:altar": {
     "name": "Autel de l’aube",
-    "text": "Des voyageurs ont déposé de petits objets sur la pierre tournée vers l’est. Entre deux tessons, une figurine attend le soleil."
+    "text": "La flamme se lève entre les étoffes suspendues, face au soleil naissant. Les voyageurs y confient tout bas ce qu’ils n’osent pas promettre à leurs proches."
   },
   "objective:marsh:main": {
     "name": "Trouver les digues sûres",
@@ -222,39 +223,39 @@ const entries = {
   },
   "objective:marsh:granary": {
     "name": "Réserve des roseaux",
-    "text": "Des paniers pendent sous un toit de joncs. Une odeur de plantes séchées se mêle à celle du grain."
+    "text": "Les réserves attendent sur la berge, entre les roseaux et les bêtes chargées. Près des barques, on discute de ce qu’on pourra emporter sans trop les alourdir."
   },
   "objective:marsh:passage": {
     "name": "Barque des naufragés",
-    "text": "La barque s’est couchée contre une souche. Ceux qui s’y accrochent se passent un enfant pour lui garder la tête hors de l’eau."
+    "text": "La coque abîmée penche dans les roseaux, ses voiles pendantes au-dessus de l’eau. Ceux qui l’entourent cherchent encore ce qu’ils pourront en sauver."
   },
   "objective:marsh:bridge": {
     "name": "Digues fragiles",
-    "text": "De l’autre côté, des familles ont hissé leurs paillasses sur les tables. Elles regardent monter l’eau en attendant le jour."
+    "text": "Des toiles pendent contre les pierres de la digue. Au-dessus de l’eau, le chemin reste juste assez large pour avancer à la suite les uns des autres."
   },
   "objective:marsh:stelae": {
     "name": "Lueurs des passeurs",
-    "text": "Les lampes bougent lentement entre les roseaux. Parfois l’une s’arrête, et les autres attendent qu’elle reparte."
+    "text": "Les torches se reflètent dans l’eau autour du passage. On cherche du regard celle près de laquelle quelqu’un attend pour montrer la suite du chemin."
   },
   "objective:marsh:quarry": {
     "name": "Atelier sur pilotis",
-    "text": "Les outils pendent assez haut pour échapper aux crues. Des marques sur un poteau indiquent jusqu’où l’eau est montée les années précédentes."
+    "text": "Sous le toit de l’atelier, le métier à tisser fait face à l’eau. Quelqu’un a choisi ce coin de marais pour y reprendre un travail familier."
   },
   "objective:marsh:escort": {
     "name": "Refuge des exilés",
-    "text": "Des nattes de toutes les couleurs sèchent sur la même palissade. À l’entrée, on demande aux arrivants s’ils ont mangé."
+    "text": "Des étoffes tendues entre les pierres donnent un peu d’ombre au bord de l’eau. À l’entrée, on demande aux arrivants s’ils ont mangé."
   },
   "objective:marsh:spring": {
     "name": "Eau des lentilles",
-    "text": "Sous le tapis vert, une eau plus claire affleure près des racines. Une petite louche attend, attachée à un piquet."
+    "text": "La jarre écarte doucement les lentilles d’eau. Sur la berge, les autres récipients attendent déjà leur tour."
   },
   "objective:marsh:altar": {
     "name": "Sanctuaire des brumes",
-    "text": "Des rubans humides entourent les branches basses. Certains portent des noms dont l’encre a commencé à couler."
+    "text": "Une petite lumière veille au creux du vieil arbre. Il faut s’approcher entre les racines pour la distinguer dans la brume."
   },
   "objective:pass:main": {
     "name": "Ouvrir le défilé",
-    "text": "Entre les parois, les chargements raclent la pierre. Le bruit du premier pas revient vers ceux qui attendent encore à l’entrée."
+    "text": "Le rocher ferme presque tout le passage. Ceux qui poussent contre lui essaient d’imaginer le premier enfant qui pourra courir de l’autre côté."
   },
   "objective:pass:granary": {
     "name": "Vivres sous escorte",
@@ -266,31 +267,31 @@ const entries = {
   },
   "objective:pass:bridge": {
     "name": "Passerelle brisée",
-    "text": "Les deux moitiés pendent au-dessus du vide. Sur la rive opposée, une corde usée bat contre la pierre."
+    "text": "Là où le bois manque, le regard tombe jusqu’au fond du ravin. Sur la rive d’en face, les voyageurs paraissent déjà terriblement loin."
   },
   "objective:pass:stelae": {
     "name": "Signaux du sommet",
-    "text": "Un éclat de lumière paraît entre deux rochers, puis recommence. Quelqu’un, là-haut, cherche à se faire comprendre."
+    "text": "L’étoffe bleue se déploie au-dessus des pierres. Depuis les lacets du chemin, on peut encore lever les yeux pour la retrouver."
   },
   "objective:pass:quarry": {
     "name": "Contreforts de pierre",
-    "text": "La pente pèse sur des murs assemblés sans mortier. De petites pierres roulent à travers les joints."
+    "text": "La pierre et le bois se rejoignent au-dessus du chemin. Sous l’ouvrage, chaque conducteur fait avancer sa bête en surveillant la hauteur de sa charge."
   },
   "objective:pass:escort": {
     "name": "Dernière cordée",
-    "text": "Au bout de la corde, un homme tient son compagnon par le vêtement. Aucun des deux n’a de main libre pour faire signe."
+    "text": "La charge de pierre prend presque toute la largeur du sentier. Derrière les bêtes, un homme garde la main contre le bois, comme s’il pouvait retenir tout le convoi."
   },
   "objective:pass:spring": {
     "name": "Citerne de la paroi",
-    "text": "Une rigole taillée dans la roche recueille les gouttes venues d’en haut. Le bord de la citerne est creusé par des générations de récipients."
+    "text": "Des outres pendent contre la paroi, sous la toile qui recueille l’eau. Ceux qui passent tendent l’oreille pour savoir si elle coule encore."
   },
   "objective:pass:altar": {
     "name": "Autel du col",
-    "text": "Des cailloux empilés entourent une dalle noircie. Ici, même les offrandes sont assez lourdes pour résister au vent."
+    "text": "Les rubans rouges se tendent dans le vent, au bord de l’étroite corniche. Quelqu’un est monté jusque-là pour déposer une offrande."
   },
   "objective:oasis:main": {
     "name": "Retrouver la piste",
-    "text": "À l’ombre des palmiers, il devient difficile de se remettre en marche. Au-delà du dernier tronc, le sable ne porte presque plus de traces."
+    "text": "Sous la lune, quelques traces conduisent vers un tas de pierres. Au-delà, chacun croit reconnaître une direction dans les plis du sable."
   },
   "objective:oasis:granary": {
     "name": "Récolte des palmiers",
@@ -298,11 +299,11 @@ const entries = {
   },
   "objective:oasis:passage": {
     "name": "Caravane des puits",
-    "text": "Leurs outres portent des marques de puits inconnus. Les voyageurs se regroupent autour des bêtes dès qu’un étranger approche."
+    "text": "Autour du puits, les chargements se frôlent et les voix se mêlent. On espère apprendre des autres caravanes quel chemin garde encore de l’eau."
   },
   "objective:oasis:bridge": {
     "name": "Canaux asséchés",
-    "text": "Une rigole vide traverse ce qui fut un jardin. Au pied du mur, un arbre garde quelques feuilles."
+    "text": "Les canaux de pierre traversent le jardin sans y porter d’eau. Près des vannes, on imagine le bruit qu’ils feraient s’ils coulaient de nouveau."
   },
   "objective:oasis:stelae": {
     "name": "Étoiles du désert",
@@ -310,11 +311,11 @@ const entries = {
   },
   "objective:oasis:quarry": {
     "name": "Puits enseveli",
-    "text": "Du sable glisse entre les pierres de la margelle. Tout en bas, le seau heurte encore quelque chose qui résonne."
+    "text": "Les cercles de pierre descendent bien plus bas que les voix. Sur les échelles, chacun cherche du pied le barreau suivant avant de quitter le précédent."
   },
   "objective:oasis:escort": {
     "name": "Nomades égarés",
-    "text": "Ils ont tourné leur abri contre le vent et attendent près de leurs bêtes. Le plus jeune tient une carte dont les bords s’effritent."
+    "text": "Les bêtes s’arrêtent au bord de l’eau et les voyageurs regardent autour d’eux. Il faudra bientôt choisir par où repartir."
   },
   "objective:oasis:spring": {
     "name": "Balise avant la tempête",
@@ -322,11 +323,11 @@ const entries = {
   },
   "objective:oasis:altar": {
     "name": "Sanctuaire du sable",
-    "text": "Le seuil disparaît chaque nuit sous une nouvelle couche de sable. Quelqu’un revient pourtant le dégager."
+    "text": "La fumée monte de la coupe posée dans le sable. Près d’elle, une corne garde la courbe d’une vie qui a précédé ce voyage."
   },
   "objective:ruins:main": {
     "name": "Ouvrir les portes oubliées",
-    "text": "Les battants retiennent la poussière d’une rue entière. Au-dessus, des fenêtres donnent sur des pièces où personne n’allume plus de lampe."
+    "text": "Dans la pénombre, les hommes prennent appui contre le mécanisme de pierre. Une ouverture suffirait pour que ceux qui attendent derrière puissent enfin avancer."
   },
   "objective:ruins:granary": {
     "name": "Réserves enfouies",
@@ -334,11 +335,11 @@ const entries = {
   },
   "objective:ruins:passage": {
     "name": "Porte scellée",
-    "text": "Une barre ferme la porte depuis l’intérieur. À travers la fente, on aperçoit une cour envahie de sable."
+    "text": "Les traverses retiennent les grands battants de bois. Devant cette porte close, les voyageurs se rassemblent sans savoir qui les a précédés."
   },
   "objective:ruins:bridge": {
     "name": "Galerie des artisans",
-    "text": "Sous les gravats, une frise montre des mains occupées à travailler. L’une tient un outil presque semblable à ceux de la caravane."
+    "text": "Sous les étoffes tendues, les artisans se penchent sur leurs établis. Au milieu des murs anciens, le travail a retrouvé sa place."
   },
   "objective:ruins:stelae": {
     "name": "Archives sous les décombres",
@@ -350,15 +351,15 @@ const entries = {
   },
   "objective:ruins:escort": {
     "name": "Survivants des ruines",
-    "text": "De la fumée sort d’une maison dont le toit tient encore. Devant la porte, des chaussures ont été rangées à l’abri de la poussière."
+    "text": "Des voyageurs se fraient un chemin entre les décombres et les colonnes brisées. Chacun surveille celui qui marche devant lui pour ne pas perdre la file."
   },
   "objective:ruins:spring": {
     "name": "Citerne antique",
-    "text": "Dans l’obscurité, les gouttes tombent avec une régularité paisible. Les marches usées continuent sous la surface de l’eau."
+    "text": "La lumière descend par l’ouverture de la voûte et se pose sur l’eau. Une coupe flotte sous les arches, presque immobile."
   },
   "objective:ruins:altar": {
     "name": "Autel des anciens",
-    "text": "Les noms gravés se lisent difficilement. La pierre est lisse à l’endroit où les mains venaient se poser."
+    "text": "Le visage brisé reçoit encore la lumière venue d’en haut. Devant lui, une petite flamme donne aux lieux l’air d’attendre quelqu’un."
   },
   "objective:ruins:market": {
     "name": "Marché des caravanes",
@@ -366,27 +367,27 @@ const entries = {
   },
   "objective:highlands:main": {
     "name": "Passer la crête",
-    "text": "Le ciel paraît assez proche pour y tendre la main. Ceux qui atteignent le dernier lacet se retournent vers la longue file encore dans l’ombre."
+    "text": "Dans la neige soulevée, la cordée se réduit à quelques silhouettes. Chacun avance en cherchant la trace du pas précédent."
   },
   "objective:highlands:granary": {
     "name": "Provisions de la corniche",
-    "text": "Des ballots sont calés sous une avancée de roche. Le givre dessine leurs liens avec une netteté trompeuse."
+    "text": "Les paniers pendent au-dessus de la pente, près des fruits mis à sécher. Pour les décrocher, il faudra regarder où poser les pieds."
   },
   "objective:highlands:passage": {
     "name": "Sentier des cordées",
-    "text": "La piste se réduit à une rainure au flanc de la montagne. Des morceaux de corde restent noués aux passages les plus étroits."
+    "text": "La file suit le sentier entre le mur et le bord de la pente. Quand une bête s’arrête, tous ceux qui viennent derrière attendent aussi."
   },
   "objective:highlands:bridge": {
     "name": "Corniche fissurée",
-    "text": "La fente coupe le sentier d’un bord à l’autre. Quand le vent tombe, on entend de l’eau quelque part dans la roche."
+    "text": "La fissure court entre les pierres du chemin et le bord du vide. Les conducteurs gardent les bêtes du côté de la paroi."
   },
   "objective:highlands:stelae": {
     "name": "Balises des sommets",
-    "text": "Chaque tas de pierres permet d’apercevoir le suivant. L’un d’eux porte une petite branche sèche, venue de beaucoup plus bas."
+    "text": "Les coupes de métal couronnent les tas de pierres tournés vers la vallée. À cette hauteur, le moindre reflet peut donner à quelqu’un l’envie de continuer."
   },
   "objective:highlands:quarry": {
     "name": "Abri de pierre",
-    "text": "Le mur est bas, mais derrière lui la flamme cesse de se coucher. Des voyageurs ont laissé du bois sec sous une dalle."
+    "text": "Sous la toile, le banc reste à l’abri du vent. Il suffit de le voir pour sentir combien les jambes sont lourdes."
   },
   "objective:highlands:escort": {
     "name": "Dernière ascension",
@@ -394,19 +395,19 @@ const entries = {
   },
   "objective:highlands:spring": {
     "name": "Source des neiges",
-    "text": "Un filet d’eau court sous une croûte de glace. Il faut se pencher tout près pour entendre son bruit."
+    "text": "L’eau jaillit sous la glace bleue et tombe entre les rochers. Son bruit accompagne les voyageurs avant même qu’ils aperçoivent le bassin."
   },
   "objective:highlands:altar": {
     "name": "Autel des vents",
-    "text": "Les étoffes attachées à la pierre ont perdu leurs couleurs. Leurs nœuds tiennent encore."
+    "text": "Les oiseaux tournent autour de la pierre dressée, seuls à paraître à l’aise dans le vent. Au pied des signes gravés, la neige se reforme sans cesse."
   },
   "objective:canaan:main": {
     "name": "Atteindre Canaan",
-    "text": "Des toits se dessinent au-delà des portes. Dans la file, les conversations s’arrêtent puis reprennent, comme si chacun cherchait enfin les mots de son arrivée."
+    "text": "Au-delà de l’eau, la ville s’élève parmi les arbres. Les maisons semblent assez proches pour qu’on commence enfin à les imaginer de l’intérieur."
   },
   "objective:canaan:granary": {
     "name": "Greniers des portes",
-    "text": "L’odeur du grain monte des bâtiments de pierre. Près du seuil, quelqu’un ramasse les épis tombés des chargements."
+    "text": "L’odeur du grain emplit la longue salle entre les grandes jarres. Des mains y reprennent chaque jour les mêmes gestes pour nourrir la ville."
   },
   "objective:canaan:passage": {
     "name": "Gardes de la porte",
@@ -414,15 +415,15 @@ const entries = {
   },
   "objective:canaan:bridge": {
     "name": "Réparer les remparts",
-    "text": "La brèche laisse voir les maisons derrière le mur. Sur un toit, du linge sèche malgré la poussière des pierres tombées."
+    "text": "Le bloc monte lentement au-dessus de l’échafaudage. Sur le mur, les bâtisseurs tendent les mains vers la place qu’il doit prendre."
   },
   "objective:canaan:stelae": {
     "name": "Archives du seuil",
-    "text": "Des noms couvrent les tablettes alignées près de l’entrée. Une place reste libre sur celle que le scribe tient devant lui."
+    "text": "La caravane s’étire devant l’entrée monumentale. Chacun garde en tête les noms qu’il faudra donner pour que personne ne soit oublié."
   },
   "objective:canaan:quarry": {
     "name": "Dernier ouvrage",
-    "text": "Les fondations dépassent à peine du sol. Déjà, des gens s’arrêtent pour demander ce qui s’élèvera ici."
+    "text": "Le grand bloc avance sur ses rouleaux, sous l’effort de ceux qui le poussent. On parle déjà de l’endroit où il restera quand tous pourront lâcher prise."
   },
   "objective:canaan:escort": {
     "name": "Accueillir les réfugiés",
@@ -434,7 +435,7 @@ const entries = {
   },
   "objective:canaan:altar": {
     "name": "Serment de l’aube",
-    "text": "La pierre attend les paroles de ceux qui arrivent. Certains les répètent tout bas ; d’autres regardent les visages avec lesquels ils devront les tenir."
+    "text": "Au-dessus de la coupe, les mains se rejoignent. Le serment prend la voix de ceux avec qui il faudra le tenir."
   }
 };
 export const NARRATIVE = Object.freeze(Object.fromEntries(Object.entries(entries).map(([key, value]) => [key, Object.freeze(value)])));
@@ -483,7 +484,7 @@ const cardNames = Object.freeze({
   "Préparatifs minutieux": "card:careful-preparation"
 });
 export function cardNarrative(card) {
-  return (NARRATIVE[`card:${card.definitionId ?? card.id}`] ?? NARRATIVE[cardNames[card.name]])?.text ?? "";
+  return (NARRATIVE[`card:${cardDefinitionId(card) ?? card.definitionId ?? card.id}`] ?? NARRATIVE[cardNames[card.name]])?.text ?? "";
 }
 export function equipmentNarrative(equipment) {
   return equipment ? NARRATIVE[`equipment:${equipment.domain}`]?.text ?? "" : "";

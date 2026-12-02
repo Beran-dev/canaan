@@ -57,9 +57,9 @@ test("ignore equipment gives no equipment and rejects stale or mandatory choices
 test("ignored rewards and subsequent pending choices survive save and replay", () => {
   const reference = JSON.parse(
     fs.readFileSync(
-      new URL("../fixtures/v2-expeditions.json", import.meta.url),
+      new URL("../fixtures/v2-objectives-journeys.json", import.meta.url),
     ),
-  )[0];
+  )[0].save;
   const session = new JourneySession(reference.options);
   for (const command of reference.commands) {
     assert.equal(session.send(command).error, null);

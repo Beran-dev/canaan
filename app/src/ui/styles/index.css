@@ -26,3 +26,18 @@
 @import "./objective-preview.css";
 @import "./health-bar.css";
 @import "./segmented-progress.css";
+@import "./names-geography.css";
+@import "./detail-sheets.css";
+@import "./journey-stories.css";
+@import "./campaign.css";
+@import "./presentation-feedback.css";
+@import "./menu-polish.css";
+@import "./review-priorities.css";
+
+.v2-shell .objective.is-exceptional .objective-type-mark {
+  color: #68441f;
+  border-color: #9e6c27;
+  background: #dfc087;
+  box-shadow: inset 0 0 0 2px #f1dfb0;
+}
+.v2-shell .is-exceptional .objective-type-label { color: #754711; font-weight: 800; }

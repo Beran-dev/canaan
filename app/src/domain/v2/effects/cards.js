@@ -98,6 +98,7 @@ export const cardEffects = {
       ? findCard(ctx.state, e.cardId)?.card
       : [...(objective?.attached ?? [])].sort((a, b) => b.hp - a.hp)[0];
     if (!card) return;
+    if (e.boardOnly && !objective?.attached.some(c => c.id === card.id && c.hp > 0)) return;
     requireRule(card.type === "minion", "Cible de blessure invalide.");
     const token = ctx.state.nextId++;
     ctx.prepend([
@@ -107,28 +108,30 @@ export const cardEffects = {
         amount: e.amount,
         objectiveId: e.objectiveId,
         token,
+        boardOnly: e.boardOnly, source: e.source,
       },
     ]);
     ctx.emit("damage-requested", {
       cardId: card.id,
       objectiveId: e.objectiveId,
       amount: e.amount,
-      token,
+      token, source: e.source,
     });
   },
   "apply-damage"(ctx, e) {
     const card = findCard(ctx.state, e.cardId)?.card;
     if (!card) return;
+    if (e.boardOnly && !ctx.state.objectives.some(o => o.id === e.objectiveId && o.attached.some(c => c.id === card.id && c.hp > 0))) return;
     let amount = Math.max(0, e.amount - (e.prevented ?? 0));
     if (amount && card.shield) {
       card.shield--;
       amount--;
-      ctx.emit("protected", { cardId: card.id });
+      ctx.emit("protected", { cardId: card.id, objectiveId: e.objectiveId, source: e.source, protection: "shield" });
     }
     if (!amount) return;
     const before = card.hp;
     card.hp = Math.max(0, card.hp - amount);
-    ctx.emit("damage", { cardId: card.id, before, after: card.hp });
+    ctx.emit("damage", { cardId: card.id, before, after: card.hp, objectiveId: e.objectiveId, source: e.source });
     if (!card.hp) {
       moveCard(ctx.state, card.id, { zone: "exhausted" });
       card.status = "exhausted";

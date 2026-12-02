@@ -26,6 +26,15 @@ function registry(builtins, additions) {
   }
   return Object.freeze(result);
 }
+// Explicit trusted engine variants; saved data can never install handlers.
+function effectRegistry(builtins, extensions) {
+  const overrides = extensions.effectOverrides ?? {};
+  for (const [name, handler] of Object.entries(overrides)) {
+    if (!Object.hasOwn(builtins, name) || typeof handler !== "function")
+      throw new Error(`Invalid effect override: ${name}`);
+  }
+  return registry({ ...builtins, ...overrides }, extensions.effects);
+}
 function commandRegistry(additions = {}) {
   const executors = registry(
     commands,
@@ -68,7 +77,7 @@ export function createEngine({
   const handlers = {
     commands: commandRegistry(extensions.commands),
     conditions: registry(conditions, extensions.conditions),
-    effects: registry(
+    effects: effectRegistry(
       {
         ...cardEffects,
         ...survivalEffects,
@@ -76,7 +85,7 @@ export function createEngine({
         ...decisionEffects,
         ...commandEffects,
       },
-      extensions.effects,
+      extensions,
     ),
   };
   const rules = (extensions.rules ?? []).map((rule) => ({

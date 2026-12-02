@@ -13,9 +13,10 @@ export function CaravanSelection({
   onStart,
   onBack,
   onSettings,
+  startLabel,
 }) {
   const el = html(
-    '<main class="caravan-select"><header class="caravan-select-header"><button class="quiet-button" data-back>← Retour au menu</button><span class="eyebrow">Préparer le départ</span><button class="quiet-button" data-settings>Paramètres</button></header><section class="caravan-select-content"><p class="eyebrow">Une tribu, une voie</p><h1 tabindex="-1">Choisissez votre caravane</h1><p class="caravan-select-intro">Les mêmes compagnons, trois traditions pour traverser les salines.</p><div class="caravan-tabs" role="group" aria-label="Choisir une caravane">' +
+    '<main class="caravan-select"><header class="caravan-select-header"><button class="quiet-button" data-back>← Retour au menu</button><span class="eyebrow">Préparer le départ</span><button class="quiet-button" data-settings>Paramètres</button></header><section class="caravan-select-content"><h1 tabindex="-1">Choisissez votre caravane</h1><p class="caravan-select-intro">Les compagnons de départ sont les mêmes. Choisissez le bonus de votre bannière.</p><div class="caravan-tabs" role="group" aria-label="Choisir une caravane">' +
       caravans
         .map(
           (c) =>
@@ -40,10 +41,6 @@ export function CaravanSelection({
             icon(c.domain) +
             '</span><span class="caravan-name">' +
             esc(c.name) +
-            '</span><span class="caravan-motto">' +
-            esc(c.motto) +
-            '</span><span class="caravan-description">' +
-            esc(c.description) +
             '</span><span class="caravan-bonus"><small>Votre bannière</small>' +
             esc(c.bonus) +
             '</span><span class="caravan-choice-state" aria-hidden="true">Choisir cette caravane</span></label>',
@@ -68,7 +65,7 @@ export function CaravanSelection({
         .join("") +
       '</select></label><label>Graine (facultatif)<input data-seed aria-label="Graine de l’expédition" inputmode="numeric" placeholder="Aléatoire à chaque départ" value="' +
       esc(seed) +
-      '"><small>Laisser vide pour un nouveau tirage.</small></label></div></section><footer class="caravan-select-footer"><p>Votre choix s’applique à cette expédition.</p><button class="primary-button" data-depart></button></footer></main>',
+      '"><small>Même graine et mêmes paramètres : même départ.</small></label></div></section><footer class="caravan-select-footer"><p>Votre choix s’applique à cette expédition.</p><button class="primary-button" data-depart></button></footer></main>',
   );
   const update = () => {
     const choice = caravans.find(
@@ -81,7 +78,7 @@ export function CaravanSelection({
       ),
     );
     el.querySelector("[data-depart]").textContent =
-      "Partir avec les " + (choice?.name ?? "Bâtisseurs") + " →";
+      startLabel ?? "Partir avec les " + (choice?.name ?? "Bâtisseurs") + " →";
   };
   el.querySelectorAll('input[name="caravan"]').forEach(
     (input) =>

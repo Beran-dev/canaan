@@ -55,7 +55,7 @@ export const talentEffects = {
       if (!ctx.state.triggerUses[key]) {
         ctx.state.triggerUses[key] = 1;
         pending.prevented = 1;
-        ctx.emit("protected", { cardId: target.id });
+        ctx.emit("protected", { cardId: target.id, objectiveId: event.objectiveId, source: event.source, protection: "watchers" });
         return;
       }
     }
@@ -66,7 +66,7 @@ export const talentEffects = {
     if (guardian && !ctx.state.triggerUses[key]) {
       ctx.state.triggerUses[key] = 1;
       pending.cardId = guardian.id;
-      ctx.emit("intercepted", { cardId: guardian.id, protectedId: target.id });
+      ctx.emit("intercepted", { cardId: guardian.id, protectedId: target.id, objectiveId: event.objectiveId, source: event.source });
     }
   },
 };

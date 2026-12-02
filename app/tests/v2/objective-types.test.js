@@ -35,7 +35,7 @@ test("objective type follows its actual reward rather than its id or skill requi
 });
 test("principal icons include only eligible preparations and mark obtained ones", () => {
   const main = JOURNEY_REGIONS.marsh.main;
-  assert.deepEqual(preparationTypes(main), ["ouvrage", "itineraire"]);
+  assert.deepEqual(preparationTypes(main), ["itineraire", "ouvrage"]);
   const html = preparationLegend(
     { region: { preparations: ["passage", "ouvrage"] } },
     main,

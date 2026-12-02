@@ -23,9 +23,9 @@ test("the authored route graph has no dead ends before Canaan and exposes its pr
         ROUTE_NODES.find((n) => n.id === next).depth,
         node.depth + 1,
       );
-    const condition = region.main.condition.rules.find(
-      (c) => c.type === "preparations",
-    );
+    const d=region.main.dangers;
+    const condition = {tags:[d.entry,d.wave?.mainProtection,d.wave?.secondaryProtection,d.wave?.periodProtection,d.growth?.protection].filter(Boolean),amount:1};
+    assert.equal(region.main.condition.type,"total");
     const tags = new Set(
       region.encounters
         .flatMap((o) => o.rewards)
@@ -114,7 +114,7 @@ test("route entry is irreversible and resets hunger only when the next region be
 test("a real first-region victory and both travel boundaries survive save/replay", () => {
   const reference = JSON.parse(
     fs.readFileSync(
-      new URL("../fixtures/v2-diverse-journeys.json", import.meta.url),
+      new URL("../fixtures/v2-objectives-journeys.json", import.meta.url),
     ),
   )[0];
   const session = new JourneySession(reference.save.options);
@@ -165,7 +165,7 @@ test("branches converge on Canaan and victory occurs only after its main objecti
 });
 test("recorded full expeditions reach Canaan through both branches without fixture shortcuts", () => {
   const references = JSON.parse(
-    fs.readFileSync(new URL("../fixtures/v2-diverse-journeys.json", import.meta.url)),
+    fs.readFileSync(new URL("../fixtures/v2-objectives-journeys.json", import.meta.url)),
   );
   for (const reference of references) {
     const session = new JourneySession();
@@ -176,7 +176,7 @@ test("recorded full expeditions reach Canaan through both branches without fixtu
     assert.deepEqual(s.journey.path, [
       "salt-region",
       reference.branch,
-      reference.branch === "marsh" ? "oasis" : "ruins",
+      reference.route.split("/")[1],
       "highlands",
       "canaan",
     ]);

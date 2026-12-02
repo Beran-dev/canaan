@@ -1,3 +1,4 @@
+import { cardLabel, cardRole, namedText, equipmentLabel } from "./names.js";
 import { tokenMarkup } from "./TokenFace.js";
 import { html, escapeHtml as esc } from "../dom.js";
 import { findCard } from "../../domain/v2/zones.js";
@@ -19,19 +20,19 @@ export function CardChoices(state, decision, onChoose) {
     equipment = cards.every((o) => o.equipment),
     recruitment = !equipment && cards.some((o) => o.cardPreview?.type === "minion");
   const el = html(
-    '<section class="equipment-choice card-choice"><p class="eyebrow">À vous de choisir</p><h2>' +
-      esc(decision.title) +
-      "</h2><p>" +
+    '<section class="equipment-choice card-choice"><h2>' +
+      esc(namedText(decision.title, state.region.id)) +
+      "</h2>" +
       (recruitment
-        ? "Choisissez une recrue. Elle rejoint la défausse et pourra être piochée ensuite."
+        ? "<p>La recrue rejoint la défausse.</p>"
         : equipment
-          ? "Choisissez un des membres qui ont accompli cet objectif."
-          : "Choisissez une carte. Son effet est indiqué sous son illustration.") +
-      '</p><div class="reward-member-grid"></div><nav class="reward-pagination" aria-label="Autres cartes"><button class="secondary-button" data-prev aria-label="Cartes précédentes">←</button><span aria-live="polite"></span><button class="secondary-button" data-next aria-label="Cartes suivantes">→</button></nav><div class="card-choice-actions"></div></section>',
+          ? "<p>Équipez un membre du groupe qui a réussi l’objectif.</p>"
+          : "") +
+      '<div class="reward-member-grid"></div><nav class="reward-pagination" aria-label="Autres cartes"><button class="secondary-button" data-prev aria-label="Cartes précédentes">←</button><span aria-live="polite"></span><button class="secondary-button" data-next aria-label="Cartes suivantes">→</button></nav><div class="card-choice-actions"></div></section>',
   );
   if (equipment && cards.length) {
     const domain = cards[0].equipment.domain;
-    const image = html(`<figure class="equipment-offer-art"><img src="${illustrationUrl('item-equipment-' + domain)}" alt="Équipement ${esc(labels[domain])}" width="100" height="100"><figcaption>Équipement ${esc(labels[domain])} +${cards[0].equipment.amount}</figcaption></figure>`);
+    const image = html(`<figure class="equipment-offer-art"><img src="${illustrationUrl('item-equipment-' + domain)}" alt="${esc(equipmentLabel(cards[0].equipment))}" width="100" height="100"><figcaption>${esc(equipmentLabel(cards[0].equipment))}</figcaption></figure>`);
     el.querySelector('.reward-member-grid').before(image);
   }
   for (const option of actions) {
@@ -51,7 +52,7 @@ export function CardChoices(state, decision, onChoose) {
     for (const option of cards.slice(page * size, (page + 1) * size)) {
       const card = choiceCard(state, option),
         power = card.type === "power";
-      const action = option.equipment
+      const action = state.campaign && option.actionLabel ? option.actionLabel : option.equipment
         ? "Recevoir +" +
           option.equipment.amount +
           " " +
@@ -61,7 +62,7 @@ export function CardChoices(state, decision, onChoose) {
             ? "Placer au-dessus de la pioche"
             : "Choisir cette carte"));
       const replacement =
-        option.equipment && card.equipment
+        !state.campaign && option.equipment && card.equipment
           ? "<small>Remplace +" +
             card.equipment.amount +
             " " +
@@ -74,9 +75,9 @@ export function CardChoices(state, decision, onChoose) {
           '" data-reward-card="' +
           esc(card.id) +
           '" aria-label="' +
-          esc(option.label ?? card.name) +
+          esc(namedText(option.label, state.region.id) ?? cardLabel(card)) +
           '">' +
-          tokenMarkup(state, card) +
+          tokenMarkup(state, card) + (cardRole(card) ? `<span class="reward-role">${esc(cardRole(card))}</span>` : "") +
           '<span class="reward-equipment">' +
           esc(action) +
           replacement +

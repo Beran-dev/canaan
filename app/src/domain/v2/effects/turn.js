@@ -25,7 +25,7 @@ export const turnEffects = {
   preparation(ctx, e) {
     if (!ctx.state.region.preparations.includes(e.tag))
       ctx.state.region.preparations.push(e.tag);
-    ctx.emit("preparation", { tag: e.tag });
+    ctx.emit("preparation", { tag: e.tag, objectiveId: e.objectiveId });
   },
   complete(ctx, e) {
     const o = ctx.state.objectives.find((o) => o.id === e.objectiveId);
@@ -49,7 +49,7 @@ export const turnEffects = {
       ...o.rewards.map((r) => ({
         ...r,
         objectiveId: r.objectiveId ?? o.id,
-        ...(r.type === "equip-offer" ? { eligibleCardIds: participants } : {}),
+        ...(["equip-offer", "heal-offer"].includes(r.type) ? { eligibleCardIds: participants } : {}),
       })),
       { type: "replace", objectiveId: o.id },
     ]);
@@ -104,6 +104,7 @@ export const turnEffects = {
     const o = ctx.state.objectives.find((o) => o.id === e.objectiveId && o.status === "active");
     if (!o) return;
     const effect = e.effects[0];
+    if (effect.type === "site-danger" && (o.occupiedTurns ?? 0) < effect.from) return;
     if (effect.type === "occupied-damage" && (o.occupiedTurns ?? 0) < effect.from) return;
     if (effect.type === "hold-damage" && o.holdCount !== 1) return;
     if (effect.type === "increase-threshold" && ((o.occupiedTurns ?? 0) < effect.from || (o.thresholdIncreases ?? 0) >= effect.cap)) return;

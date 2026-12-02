@@ -1,0 +1,27 @@
+const {checkScrollAnimation}=require('./scroll-animation-checks.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
+exports.checkJourneyStories=async(page,out,{resize=async width=>page.setViewportSize({width,height:width===390?690:850})}={})=>{
+ await fs.mkdir(out,{recursive:true});
+ await page.locator('[data-start]').click();await page.locator('[data-seed]').fill('42');await page.locator('[data-depart]').click();await page.locator('.prologue-screen').waitFor();
+ const initialSave=await page.evaluate(()=>localStorage.getItem('canaan.v2.journey-save'));
+ for(const width of [1140,825,390]){
+  await resize(width);await checkScrollAnimation(page,out,'prologue-'+width);const fits=await page.locator('.prologue-screen').evaluate(el=>{const p=el.querySelector('.prologue-text').getBoundingClientRect(),button=el.querySelector('[data-prologue-start]').getBoundingClientRect();return p.left>=0&&p.right<=innerWidth&&p.top>=0&&p.bottom<=innerHeight&&button.top>=0&&button.bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth+1;});assert.ok(fits,'prologue '+width);
+  await page.screenshot({path:path.join(out,'prologue-'+width+'.png')});
+ }
+ assert.equal(await page.evaluate(()=>localStorage.getItem('canaan.v2.journey-save')),initialSave);
+ await page.locator('[data-prologue-start]').click();await page.waitForSelector('.v2-shell[data-resolving="false"]');assert.equal(await page.evaluate(()=>localStorage.getItem('canaan.v2.journey-save')),initialSave);
+ const fixtures=JSON.parse(await fs.readFile(path.resolve(__dirname,'../tests/fixtures/v2-diverse-journeys.json'),'utf8'));
+ const camp=await page.evaluate(async reference=>{const {JourneySession}=await import('/src/application/v2/JourneySession.js');const s=new JourneySession(reference.save.options);for(const cmd of reference.firstCamp){const r=s.send(cmd);if(r.error)throw Error(r.error);}const state=s.getState();localStorage.setItem('canaan.v2.journey-save',JSON.stringify(s.exportSave()));return state;},fixtures[0]);assert.equal(camp.phase,'camp');
+ const savedCamp=await page.evaluate(()=>localStorage.getItem('canaan.v2.journey-save'));await page.reload();await page.locator('[data-resume]').click();await page.locator('.camp-screen .journey-story').waitFor();assert.match(await page.locator('.camp-screen .journey-story').textContent(),/franchi Namar/);assert.equal(await page.evaluate(()=>localStorage.getItem('canaan.v2.journey-save')),savedCamp);
+ const next=page.locator('.camp-screen [data-next]');
+ if(await next.isEnabled()){await next.click();assert.equal(await page.locator('.camp-screen .story-unfurl').count(),0,'camp pagination must not replay the opening');}
+ let camps=0,finals=0;
+ for(const width of [1140,825,390]){
+  await resize(width);
+  for(const id of ['salt-region','marsh','pass','oasis','ruins','highlands']){
+   const result=await page.evaluate(async({state,id})=>{const {CampScreen}=await import('/src/ui/v2/JourneyScreens.js'),{REGION_EPILOGUES}=await import('/src/content/v2/journey-stories.js');const s=structuredClone(state);s.region.id=id;const before=JSON.stringify(s);window.storyLeave=false;const root=document.querySelector('#app');root.className='screen-menu';root.replaceChildren(CampScreen(s,{onHeal:()=>{},onLeave:()=>window.storyLeave=true,onMenu:()=>{},onSettings:()=>{},onPage:()=>{}}));const story=root.querySelector('.journey-story');return{same:JSON.stringify(s)===before,count:root.querySelectorAll('.journey-story').length,text:story.querySelector('p').textContent,expected:REGION_EPILOGUES[id].text,documentFits:document.documentElement.scrollWidth<=innerWidth+1};},{state:camp,id});assert.ok(result.same&&result.documentFits);assert.equal(result.count,1);assert.equal(result.text,result.expected);await page.locator('[data-leave]').click();assert.ok(await page.evaluate(()=>window.storyLeave));if(id==='highlands')await checkScrollAnimation(page,out,'camp-'+width);if(id==='highlands')await page.screenshot({path:path.join(out,'camp-'+width+'.png')});camps++;
+  }
+  const end=await page.evaluate(async save=>{const {JourneySession}=await import('/src/application/v2/JourneySession.js'),{EndScreen}=await import('/src/ui/v2/EndScreen.js'),{REGION_EPILOGUES}=await import('/src/content/v2/journey-stories.js');const s=new JourneySession();const state=s.restore(save),before=JSON.stringify(state),root=document.querySelector('#app');root.className='screen-menu';root.replaceChildren(EndScreen(state,s.options,{onNew:()=>{},onReplay:()=>{},onMenu:()=>{},onExport:()=>{},onObjective:()=>{}}));return{unchanged:before===JSON.stringify(state),text:root.querySelector('.journey-story p')?.textContent,expected:REGION_EPILOGUES.canaan.text,documentFits:document.documentElement.scrollWidth<=innerWidth+1};},fixtures[0].save);assert.ok(end.unchanged&&end.documentFits);assert.equal(end.text,end.expected);await checkScrollAnimation(page,out,'arrival-'+width);await page.locator('[data-replay]').click();await page.screenshot({path:path.join(out,'arrival-'+width+'.png')});finals++;
+ }
+ const result={animationViews:9,reducedMotionViews:9,prologues:3,campViews:camps,finalViews:finals,campResume:true,readOnlyPresentation:true,saveUnchanged:await page.evaluate(()=>localStorage.getItem('canaan.v2.journey-save'))===savedCamp};assert.ok(result.saveUnchanged);await fs.writeFile(path.join(out,'stories.json'),JSON.stringify(result,null,2));return result;
+};

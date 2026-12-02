@@ -11,6 +11,7 @@ export function preparationTypes(objective) {
           .map((r) => r.tag),
       ),
     ];
+  if (objective.dangers) { const d=objective.dangers; return [...new Set([d.entry,d.wave?.mainProtection,d.wave?.secondaryProtection,d.wave?.periodProtection,d.growth?.protection].filter(Boolean))]; }
   const collect = (c) =>
     c.type === "preparations" ? c.tags : (c.rules ?? []).flatMap(collect);
   return [...new Set(collect(objective.condition))];

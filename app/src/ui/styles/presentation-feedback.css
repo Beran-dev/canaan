@@ -1,0 +1,121 @@
+.target-forecast {
+  position: fixed; inset: auto; margin: 0; padding: 12px 15px;
+  width: min(310px, calc(100vw - 16px)); box-sizing: border-box;
+  color: #34291e; background: #f4e7cdf7; border: 2px solid #9c7b43;
+  border-radius: 5px; box-shadow: 0 6px 18px #17130f66; pointer-events: none;
+  max-height: calc(100dvh - 16px); overflow: auto;
+}
+.target-forecast strong { display: block; font: 20px/1.15 var(--serif); }
+.target-forecast p { font: 12px/1.4 var(--sans); margin: 6px 0 0; }
+.target-forecast.is-danger { border-color: #9d4837; }
+.target-forecast.is-danger strong { color: #873a2b; }
+.neutralized-label { color: #466044; font-size: 12px; font-weight: 700; }
+.antagonist-neutralized .objective-landscape { filter: saturate(.25); }
+.antagonist-neutralized .objective-type-label { color: #466044; }
+.effect-neutral { border-color: #9b845d; }
+.effect-caption-title:empty { display: none; }
+
+/* The heading contains both an eyebrow and a multiline name, not one text row. */
+.v2-shell .main-objective .objective-content,
+.v2-shell .main-objective.is-ready .objective-content,
+.v2-shell .campaign-board .main-objective:has(.threshold-domain) .objective-content {
+  grid-template-rows: minmax(58px, auto) 18px 6px auto auto minmax(26px, 1fr);
+  row-gap: 2px;
+}
+.v2-shell .main-objective .objective-title { align-items: flex-start; }
+.v2-shell .main-objective .objective-title h2 {
+  display: block; overflow: visible; -webkit-line-clamp: unset;
+  font-size: 18px; line-height: 1.12;
+}
+.v2-shell .campaign-board { grid-template-rows: 200px minmax(0, 1fr); }
+.v2-shell .campaign-board .main-objective .objective-content,
+.v2-shell .campaign-board .main-objective.is-ready .objective-content { padding-inline: 22px; }
+.v2-shell .journal h2 { font-size: 20px; line-height: 1.2; }
+.v2-shell .antagonist-objective .objective-content,
+.v2-shell .antagonist-objective.is-ready .objective-content {
+  display: grid;
+  grid-template-rows: minmax(48px, auto) 18px 6px 20px minmax(24px, 1fr) 30px;
+  gap: 2px;
+  padding: 12px 8px 8px;
+}
+.v2-shell .antagonist-objective .objective-title { min-height: 0; align-items: flex-start; }
+.v2-shell .antagonist-objective .objective-progress,
+.v2-shell .antagonist-objective progress,
+.v2-shell .antagonist-objective .objective-rule { margin: 0; }
+.v2-shell .antagonist-objective .attached-members { min-height: 0; align-items: center; }
+.v2-shell .antagonist-objective .objective-effects { margin: 0; min-height: 0; }
+
+@media (min-width: 621px) and (max-width: 900px) {
+  .v2-shell .secondary-objective .objective-title { min-height: 0; align-items: flex-start; }
+  .v2-shell .secondary-objective .objective-title h2 { font-size: 15px; line-height: 1.12; }
+  .v2-shell .secondary-objective .objective-content,
+  .v2-shell .secondary-objective.is-ready .objective-content {
+    display: grid;
+    grid-template-rows: minmax(74px, auto) 20px 6px minmax(22px, auto) minmax(0, 1fr) 34px;
+    gap: 2px;
+    padding: 12px 8px 8px;
+  }
+  .v2-shell .secondary-objective .objective-progress,
+  .v2-shell .secondary-objective progress,
+  .v2-shell .secondary-objective .objective-rule { margin: 0; }
+  .v2-shell .secondary-objective .attached-members { min-height: 0; align-items: center; }
+  .v2-shell .secondary-objective .objective-effects { margin: 0; min-height: 0; }
+  .v2-shell .objective-effects .reward-icons,
+  .v2-shell .objective-effects .objective-safe-signals,
+  .v2-shell .objective-effects .objective-danger-signals { gap: 3px; }
+  .v2-shell .objective-effects .reward-icon,
+  .v2-shell .objective-effects .objective-threat-icon {
+    min-height: 24px; height: 24px; box-sizing: border-box; padding: 2px 4px;
+  }
+  .v2-shell .objective-effects .reward-icon .icon,
+  .v2-shell .objective-effects .objective-threat-icon .icon { width: 14px; height: 14px; }
+  .v2-shell .objective-effects .reward-icon b { font-size: 10px; }
+  .v2-shell .antagonist-objective .objective-content,
+  .v2-shell .antagonist-objective.is-ready .objective-content {
+    grid-template-rows: minmax(48px, auto) 18px 6px 20px minmax(24px, 1fr) 30px;
+  }
+  .v2-shell .game-header { gap: 12px; padding-inline: 14px; }
+  .v2-shell .game-header nav { gap: 6px; }
+}
+@media (max-width: 620px) {
+  .v2-shell .campaign-board { display: grid; grid-template-rows: 174px minmax(0, 1fr); gap: 16px; }
+  .v2-shell .campaign-board .main-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; height: auto; }
+  .v2-shell .campaign-board .main-slot > .objective { min-height: 0; }
+  .v2-shell .campaign-board .secondary-grid { grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .v2-shell .campaign-board .objective::before { inset: -8px -4px; }
+  .v2-shell .campaign-board .main-objective .objective-content,
+  .v2-shell .campaign-board .main-objective.is-ready .objective-content { padding: 8px 10px; }
+  .v2-shell .main-objective .objective-content,
+  .v2-shell .main-objective.is-ready .objective-content,
+  .v2-shell .campaign-board .main-objective:has(.threshold-domain) .objective-content {
+    grid-template-rows: minmax(50px, auto) 16px 5px auto auto minmax(26px, 1fr);
+  }
+  .v2-shell .main-objective .objective-title h2 { font-size: 14px; }
+  .v2-shell .campaign-board .main-objective .objective-reward { flex-wrap: wrap; }
+  .v2-shell .campaign-board .antagonist-objective .objective-content,
+  .v2-shell .campaign-board .antagonist-objective.is-ready .objective-content {
+    grid-template-rows: minmax(42px, auto) 16px 5px 18px minmax(22px, 1fr) 24px;
+    gap: 1px; padding: 8px;
+  }
+  .v2-shell .campaign-board .antagonist-objective .objective-title h2 { font-size: 14px; }
+  .v2-shell .campaign-board .secondary-objective:not(.antagonist-objective) .objective-content {
+    display: grid;
+    grid-template-rows: minmax(30px, auto) 5px 20px minmax(32px, 1fr) 24px;
+    gap: 2px; padding: 8px;
+  }
+  .v2-shell .campaign-board .secondary-objective:not(.antagonist-objective) .objective-progress { display: none; }
+  .v2-shell .campaign-board .secondary-objective .objective-title { min-height: 0; align-items: flex-start; }
+  .v2-shell .campaign-board .secondary-objective .objective-title h2 { font-size: 14px; line-height: 1.1; }
+  .v2-shell .campaign-board .secondary-objective .objective-title small { display: none; }
+  .v2-shell .campaign-board .secondary-objective progress,
+  .v2-shell .campaign-board .secondary-objective .objective-rule { margin: 0; }
+  .v2-shell .campaign-board .secondary-objective .objective-effects { margin: 0; min-height: 0; }
+  .v2-shell .campaign-board .attached-members { min-height: 0; align-items: center; }
+  .v2-shell .campaign-board .objective-effects .reward-icon,
+  .v2-shell .campaign-board .objective-effects .objective-threat-icon { min-height: 20px; height: 20px; padding: 1px 3px; box-sizing: border-box; }
+  .v2-shell .campaign-board .objective-effects .icon { width: 12px; height: 12px; }
+  .v2-shell .campaign-board .objective-effects b { font-size: 9px; }
+  .v2-shell .campaign-board .objective-effects .reward-icons,
+  .v2-shell .campaign-board .objective-effects .objective-safe-signals,
+  .v2-shell .campaign-board .objective-effects .objective-danger-signals { gap: 2px; }
+}

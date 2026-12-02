@@ -40,8 +40,8 @@ for (const [id, { label, ...camp }] of Object.entries(SIMULATION_DIFFICULTIES))
     assert.equal(r.state.phase, "camp");
     assert.equal(r.state.resources.supplies, camp.supplies);
     assert.equal(r.state.journey.healingRemaining, camp.healing);
-    if (id === "normal") assert.equal(r.state.rulesetId, "canaan.v2.journey.8");
-    else assert.notEqual(r.state.rulesetId, "canaan.v2.journey.8");
+    if (id === "normal") assert.equal(r.state.rulesetId, "canaan.v2.journey.11");
+    else assert.notEqual(r.state.rulesetId, "canaan.v2.journey.11");
   });
 test("advancement counts only completed stages and distinguishes victory", () => {
   assert.equal(advancement({ phase: "lost", region: { index: 1 } }), 0);

@@ -1,3 +1,4 @@
+import { cardLabel } from "./names.js";
 import { html, escapeHtml as esc } from "../dom.js";
 import { talentLabels, powerText } from "./presenters.js";
 import { tokenMarkup } from "./TokenFace.js";
@@ -8,7 +9,7 @@ import { minimumPowerCost } from "../../domain/v2/modifiers.js";
 let handSizeObserver;
 export function RegionHand(
   state,
-  { selected, onSelect, onDrag, onPlayGlobal, onDropObjective },
+  { selected, onSelect, onDrag, onPlayGlobal, onDropObjective, onTargetPreview },
 ) {
   handSizeObserver?.disconnect();
   const el = html(
@@ -34,9 +35,9 @@ export function RegionHand(
     String(Math.max(1, state.zones.hand.length - 1)),
   );
   el.querySelector("[data-prev]").onclick = () =>
-    row.scrollBy({ left: -row.clientWidth * 0.8, behavior: "smooth" });
+    row.scrollBy({ left: -row.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? "instant" : "smooth" });
   el.querySelector("[data-next]").onclick = () =>
-    row.scrollBy({ left: row.clientWidth * 0.8, behavior: "smooth" });
+    row.scrollBy({ left: row.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? "instant" : "smooth" });
   for (const c of state.zones.hand) {
     const power = c.type === "power";
     const unavailable =
@@ -56,7 +57,7 @@ export function RegionHand(
         (selected === c.id) +
         '" aria-label="' +
         esc(
-          c.name +
+          cardLabel(c) +
             (power
               ? ". " + powerText(c) + ". Coût " + c.commandCost
               : " · " + c.hp + "/" + c.maxHp + " PV"),
@@ -108,11 +109,12 @@ export function RegionHand(
       targetAt: (x, y) => {
         const hit = document.elementFromPoint(x, y);
         const board = hit?.closest(".board");
-        if (!board || board.closest("[inert]")) return null;
+        if (!board || board.closest("[inert]")) { onTargetPreview?.(null); return null; }
         if (canPlayGlobalPower(state, c))
           return { element: board, global: true, commit: () => onPlayGlobal?.(c.id) };
         const element = hit.closest(".objective");
         const objective = state.objectives.find((o) => element?.id === "objective-" + o.id);
+        onTargetPreview?.(objective?.id ?? null, c.id);
         return objective && canTargetObjective(state, c, objective)
           ? { element, commit: () => onDropObjective?.(objective.id, c.id) }
           : null;

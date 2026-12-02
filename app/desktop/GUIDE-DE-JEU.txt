@@ -1,10 +1,11 @@
 CANAAN — GUIDE DE JEU
-Version testeurs 0.2.0 — Règles journey.8 — 25 octobre 2026
+Version testeurs 0.4.4 — Règles journey.8 — 28 octobre 2026
 
 VOTRE BUT
 
-Mener une caravane jusqu'à Canaan en cinq régions : Salines ; Marais ou
-Défilé ; Oasis ou Cité ensevelie ; Hauts plateaux ; Canaan. Les quatre
+Mener une caravane jusqu'à Canaan en cinq régions : salines de Namar ;
+marais de Sarel ou défilé de Kédran ; oasis de Tazir ou cité de Méren ;
+hauts de Rémat ; portes de Canaan. Les quatre
 parcours sont fixes. À chaque région, le grand parchemin indique les
 préparatifs autorisés, leur nombre requis et l'influence à atteindre.
 
@@ -37,6 +38,13 @@ peuvent être masqués lorsque les pièces se superposent ; le survol les révè
 Les récompenses sont expliquées au survol, au focus ou au clic sur leur icône.
 Le bouton i d'un objectif donne ses règles complètes.
 
+Les compagnons ont un prénom ; leur fonction reste indiquée dans les fiches
+et les panneaux de survol. Les petits récits sont facultatifs et ne donnent
+aucun effet supplémentaire. Les fiches présentent aussi l’histoire de
+l’équipement porté. Reprendre ou Échap ferme une fiche sans agir sur la partie.
+La carte du trajet indique votre position, les régions traversées et les
+destinations suivantes. Sur une fenêtre étroite, elle défile horizontalement.
+
 JOUER LES CARTES
 
 Membre : clic puis objectif, ou glisser-déposer sur l'objectif.
@@ -66,7 +74,7 @@ Ces effets ne couvrent ni les échéances régionales, ni la pression du princip
 ni le coût d'un raccourci, ni la famine. Les protections de lieu ne se cumulent pas.
 
 Marche forcée coûte 1 vivre et donne +3 au total d'un domaine d'un objectif
-pour le tour, pas +3 par membre. Travail de nuit avance une tenue au prix
+pour le tour, pas +3 par membre. Labeur de nuit avance une tenue au prix
 d'une blessure ; si le groupe perd son seuil, la tenue est interrompue.
 Préparatifs minutieux réduit un seuil sur un lieu vide sans approche.
 Le texte de chaque carte précise son coût, sa durée et ses limites.

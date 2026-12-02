@@ -19,6 +19,7 @@ function fixture(double = false) {
   const i = s.region.remaining.findIndex((o) => o.id === "escort"),
     [escort] = s.region.remaining.splice(i, 1);
   s.objectives[1] = { ...escort, attached: [], status: "active", bornTurn: 0 };
+  s.objectives[1].rewards=[{type:"recruit-offer"}];
   if (double)
     s.objectives[1].rewards = [
       { type: "recruit-offer" },
@@ -48,7 +49,7 @@ test("refuge recruitment offers three visible previews including its tactical re
     assert(c.hp > 0);
     assert(!findCard(s, c.id));
   }
-  for (const region of Object.values(JOURNEY_REGIONS))
+  for (const region of Object.values(JOURNEY_REGIONS).filter(r=>["salt-region","pass","ruins","canaan","oasis"].includes(r.id)))
     assert(
       region.encounters
         .find((o) => o.id === "escort")
@@ -121,7 +122,7 @@ test("a recruit survives camp and can die permanently from famine", () => {
 });
 test("pending recruitment and the new member are reproduced by save and replay", () => {
   const ref = JSON.parse(
-    fs.readFileSync(new URL("../fixtures/v2-diverse-journeys.json", import.meta.url)),
+    fs.readFileSync(new URL("../fixtures/v2-objectives-journeys.json", import.meta.url)),
   )[0];
   const session = new JourneySession(ref.save.options);
   for (const c of ref.save.commands) {

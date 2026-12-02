@@ -1,8 +1,12 @@
 CANAAN — FICHE DE TEST VOLONTAIRE
-Version testeurs 0.2.0 — Règles journey.8 — 25 octobre 2026
+Version testeurs 0.4.4 — Règles journey.8 — 28 octobre 2026
 
 Une partie interrompue, une défaite ou un passage incompris sont des retours
 utiles. Il n'est pas nécessaire de gagner. Vous pouvez arrêter quand vous voulez.
+
+Pour cette version, vous pouvez aussi noter si vous reconnaissez les compagnons
+par leur prénom, si les noms de lieux et la carte aident à situer le voyage,
+et quels petits récits vous restent en mémoire. Il n’y a pas de réponse attendue.
 N'inscrivez ni nom ni information personnelle dans cette fiche.
 
 PREMIER ESSAI, SANS ACCOMPAGNEMENT
@@ -25,7 +29,7 @@ ne montre aucune information personnelle provenant d'une autre application.
 FICHE À COPIER OU À REMPLIR LIBREMENT
 
 Date :
-Version du jeu : 0.2.0 / règles journey.8
+Version du jeu : 0.4.4 / règles journey.8
 Résolution de fenêtre approximative :
 Caravane / difficulté :
 Graine (visible dans Paramètres pendant le voyage ou dans le bilan) :

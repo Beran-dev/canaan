@@ -1,3 +1,7 @@
+import { JourneyMap } from "./JourneyMap.js";
+import { GEOGRAPHY } from "../../content/v2/geography.js";
+import { JourneyStory } from "./JourneyStory.js";
+import { regionName, cardLabel, cardName } from "./names.js";
 import { html, escapeHtml as esc } from "../dom.js";
 import { cardArtStyle } from "../../infrastructure/illustrations.js";
 import { allMembers } from "../../domain/v2/zones.js";
@@ -11,7 +15,7 @@ import {
 import { conditionText } from "./presenters.js";
 
 function pathText(s) {
-  return s.journey.path.map((id) => routeNode(id).name).join(" → ");
+  return s.journey.path.map((id) => regionName(id)).join(" → ");
 }
 export function RouteScreen(
   s,
@@ -21,46 +25,29 @@ export function RouteScreen(
   const el = html(
     '<main class="journey-screen route-screen"><header><button class="quiet-button" data-back>← ' +
       (choosing ? "Menu" : "Retour au jeu") +
-      '</button><span class="eyebrow">Le chemin de Canaan</span><button class="quiet-button" data-settings>Paramètres</button></header><section class="journey-content"><p class="eyebrow">' +
-      (choosing ? "Une décision pour la caravane" : "Votre itinéraire") +
-      "</p><h1>" +
-      (choosing ? "Choisissez votre route" : "Cinq étapes, un voyage") +
+      '</button><button class="quiet-button" data-settings>Paramètres</button></header><section class="journey-content"><h1>' +
+      (choosing ? "Choisissez votre route" : "Votre itinéraire") +
       '</h1><p class="journey-path">' +
       esc(pathText(s)) +
-      '</p><div class="route-map" aria-label="Carte du trajet">' +
-      Array.from(
-        { length: JOURNEY_STAGES },
-        (_, depth) =>
-          "<div>" +
-          ROUTE_NODES.filter((n) => n.depth === depth)
-            .map(
-              (n) =>
-                '<span class="route-map-node ' +
-                (s.region.id === n.id
-                  ? "current"
-                  : s.journey.path.includes(n.id)
-                    ? "visited"
-                    : "") +
-                '">' +
-                esc(n.name) +
-                "</span>",
-            )
-            .join("") +
-          "</div>",
-      ).join('<span aria-hidden="true">→</span>') +
-      '</div><div class="route-options"></div></section><footer>Étape ' +
+      (choosing ? " · Le choix est définitif." : "") +
+      '</p><div class="geography-slot"></div><div class="route-options"></div></section><footer>Étape ' +
       s.region.index +
       " / " +
       JOURNEY_STAGES +
       " · " +
       s.resources.supplies +
-      " vivres · " +
-      (choosing
-        ? "Le choix est irréversible à l’entrée."
-        : "Canaan se trouve au terme de la cinquième étape.") +
+      " vivres" +
       "</footer></main>",
   );
+  const geography = el.querySelector(".geography-slot");
+  geography.append(JourneyMap(s));
   const content = el.querySelector(".journey-content");
+  if (choosing) {
+    const map = html('<details class="route-map-details"><summary>Voir la carte du voyage</summary></details>');
+    map.append(geography);
+    content.after(map);
+    el.classList.add("choosing-route");
+  }
   const parchment = html('<div class="route-parchment"></div>');
   for (const child of [...content.children]) {
     if (!child.classList.contains("route-options")) parchment.append(child);
@@ -74,8 +61,8 @@ export function RouteScreen(
       '<article class="route-card"><p class="eyebrow">' +
         (!node.next.length ? "Destination finale" : "Étape suivante") +
         "</p><h2>" +
-        esc(node.name) +
-        '</h2><p class="route-advantage">' +
+        esc(regionName(node.id)) +
+        '</h2><p class="route-place">' + esc(GEOGRAPHY[id].description) + '</p><p class="route-advantage">' +
         esc(node.advantage) +
         '</p><p class="route-risk">' +
         esc(node.risk) +
@@ -85,7 +72,7 @@ export function RouteScreen(
         (choosing
           ? '<button class="primary-button" data-choose ' +
             (busy ? "disabled" : "") +
-            ">Entrer dans cette région →</button>"
+            ">Vers " + esc(regionName(node.id)) + " →</button>"
           : "") +
         "</article>",
     );
@@ -104,12 +91,13 @@ export function CampScreen(
   { onHeal, onLeave, onMenu, onSettings, page = 0, onPage, busy = false },
 ) {
   const wounded = allMembers(s).filter((c) => c.hp < c.maxHp),
-    pages = Math.max(1, Math.ceil(wounded.length / 4));
+    pageSize = globalThis.matchMedia?.("(max-width: 620px)").matches ? 2 : 4,
+    pages = Math.max(1, Math.ceil(wounded.length / pageSize));
   page = Math.min(page, pages - 1);
   const el = html(
     '<main class="journey-screen camp-screen"><header><button class="quiet-button" data-menu>← Menu</button><span class="eyebrow">Une halte sur la route</span><button class="quiet-button" data-settings>Paramètres</button></header><section class="journey-content"><p class="eyebrow">' +
-      esc(s.region.name) +
-      ' traversée</p><h1>Le camp de la caravane</h1><p class="camp-summary">' +
+      esc(regionName(s.region)) +
+      ' · région traversée</p><h1>Le camp de la caravane</h1><p class="camp-summary">' +
       s.resources.supplies +
       " vivres / " +
       s.config.suppliesCap +
@@ -133,6 +121,12 @@ export function CampScreen(
       (busy ? "disabled" : "") +
       ">Choisir la prochaine étape →</button></footer></main>",
   );
+  const story = JourneyStory(s);
+  if (story) {
+    const account = html('<details class="camp-account"><summary>Récit de l’étape</summary></details>');
+    account.append(story);
+    el.querySelector(".journey-content").append(account);
+  }
   const grid = el.querySelector(".camp-members");
   if (!wounded.length)
     grid.append(
@@ -140,12 +134,12 @@ export function CampScreen(
         '<p class="camp-ready">Tous les survivants sont prêts à repartir.</p>',
       ),
     );
-  for (const c of wounded.slice(page * 4, page * 4 + 4)) {
+  for (const c of wounded.slice(page * pageSize, page * pageSize + pageSize)) {
     const button = html(
       '<button class="camp-member" data-card-id="' +
         esc(c.id) +
         '" aria-label="Soigner ' +
-        esc(c.name) +
+        esc(cardLabel(c)) +
         " : " +
         c.hp +
         "/" +
@@ -155,7 +149,7 @@ export function CampScreen(
         '><span class="camp-portrait" style="' +
         cardArtStyle(c) +
         '"></span><span><b>' +
-        esc(c.name) +
+        esc(cardName(c)) +
         "</b><span>" +
         c.hp +
         " / " +

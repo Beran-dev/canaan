@@ -1,17 +1,30 @@
+import { effectArrow } from "./EffectArrow.js";
 // Transient presentation coordinates only; never part of a save or command.
 const releases = new WeakMap();
+const capturedOrigins = new WeakMap();
 export function rememberTokenRelease(card, rect) { releases.set(card, rect); }
+export function captureTokenSource(card) {
+  if (!card) return null;
+  const copy = card.cloneNode(true);
+  const rect = releases.get(card) ?? (card.querySelector('.token-face') ?? card).getBoundingClientRect();
+  // Keep the original release for the sequential fallback (entry damage/choice).
+  releases.set(copy, rect);
+  capturedOrigins.set(copy, { dragged: releases.has(card) });
+  return copy;
+}
 
-export async function placeToken(source, target, ctx, cleanups) {
+export async function placeToken(source, target, ctx, cleanups, { landingOnToken = false } = {}) {
+  const dragged = capturedOrigins.get(source)?.dragged ?? releases.has(source);
   const release = releases.get(source);
   releases.delete(source);
   if (!source || !target || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const face = source.querySelector('.token-face') ?? source;
   const a = release ?? face.getBoundingClientRect();
   const b = target.getBoundingClientRect();
-  const size = Math.min(96, b.width * .55);
+  if (!dragged) effectArrow(a, target, "assign", ctx, cleanups);
+  const size = landingOnToken ? b.width : Math.min(96, b.width * .55);
   const x = b.left + b.width / 2 - a.left - a.width / 2;
-  const y = b.bottom - 48 - a.top - a.height / 2;
+  const y = (landingOnToken ? b.top + b.height / 2 : b.bottom - 48) - a.top - a.height / 2;
   const scale = size / a.width;
   // Keep the styling ancestor: the coin frame, portrait clipping and counters
   // all depend on `.bronze-token .token-face`, not on the face alone.

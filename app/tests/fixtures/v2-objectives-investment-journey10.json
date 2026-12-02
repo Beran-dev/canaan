@@ -1,0 +1,120 @@
+{
+  "format": "canaan-region",
+  "version": 1,
+  "rulesetId": "canaan.v2.journey.10",
+  "options": {
+    "seed": 7,
+    "banner": "builders",
+    "config": {},
+    "difficulty": "normal"
+  },
+  "commands": [
+    {
+      "type": "PLAY_POWER",
+      "cardId": "p1"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m8",
+      "objectiveId": "stelae"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m4",
+      "objectiveId": "stelae"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m2",
+      "objectiveId": "stelae"
+    },
+    {
+      "type": "END_TURN"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m11",
+      "objectiveId": "main"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m12",
+      "objectiveId": "main"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m3",
+      "objectiveId": "main"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m6",
+      "objectiveId": "main"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m5",
+      "objectiveId": "main"
+    },
+    {
+      "type": "END_TURN"
+    },
+    {
+      "type": "LEAVE_CAMP"
+    },
+    {
+      "type": "CHOOSE_ROUTE",
+      "regionId": "pass"
+    },
+    {
+      "type": "PLAY_POWER",
+      "cardId": "p1"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m11",
+      "objectiveId": "exceptional"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m3",
+      "objectiveId": "exceptional"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m4",
+      "objectiveId": "exceptional"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m7",
+      "objectiveId": "exceptional"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m8",
+      "objectiveId": "exceptional"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m6",
+      "objectiveId": "bridge"
+    },
+    {
+      "type": "CHOOSE_DECISION",
+      "decisionId": "decision-59",
+      "optionId": "repair"
+    },
+    {
+      "type": "END_TURN"
+    },
+    {
+      "type": "ASSIGN",
+      "cardId": "m9",
+      "objectiveId": "exceptional"
+    },
+    {
+      "type": "END_TURN"
+    }
+  ]
+}

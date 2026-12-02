@@ -1,0 +1,58 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createRegionEngine} from '../../src/application/v2/createRegionEngine.js';
+import {JOURNEY_REGIONS} from '../../src/content/v2/journey.js';
+import {moveCard,findCard,assertUniqueCards,allMembers} from '../../src/domain/v2/zones.js';
+import {JourneySession} from '../../src/application/v2/JourneySession.js';
+const act=(e,s,c)=>{const r=e.dispatch(s,c);assert.equal(r.error,null);assertUniqueCards(r.state);return r;};
+function fixture(id='salt-region'){
+ const e=createRegionEngine({journey:true,captureSnapshots:false}),s=e.createRun({seed:42,config:{handSize:17}}),r=structuredClone(JOURNEY_REGIONS[id]);
+ Object.assign(s.region,{id,name:r.name,remaining:r.encounters.slice(4),preparations:[],pressure:[]});s.objectives=[r.main,...r.encounters.slice(0,4)].map(o=>({...o,attached:[],status:'active',bornTurn:0}));
+ return {e,s};
+}
+function finish(e,r){let s=r.state;const events=[...r.events];while(s.decision){r=act(e,s,{type:'SKIP_REWARD',decisionId:s.decision.id});s=r.state;events.push(...r.events);}return {state:s,events};}
+test('entry is immediate, irreversible, protected only by an already acquired preparation',()=>{
+ for(const protectedEntry of [false,true]){let {e,s}=fixture();if(protectedEntry)s.region.preparations=['itineraire'];const hp=findCard(s,'m3').card.hp;const r=act(e,s,{type:'ASSIGN',cardId:'m3',objectiveId:'main'});assert.equal(findCard(r.state,'m3').card.hp,hp-(protectedEntry?0:1));assert.equal(findCard(r.state,'m3').objectiveId,'main');assert(e.dispatch(r.state,{type:'ASSIGN',cardId:'m3',objectiveId:'main'}).error);}
+});
+test('an exhausted entrant leaves the board immediately and contributes nothing',()=>{let {e,s}=fixture();findCard(s,'m3').card.hp=1;const r=act(e,s,{type:'ASSIGN',cardId:'m3',objectiveId:'main'});assert.equal(findCard(r.state,'m3').zone,'exhausted');assert.equal(r.state.objectives[0].attached.length,0);});
+test('victory cancels end dangers and consumption, but never refunds entry',()=>{let {e,s}=fixture('canaan');s.objectives[0].condition.amount=3;let r=act(e,s,{type:'ASSIGN',cardId:'m3',objectiveId:'main'});assert.equal(findCard(r.state,'m3').card.hp,2);const food=r.state.resources.supplies;r=act(e,r.state,{type:'END_TURN'});assert.equal(r.state.phase,'won');assert.equal(r.state.resources.supplies,food);assert(!r.events.some(v=>v.type==='threshold-increased'||v.type==='damage'));});
+test('global waves hit only current board groups, with deterministic ties and interception on that group',()=>{let {e,s}=fixture('marsh');s.objectives[0].condition.amount=999;for(const id of ['m3','m10'])moveCard(s,id,{objectiveId:'main'});findCard(s,'m10').card.hp=3;moveCard(s,'m1',{zone:'discard'});const reserve=allMembers(s).filter(c=>!['m3','m10'].includes(c.id)).map(c=>[c.id,c.hp]);const r=finish(e,act(e,s,{type:'END_TURN'}));assert.equal(findCard(r.state,'m10').card.hp,2);assert.deepEqual(reserve.map(([id])=>[id,findCard(r.state,id).card.hp]),reserve);});
+test('secondary survivors leave before global danger and group healing excludes the caravan',()=>{let {e,s}=fixture('highlands');s.turn=2;s.region.preparations=['passage'];s.objectives[0].condition.amount=999;const spring=structuredClone(JOURNEY_REGIONS.highlands.encounters.find(o=>o.id==='spring'));s.objectives[1]={...spring,attached:[],status:'active',bornTurn:0};for(const id of ['m3','m9','m10']){moveCard(s,id,{objectiveId:'spring'});findCard(s,id).card.hp=1;}findCard(s,'m6').card.hp=1;const r=finish(e,act(e,s,{type:'END_TURN'}));assert(!r.events.some(v=>v.type==='damage'));assert.equal(findCard(r.state,'m6').card.hp,1);});
+test('late preparations affect later effects that turn, without erasing acquired growth',()=>{let {e,s}=fixture('canaan');s.objectives[0].condition.amount=28;s.objectives[0].growth=6;moveCard(s,'m6',{objectiveId:'stelae'});moveCard(s,'m5',{objectiveId:'stelae'});const r=finish(e,act(e,s,{type:'END_TURN'}));assert(r.state.region.preparations.includes('itineraire'));assert.equal(r.state.objectives[0].condition.amount,29);assert.equal(r.state.objectives[0].growth,7);});
+test('Meren cap acquired late never lowers historical increases',()=>{let {e,s}=fixture('ruins');s.objectives[0].condition.amount=24;s.objectives[0].growth=4;s.region.preparations=['itineraire'];const r=act(e,s,{type:'END_TURN'});assert.equal(r.state.objectives[0].condition.amount,24);});
+test('Tazir protection never advances a scheduled wave; region-local countdown is persisted',()=>{let {e,s}=fixture('oasis');s.objectives[0].condition.amount=999;moveCard(s,'m10',{objectiveId:'main'});let r=act(e,s,{type:'END_TURN'});assert.equal(r.state.objectives[0].nextWave,2);s=r.state;s.region.preparations=['itineraire'];r=act(e,s,{type:'END_TURN'});assert.equal(r.state.objectives[0].nextWave,5);assert.equal(r.events.filter(v=>v.type==='damage').length,1);r=act(e,r.state,{type:'END_TURN'});assert(!r.events.some(v=>v.type==='damage'));assert.equal(r.state.objectives[0].nextWave,5);});
+test('local and global damage recalculate fragile target after exhaustion',()=>{let {e,s}=fixture('highlands');s.turn=2;s.objectives[0].condition.amount=999;const ex=s.objectives.find(o=>o.exceptional);for(const id of ['m6','m10'])moveCard(s,id,{objectiveId:ex.id});findCard(s,'m6').card.hp=1;const r=act(e,s,{type:'END_TURN'});assert.equal(findCard(r.state,'m6').zone,'exhausted');assert.equal(findCard(r.state,'m10').card.hp,3);assert.equal(r.events.filter(v=>v.type==='damage').length,2);});
+test('exceptional equipment offers require distinct surviving participants and may both be refused',()=>{
+ for(const refuse of [false,true]){let {e,s}=fixture('pass');s.objectives[0].condition.amount=999;const ex=s.objectives.find(o=>o.exceptional);for(const id of ['m3','m2','m4','m9','m10','m11'])moveCard(s,id,{objectiveId:ex.id});let r=act(e,s,{type:'END_TURN'});assert(r.state.decision);const first=r.state.decision.options[0].cardId;r=act(e,r.state,refuse?{type:'SKIP_REWARD',decisionId:r.state.decision.id}:{type:'CHOOSE_DECISION',decisionId:r.state.decision.id,optionId:first});assert(r.state.decision);if(!refuse)assert(!r.state.decision.options.some(o=>o.cardId===first));r=finish(e,r);const equipped=allMembers(r.state).filter(c=>c.equipment);assert.equal(equipped.length,refuse?0:1);assert.equal(r.state.objectives.filter(o=>o.exceptional).length,0);}
+});
+test('Audience and Guards reductions are additive and finite, and reserves never create a second exceptional',()=>{let {e,s}=fixture('canaan');s.objectives[0].condition.amount=100;const ex=s.objectives.find(o=>o.exceptional);ex.condition={type:'members',min:1};moveCard(s,'m6',{objectiveId:'exceptional'});const guards=structuredClone(JOURNEY_REGIONS.canaan.encounters.find(o=>o.id==='passage'));Object.assign(guards,{condition:{type:'members',min:1},attached:[],status:'active',bornTurn:0});guards.rewards=guards.approaches[0].rewards;delete guards.approaches;s.objectives[1]=guards;moveCard(s,'m3',{objectiveId:'passage'});const r=finish(e,act(e,s,{type:'END_TURN'}));assert.equal(r.state.objectives[0].condition.amount,94);assert.equal(r.events.filter(v=>v.type==='threshold-reduced').length,2);assert(!r.state.region.remaining.some(o=>o.exceptional));assert.equal(r.state.objectives.length,5);});
+test('all seven regions expose four initial offers and one finite exceptional; no historical pressure or pile damage survives',()=>{let ordinary=0;for(const r of Object.values(JOURNEY_REGIONS)){ordinary+=r.encounters.filter(o=>!o.exceptional).length;assert.equal(r.main.condition.type,'total');assert.equal(r.encounters.slice(0,4).filter(o=>o.exceptional).length,1);assert.equal(r.encounters.filter(o=>o.exceptional).length,1);assert.deepEqual(r.pressure,[]);for(const o of r.encounters){assert(!o.alarm&&!o.reinforcements);assert(!['random-member-damage','lose-supplies','hazard-groups'].includes(o.threat?.type));}}assert.equal(ordinary,57);});
+test('pending entry approach is serializable, refusal is free and committed entry paid once',()=>{let {e,s}=fixture();const o=structuredClone(JOURNEY_REGIONS['salt-region'].encounters.find(o=>o.id==='passage'));Object.assign(o,{attached:[],status:'active',bornTurn:0,dangers:{entry:'passage'}});s.objectives[1]=o;const initial=structuredClone(s),commands=[{type:'ASSIGN',cardId:'m3',objectiveId:'passage'}];let r=act(e,s,commands[0]);assert.equal(findCard(r.state,'m3').zone,'hand');assert(e.dispatch(r.state,commands[0]).error);const before=JSON.parse(JSON.stringify(r.state));commands.push({type:'CHOOSE_DECISION',decisionId:before.decision.id,optionId:'negotiate'});r=act(e,before,commands[1]);assert.equal(findCard(r.state,'m3').card.hp,2);assert.deepEqual(e.replay(initial,commands),r.state);});
+import investmentSave from '../fixtures/v2-objectives-investment.json' with {type:'json'};
+import {objectivePlan} from '../../scripts/lib/objectives-profiles.mjs';
+import {eventText} from '../../src/ui/v2/presenters.js';
+test('an actual exceptional equipment decision restores through JourneySession and rejects a duplicate action',()=>{
+ const session=new JourneySession(investmentSave.options);let found=false;
+ for(const c of investmentSave.commands){assert.equal(session.send(c).error,null);const s=session.getState();if(s.decision?.options.some(o=>o.equipment?.amount===2)&&s.region.id==='pass'){
+  const copy=new JourneySession();copy.restore(JSON.parse(JSON.stringify(session.exportSave())));assert.deepEqual(copy.getState(),s);
+  const c={type:'CHOOSE_DECISION',decisionId:s.decision.id,optionId:s.decision.options[0].id};assert.equal(copy.send(c).error,null);assert(copy.send(c).error);found=true;break;
+ }}assert(found);
+});
+test('three profiles neither mutate state nor inspect the hidden draw order',()=>{
+ const e=createRegionEngine({journey:true,captureSnapshots:false}),s=e.createRun({seed:42});const before=structuredClone(s),other=structuredClone(s);assert(s.zones.deck.length>1);other.zones.deck.reverse();
+ for(const p of ['rapide','prudent','opportuniste'])assert.deepEqual(objectivePlan(e,s,p),objectivePlan(e,other,p));assert.deepEqual(s,before);
+});
+test('reduction journal identifies its objective source in presentation',()=>{const {s}=fixture('canaan');assert.match(eventText({type:'threshold-reduced',objectiveId:'main',sourceObjectiveId:'exceptional',sourceTitle:'Audience du seuil',before:22,after:16},s),/Audience du seuil/);});
+import oldJourney9 from '../fixtures/v2-objectives-journeys-journey9.json' with {type:'json'};
+test('journey.11 refuses journey.9 saves atomically and preserves their commands',()=>{
+ const session=new JourneySession({seed:7}),current=session.getState();
+ for(const reference of oldJourney9){const text=JSON.stringify(reference.save);assert.throws(()=>session.restore(reference.save),/incompatible/);assert.equal(JSON.stringify(reference.save),text);assert.deepEqual(session.getState(),current);}
+});
+test('Remat frost hits the robust member and leaves its one-HP companion engaged',()=>{
+ const {e,s}=fixture('highlands');assert.equal(s.objectives[0].dangers.wave.target,'robust');s.turn=2;s.objectives[0].condition.amount=999;
+ for(const id of ['m6','m10'])moveCard(s,id,{objectiveId:'main'});findCard(s,'m6').card.hp=1;
+ const r=act(e,s,{type:'END_TURN'});assert.equal(findCard(r.state,'m6').card.hp,1);assert.equal(findCard(r.state,'m10').card.hp,3);assert.equal(r.events.filter(e=>e.type==='damage'&&e.source==='main-wave').length,1);
+});
+test('Remat frost remains lethal to a one-member group with one HP',()=>{
+ const {e,s}=fixture('highlands');s.turn=2;s.objectives[0].condition.amount=999;moveCard(s,'m6',{objectiveId:'main'});findCard(s,'m6').card.hp=1;
+ const r=act(e,s,{type:'END_TURN'});assert.equal(findCard(r.state,'m6').zone,'exhausted');
+});

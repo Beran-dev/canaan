@@ -1,5 +1,11 @@
-CANAAN — Le bronze et le sel — Version testeurs 0.3.4 — Windows x64
-Règles du voyage : journey.8 — Illustrations et typographie du 26 octobre 2026
+CANAAN — Le bronze et le sel — Version testeurs 0.4.4 — Windows x64
+Règles du voyage : journey.8 — Noms, récits et géographie du 28 octobre 2026
+
+La carte du voyage est illustrée et intégrée au parchemin.
+Les compagnons portent désormais un prénom et une fonction. Leurs fiches,
+celles des objectifs et les équipements reprennent les textes d’ambiance.
+La carte du voyage situe Namar, Sarel, Kédran, Tazir, Méren, Rémat et Canaan.
+Les sauvegardes journey.8 restent utilisables avec les mêmes règles.
 
 1. Extraire entièrement l'archive ZIP dans un dossier.
 2. Ouvrir Canaan.exe depuis ce dossier (pas depuis l'archive).

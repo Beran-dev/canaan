@@ -1,7 +1,9 @@
+import { applyRegionalPersonality, REGION_PERSONALITIES } from './regional-personalities.js';
+import { refactorObjectives } from './objectives-refactor.js';
 import { saltRegion } from "./salt-region.js";
 import { diversifyRegion } from "./expedition-diversity.js";
 
-export const JOURNEY_RULESET = "canaan.v2.journey.8";
+export const JOURNEY_RULESET = "canaan.v2.journey.11";
 export const CAMP = Object.freeze({ supplies: 3, healing: 4, recoveredHp: 1 });
 const domain = (name, amount) => ({ type: "domain", domain: name, amount });
 const preparation = (tag) => ({ type: "preparation", tag });
@@ -267,7 +269,7 @@ export const JOURNEY_REGIONS = freeze(Object.fromEntries(Object.entries({
   ruins,
   highlands,
   canaan,
-}).map(([id, region]) => [id, diversifyRegion(region)])));
+}).map(([id, region]) => [id, applyRegionalPersonality(refactorObjectives(diversifyRegion(region)))])));
 export const ROUTE_NODES = freeze([
   {
     id: "salt-region",
@@ -282,8 +284,8 @@ export const ROUTE_NODES = freeze([
     depth: 1,
     next: ["oasis", "ruins"],
     name: marsh.name,
-    advantage: "Des soins et un principal à 14 d’influence.",
-    risk: "Épreuves combinant Science et Travail ; seuls Ouvrage et Itinéraire préparent la sortie.",
+    advantage: "Des soins et des protections facultatives pour les digues.",
+    risk: "Chaque groupe engagé subit la crue ; Ouvrage et Itinéraire protègent des groupes différents.",
   },
   {
     id: "pass",
@@ -291,7 +293,7 @@ export const ROUTE_NODES = freeze([
     next: ["oasis", "ruins"],
     name: pass.name,
     advantage: "Les spécialistes Guerre ravitaillent et équipent la caravane.",
-    risk: "Combats plus exigeants ; seuls Passage et Ouvrage préparent la sortie.",
+    risk: "Blessure à l’entrée et danger sur le principal ; Passage et Ouvrage les suppriment.",
   },
   {
     id: "oasis",
@@ -299,7 +301,7 @@ export const ROUTE_NODES = freeze([
     next: ["highlands"],
     name: oasis.name,
     advantage: "Récoltes abondantes et ravitaillement rapide.",
-    risk: "Le bonus de la source expire tôt ; Passage et Itinéraire requis.",
+    risk: "Vagues de chaleur espacées par Itinéraire ; Passage protège le principal.",
   },
   {
     id: "ruins",
@@ -307,7 +309,7 @@ export const ROUTE_NODES = freeze([
     next: ["highlands"],
     name: ruins.name,
     advantage: "Équipements Travail et Science +2 à conserver pour la suite.",
-    risk: "Peu de vivres et épreuves techniques ; Ouvrage et Itinéraire requis.",
+    risk: "Coût d’entrée et seuil croissant plafonné ; préparatifs facultatifs.",
   },
   {
     id: "highlands",
@@ -315,7 +317,7 @@ export const ROUTE_NODES = freeze([
     next: ["canaan"],
     name: highlands.name,
     advantage: "Derniers équipements avant les portes de Canaan.",
-    risk: "PV nécessaires, ouvrage à tenir deux tours et blessures pendant l'attente.",
+    risk: "Coût d’entrée et gel périodique sur les plus robustes de chaque groupe engagé.",
   },
   {
     id: "canaan",
@@ -324,9 +326,9 @@ export const ROUTE_NODES = freeze([
     name: canaan.name,
     advantage:
       "La destination finale, avec les équipements conservés du voyage.",
-    risk: "Principal à 20 d’influence et derniers obstacles renforcés.",
+    risk: "Principal à 22 d’influence, coût d’entrée et seuil croissant ; Itinéraire ralentit la hausse.",
   },
-]);
+].map(node => ({...node, advantage: REGION_PERSONALITIES[node.id].benefit, risk: REGION_PERSONALITIES[node.id].risk})));
 export const routeNode = (id) => ROUTE_NODES.find((node) => node.id === id);
 
 export const JOURNEY_STAGES = Math.max(...ROUTE_NODES.map((n) => n.depth)) + 1;

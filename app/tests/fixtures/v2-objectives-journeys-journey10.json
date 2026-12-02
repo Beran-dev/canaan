@@ -1,0 +1,2146 @@
+[
+  {
+    "route": "marsh/oasis",
+    "branch": "marsh",
+    "turns": 18,
+    "save": {
+      "format": "canaan-region",
+      "version": 1,
+      "rulesetId": "canaan.v2.journey.10",
+      "options": {
+        "seed": 42,
+        "banner": "watchers",
+        "config": {},
+        "difficulty": "normal"
+      },
+      "commands": [
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m6"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "marsh"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m2"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "oasis"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-109",
+          "optionId": "m3"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-143",
+          "optionId": "m9"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-158",
+          "optionId": "quick"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-189",
+          "optionId": "oasis-water"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-252",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-192",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m3"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "highlands"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-295",
+          "optionId": "force"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-303",
+          "optionId": "m3"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-310",
+          "optionId": "m3"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "support-255",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m8"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m4"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "canaan"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-192",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "support-255",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        }
+      ]
+    },
+    "firstCamp": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      }
+    ]
+  },
+  {
+    "route": "marsh/ruins",
+    "branch": "marsh",
+    "turns": 23,
+    "save": {
+      "format": "canaan-region",
+      "version": 1,
+      "rulesetId": "canaan.v2.journey.10",
+      "options": {
+        "seed": 42,
+        "banner": "watchers",
+        "config": {},
+        "difficulty": "normal"
+      },
+      "commands": [
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m6"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "marsh"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m2"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "ruins"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-139",
+          "optionId": "m9"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-205",
+          "optionId": "m10"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-230",
+          "optionId": "ruins-mason"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "altar"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-255",
+          "optionId": "traveler-balm"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "market"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-276",
+          "optionId": "p1"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-279",
+          "optionId": "forced-march"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-300",
+          "optionId": "m3"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "highlands"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-233",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m6"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m2"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m7"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "canaan"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "support-258",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-233",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        }
+      ]
+    },
+    "firstCamp": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      }
+    ]
+  },
+  {
+    "route": "pass/oasis",
+    "branch": "pass",
+    "turns": 17,
+    "save": {
+      "format": "canaan-region",
+      "version": 1,
+      "rulesetId": "canaan.v2.journey.10",
+      "options": {
+        "seed": 42,
+        "banner": "watchers",
+        "config": {},
+        "difficulty": "normal"
+      },
+      "commands": [
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m6"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "pass"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m8"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m7"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "oasis"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "passage"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-126",
+          "optionId": "m3"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-198",
+          "optionId": "oasis-water"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "spring"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-233",
+          "optionId": "quick"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-201",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m3"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m3"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m2"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "highlands"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-295",
+          "optionId": "force"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-303",
+          "optionId": "m2"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-309",
+          "optionId": "m3"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-201",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m4"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m8"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "canaan"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        }
+      ]
+    },
+    "firstCamp": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      }
+    ]
+  },
+  {
+    "route": "pass/ruins",
+    "branch": "pass",
+    "turns": 18,
+    "save": {
+      "format": "canaan-region",
+      "version": 1,
+      "rulesetId": "canaan.v2.journey.10",
+      "options": {
+        "seed": 42,
+        "banner": "watchers",
+        "config": {},
+        "difficulty": "normal"
+      },
+      "commands": [
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m6"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "pass"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m8"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m10"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m7"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "ruins"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-133",
+          "optionId": "m2"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p5"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m6"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m12"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m2"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "highlands"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-211",
+          "optionId": "repair"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m11",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m1"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m8"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m5"
+        },
+        {
+          "type": "CAMP_HEAL",
+          "cardId": "m6"
+        },
+        {
+          "type": "LEAVE_CAMP"
+        },
+        {
+          "type": "CHOOSE_ROUTE",
+          "regionId": "canaan"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m5",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p2",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m1",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m8",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m9",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "granary"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p1"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "stelae"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m4",
+          "objectiveId": "quarry"
+        },
+        {
+          "type": "PLAY_POWER",
+          "cardId": "p4",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-415",
+          "optionId": "m10"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m2",
+          "objectiveId": "escort"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "CHOOSE_DECISION",
+          "decisionId": "decision-442",
+          "optionId": "canaan-guard"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m10",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m7",
+          "objectiveId": "bridge"
+        },
+        {
+          "type": "END_TURN"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m12",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m6",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "m3",
+          "objectiveId": "main"
+        },
+        {
+          "type": "ASSIGN",
+          "cardId": "recruit-445",
+          "objectiveId": "main"
+        },
+        {
+          "type": "END_TURN"
+        }
+      ]
+    },
+    "firstCamp": [
+      {
+        "type": "ASSIGN",
+        "cardId": "m5",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p3",
+        "objectiveId": "main"
+      },
+      {
+        "type": "PLAY_POWER",
+        "cardId": "p2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m1",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m9",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m6",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m2",
+        "objectiveId": "main"
+      },
+      {
+        "type": "ASSIGN",
+        "cardId": "m12",
+        "objectiveId": "main"
+      },
+      {
+        "type": "END_TURN"
+      }
+    ]
+  }
+]

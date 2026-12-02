@@ -1,3 +1,5 @@
+import { diversifyRegion } from '../../src/content/v2/expedition-diversity.js';
+import { saltRegion } from '../../src/content/v2/salt-region.js';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRegionEngine } from "../../src/application/v2/createRegionEngine.js";
@@ -18,6 +20,9 @@ const act = (e, s, command) => {
 const choose = (e, s, id) => act(e, s, { type: "CHOOSE_DECISION", decisionId: s.decision.id, optionId: id ?? s.decision.options[0].id });
 function fixture() {
   const e = createRegionEngine({ journey: true }), s = e.createRun({ seed: 42, config: { handSize: 17 } });
+  const legacy=diversifyRegion(saltRegion.region);
+  s.objectives=[legacy.main,...legacy.encounters.slice(0,4)].map(o=>({...o,attached:[],status:'active',bornTurn:0}));
+  s.region.remaining=legacy.encounters.slice(4);
   s.objectives[0].condition = { type: "total", amount: 999 };
   delete s.objectives[0].threat;
   s.region.pressure = [];
@@ -36,6 +41,8 @@ function finishChoices(e, state) {
 }
 test("approach refusal leaves the member free; choice is paid once, atomic and replayable", () => {
   const session = new JourneySession({ seed: 42, config: { handSize: 17 } });
+  for(const cardId of ['m9','m10'])assert.equal(session.send({type:'ASSIGN',cardId,objectiveId:'granary'}).error,null);
+  assert.equal(session.send({type:'END_TURN'}).error,null);
   assert.equal(session.send({ type: "ASSIGN", cardId: "m1", objectiveId: "passage" }).error, null);
   let s = session.getState();
   assert(s.decision.canSkip);
@@ -208,6 +215,7 @@ test("known all-on-main blockade still loses, while an unanalysed tactical power
     for (const c of [...s.zones.hand].filter((c) => c.type === "minion" && c.id !== "m12")) moveCard(s, c.id, { objectiveId: "main" });
     if (tactical) add(s, "careful-preparation");
     s = act(e, s, { type: "ASSIGN", cardId: "m12", objectiveId: "main" });
+    if (!tactical && s.phase === "playing") s = finishChoices(e, act(e,s,{type:"END_TURN"}));
     assert.equal(s.phase, tactical ? "playing" : "lost");
     if (!tactical) assert.equal(s.defeatReason, "blocked");
   }
