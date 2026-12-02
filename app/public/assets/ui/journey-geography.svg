@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" role="img" aria-labelledby="title desc">
+  <title id="title">Le chemin de Canaan</title>
+  <desc id="desc">Carte schématique orientée au nord. Depuis Namar à l’ouest, les routes passent par Sarel ou Kédran, puis Tazir ou Méren, convergent vers Rémat et rejoignent Canaan à l’est. Le bassin salé occidental et le lac doux oriental sont distincts. Les traits bleus indiquent les eaux, les traits bruns discontinus les neuf liaisons du voyage.</desc>
+  <defs>
+    <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#eee3c9"/><path d="M0 9h9m11 13h8M12 3h3" stroke="#bfa77b" opacity=".14"/></pattern>
+    <pattern id="salt" width="24" height="22" patternUnits="userSpaceOnUse"><path d="M2 13h9m6-6h6m-9 9h7" stroke="#fff9ec" stroke-width="3"/></pattern>
+    <pattern id="marsh" width="25" height="26" patternUnits="userSpaceOnUse"><path d="M6 24V6m0 13-4-6m4 1 4-6M19 26V12m0 8 4-5" fill="none" stroke="#668574" stroke-width="1.5" opacity=".55"/></pattern>
+    <marker id="flow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7" fill="#497f8d"/></marker>
+    <g id="mountain"><path d="m-35 25 35-65 38 65" fill="#9e937e" stroke="#675e51" stroke-width="2"/><path d="m-14-14 14-26 16 27-17-8z" fill="#f9f7ec"/></g>
+    <g id="town"><path d="M-28 9V-13h12v8h9v-15H7v15h9v-8h12V9z" fill="#b08a56" stroke="#6d5435" stroke-width="2"/><path d="M-5 9V-2Q0-11 5-2V9" fill="#5b4d3b"/></g>
+    <g id="dot"><circle r="7" fill="#795439" stroke="#fff5dc" stroke-width="3"/></g>
+    <style>
+      text{font-family:Georgia,'Times New Roman',serif;fill:#3e3429}
+      .region{font-size:27px;font-weight:bold;paint-order:stroke;stroke:#eee3c9;stroke-width:6px;stroke-linejoin:round}
+      .sub{font-family:Arial,sans-serif;font-size:15px;fill:#5b5547;paint-order:stroke;stroke:#eee3c9;stroke-width:4px}
+      .waterlabel{font-size:19px;font-style:italic;fill:#315f6f;paint-order:stroke;stroke:#dfded0;stroke-width:3px}
+      .landmark{font-size:15px;font-style:italic;paint-order:stroke;stroke:#eee3c9;stroke-width:4px}
+      .road{fill:none;stroke:#8a5636;stroke-width:4;stroke-dasharray:10 7;stroke-linecap:round}
+      .stream{fill:none;stroke:#497f8d;stroke-width:4;stroke-linecap:round;marker-end:url(#flow)}
+      .note{font-family:Arial,sans-serif;font-size:16px}
+    </style>
+  </defs>
+  <rect width="1400" height="980" fill="url(#paper)"/>
+  <rect x="22" y="22" width="1356" height="936" rx="10" fill="none" stroke="#96794f" stroke-width="2"/>
+  <text x="60" y="78" font-size="36" font-weight="bold">CANAAN · Géographie de travail</text>
+  <text x="61" y="107" class="note">Ébauche v0.1 · 27 octobre 2026 · Noms de travail · Carte sans échelle</text>
+  <g transform="translate(1305 102)"><path d="M0 28V-28m-9 13L0-29l9 14" fill="none" stroke="#514635" stroke-width="2"/><text x="-7" y="-39" font-size="20">N</text></g>
+
+  <!-- Territoires figurés : limites indicatives, sans frontières politiques. -->
+  <path d="M70 340Q170 240 282 347L313 662Q173 775 70 674Z" fill="#d8d7bf" opacity=".7"/>
+  <path d="M75 376Q128 325 172 360Q227 408 210 510Q252 622 172 715Q80 730 70 597Z" fill="#9bb7b8" stroke="#719696" stroke-width="2"/>
+  <path d="M230 382Q287 460 246 660L214 700 204 597 218 480Z" fill="url(#salt)"/>
+  <path d="M278 218Q390 166 508 234L526 381Q427 431 315 371Z" fill="#b6c8a3" opacity=".8"/>
+  <path d="M278 218Q390 166 508 234L526 381Q427 431 315 371Z" fill="url(#marsh)"/>
+  <path d="M304 560Q411 498 528 580L551 727Q412 788 302 706Z" fill="#baa285" opacity=".7"/>
+  <path d="M536 228Q728 159 871 246L913 695Q761 772 570 689Z" fill="#dfc590" opacity=".65"/>
+  <path d="M543 245q100-33 167 0m-125 168q112-30 222 1m-225 306q118-31 230-4" fill="none" stroke="#bea773" stroke-width="2"/>
+  <path d="M905 171Q981 126 1050 191L1102 395 1083 634 1008 779 924 715 885 479Z" fill="#a69c84" opacity=".35"/>
+  <path d="M1077 413Q1191 352 1325 457L1341 823Q1201 860 1101 720Z" fill="#b5c594" opacity=".7"/>
+  <path d="M1266 603Q1350 575 1344 704Q1345 774 1282 792Q1220 785 1213 729Q1198 650 1266 603Z" fill="#92b5b8" stroke="#638f98" stroke-width="2"/>
+
+  <!-- Reliefs : flancs et crêtes de Rémat, contreforts de Kédran. -->
+  <g opacity=".9"><use href="#mountain" x="965" y="243"/><use href="#mountain" x="1009" y="297"/><use href="#mountain" x="949" y="349"/><use href="#mountain" x="1034" y="397"/><use href="#mountain" x="1018" y="528"/><use href="#mountain" x="965" y="597"/><use href="#mountain" x="1008" y="676"/><use href="#mountain" x="1060" y="613"/></g>
+  <path d="m342 632 37-61 31 56m40 55 30-67 36 66" fill="#b19b7d" stroke="#80694e" stroke-width="2"/>
+
+  <!-- Eau : les flèches indiquent la pente, jamais un déplacement du joueur. -->
+  <path class="stream" d="M965 468Q891 515 830 606Q766 670 698 609"/>
+  <path d="M698 609Q638 566 621 503Q588 409 524 343" fill="none" stroke="#497f8d" stroke-width="3" stroke-dasharray="5 7"/>
+  <path class="stream" d="M524 343Q490 305 444 327Q374 358 331 385Q289 434 233 474"/>
+  <path d="M947 326Q871 283 749 300" fill="none" stroke="#497f8d" stroke-width="3" stroke-dasharray="3 6" marker-end="url(#flow)"/>
+  <path class="stream" d="M1050 459Q1130 493 1163 564Q1205 620 1258 652"/>
+  <text x="750" y="204" class="waterlabel">nappes et résurgences</text>
+  <text x="560" y="451" class="waterlabel" transform="rotate(31 560 451)">chenaux intermittents</text>
+  <text x="1113" y="749" class="waterlabel">lac d’eau douce</text>
+  <text x="80" y="765" class="waterlabel">bassin salé fermé</text>
+
+  <!-- Neuf accès du jeu ; les croisements de traits ne sont pas des haltes. -->
+  <g id="routes">
+    <path id="route-salt-region-marsh" class="road" d="M253 502Q301 389 427 291"/>
+    <path id="route-salt-region-pass" class="road" d="M253 502Q300 631 428 678"/>
+    <path id="route-marsh-oasis" class="road" d="M427 291Q557 248 694 302"/>
+    <path id="route-marsh-ruins" class="road" d="M427 291Q523 456 697 635"/>
+    <path id="route-pass-oasis" class="road" d="M428 678Q542 467 694 302"/>
+    <path id="route-pass-ruins" class="road" d="M428 678Q563 722 697 635"/>
+    <path id="route-oasis-highlands" class="road" d="M694 302Q846 332 990 449"/>
+    <path id="route-ruins-highlands" class="road" d="M697 635Q844 627 990 449"/>
+    <path id="route-highlands-canaan" class="road" d="M990 449Q1081 396 1202 535"/>
+  </g>
+
+  <g id="regions">
+    <g id="region-salt-region" transform="translate(253 502)"><use href="#dot"/><text x="-39" y="-28" class="region">NAMAR</text><text x="-39" y="30" class="sub">Salines · étape 1</text></g>
+    <g id="region-marsh" transform="translate(427 291)"><use href="#dot"/><text x="-80" y="-37" class="region">SAREL</text><text x="-80" y="-13" class="sub">Marais · étape 2</text></g>
+    <g id="region-pass" transform="translate(428 678)"><use href="#dot"/><text x="-44" y="49" class="region">KÉDRAN</text><text x="-44" y="73" class="sub">Défilé · étape 2</text></g>
+    <g id="region-oasis" transform="translate(694 302)"><use href="#dot"/><text x="-30" y="-35" class="region">TAZIR</text><text x="-30" y="-12" class="sub">Oasis · étape 3</text><path d="M-18 24q-18-17-31-4m31 4q0-27-21-30m21 30q19-21 34-12m-34 12 3 24" fill="none" stroke="#5a7856" stroke-width="3"/></g>
+    <g id="region-ruins" transform="translate(697 635)"><use href="#dot"/><use href="#town" x="0" y="-29"/><text x="-15" y="44" class="region">MÉREN</text><text x="-15" y="68" class="sub">Cité ensevelie · étape 3</text></g>
+    <g id="region-highlands" transform="translate(990 449)"><use href="#dot"/><text x="-59" y="-28" class="region">RÉMAT</text><text x="-59" y="29" class="sub">Hauts plateaux · étape 4</text></g>
+    <g id="region-canaan" transform="translate(1202 535)"><use href="#dot"/><use href="#town" x="0" y="-34"/><text x="-30" y="38" class="region">CANAAN</text><text x="-30" y="62" class="sub">Portes · étape 5</text></g>
+  </g>
+
+  <!-- Les repères locaux se rattachent aux régions, pas au graphe des étapes. -->
+  <g id="landmarks" fill="#7d6244">
+    <g id="landmark-esar"><circle cx="302" cy="552" r="3"/><text x="314" y="558" class="landmark">Pont d’Ésar</text></g>
+    <g id="landmark-ordan"><circle cx="318" cy="439" r="3"/><text x="331" y="435" class="landmark">Tour d’Ordan</text></g>
+    <g id="landmark-mesel"><circle cx="386" cy="353" r="3"/><text x="319" y="384" class="landmark">Digues de Mésel</text></g>
+    <g id="landmark-terak"><circle cx="477" cy="617" r="3"/><text x="490" y="610" class="landmark">Passerelle de Térak</text></g>
+    <g id="landmark-azem"><circle cx="745" cy="334" r="3"/><text x="755" y="355" class="landmark">Puits d’Azem</text></g>
+    <g id="landmark-oneth"><circle cx="748" cy="603" r="3"/><text x="758" y="590" class="landmark">Visage d’Oneth</text></g>
+  </g>
+
+  <path d="M60 815H1340" stroke="#9e865e"/>
+  <path d="M64 850h66" class="road"/><text x="146" y="856" class="note">Liaisons du voyage : 7 régions, 9 accès, 4 parcours de 5 étapes</text>
+  <path d="M64 885h66" class="stream"/><text x="146" y="891" class="note">Eaux descendantes · pointillés bleus : continuité intermittente ou souterraine</text>
+  <text x="64" y="927" class="note">Origine du peuple non localisée · Croisement de traits ≠ nouvelle halte · Aucun trajet par bateau ajouté</text>
+</svg>
