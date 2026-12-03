@@ -1,6 +1,7 @@
-# Minimal static file server for Canaan (used when Node.js is not installed)
+﻿# Minimal static file server for Canaan (used when Node.js is not installed)
+param([int]$Port = 5173)
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$port = 5173
+$port = $Port
 $types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.css'='text/css; charset=utf-8';
   '.json'='application/json; charset=utf-8'; '.svg'='image/svg+xml'; '.png'='image/png'; '.jpg'='image/jpeg';
   '.webp'='image/webp'; '.ttf'='font/ttf'; '.wav'='audio/wav'; '.ogg'='audio/ogg' }

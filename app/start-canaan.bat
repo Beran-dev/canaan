@@ -1,11 +1,3 @@
 @echo off
-cd /d "%~dp0"
-title Canaan server
-where node >nul 2>nul
-if %errorlevel%==0 (
-  echo Canaan running at http://localhost:5173/?engine=v2  - close this window to stop
-  node scripts\serve.mjs
-) else (
-  powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0serve-windows.ps1"
-)
-pause
+rem Ouvre l'accueil de Canaan dans sa propre fenetre (voir launcher\Canaan.ps1).
+start "" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%~dp0launcher\Canaan.ps1"

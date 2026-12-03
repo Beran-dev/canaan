@@ -43,6 +43,12 @@ Ouvrir http://localhost:5173/?engine=v2. Arrêter avec Ctrl+C. Le port peut êtr
 
 Avec un gestionnaire npm disponible, npm run dev lance le même serveur.
 
+## Lanceur Windows sans installation
+
+Double-cliquer sur `start-canaan.bat`, ou créer un raccourci « Canaan » sur le Bureau avec `powershell -ExecutionPolicy Bypass -File launcher\Installer-raccourci.ps1`. Le lanceur (`launcher/Canaan.ps1`) démarre le serveur sans fenêtre de console sur le port 41730 (Node.js s’il est installé, sinon `serve-windows.ps1`), puis ouvre l’écran d’accueil `launcher/index.html` dans une fenêtre d’application Edge, ou Chrome à défaut. Fermer la fenêtre arrête le serveur.
+
+L’accueil propose Jouer (plein écran facultatif), Options, Nouveautés et Quitter, au clavier comme à la souris. Il partage les préférences audio du jeu et lit seulement la présence des sauvegardes. La fenêtre utilise son propre profil (`%LOCALAPPDATA%\Canaan\Navigateur`) : ses sauvegardes sont distinctes de celles d’un navigateur ouvert sur le port 5173. Journal : `%LOCALAPPDATA%\Canaan\lanceur.log`. L’icône `launcher/canaan.ico` se régénère avec `launcher/creer-icone.ps1`.
+
 ## Version Windows avec Electron
 
 La version testeurs actuelle est dans `out/scroll-animation-fix-0.4.4/make/zip/win32/x64/Canaan-win32-x64-0.4.4.zip`. Construction séparée en PowerShell : `$env:CANAAN_OUT_DIR='out/narrative-0.4.0-future'; pnpm desktop:make`. Ce dossier évite de remplacer les anciennes distributions ou un exécutable utilisateur ouvert. Les commandes sans variable utilisent toujours out/.
