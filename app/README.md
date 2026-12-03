@@ -49,6 +49,12 @@ Double-cliquer sur `start-canaan.bat`, ou créer un raccourci « Canaan » sur l
 
 L’accueil propose Jouer (plein écran facultatif), Options, Nouveautés et Quitter, au clavier comme à la souris. Il partage les préférences audio du jeu et lit seulement la présence des sauvegardes. La fenêtre utilise son propre profil (`%LOCALAPPDATA%\Canaan\Navigateur`) : ses sauvegardes sont distinctes de celles d’un navigateur ouvert sur le port 5173. Journal : `%LOCALAPPDATA%\Canaan\lanceur.log`. L’icône `launcher/canaan.ico` se régénère avec `launcher/creer-icone.ps1`.
 
+## Clavier et manette
+
+La souris reste le mode principal ; le clavier et la manette appuient sur les mêmes boutons grâce à un curseur bronze, visible seulement quand on les utilise (`src/ui/input/`). Deux jeux de touches sont actifs par défaut : flèches, Entrée, Retour arrière, I, Page préc./suiv., P ; ou WASD (ZQSD en AZERTY), Espace, Échap, F, Q/E. À la manette (DualSense, DualShock, Xbox, disposition standard) : croix ou stick gauche, ✕ valider, ○ annuler, △ détails, L1/R1 zones, Options paramètres.
+
+Paramètres › Contrôles permet de changer chaque touche ou bouton ; Suppr efface une touche, Réinitialiser revient aux valeurs d’origine. Les réglages sont enregistrés dans `canaan.controls.v1` et partagés avec le lanceur. Toutes les aides (pied du plateau, règles, aperçus, barre d’aide des menus) sont produites par `src/ui/input/labels.js` à partir des commandes en vigueur : un futur tutoriel doit passer par ces fonctions (`controlText`, `targetingHint`…) plutôt que d’écrire les touches en dur.
+
 ## Version Windows avec Electron
 
 La version testeurs actuelle est dans `out/scroll-animation-fix-0.4.4/make/zip/win32/x64/Canaan-win32-x64-0.4.4.zip`. Construction séparée en PowerShell : `$env:CANAAN_OUT_DIR='out/narrative-0.4.0-future'; pnpm desktop:make`. Ce dossier évite de remplacer les anciennes distributions ou un exécutable utilisateur ouvert. Les commandes sans variable utilisent toujours out/.

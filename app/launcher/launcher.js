@@ -1,5 +1,8 @@
 // Canaan launcher: title screen shown before the game (Windows launcher or any browser).
 // It only reads the game's saves and shares the game's audio preferences; it never writes a save.
+import { actionForKey, actionForButton } from "../src/ui/input/bindings.js";
+import { controls } from "../src/ui/input/controls.js";
+import { GamepadReader } from "../src/ui/input/Gamepad.js";
 
 const AUDIO_KEY = "canaan.audio.v1"; // shared with src/infrastructure/preferences.js
 const LAUNCHER_KEY = "canaan.launcher.v1";
@@ -224,7 +227,7 @@ function play() {
   const frame = document.createElement("iframe");
   frame.className = "game-frame";
   frame.title = "Canaan — Le bronze et le sel";
-  frame.allow = "autoplay; fullscreen";
+  frame.allow = "autoplay; fullscreen; gamepad";
   frame.addEventListener("load", () => {
     setTimeout(() => {
       document.body.classList.add("in-game");
@@ -252,22 +255,64 @@ function quit() {
 // The game's title screen (src/ui/v2/TitleStage.js) offers "Quitter" through this hook.
 window.canaanLauncher = Object.freeze({ quit });
 
-// ---------- Keyboard ----------
-addEventListener("keydown", (e) => {
-  if (document.body.classList.contains("in-game") || leaving) return;
+// ---------- Keyboard and gamepad (same bindings as the game: Paramètres › Contrôles) ----------
+const active = () => !document.body.classList.contains("in-game") && !leaving;
+const DIRECTION_BUTTONS = { 12: "up", 13: "down", 14: "left", 15: "right" };
+
+/** Focusable controls of the open panel, in reading order. */
+function panelControls() {
+  return [...openPanel.querySelectorAll("input, button, select")].filter((el) => !el.disabled && el.getClientRects().length);
+}
+function act(action, source) {
   if (openPanel) {
-    if (e.key === "Escape") { e.preventDefault(); closePanel(); }
+    const list = panelControls();
+    const index = list.indexOf(document.activeElement);
+    const el = list[index];
+    if (action === "cancel") closePanel();
+    else if (action === "up" || action === "down") (list[index + (action === "down" ? 1 : -1)] ?? list[action === "down" ? 0 : list.length - 1])?.focus();
+    else if ((action === "left" || action === "right") && el?.type === "range" && source === "gamepad") {
+      el.value = String(Number(el.value) + (action === "right" ? 5 : -5));
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    } else if (action === "confirm" && source === "gamepad") (el ?? list[0])?.click();
     return;
   }
-  if (["ArrowDown", "s", "S"].includes(e.key)) { e.preventDefault(); select(current + 1); }
-  else if (["ArrowUp", "z", "Z", "w", "W"].includes(e.key)) { e.preventDefault(); select(current - 1); }
-  else if (e.key === "Home") { e.preventDefault(); select(0); }
-  else if (e.key === "End") { e.preventDefault(); select(items.length - 1); }
-  else if ((e.key === "Enter" || e.key === " ") && !e.target.closest?.(".menu-item, button, input")) {
-    e.preventDefault();
-    activate(items[current].dataset.action);
-  }
+  if (action === "down" || action === "right") select(current + 1);
+  else if (action === "up" || action === "left") select(current - 1);
+  else if (action === "confirm") activate(items[current].dataset.action);
+  else if (action === "menu") activate("options");
+}
+
+addEventListener("keydown", (e) => {
+  if (!active() || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === "Home" || e.key === "End") { e.preventDefault(); select(e.key === "Home" ? 0 : items.length - 1); return; }
+  const action = actionForKey(controls.bindings, e.code)
+    ?? { ArrowDown: "down", ArrowUp: "up", Escape: "cancel" }[e.code] ?? null;
+  if (!action) return;
+  controls.setMode("keyboard");
+  // Native keys keep their meaning on the focused control (Space ticks a box, arrows move a slider).
+  const native = e.target.closest?.("button, input, select");
+  if (action === "confirm" && (e.code === "Enter" || e.code === "Space") && native) return;
+  if (openPanel && (action === "left" || action === "right")) return;
+  if (action === "cancel" && !openPanel) return;
+  e.preventDefault();
+  act(action, "keyboard");
 });
+addEventListener("pointermove", (e) => { if (Math.abs(e.movementX) + Math.abs(e.movementY) > 2) controls.setMode("mouse"); }, { passive: true });
+
+const pad = new GamepadReader((button) => {
+  controls.setMode("gamepad");
+  const action = actionForButton(controls.bindings, button) ?? DIRECTION_BUTTONS[button];
+  if (action) act(action, "gamepad");
+}, { isActive: active, onConnect: (gamepad) => controls.setPad(gamepad) });
+addEventListener("pagehide", () => pad.destroy());
+
+/** Footer reminder, in the player's own keys or buttons. */
+function renderKeys() {
+  const keys = $(".keys");
+  const text = controls.text("{move} choisir · {confirm} valider", controls.mode === "gamepad" ? "gamepad" : "keyboard");
+  if (keys.dataset.text !== text) keys.dataset.text = keys.textContent = text;
+}
+controls.subscribe(renderKeys);
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { if (musicWanted) music.pause(); }
@@ -336,6 +381,7 @@ async function boot() {
   await document.fonts?.ready;
   document.body.classList.remove("is-loading");
   select(0, { silent: true, focus: true });
+  renderKeys();
   startMusic();
 }
 boot();

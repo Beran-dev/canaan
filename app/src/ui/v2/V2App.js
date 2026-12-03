@@ -26,6 +26,10 @@ import { html, escapeHtml as esc } from "../dom.js";
 import { icon } from "../icons.js";
 import { Dialog } from "../components/Dialog.js";
 import { AudioSettings } from "../components/AudioSettings.js";
+import { InputController } from "../input/InputController.js";
+import { controls } from "../input/controls.js";
+import { ControlsPanel } from "../input/ControlsPanel.js";
+import { targetingHint, browsingHint, rulesControlsText } from "../input/labels.js";
 import { RegionBoard } from "./RegionBoard.js";
 import { RegionHand } from "./RegionHand.js";
 import { CardChoices, hasCardChoices } from "./CardChoices.js";
@@ -166,8 +170,37 @@ export class V2App {
     };
     document.addEventListener("visibilitychange", this.onVisibility);
     document.addEventListener("keydown", this.onKey);
+    // Keyboard and gamepad play: presses the same buttons as the pointer (see src/ui/input/).
+    this.input = new InputController(root, {
+      details: (el) => this.inputDetails(el),
+      onModeChange: () => this.refreshControlHints(),
+    });
     this.audio.setMenu(true);
     this.renderMenu();
+  }
+  /** Details action of the keyboard or gamepad: the focused objective, else the focused card. */
+  inputDetails(el) {
+    if (this.screen !== "game") return false;
+    const state = this.session.getState();
+    const objectiveEl = el.closest(".objective");
+    const objective = objectiveEl && state.objectives.find((o) => "objective-" + o.id === objectiveEl.id);
+    if (objective) { this.inspectObjective(state, objective); return true; }
+    const id = el.closest("[data-card-id]")?.dataset.cardId;
+    const card = id && [...state.zones.hand, ...state.objectives.flatMap((o) => o.attached)].find((c) => String(c.id) === id);
+    if (card) { this.inspect(card); return true; }
+    return false;
+  }
+  /** Board footer: digit shortcuts for the pointer, the configured controls otherwise. */
+  controlHint() {
+    const targets = Math.min(9, this.root.querySelectorAll(".board .objective-target").length);
+    const context = controls.context();
+    if (context.mode === "mouse") return `Touches ${targets > 1 ? `1–${targets}` : "1"} pour cibler · Échap pour annuler`;
+    return this.selected ? targetingHint(controls.bindings, context, targets) : browsingHint(controls.bindings, context);
+  }
+  refreshControlHints() {
+    const footer = this.root.querySelector("[data-target-keys]");
+    if (footer) footer.textContent = this.controlHint();
+    if (this.screen === "game" && this.display) this.updateTargetingStatus(this.display);
   }
   cancel() {
     this.reviewingDecision = false;
@@ -360,7 +393,7 @@ export class V2App {
     const card = state.zones.hand.find(c => c.id === this.selected);
     status.hidden = !card;
     status.querySelector("span").textContent = card
-      ? `${cardName(card)} · ${isGlobalPower(card) ? "Double-cliquez ou déposez sur le plateau" : "Choisissez un objectif"}`
+      ? `${cardName(card)} · ${isGlobalPower(card) ? (controls.mode === "mouse" ? "Double-cliquez ou déposez sur le plateau" : controls.text("{confirm} pour jouer, ou déposez sur le plateau")) : "Choisissez un objectif"}`
       : "";
   }
   playGlobal(id) {
@@ -511,7 +544,14 @@ export class V2App {
         ),
       );
     }
+    const keys = html('<button type="button" class="secondary-button settings-controls" data-controls>Contrôles clavier et manette</button>');
+    keys.onclick = () => this.controlsPanel();
+    controls.querySelector(".primary-button").before(keys);
     this.dialog.open("settings", controls);
+  }
+  controlsPanel() {
+    if (this.busy) return;
+    this.dialog.open("controls", ControlsPanel(this.input, () => this.settings()));
   }
   inspect(card) {
     this.dialog.open((card.type === "power" ? "inspect-power-" : "member-") + card.id,
@@ -593,7 +633,7 @@ export class V2App {
       "Marche forcée donne +3 au total d’un domaine sur un objectif pour ce tour contre 1 vivre ; Présages ordonne la pioche ; Travail de nuit avance une tenue au prix d’une blessure ; Préparatifs minutieux réduit un seuil d’un lieu vide sans approche.",
       "Le principal demande uniquement son seuil d’influence courant. Les préparatifs sont facultatifs : chacun protège d’un danger indiqué. Une protection gagnée agit sur les effets suivants, sans annuler un coût déjà payé ni les hausses acquises.",
       "Sélectionnez un membre puis son objectif. Les affectations sont irréversibles. Les pouvoirs coûtent du commandement, renouvelé à chaque tour.",
-      "Glissez un membre sur un objectif, ou sélectionnez-le puis cliquez sur cet objectif. Pour un pouvoir ciblé : clic puis objectif, ou glisser-déposer. Pour un pouvoir global : double-clic ou dépôt sur le plateau. Échap annule la sélection ou le déplacement en cours, jamais une affectation validée.",
+      ...rulesControlsText(controls.bindings, controls.context()),
       "Les refuges et convois proposent une recrue parmi deux ou trois cartes selon la région. Vous pouvez refuser ou consulter le plateau. Recrues et pouvoirs gagnés rejoignent la défausse, pas immédiatement la main.",
       "Chaque région propose un exceptionnel facultatif et unique parmi les quatre secondaires. Ses récompenses peuvent exiger des porteurs distincts ou soigner seulement ses participants survivants. Les réussites et leurs gains précèdent la vérification du principal ; une victoire annule les dangers restants et la consommation.",
       "La résolution suit le plateau de gauche à droite. Un groupe victorieux rejoint la défausse ; la main restante est ensuite défaussée puis repiochée à cinq. Les récupérations obtenues pendant la résolution s’ajoutent après ce renouvellement.",
@@ -953,9 +993,6 @@ export class V2App {
         },
       }),
     );
-    const targetCount = Math.min(9, shell.querySelectorAll(".objective-target").length);
-    shell.querySelector("[data-target-keys]").textContent =
-      `Touches ${targetCount > 1 ? `1–${targetCount}` : "1"} pour cibler · Échap pour annuler`;
     shell.querySelector(".targeting-status button").onclick = () => this.select(this.selected);
     shell.querySelector(".resources-slot").append(
       RegionResources(s, {
@@ -1010,6 +1047,7 @@ export class V2App {
       shell.querySelector("nav").replaceChildren(review);
     }
     this.root.replaceChildren(shell);
+    shell.querySelector("[data-target-keys]").textContent = this.controlHint();
     this.updateTargetingStatus(s);
     this.root.querySelector(".hand-cards").scrollLeft = scroll;
     this.assignmentMotion?.sync();
@@ -1032,5 +1070,6 @@ export class V2App {
     document.querySelector(".v2-notice")?.remove();
     document.removeEventListener("visibilitychange", this.onVisibility);
     document.removeEventListener("keydown", this.onKey);
+    this.input?.destroy();
   }
 }

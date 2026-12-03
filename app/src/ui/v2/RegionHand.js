@@ -6,6 +6,8 @@ import { assignedMemberPreview } from "./AssignedMemberPreview.js";
 import { isGlobalPower, canPlayGlobalPower, canTargetObjective } from "./dragTargets.js";
 import { bindTokenDrag } from "./TokenDrag.js";
 import { minimumPowerCost } from "../../domain/v2/modifiers.js";
+import { controls } from "../input/controls.js";
+import { globalPowerHint } from "../input/labels.js";
 let handSizeObserver;
 export function RegionHand(
   state,
@@ -83,7 +85,7 @@ export function RegionHand(
     };
     if (isGlobalPower(c)) {
       card.title =
-        powerText(c) + " · Double-clic ou glisser sur le plateau pour jouer";
+        powerText(c) + " · " + globalPowerHint(controls.bindings, controls.context());
       card.ondblclick = () => onPlayGlobal?.(c.id);
       card.onkeydown = (e) => {
         if (
@@ -98,7 +100,7 @@ export function RegionHand(
     }
     const tooltip = assignedMemberPreview(state, c, card, {
       context: "hand",
-      hint: isGlobalPower(c) ? "Double-clic ou glisser sur le plateau pour jouer" : "",
+      hint: isGlobalPower(c) ? globalPowerHint(controls.bindings, controls.context()) : "",
     });
     const hideTip = () => { if (tooltip.isConnected) tooltip.hidePopover(); };
     el.append(tooltip);

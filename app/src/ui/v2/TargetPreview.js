@@ -3,6 +3,7 @@ import { effectArrow } from "./EffectArrow.js";
 import { score, powerText } from "./presenters.js";
 import { objectiveDomainValue, powerCost } from "../../domain/v2/modifiers.js";
 import { cardName } from "./names.js";
+import { controls } from "../input/controls.js";
 
 function invalidTarget(state, card, objective) {
   if (objective.status !== "active") return "Cet objectif est déjà accompli.";
@@ -27,7 +28,7 @@ export function targetForecast(state, engine, cardId, objectiveId) {
   if (!canTargetObjective(state, card, objective)) return { valid: false, title: "Cible impossible", lines: [invalidTarget(state, card, objective)] };
   const result = engine.dispatch(state, { type: card.type === "power" ? "PLAY_POWER" : "ASSIGN", cardId, objectiveId });
   if (result.error) return { valid: false, title: card.type === "power" ? "Pouvoir impossible" : "Affectation impossible", lines: [result.error] };
-  if (card.type === "power") return { valid: true, title: "Pouvoir ciblé", lines: [powerText(card), `Coût ici : ${powerCost(state, card, objectiveId)} commandement.`, "Cliquer sur l’objectif pour jouer ; Échap pour annuler."] };
+  if (card.type === "power") return { valid: true, title: "Pouvoir ciblé", lines: [powerText(card), `Coût ici : ${powerCost(state, card, objectiveId)} commandement.`, controls.mode === "mouse" ? "Cliquer sur l’objectif pour jouer ; Échap pour annuler." : controls.text("{confirm} pour jouer ; {cancel} pour annuler.")] };
   if (result.state.decision) return { valid: true, title: "Un choix précède la suite", lines: [result.state.decision.title, "Cette pose déclenche un choix obligatoire. Aucun repli après affectation."] };
   const next = result.state.objectives.find(o => o.id === objectiveId);
   const contribution = ["guerre", "science", "travail"].map(d => {
