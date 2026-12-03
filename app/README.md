@@ -55,6 +55,10 @@ La souris reste le mode principal ; le clavier et la manette appuient sur les m�
 
 Paramètres › Contrôles permet de changer chaque touche ou bouton ; Suppr efface une touche, Réinitialiser revient aux valeurs d’origine. Les réglages sont enregistrés dans `canaan.controls.v1` et partagés avec le lanceur. Toutes les aides (pied du plateau, règles, aperçus, barre d’aide des menus) sont produites par `src/ui/input/labels.js` à partir des commandes en vigueur : un futur tutoriel doit passer par ces fonctions (`controlText`, `targetingHint`…) plutôt que d’écrire les touches en dur.
 
+## Guide du premier tour
+
+Au premier tour de la première région, un guide en bulles (`src/ui/tutorial/`) présente le principal, la main, l’affectation, les ressources, les pouvoirs, les fiches et la fin du tour. Il avance avec les gestes du joueur, ne bloque jamais le plateau et parle de la souris, du clavier ou de la manette selon ce qui est utilisé, avec les touches configurées. « Passer le guide » le clôt ; Paramètres › « Revoir le guide du premier tour » le relance. État dans `canaan.tutorial.v1`.
+
 ## Version Windows avec Electron
 
 La version testeurs actuelle est dans `out/scroll-animation-fix-0.4.4/make/zip/win32/x64/Canaan-win32-x64-0.4.4.zip`. Construction séparée en PowerShell : `$env:CANAAN_OUT_DIR='out/narrative-0.4.0-future'; pnpm desktop:make`. Ce dossier évite de remplacer les anciennes distributions ou un exécutable utilisateur ouvert. Les commandes sans variable utilisent toujours out/.

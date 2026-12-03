@@ -30,6 +30,7 @@ import { InputController } from "../input/InputController.js";
 import { controls } from "../input/controls.js";
 import { ControlsPanel } from "../input/ControlsPanel.js";
 import { targetingHint, browsingHint, rulesControlsText } from "../input/labels.js";
+import { Tutorial } from "../tutorial/Tutorial.js";
 import { RegionBoard } from "./RegionBoard.js";
 import { RegionHand } from "./RegionHand.js";
 import { CardChoices, hasCardChoices } from "./CardChoices.js";
@@ -175,6 +176,8 @@ export class V2App {
       details: (el) => this.inputDetails(el),
       onModeChange: () => this.refreshControlHints(),
     });
+    // First-turn guide; it only reads the app and the page.
+    this.tutorial = new Tutorial(this);
     this.audio.setMenu(true);
     this.renderMenu();
   }
@@ -546,7 +549,9 @@ export class V2App {
     }
     const keys = html('<button type="button" class="secondary-button settings-controls" data-controls>Contrôles clavier et manette</button>');
     keys.onclick = () => this.controlsPanel();
-    controls.querySelector(".primary-button").before(keys);
+    const guide = html('<button type="button" class="secondary-button settings-guide" data-guide>Revoir le guide du premier tour</button>');
+    guide.onclick = () => { this.dialog.close(); this.tutorial.replay(); };
+    controls.querySelector(".primary-button").before(keys, guide);
     this.dialog.open("settings", controls);
   }
   controlsPanel() {
@@ -1071,5 +1076,6 @@ export class V2App {
     document.removeEventListener("visibilitychange", this.onVisibility);
     document.removeEventListener("keydown", this.onKey);
     this.input?.destroy();
+    this.tutorial?.destroy();
   }
 }

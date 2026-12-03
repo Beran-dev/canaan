@@ -1,0 +1,63 @@
+/* First-turn guide (src/ui/tutorial/). A parchment note pinned beside what it explains. */
+.tutorial-bubble {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 55;
+  width: min(360px, calc(100vw - 20px));
+  padding: 14px 18px 14px;
+  border: 1px solid #a8834c;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, #fffaf0f5, #f3e4c4f5),
+    var(--paper);
+  color: var(--ink);
+  box-shadow: 0 14px 40px #000a, 0 0 0 4px #13212a66;
+  font: 14px/1.5 var(--sans);
+  transition: left .25s ease, top .25s ease;
+}
+.tutorial-bubble[hidden] { display: none; }
+.tutorial-bubble .tutorial-count {
+  margin: 0 0 2px;
+  font: 700 11px var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #8a6430;
+}
+.tutorial-bubble .tutorial-title {
+  margin: 0 0 6px;
+  font: 700 19px/1.25 var(--serif);
+  color: #3a2814;
+}
+.tutorial-bubble .tutorial-text { margin: 0 0 12px; }
+.tutorial-bubble .tutorial-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.tutorial-bubble .tutorial-skip {
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: #6c5a3c;
+  font: 600 13px var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.tutorial-bubble .tutorial-skip:hover { color: #3a2814; }
+.tutorial-bubble .tutorial-next { margin-left: auto; min-height: 36px; padding: 6px 18px; }
+.tutorial-bubble .tutorial-next[hidden], .tutorial-bubble .tutorial-skip[hidden] { display: none; }
+
+/* What the guide is talking about. */
+.tutorial-target {
+  outline: 2px solid #f6dc9b;
+  outline-offset: 6px;
+  border-radius: 8px;
+  animation: tutorialPulse 1.8s ease-in-out infinite;
+}
+@keyframes tutorialPulse {
+  0%, 100% { outline-color: #f6dc9bcc; }
+  50% { outline-color: #f6dc9b33; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-bubble { transition: none; }
+  .tutorial-target { animation: none; }
+}
+.game-dialog .settings-guide { display: block; margin: 10px 0 0; }

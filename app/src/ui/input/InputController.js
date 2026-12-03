@@ -16,6 +16,8 @@ const UNIT_PRIMARY = [".objective-target:not(:disabled)", ".objective-name-detai
 const ZONES = [".hand-slot", ".board-slot", ".resources-slot", ".game-header"];
 /** Buttons that mean "back" on menu-like screens. */
 const BACK = '[data-back], [data-cancel], .campaign-menu-back';
+/** Buttons living outside #app that the cursor reaches with the board. */
+const FLOATING = ".tutorial-bubble:not([hidden]) button:not([hidden])";
 /** Buttons a zone jump must not land on by default. */
 const RISKY = ".end-turn, [data-menu]";
 const TEXT_INPUT = 'input:not([type]), input[type="text"], input[type="search"], input[type="number"], textarea';
@@ -168,6 +170,9 @@ export class InputController {
       if (el.matches(SKIPPED) || !visible(el)) continue;
       list.push({ el, unit: null, rect: el.getBoundingClientRect() });
     }
+    // Floating help outside the game root (the first-turn guide) belongs to the board.
+    if (scope === this.root)
+      for (const el of document.querySelectorAll(FLOATING)) if (visible(el)) list.push({ el, unit: null, rect: el.getBoundingClientRect() });
     return list;
   }
   isNavigable(el) {
@@ -356,7 +361,10 @@ export class InputController {
     if (!list.length) return;
     const scope = this.scope();
     const preferred =
+      // The first-turn guide waiting for "Suivant" comes first.
+      (scope === this.root && list.find((c) => c.el.matches(".tutorial-next"))) ||
       (scope === this.root && this.root.querySelector(".hand-card.is-selected") && list.find((c) => c.el.matches(".objective-target:not(:disabled)"))) ||
+      list.find((c) => c.el.closest(".hand-slot") && c.el.matches(".hand-card:not(.power-card)")) ||
       list.find((c) => c.el.closest(".hand-slot") && c.el.matches(".hand-card")) ||
       list.find((c) => c.el.matches("[autofocus], .menu-actions > button, .primary-button")) ||
       list[0];
@@ -393,10 +401,14 @@ export class InputController {
     if (controls.mode === "mouse" || this.capturing) return;
     const active = document.activeElement;
     const list = this.candidates();
-    if (active && active !== document.body && active.isConnected && this.scope().contains(active)) {
+    const floating = this.scope() === this.root && active?.closest?.(".tutorial-bubble");
+    if (active && active !== document.body && active.isConnected && (this.scope().contains(active) || floating)) {
       if (!this.ring) this.paintRing();
       return;
     }
+    // The board is locked while a move plays out: wait for it rather than parking the
+    // cursor on the header (one more press there would leave the game).
+    if (this.scope() === this.root && this.root.querySelector(".board-slot[inert], .hand-slot[inert]")) return;
     if (!list.length) {
       // The new screen may not be laid out yet: look again shortly.
       if ((this.retries = (this.retries ?? 0) + 1) <= 3) setTimeout(() => this.scheduleRestore(), 200);
