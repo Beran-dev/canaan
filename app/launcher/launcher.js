@@ -94,7 +94,7 @@ function forgeTitle() {
     span.textContent = char;
     span.addEventListener("animationend", () => {
       // Let the parent glint sweep across the finished word.
-      span.style.cssText = "opacity:1;transform:none;filter:none;animation:none;background:none;-webkit-text-fill-color:inherit;";
+      span.style.cssText = "opacity:1;transform:none;filter:none;animation:none;";
       if (i === holder.childElementCount - 1) holder.replaceChildren(holder.textContent);
     }, { once: true });
     return span;
@@ -180,7 +180,20 @@ function setMuted(muted) {
   syncOptions();
   if (muted) stopMusic(400); else startMusic();
 }
-$('[data-option="fullscreen"]').addEventListener("change", (e) => prefs.setLauncher({ fullscreen: e.target.checked }));
+$('[data-option="fullscreen"]').addEventListener("change", (e) => {
+  prefs.setLauncher({ fullscreen: e.target.checked });
+  // Applied at once (the tick is a user gesture), and kept for the game.
+  if (e.target.checked) enterFullscreen();
+  else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+});
+// F11, holding Escape or the browser can leave full screen: the box follows.
+document.addEventListener("fullscreenchange", () => {
+  const on = Boolean(document.fullscreenElement);
+  if (prefs.launcher.fullscreen !== on && !document.body.classList.contains("in-game")) {
+    prefs.setLauncher({ fullscreen: on });
+    syncOptions();
+  }
+});
 $('[data-option="music"]').addEventListener("change", (e) => setMuted(!e.target.checked));
 $('[data-option="volume"]').addEventListener("input", (e) => {
   const level = Number(e.target.value) / 100;
