@@ -27,7 +27,7 @@ export class App {
     this.busy = false;
     this.playbackVersion = 0;
     this.displayState = store.getState();
-    this.dialog = new Dialog();
+    this.dialog = new Dialog({ onDismiss: () => this.focusDecisionOrGame() });
     this.announcer = document.createElement("div");
     this.announcer.className = "sr-only";
     this.announcer.setAttribute("role", "status");
