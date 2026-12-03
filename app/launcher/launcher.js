@@ -3,9 +3,12 @@
 import { actionForKey, actionForButton } from "../src/ui/input/bindings.js";
 import { controls } from "../src/ui/input/controls.js";
 import { GamepadReader } from "../src/ui/input/Gamepad.js";
+import { ControlsPanel } from "../src/ui/input/ControlsPanel.js";
+import { TUTORIAL_KEY } from "../src/ui/tutorial/steps.js";
 
 const AUDIO_KEY = "canaan.audio.v1"; // shared with src/infrastructure/preferences.js
 const LAUNCHER_KEY = "canaan.launcher.v1";
+const SPEED_KEY = "canaan.animation-speed"; // read by src/ui/v2/V2App.js
 const SAVE_KEYS = { campaign: "canaan.v2.campaign-save", journey: "canaan.v2.journey-save" };
 const GAME_URL = "../?engine=v2";
 const ASSETS = "../public/assets/";
@@ -38,6 +41,13 @@ const prefs = {
     return { fullscreen: typeof p.fullscreen === "boolean" ? p.fullscreen : true };
   },
   setLauncher(patch) { writeJson(LAUNCHER_KEY, { ...this.launcher, ...patch }); },
+  get speed() {
+    const value = Number(readJson(SPEED_KEY));
+    return [1, 2, 4].includes(value) ? value : 1;
+  },
+  setSpeed(value) { writeJson(SPEED_KEY, value); },
+  get guide() { return readJson(TUTORIAL_KEY)?.status ?? null; },
+  replayGuide() { writeJson(TUTORIAL_KEY, { version: 1, status: "replay" }); },
 };
 
 // ---------- Audio ----------
@@ -151,10 +161,13 @@ function showPanel(id) {
   document.body.classList.add("panel-open");
   $("#launcher").inert = true;
   sound("unlock", 0.5);
-  (panel.querySelector("input, button") ?? panel).focus();
+  if (id === "options") { syncOptions(); showTab(currentTab, { focus: true }); }
+  else (panel.querySelector("input, button") ?? panel).focus();
 }
 function closePanel() {
   if (!openPanel) return;
+  if (remap.capturing) { remap.stopCapture(); return; } // the key only ends the capture
+  dropControlsPanel();
   openPanel.hidden = true;
   openPanel = null;
   document.body.classList.remove("panel-open");
@@ -165,12 +178,77 @@ function closePanel() {
 $$("[data-close]").forEach((button) => button.addEventListener("click", closePanel));
 $$(".panel").forEach((panel) => panel.addEventListener("pointerdown", (e) => { if (e.target === panel) closePanel(); }));
 
+// ---------- Options: tabs ----------
+const TABS = $$('[role="tab"]');
+let currentTab = "display";
+function showTab(id, { focus = false } = {}) {
+  currentTab = id;
+  for (const tab of TABS) {
+    const on = tab.dataset.tab === id;
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = on ? 0 : -1;
+    $("#" + tab.getAttribute("aria-controls")).hidden = !on;
+  }
+  if (id === "controls") mountControlsPanel(); else dropControlsPanel();
+  if (focus) TABS.find((t) => t.dataset.tab === id).focus({ preventScroll: true });
+}
+function stepTab(delta) {
+  const index = TABS.findIndex((t) => t.dataset.tab === currentTab);
+  const next = TABS[(index + delta + TABS.length) % TABS.length];
+  sound("select", 0.55);
+  showTab(next.dataset.tab, { focus: true });
+}
+TABS.forEach((tab) => tab.addEventListener("click", () => { if (tab.dataset.tab !== currentTab) sound("select", 0.55); showTab(tab.dataset.tab, { focus: true }); }));
+
+// ---------- Options: controls (same panel as the game's Paramètres › Contrôles) ----------
+// Remapping takes the next key or gamepad button before anything else sees it.
+const remap = {
+  capturing: null,
+  release: null,
+  capture(kind, done) {
+    this.stopCapture();
+    this.capturing = { kind, done };
+    if (kind === "pad")
+      this.release = pad.captureNext((button, gamepad) => { this.capturing = null; this.release = null; controls.setPad(gamepad); done(button); });
+  },
+  stopCapture() {
+    this.release?.();
+    this.release = null;
+    this.capturing = null;
+  },
+};
+addEventListener("keydown", (e) => {
+  if (!remap.capturing || e.repeat) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const { kind, done } = remap.capturing;
+  remap.stopCapture();
+  done(kind === "key" ? e.code : undefined);
+}, true);
+let controlsPanel = null;
+function mountControlsPanel() {
+  if (controlsPanel) return;
+  controlsPanel = ControlsPanel(remap, closePanel);
+  $("#tabpanel-controls").append(controlsPanel);
+}
+function dropControlsPanel() {
+  remap.stopCapture();
+  controlsPanel?.remove(); // the panel lets go of its listeners once detached
+  controlsPanel = null;
+}
+
 function syncOptions() {
   const audio = prefs.audio;
   $('[data-option="fullscreen"]').checked = prefs.launcher.fullscreen;
   $('[data-option="music"]').checked = !audio.muted;
   $('[data-option="volume"]').value = Math.round(audio.music * 100);
   $("[data-volume-output]").textContent = Math.round(audio.music * 100) + " %";
+  $('[data-option="effects"]').value = Math.round(audio.effects * 100);
+  $("[data-effects-output]").textContent = Math.round(audio.effects * 100) + " %";
+  $('[data-option="speed"]').value = String(prefs.speed);
+  $("[data-guide-status]").textContent = prefs.guide === "replay"
+    ? "Le guide s’ouvrira dans votre prochaine partie."
+    : "Les bulles qui présentent le plateau, la main et la fin du tour.";
   const toggle = $("[data-sound]");
   toggle.setAttribute("aria-pressed", String(!audio.muted));
   toggle.title = audio.muted ? "Activer la musique" : "Couper la musique";
@@ -182,17 +260,25 @@ function setMuted(muted) {
 }
 $('[data-option="fullscreen"]').addEventListener("change", (e) => {
   prefs.setLauncher({ fullscreen: e.target.checked });
-  // Applied at once (the tick is a user gesture), and kept for the game.
+  // Applied at once (the tick is a user gesture).
   if (e.target.checked) enterFullscreen();
   else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 });
-// F11, holding Escape or the browser can leave full screen: the box follows.
+// The preference follows the window, in the menu and in the game (F11, holding Escape…):
+// Canaan reopens the way it was left. Closing the window also leaves full screen; that
+// last change is ignored.
+let closing = false;
+addEventListener("pagehide", () => { closing = true; });
+addEventListener("beforeunload", () => { closing = true; });
+let fullscreenWrite = 0;
 document.addEventListener("fullscreenchange", () => {
-  const on = Boolean(document.fullscreenElement);
-  if (prefs.launcher.fullscreen !== on && !document.body.classList.contains("in-game")) {
+  clearTimeout(fullscreenWrite);
+  fullscreenWrite = setTimeout(() => {
+    const on = Boolean(document.fullscreenElement);
+    if (closing || prefs.launcher.fullscreen === on) return;
     prefs.setLauncher({ fullscreen: on });
     syncOptions();
-  }
+  }, 400);
 });
 $('[data-option="music"]').addEventListener("change", (e) => setMuted(!e.target.checked));
 $('[data-option="volume"]').addEventListener("input", (e) => {
@@ -201,6 +287,14 @@ $('[data-option="volume"]').addEventListener("input", (e) => {
   $("[data-volume-output]").textContent = e.target.value + " %";
   if (musicWanted) { clearInterval(fadeTimer); music.volume = level; }
 });
+$('[data-option="effects"]').addEventListener("input", (e) => {
+  prefs.setAudio({ effects: Number(e.target.value) / 100 });
+  $("[data-effects-output]").textContent = e.target.value + " %";
+});
+$('[data-option="effects"]').addEventListener("change", () => sound("science"));
+$("[data-preview]").addEventListener("click", () => sound("science"));
+$('[data-option="speed"]').addEventListener("change", (e) => prefs.setSpeed(Number(e.target.value)));
+$("[data-guide]").addEventListener("click", () => { prefs.replayGuide(); syncOptions(); sound("unlock", 0.6); });
 $("[data-sound]").addEventListener("click", () => setMuted(!prefs.audio.muted));
 
 // ---------- Actions ----------
@@ -256,6 +350,7 @@ function play() {
 
 function quit() {
   leaving = true;
+  closing = true;
   stopMusic(600);
   document.body.classList.add("is-leaving");
   setTimeout(() => {
@@ -281,11 +376,21 @@ function act(action, source) {
     const list = panelControls();
     const index = list.indexOf(document.activeElement);
     const el = list[index];
+    const side = action === "left" ? -1 : action === "right" ? 1 : 0;
     if (action === "cancel") closePanel();
+    else if (action === "prevZone" || action === "nextZone") { if (openPanel.id === "panel-options") stepTab(action === "nextZone" ? 1 : -1); }
     else if (action === "up" || action === "down") (list[index + (action === "down" ? 1 : -1)] ?? list[action === "down" ? 0 : list.length - 1])?.focus();
-    else if ((action === "left" || action === "right") && el?.type === "range" && source === "gamepad") {
-      el.value = String(Number(el.value) + (action === "right" ? 5 : -5));
+    else if (side && el?.getAttribute("role") === "tab") stepTab(side);
+    else if (side && el?.type === "range" && source === "gamepad") {
+      el.value = String(Number(el.value) + side * 5);
       el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    } else if (side && el?.tagName === "SELECT" && source === "gamepad") {
+      el.selectedIndex = Math.max(0, Math.min(el.options.length - 1, el.selectedIndex + side));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    } else if (side) {
+      // Elsewhere, left and right move along the row (the controls table) or the list.
+      (list[index + side] ?? el)?.focus();
     } else if (action === "confirm" && source === "gamepad") (el ?? list[0])?.click();
     return;
   }
@@ -305,7 +410,8 @@ addEventListener("keydown", (e) => {
   // Native keys keep their meaning on the focused control (Space ticks a box, arrows move a slider).
   const native = e.target.closest?.("button, input, select");
   if (action === "confirm" && (e.code === "Enter" || e.code === "Space") && native) return;
-  if (openPanel && (action === "left" || action === "right")) return;
+  // Arrows keep their meaning on sliders and lists; on the tabs they change tab.
+  if (openPanel && (action === "left" || action === "right") && (native?.matches("input, select") || !native)) return;
   if (action === "cancel" && !openPanel) return;
   e.preventDefault();
   act(action, "keyboard");
@@ -383,6 +489,10 @@ function dust() {
 
 // ---------- Start ----------
 async function boot() {
+  // Reopens in full screen when Canaan was left that way. The Windows launcher allows
+  // it for Canaan's own window; a regular browser refuses without a click, silently.
+  if (prefs.launcher.fullscreen) enterFullscreen();
+  showTab(currentTab);
   forgeTitle();
   describeSaves();
   syncOptions();

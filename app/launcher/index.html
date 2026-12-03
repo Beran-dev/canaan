@@ -49,27 +49,63 @@
     </main>
 
     <section class="panel" id="panel-options" role="dialog" aria-modal="true" aria-labelledby="options-title" hidden>
-      <div class="panel-scroll">
+      <div class="panel-scroll panel-scroll--tabs">
         <h2 id="options-title">Options</h2>
-        <label class="option">
-          <input type="checkbox" data-option="fullscreen" />
-          <span class="option-text"><strong>Plein écran</strong><small>Cochée, la fenêtre passe tout de suite en plein écran, et la partie s’y lance. Décochée, elle en sort.</small></span>
-        </label>
-        <label class="option">
-          <input type="checkbox" data-option="music" />
-          <span class="option-text"><strong>Musique</strong><small>Musique du menu et des régions.</small></span>
-        </label>
-        <label class="option option--range">
-          <span class="option-text"><strong>Volume de la musique</strong></span>
-          <input type="range" min="0" max="100" step="1" data-option="volume" />
-          <output data-volume-output>35 %</output>
-        </label>
-        <h3>Raccourcis</h3>
-        <dl class="shortcuts">
-          <div><dt><kbd>F11</kbd></dt><dd>Entrer ou sortir du plein écran</dd></div>
-          <div><dt>Maintenir <kbd>Échap</kbd></dt><dd>Sortir du plein écran pendant la partie</dd></div>
-          <div><dt><kbd>Alt</kbd> + <kbd>F4</kbd></dt><dd>Quitter Canaan</dd></div>
-        </dl>
+        <div class="tabs" role="tablist" aria-label="Catégories d’options">
+          <button type="button" role="tab" id="tab-display" aria-controls="tabpanel-display" data-tab="display">Affichage</button>
+          <button type="button" role="tab" id="tab-sound" aria-controls="tabpanel-sound" data-tab="sound">Son</button>
+          <button type="button" role="tab" id="tab-game" aria-controls="tabpanel-game" data-tab="game">Jeu</button>
+          <button type="button" role="tab" id="tab-controls" aria-controls="tabpanel-controls" data-tab="controls">Commandes</button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="tabpanel-display" aria-labelledby="tab-display">
+          <label class="option">
+            <input type="checkbox" data-option="fullscreen" />
+            <span class="option-text"><strong>Plein écran</strong><small>Cochée, la fenêtre passe tout de suite en plein écran. Canaan se rouvre comme vous l’avez quitté.</small></span>
+          </label>
+          <h3>Raccourcis</h3>
+          <dl class="shortcuts">
+            <div><dt><kbd>F11</kbd></dt><dd>Entrer ou sortir du plein écran</dd></div>
+            <div><dt>Maintenir <kbd>Échap</kbd></dt><dd>Sortir du plein écran pendant la partie</dd></div>
+            <div><dt><kbd>Alt</kbd> + <kbd>F4</kbd></dt><dd>Quitter Canaan</dd></div>
+          </dl>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="tabpanel-sound" aria-labelledby="tab-sound" hidden>
+          <label class="option">
+            <input type="checkbox" data-option="music" />
+            <span class="option-text"><strong>Sons et musique</strong><small>Décochée, Canaan reste silencieux : menu, régions et effets.</small></span>
+          </label>
+          <label class="option option--range">
+            <span class="option-text"><strong>Volume de la musique</strong></span>
+            <input type="range" min="0" max="100" step="1" data-option="volume" />
+            <output data-volume-output>35 %</output>
+          </label>
+          <label class="option option--range">
+            <span class="option-text"><strong>Volume des effets</strong></span>
+            <input type="range" min="0" max="100" step="1" data-option="effects" />
+            <output data-effects-output>30 %</output>
+          </label>
+          <div class="option-actions"><button type="button" class="panel-button" data-preview>Tester les effets</button></div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="tabpanel-game" aria-labelledby="tab-game" hidden>
+          <label class="option option--select">
+            <span class="option-text"><strong>Vitesse des animations</strong><small>Déplacements des cartes et résolution des effets.</small></span>
+            <select data-option="speed">
+              <option value="1">Normale ×1</option>
+              <option value="2">Rapide ×2</option>
+              <option value="4">Très rapide ×4</option>
+            </select>
+          </label>
+          <div class="option option--action">
+            <span class="option-text"><strong>Guide du premier tour</strong><small data-guide-status>Les bulles qui présentent le plateau, la main et la fin du tour.</small></span>
+            <button type="button" class="panel-button" data-guide>Revoir le guide</button>
+          </div>
+        </div>
+
+        <div class="tab-panel tab-panel--controls" role="tabpanel" id="tabpanel-controls" aria-labelledby="tab-controls" hidden></div>
+
         <button type="button" class="panel-close" data-close>Retour</button>
       </div>
     </section>

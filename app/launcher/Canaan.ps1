@@ -81,6 +81,36 @@ function Stop-ProfileProcesses([string]$reason) {
   foreach ($process in $left) { Stop-Process -Id $process.ProcessId -Force -ErrorAction SilentlyContinue }
   Start-Sleep -Milliseconds 500
 }
+function Enable-AutoFullscreen {
+  # Lets Canaan's page go full screen by itself when it was left that way. Only this
+  # profile (Canaan's own window) and only Canaan's local address are concerned.
+  $prefsFile = Join-Path $profileDir "Default\Preferences"
+  $origin = "http://localhost:$Port,*"
+  try {
+    Add-Type -AssemblyName System.Web.Extensions
+    $json = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+    $json.MaxJsonLength = [int]::MaxValue
+    $json.RecursionLimit = 1000
+    $data = $null
+    if (Test-Path -LiteralPath $prefsFile -PathType Leaf) { $data = $json.DeserializeObject([System.IO.File]::ReadAllText($prefsFile)) }
+    if ($data -isnot [System.Collections.Generic.IDictionary[string, object]]) { $data = [System.Collections.Generic.Dictionary[string, object]]::new() }
+    $node = $data
+    foreach ($key in "profile", "content_settings", "exceptions", "automatic_fullscreen") {
+      if (-not $node.ContainsKey($key) -or $node[$key] -isnot [System.Collections.Generic.IDictionary[string, object]]) {
+        $node[$key] = [System.Collections.Generic.Dictionary[string, object]]::new()
+      }
+      $node = $node[$key]
+    }
+    if ($node.ContainsKey($origin) -and $node[$origin] -is [System.Collections.Generic.IDictionary[string, object]] -and $node[$origin]["setting"] -eq 1) { return }
+    $entry = [System.Collections.Generic.Dictionary[string, object]]::new()
+    $entry["setting"] = 1
+    $node[$origin] = $entry
+    [System.IO.Directory]::CreateDirectory((Split-Path -Parent $prefsFile)) | Out-Null
+    [System.IO.File]::WriteAllText($prefsFile, $json.Serialize($data), (New-Object System.Text.UTF8Encoding $false))
+    Write-Log "Plein écran automatique autorisé pour $origin"
+  }
+  catch { Write-Log ("Plein écran automatique non configuré : " + $_.Exception.Message) }
+}
 function Get-OtherLaunchers {
   @(Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe' OR Name = 'pwsh.exe'" -ErrorAction SilentlyContinue |
     Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'launcher\\Canaan\.ps1' })
@@ -157,6 +187,7 @@ try {
     Show-Message "Canaan est ouvert dans votre navigateur.`n`nGardez cette fenêtre ouverte pendant la partie, puis cliquez sur OK pour arrêter Canaan."
     return
   }
+  Enable-AutoFullscreen
   $area = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
   $width = [Math]::Min(1280, [int]($area.Width * 0.82))
   $height = [Math]::Min(780, [int]($area.Height * 0.82))
