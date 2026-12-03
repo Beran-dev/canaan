@@ -439,6 +439,7 @@ body.panel-open .launcher { opacity: .35; filter: blur(2px); }
 }
 body:not(.is-loading) .curtain { opacity: 0; }
 body.is-leaving .curtain { opacity: 1; transition-duration: .9s; }
+body.in-game.is-leaving .curtain { z-index: 35; }
 .game-frame {
   position: fixed;
   inset: 0;

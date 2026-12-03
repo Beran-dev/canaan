@@ -2,6 +2,7 @@ import { CardDetails, ObjectiveDetails } from "./DetailSheets.js";
 import { CampaignSession } from "../../application/v2/CampaignSession.js";
 import { CampaignSaveStore } from "../../infrastructure/CampaignSaveStore.js";
 import { CampaignMenu, CampaignStop, ConfrontationChoice } from "./CampaignScreens.js";
+import { titleStage, launcherHost } from "./TitleStage.js";
 import { CAMPAIGN_DIFFICULTIES, CAMPAIGN_REGIONS, campaignPlayableCount, campaignRouteLabel, campaignFactLines } from "../../content/v2/campaign.js";
 import { CAMPAIGN_OBSTACLES } from "../../content/v2/campaign-briefings.js";
 import { HEROES, heroDefinition } from "../../content/v2/heroes.js";
@@ -626,7 +627,7 @@ export class V2App {
     }
     this.root.replaceChildren(
       html(
-        '<main class="menu home-menu"><div class="menu-header"><button class="quiet-button" data-music>Écouter la musique du menu</button><button class="quiet-button" data-settings>Paramètres</button></div><section class="menu-copy"><p class="eyebrow">Le bronze et le sel</p><h1>CANAAN</h1><div class="menu-actions" aria-label="Choisir une partie"><button class="primary-button menu-mode" data-start>Voyage<small>Cinq étapes jusqu’à Canaan</small></button></div></section></main>',
+        '<main class="menu home-menu title-screen"><div class="menu-header"><button class="quiet-button" data-music>Écouter la musique du menu</button><button class="quiet-button" data-settings>Paramètres</button></div><section class="menu-copy"><p class="eyebrow">Le bronze et le sel</p><h1>CANAAN</h1><div class="menu-actions" aria-label="Choisir une partie"><button class="primary-button menu-mode" data-start>Voyage<small>Cinq étapes jusqu’à Canaan</small></button></div></section></main>',
       ),
     );
     if (this.savedRun) {
@@ -666,6 +667,13 @@ export class V2App {
     this.root.querySelector(".menu-header").append(tools);
     this.root.querySelector("[data-settings]").onclick = () => this.settings();
     music.onclick = () => this.audio.unlock();
+    const host = launcherHost();
+    if (host?.quit) {
+      const quit = html('<button class="secondary-button title-quit" data-quit>Quitter<small>Fermer Canaan</small></button>');
+      quit.onclick = () => host.quit();
+      this.root.querySelector(".menu-actions").append(quit);
+    }
+    this.root.querySelector(".home-menu").prepend(titleStage());
   }
 
   chooseCaravan() {

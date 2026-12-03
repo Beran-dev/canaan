@@ -7,9 +7,10 @@ import { cardLabel } from "./names.js";
 import { heroDefinition } from "../../content/v2/heroes.js";
 import { getCaravan } from "../../content/v2/caravans.js";
 import { DIFFICULTIES } from "../../content/v2/difficulties.js";
+import { titleStage } from "./TitleStage.js";
 
 export function CampaignMenu({ saved, summaryState, problem, onNew, onResume, onBack }) {
-  const el = html(`<main class="menu campaign-menu">
+  const el = html(`<main class="menu campaign-menu title-screen">
     <section class="menu-copy">
       <p class="eyebrow">Canaan</p>
       <h1>Campagne</h1>
@@ -48,6 +49,7 @@ export function CampaignMenu({ saved, summaryState, problem, onNew, onResume, on
       <p class="campaign-save-progress">${s.campaign.completed.length}/${campaignPlayableCount()} chapitres franchis · ${s.campaign.confrontations.length}/5 confrontations</p>
     </aside>`));
   }
+  el.prepend(titleStage());
   el.querySelector("[data-new]").onclick = onNew;
   el.querySelector("[data-resume]")?.addEventListener("click", onResume);
   el.querySelector("[data-back]").onclick = onBack;

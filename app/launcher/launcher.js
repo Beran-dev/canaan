@@ -249,6 +249,9 @@ function quit() {
   }, 750);
 }
 
+// The game's title screen (src/ui/v2/TitleStage.js) offers "Quitter" through this hook.
+window.canaanLauncher = Object.freeze({ quit });
+
 // ---------- Keyboard ----------
 addEventListener("keydown", (e) => {
   if (document.body.classList.contains("in-game") || leaving) return;
