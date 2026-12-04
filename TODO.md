@@ -9,7 +9,7 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Traiter les retours de test du 4 décembre (branche ameliorations) : trois profils, menu unique accueil/jeu, paramètres à onglets, guide éclairé avec Précédent/Suivant, croix des fiches, piles en jetons, agrandissement sur grand écran. 308 tests réussis.
 - [x] Essayer le lanceur réel (`start-canaan.bat`) : double lancement confirmé par l’utilisateur le 4 décembre. Plein écran retenu, profils et agrandissement sur l’écran large encore à confirmer.
 - [x] Donner une icône et un nom aux douze préparatifs de campagne qui retombaient sur l’icône de la route (4 décembre), avec un test de couverture.
-- [x] Harmoniser le langage visuel des cartes (forme = famille, couleur = domaine, icône = effet) d’après le catalogue du 4 décembre : sceaux de gain et de danger, moment des dangers, héros, runes, sort des pouvoirs, page Symboles. 312 tests réussis.
+- [x] Harmoniser le langage visuel des cartes (forme = famille, couleur = domaine, icône = effet) d’après le catalogue du 4 décembre : sceaux de gain et de danger, moment et cible des dangers, héros, runes, sort des pouvoirs, page Symboles. 312 tests réussis.
 - [ ] Faire valider le langage visuel par l’auteur du jeu (choix artistiques) ; l’hexagone de bronze nu est une recoloration de l’asset bleu, à remplacer par un dessin définitif si besoin.
 
 ## Présentation — audit du 31 octobre
