@@ -10,6 +10,7 @@ import { icon } from "../icons.js";
 import { objectiveType, preparationLegend } from "./objectiveTypes.js";
 import { approachSignals, threatSignals, DANGER_TARGETS } from "./ObjectiveSignals.js";
 import { RewardIcons } from "./RewardIcons.js";
+import { fitPlaceArt } from "./placeArt.js";
 import { objectiveThresholds } from "./ObjectiveThresholds.js";
 export function RegionBoard(
   s,
@@ -244,5 +245,6 @@ export function RegionBoard(
       .querySelector(main || o.kind === "antagonist" ? ".main-slot" : ".secondary-grid")
       .append(objective);
   }
+  fitPlaceArt(board.querySelector(".secondary-grid"));
   return board;
 }
