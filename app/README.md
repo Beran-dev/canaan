@@ -57,7 +57,11 @@ Les Paramètres du jeu reprennent le parchemin à onglets de l’accueil (Son, J
 
 ## Guide du premier tour
 
-Au premier tour de la première région, un guide en bulles (`src/ui/tutorial/`) présente le principal, la main, l’affectation, les ressources, les pouvoirs, les fiches et la fin du tour. Il avance avec les gestes du joueur, ne bloque jamais le plateau et parle de la souris, du clavier ou de la manette selon ce qui est utilisé, avec les touches configurées. « Passer le guide » le clôt ; Paramètres › « Revoir le guide du premier tour » le relance. État dans `canaan.tutorial.v1`.
+Au premier tour de la première région, un guide en bulles (`src/ui/tutorial/`) présente le principal, la main, l’affectation, les ressources, les pouvoirs, les fiches et la fin du tour. Il avance avec les gestes du joueur, ne bloque jamais le plateau et parle de la souris, du clavier ou de la manette selon ce qui est utilisé, avec les touches configurées. Une fois le premier membre posé, une étape d’avertissement rappelle qu’une affectation est définitive. « Passer le guide » le clôt ; Paramètres › « Revoir le guide du premier tour » le relance. État dans `canaan.tutorial.v1`.
+
+## Langage visuel
+
+La forme dit la famille, la couleur dit le domaine, l’icône dit l’effet (`src/ui/styles/visual-language.css`, chargé en dernier). Seuls Guerre, Science et Travail sont en couleur ; les marques de type des lieux sont en bronze neutre et un lieu exceptionnel porte une étoile dorée. Un gain est un sceau rond doré, un danger un losange rouge (cœur fendu et PV perdus, ou sablier pour un seuil qui monte) ; un petit badge dit quand il frappe : à chaque tour ou si le lieu reste incomplet (`dangerSignal`, `DANGER_TRIGGERS` dans `src/ui/v2/ObjectiveSignals.js`). Jetons : médaillon rond pour un membre, runes bleues seulement pour un talent, cercle doré et laurier pour le héros, hexagone de bronze pour un pouvoir avec le badge de la pile où il part après usage (défausse ou épuisés). Chaque icône n’a qu’un sens : sablier couché pour les épuisés, couronne pour le commandement, bouclier pour la protection. La fenêtre Règles se termine par une page Symboles qui reprend ce lexique (`src/ui/v2/symbols.js`).
 
 ## Version Windows avec Electron
 
