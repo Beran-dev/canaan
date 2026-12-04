@@ -532,3 +532,5 @@ Récit sur parchemin à bord fixe dans une colonne, trois activités dans l’au
 - Serveur isolé 127.0.0.1:5188, lanceur web dans le navigateur intégré, format bureau 1280 × 720 observé. Profil 3 libre utilisé ; aucune action sur la sauvegarde du profil 1.
 - Campagne Bâtisseurs/Maïra : introduction, plateau et guide affichés ; Dalia affectée au four (4/4 Travail), paramètres ouverts, sauvegarde et retour au lanceur, reprise avec Dalia toujours affectée.
 - Limites : aucun tour résolu, aucune manette réelle, aucun contrôle mobile ou lancement du script Windows natif. Aucun exécutable régénéré.
+
+Suite à la validation utilisateur : fusion dans main (8e4d8b7) et push GitHub effectués. Contrôles complémentaires réussis : 276 modules, syntaxe de launcher/launcher.js et analyse PowerShell de Canaan.ps1, serve-windows.ps1 et Installer-raccourci.ps1. Aucun changement de code depuis ces contrôles.

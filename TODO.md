@@ -19,7 +19,7 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [ ] Idée pour plus tard (utilisateur, 4 décembre) : distinguer des types d’attaque, par exemple à distance (arc) ou par surprise (dague et masque), en s’appuyant sur les dessins en réserve (lance, épée seule).
 - [ ] Faire valider le langage visuel par l’auteur du jeu (choix artistiques) ; l’hexagone de bronze nu est une recoloration de l’asset bleu, à remplacer par un dessin définitif si besoin.
 
-- [ ] Terminer la validation de la PR #1 avant fusion : manette réelle, formats étroits et lanceur Windows natif. Premier essai local du 4 décembre : 315 tests, affectation/sortie/reprise vérifiées sur profil 3.
+- [ ] Compléter les essais de la PR #1 après fusion validée : manette réelle, formats étroits et lanceur Windows natif. Premier essai local du 4 décembre : 315 tests, affectation/sortie/reprise vérifiées sur profil 3.
 
 ## Présentation — audit du 31 octobre
 
