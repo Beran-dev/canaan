@@ -142,3 +142,19 @@
   .game-dialog .settings-sheet h2 { font-size: 24px; }
   .settings-tabs [role="tab"] { letter-spacing: .06em; font-size: 12px; }
 }
+
+/* In a game: leaving is always at hand, under every tab. */
+.game-dialog .settings-quit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #a8834c66;
+}
+.game-dialog .settings-quit p { margin: 0; font-size: 13px; line-height: 1.4; color: #6b5539; }
+.game-dialog .settings-quit-button { flex: none; }
+@media (max-width: 620px) {
+  .game-dialog .settings-quit { flex-direction: column; align-items: stretch; }
+}

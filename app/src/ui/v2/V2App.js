@@ -164,6 +164,13 @@ export class V2App {
       )
         return;
       if (e.key === "Escape") {
+        // Escape first drops the chosen member; with nothing chosen it opens Paramètres,
+        // where the game can be saved and left. The gamepad's Back keeps only the first role.
+        if (!this.selected && !e.canaanSynthetic && !e.defaultPrevented) {
+          e.preventDefault();
+          this.settings();
+          return;
+        }
         this.selected = null;
         this.render(this.display);
       }
@@ -211,8 +218,8 @@ export class V2App {
   controlHint() {
     const targets = Math.min(9, this.root.querySelectorAll(".board .objective-target").length);
     const context = controls.context();
-    if (context.mode === "mouse") return `Touches ${targets > 1 ? `1–${targets}` : "1"} pour cibler · Échap pour annuler`;
-    return this.selected ? targetingHint(controls.bindings, context, targets) : browsingHint(controls.bindings, context);
+    if (context.mode === "mouse") return this.selected ? `Touches ${targets > 1 ? `1–${targets}` : "1"} pour cibler · Échap pour annuler` : "Échap : paramètres, sauvegarder et quitter";
+    return this.selected ? targetingHint(controls.bindings, context, targets) : browsingHint(controls.bindings, context) + (context.mode === "keyboard" ? " · Échap paramètres" : "");
   }
   refreshControlHints() {
     const footer = this.root.querySelector("[data-target-keys]");
@@ -553,10 +560,17 @@ export class V2App {
       },
       onGuide: () => { this.dialog.close(); this.tutorial.replay(); },
       onClose: () => this.dialog.close(),
+      onQuit: options ? () => this.saveAndQuit() : undefined,
       info: options ? `${DIFFICULTIES[options.difficulty].label} · Graine ${options.seed}` : "",
     });
     this.dialog.open("settings", sheet);
     focusOpenTab(sheet);
+  }
+  /** The game is saved after every action; this makes it explicit, then goes back to the home menu. */
+  saveAndQuit() {
+    this.saveCurrent();
+    this.dialog.close();
+    this.menu();
   }
   inspect(card) {
     this.dialog.open((card.type === "power" ? "inspect-power-" : "member-") + card.id,

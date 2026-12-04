@@ -19,9 +19,10 @@ let lastTab = "sound";
  * @param {() => void} o.onGuide replays the first-turn guide
  * @param {() => void} o.onClose
  * @param {string} [o.info] the current run (difficulty and seed), shown under Jeu
+ * @param {() => void} [o.onQuit] in a game: save, then back to the home menu (shown under every tab)
  * @param {string} [o.tab] tab to open ("sound", "game" or "controls"); the last one by default
  */
-export function SettingsSheet({ audio, input, speed, onSpeed, onGuide, onClose, info = "", tab = lastTab }) {
+export function SettingsSheet({ audio, input, speed, onSpeed, onGuide, onClose, onQuit, info = "", tab = lastTab }) {
   const p = audio.preferences;
   const percent = (value) => Math.round(value * 100);
   const el = html(
@@ -42,6 +43,7 @@ export function SettingsSheet({ audio, input, speed, onSpeed, onGuide, onClose, 
         (info ? `<p class="settings-info"><strong>Partie en cours</strong> ${esc(info)}</p>` : "") +
       "</div>" +
       '<div class="settings-panel settings-panel--controls" role="tabpanel" id="settings-panel-controls" aria-labelledby="settings-tab-controls" hidden></div>' +
+      (onQuit ? '<div class="settings-quit"><p>La partie est enregistrée après chaque action. Pour la reprendre : Jouer, le même profil, puis Reprendre.</p><button type="button" class="settings-button settings-quit-button" data-quit>Sauvegarder et quitter</button></div>' : "") +
     "</section>",
   );
   el.append(closeButton(onClose));
@@ -61,6 +63,7 @@ export function SettingsSheet({ audio, input, speed, onSpeed, onGuide, onClose, 
   select.value = String(speed);
   select.onchange = () => onSpeed(Number(select.value));
   el.querySelector("[data-guide]").onclick = onGuide;
+  if (onQuit) el.querySelector("[data-quit]").onclick = onQuit;
 
   // Commandes: the panel is built when its tab opens and dropped when it closes,
   // so a key capture never outlives its tab.
