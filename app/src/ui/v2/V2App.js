@@ -22,7 +22,8 @@ import { RouteScreen, CampScreen } from "./JourneyScreens.js";
 import { RegionSaveStore } from "../../infrastructure/RegionSaveStore.js";
 import { ResolutionDirector } from "../../application/ResolutionDirector.js";
 import { AudioManager } from "../../infrastructure/audio/AudioManager.js";
-import { html, escapeHtml as esc } from "../dom.js";
+import { html, escapeHtml as esc, closeButton } from "../dom.js";
+import { tokenMarkup } from "./TokenFace.js";
 import { icon } from "../icons.js";
 import { Dialog } from "../components/Dialog.js";
 import { AudioSettings } from "../components/AudioSettings.js";
@@ -566,23 +567,30 @@ export class V2App {
     this.dialog.open("objective-info-" + objective.id,
       ObjectiveDetails(state, objective, () => this.dialog.close()));
   }
+  /** A pile shown as its tokens (faces, domains, PV); a token opens its sheet. */
   list(zone) {
     const s = this.session.getState();
     const cards = s.zones[zone];
-    this.textDialog(
-      "zone-" + zone,
-      {
-        deck: "Pioche",
-        discard: "Défausse",
-        exhausted: "Épuisés",
-        burned: "Membres perdus",
-      }[zone],
-      cards.map(
-        (c) =>
-          cardLabel(c) +
-          (c.type === "minion" ? " · " + c.hp + "/" + c.maxHp + " PV" : ""),
-      ),
+    const title = { deck: "Pioche", discard: "Défausse", exhausted: "Épuisés", burned: "Membres perdus" }[zone];
+    const el = html(
+      '<section class="zone-sheet card-choice"><h2>' + esc(title) + ' <small>' + cards.length + (cards.length > 1 ? " cartes" : " carte") + "</small></h2>" +
+        (cards.length ? '<div class="zone-token-grid"></div>' : '<p class="zone-empty">Aucune carte pour l’instant.</p>') +
+      "</section>",
     );
+    const grid = el.querySelector(".zone-token-grid");
+    for (const card of cards) {
+      const token = html(
+        '<button type="button" class="hand-card bronze-token reward-member-card zone-token' + (card.type === "power" ? " power-card" : "") +
+          '" data-zone-card="' + esc(card.id) + '" aria-label="' + esc(cardLabel(card) + (card.type === "minion" ? " · " + card.hp + "/" + card.maxHp + " PV" : "")) + ' : voir la fiche">' +
+          tokenMarkup(s, card) + "</button>",
+      );
+      // The sheet comes back to the pile when closed.
+      token.onclick = () => this.dialog.open((card.type === "power" ? "zone-power-" : "zone-member-") + card.id,
+        CardDetails(this.session.getState(), card, () => this.list(zone)));
+      grid.append(token);
+    }
+    el.prepend(closeButton(() => this.dialog.close()));
+    this.dialog.open("zone-" + zone, el);
   }
   showCampaignBriefing(state) {
     if (!state.campaign || state.phase !== "playing") return;
@@ -610,11 +618,11 @@ export class V2App {
         esc(title) +
         '</h2><ul class="v2-detail-list">' +
         lines.map((t) => "<li>" + esc(t) + "</li>").join("") +
-        '</ul><button class="primary-button">Reprendre</button></section>',
+        "</ul></section>",
     );
     const art = illustrationUrl(artKey);
     if (art) el.querySelector('h2').after(html(`<img class="detail-illustration" src="${art}" alt="" width="360" height="160">`));
-    el.querySelector("button").onclick = () => this.dialog.close();
+    el.prepend(closeButton(() => this.dialog.close()));
     this.dialog.open(id, el);
   }
   rules() {
