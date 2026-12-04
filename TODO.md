@@ -11,6 +11,10 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Donner une icône et un nom aux douze préparatifs de campagne qui retombaient sur l’icône de la route (4 décembre), avec un test de couverture.
 - [x] Harmoniser le langage visuel des cartes (forme = famille, couleur = domaine, icône = effet) d’après le catalogue du 4 décembre : sceaux de gain et de danger, moment et cible des dangers, héros, runes, sort des pouvoirs, page Symboles. 312 tests réussis.
 - [x] Icônes des domaines moins conceptuelles, choisies par l’utilisateur le 4 décembre : épées croisées (Guerre), rouleau (Science), pioche (Travail). Les autres dessins sont gardés en réserve dans `icons.js` (lance, épée, polyèdre, lampe, compas, outil, marteau).
+- [x] Échap ouvre les Paramètres ; « Sauvegarder et quitter » en partie (4 décembre).
+- [x] « Protégé » réservé au bouclier d’un membre ; pour les lieux : entrée libre, danger écarté, groupe à l’abri (4 décembre).
+- [x] Lieux plus lisibles sur les plateaux larges : tailles de texte, gains en ligne, illustration sous les sceaux (4 décembre).
+- [ ] Poursuivre l’équilibrage de l’espace ailleurs que sur les lieux (tablette du principal, antagoniste, ressources), à voir avec l’utilisateur.
 - [ ] Idée pour plus tard (utilisateur, 4 décembre) : distinguer des types d’attaque, par exemple à distance (arc) ou par surprise (dague et masque), en s’appuyant sur les dessins en réserve (lance, épée seule).
 - [ ] Faire valider le langage visuel par l’auteur du jeu (choix artistiques) ; l’hexagone de bronze nu est une recoloration de l’asset bleu, à remplacer par un dessin définitif si besoin.
 
