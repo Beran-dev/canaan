@@ -55,10 +55,11 @@ test("les textes nomment les commandes du joueur, souris, clavier ou manette", (
 });
 
 test("« Suivant » est toujours possible, même sans jouer le geste attendu", () => {
-  assert.equal(nextIndex(indexOf("hand"), snap()), indexOf("resources"), "sans membre placé, l’étape « définitive » est sautée");
-  assert.equal(nextIndex(indexOf("target"), snap({ selected: "member" })), indexOf("resources"));
+  assert.equal(nextIndex(indexOf("hand"), snap()), indexOf("final"), "sans membre placé, l’avertissement « définitive » reste lu");
+  assert.equal(nextIndex(indexOf("target"), snap({ selected: "member" })), indexOf("final"));
   assert.equal(nextIndex(indexOf("end"), snap()), indexOf("done"));
-  assert.equal(nextIndex(indexOf("hand"), snap({ hasPower: true })), indexOf("resources"));
+  assert.equal(nextIndex(indexOf("hand"), snap({ hasPower: true })), indexOf("final"));
+  assert.ok(TUTORIAL_STEPS[indexOf("final")].warning, "l’étape « définitive » est un avertissement");
 });
 
 test("« Précédent » revient au conseil d’avant, sans s’arrêter sur une étape qui repartirait seule", () => {

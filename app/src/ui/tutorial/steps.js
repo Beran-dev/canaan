@@ -13,7 +13,7 @@ export const TUTORIAL_STEPS = Object.freeze([
   { id: "welcome", anchor: ".main-objective", title: "Le but de la région" },
   { id: "hand", anchor: ".hand-slot", title: "Votre caravane", waits: "select" },
   { id: "target", anchor: ".board-slot", title: "Choisir un objectif", waits: "assign" },
-  { id: "final", anchor: ".board-slot", title: "Une affectation est définitive" },
+  { id: "final", anchor: ".board-slot", title: "Attention : une affectation est définitive", warning: true },
   { id: "resources", anchor: ".v2-resources-values", title: "Vivres et commandement" },
   { id: "powers", anchor: ".hand-card.power-card", title: "Les pouvoirs", optional: "power" },
   { id: "details", anchor: ".board-slot", title: "Tout est consultable" },
@@ -35,11 +35,11 @@ export function stepText(id, bindings, context) {
         (mouse ? "Cliquez sur un membre pour le choisir, ou glissez-le directement sur un objectif."
           : said(pad ? "Placez-vous sur un membre avec {move} puis appuyez sur {confirm}." : "Placez-vous sur un membre avec {move} puis appuyez sur {confirm} (la souris marche aussi).", bindings, context));
     case "target":
-      return "Choisissez où l’envoyer : en passant sur un objectif, l’aperçu annonce ce que le membre apporte et ce qu’il risque. " +
+      return "Choisissez où l’envoyer : en passant sur un objectif, l’aperçu annonce ce que le membre apporte et ce qu’il risque. Réfléchissez avant de valider : il n’y a pas de retour en arrière. " +
         (mouse ? "Cliquez sur un objectif pour l’y affecter. Échap ou un nouveau clic sur le membre annule."
           : said(pad ? "Choisissez l’objectif avec {move}, validez avec {confirm} ; {cancel} annule." : "Choisissez l’objectif avec {move} ou les touches 1 à 9, validez avec {confirm} ; {cancel} annule.", bindings, context));
     case "final":
-      return "C’est fait, et c’est définitif : une affectation ne se reprend pas. À la fin du tour, les lieux qui ont atteint leurs seuils se résolvent de gauche à droite ; les dangers ne blessent que les membres engagés.";
+      return "Un membre affecté ne se reprend pas, ni pendant le tour ni après : il n’y a pas de bouton Annuler. Ses effets d’entrée (blessure, révélation) s’appliquent tout de suite, et il ne quitte l’objectif qu’en le réussissant, épuisé ou victime de la famine. À la fin du tour, les lieux qui ont atteint leurs seuils se résolvent de gauche à droite ; les dangers ne blessent que les membres engagés.";
     case "resources":
       return "Chaque tour sans départ consomme un vivre ; à court de vivres, la famine tue sans prévenir. Le commandement paie les pouvoirs et se renouvelle à chaque tour.";
     case "powers":
@@ -83,8 +83,8 @@ export function advance(index, now, start) {
 /** Step after a "Suivant" press, skipping optional steps that do not apply. */
 export function nextIndex(index, now) {
   const id = TUTORIAL_STEPS[index]?.id;
-  // Read without playing: the next steps that need a member placed are skipped.
-  let next = id === "hand" || id === "target" ? indexOf("resources") : index + 1;
+  // Read without playing: the selection steps are skipped, never the warning that follows them.
+  let next = id === "hand" || id === "target" ? indexOf("final") : index + 1;
   while (TUTORIAL_STEPS[next]?.optional === "power" && !now.hasPower) next++;
   return next;
 }

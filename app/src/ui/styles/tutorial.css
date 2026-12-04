@@ -30,6 +30,22 @@
   color: #3a2814;
 }
 .tutorial-bubble .tutorial-text { margin: 0 0 12px; }
+/* A warning step: red rule on the left and a warning sign before the title. */
+.tutorial-bubble.is-warning { border-color: #9b3b2c; box-shadow: inset 5px 0 0 #9b3b2c, 0 14px 40px #000a, 0 0 0 4px #13212a66; }
+.tutorial-bubble.is-warning .tutorial-title { color: #7b2c1c; }
+.tutorial-bubble.is-warning .tutorial-title::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #9b3b2c;
+  color: #fff4e0;
+  font: 700 15px/1 var(--sans);
+  vertical-align: 2px;
+}
 .tutorial-bubble .tutorial-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
 .tutorial-bubble .tutorial-skip {
   padding: 6px 2px;

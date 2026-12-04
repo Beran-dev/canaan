@@ -142,6 +142,7 @@ export class Tutorial {
     const total = TUTORIAL_STEPS.length - 1;
     this.bubble.querySelector(".tutorial-count").textContent = step.id === "done" ? "Guide du premier tour" : `Guide · ${Math.min(this.index + 1, total)}/${total}`;
     this.bubble.querySelector(".tutorial-title").textContent = step.title;
+    this.bubble.classList.toggle("is-warning", Boolean(step.warning));
     this.bubble.querySelector(".tutorial-text").innerHTML = withSymbols(stepText(step.id, controls.bindings, controls.context()));
     const next = this.bubble.querySelector(".tutorial-next");
     next.textContent = step.id === "done" ? "Terminer" : "Suivant";
