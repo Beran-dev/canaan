@@ -27,10 +27,9 @@ import { html, escapeHtml as esc, closeButton } from "../dom.js";
 import { tokenMarkup } from "./TokenFace.js";
 import { icon } from "../icons.js";
 import { Dialog } from "../components/Dialog.js";
-import { AudioSettings } from "../components/AudioSettings.js";
+import { SettingsSheet, focusOpenTab } from "./SettingsSheet.js";
 import { InputController } from "../input/InputController.js";
 import { controls } from "../input/controls.js";
-import { ControlsPanel } from "../input/ControlsPanel.js";
 import { targetingHint, browsingHint, rulesControlsText } from "../input/labels.js";
 import { Tutorial } from "../tutorial/Tutorial.js";
 import { RegionBoard } from "./RegionBoard.js";
@@ -540,7 +539,10 @@ export class V2App {
   settings() {
     if (this.busy) return;
     this.audio.unlock();
-    const controls = AudioSettings(this.audio, () => this.dialog.close(), {
+    const options = this.screen === "game" || this.screen === "route-map" ? this.session.options : null;
+    const sheet = SettingsSheet({
+      audio: this.audio,
+      input: this.input,
       speed: this.director.speed,
       onSpeed: (value) => {
         this.director.setSpeed(value);
@@ -548,29 +550,12 @@ export class V2App {
           localStorage.setItem("canaan.animation-speed", String(value));
         } catch {}
       },
+      onGuide: () => { this.dialog.close(); this.tutorial.replay(); },
+      onClose: () => this.dialog.close(),
+      info: options ? `${DIFFICULTIES[options.difficulty].label} · Graine ${options.seed}` : "",
     });
-    if (this.screen === "game" || this.screen === "route-map") {
-      const options = this.session.options;
-      controls.append(
-        html(
-          '<p class="expedition-info">' +
-            esc(DIFFICULTIES[options.difficulty].label) +
-            " · Graine " +
-            options.seed +
-            "</p>",
-        ),
-      );
-    }
-    const keys = html('<button type="button" class="secondary-button settings-controls" data-controls>Contrôles clavier et manette</button>');
-    keys.onclick = () => this.controlsPanel();
-    const guide = html('<button type="button" class="secondary-button settings-guide" data-guide>Revoir le guide du premier tour</button>');
-    guide.onclick = () => { this.dialog.close(); this.tutorial.replay(); };
-    controls.querySelector(".primary-button").before(keys, guide);
-    this.dialog.open("settings", controls);
-  }
-  controlsPanel() {
-    if (this.busy) return;
-    this.dialog.open("controls", ControlsPanel(this.input, () => this.settings()));
+    this.dialog.open("settings", sheet);
+    focusOpenTab(sheet);
   }
   inspect(card) {
     this.dialog.open((card.type === "power" ? "inspect-power-" : "member-") + card.id,

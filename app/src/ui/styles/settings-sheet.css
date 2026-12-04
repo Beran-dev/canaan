@@ -1,0 +1,144 @@
+/* Paramètres in game: the home screen's Options parchment, tabs along the top.
+   Fixed panel height: changing tab never resizes the window. */
+.game-dialog:has(> .settings-sheet) {
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 30px 40px 34px;
+  border: 30px solid transparent;
+  border-radius: 0;
+  border-image: url("../../../public/assets/ui/parchment-scroll.png") 150 180 150 180 fill stretch;
+  background: none;
+  color: #44301b;
+  box-shadow: none;
+  filter: drop-shadow(0 24px 40px #000000b3);
+  overflow: visible;
+}
+.settings-sheet { position: relative; display: flex; flex-direction: column; }
+.game-dialog .settings-sheet h2 {
+  margin: 0 0 14px;
+  padding-right: 40px;
+  font: 700 30px/1.1 var(--display);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #5b3f1f;
+}
+.game-dialog .settings-sheet .dialog-close { top: -8px; right: -10px; }
+
+.settings-tabs { display: flex; gap: 4px; margin: 0 0 6px; border-bottom: 2px solid #a6845180; }
+.settings-tabs [role="tab"] {
+  position: relative;
+  flex: 1;
+  padding: 10px 8px 9px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: #7a6040;
+  font: 600 14px/1 var(--display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .2s, background .2s;
+}
+.settings-tabs [role="tab"]::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -2px;
+  height: 3px;
+  border-radius: 2px;
+  background: #7a5528;
+  transform: scaleX(0);
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+.settings-tabs [role="tab"]:hover { color: #5b3f1f; background: #a6845118; }
+.settings-tabs [role="tab"][aria-selected="true"] { color: #4a321a; background: #a6845126; }
+.settings-tabs [role="tab"][aria-selected="true"]::after { transform: scaleX(1); }
+.settings-tabs [role="tab"]:focus-visible { outline: 2px solid #7a5528; outline-offset: -2px; }
+
+.settings-panel {
+  height: min(380px, calc(100dvh - 260px));
+  min-height: 180px;
+  overflow: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #a68451 transparent;
+}
+.settings-panel[hidden] { display: none; }
+
+.settings-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #a6845159;
+  cursor: pointer;
+}
+.settings-text { display: grid; }
+.settings-text strong { font: 600 18px/1.25 var(--serif); color: #44301b; }
+.settings-text small { font-size: 14px; color: #6b5539; }
+.settings-option input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid #8a6835;
+  border-radius: 4px;
+  background: #fbf3e1;
+  cursor: pointer;
+}
+.settings-option input[type="checkbox"]::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #7a5528;
+  transform: rotate(45deg) scale(0);
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1);
+}
+.settings-option input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
+.settings-option input:focus-visible, .settings-option select:focus-visible { outline: 2px solid #7a5528; outline-offset: 2px; }
+.settings-option--range { display: grid; grid-template-columns: 1fr auto; row-gap: 6px; cursor: default; }
+.settings-option--range input { grid-column: 1; width: 100%; accent-color: #8a6835; cursor: pointer; }
+.settings-option--range output { grid-column: 2; min-width: 3.4em; text-align: right; font: 600 15px/1 var(--sans); color: #5b3f1f; }
+.settings-option--select, .settings-option--action { justify-content: space-between; cursor: default; }
+.settings-option--select select {
+  flex: none;
+  padding: 7px 10px;
+  border: 1px solid #8a6835;
+  border-radius: 6px;
+  background: #fbf3e1;
+  color: #4a321a;
+  font: 600 15px/1.2 var(--serif);
+  cursor: pointer;
+}
+.settings-actions { margin-top: 14px; }
+.settings-button {
+  flex: none;
+  padding: 8px 16px;
+  border: 1px solid #8a6835;
+  border-radius: 6px;
+  background: linear-gradient(#fffaf0, #f1e2c2);
+  color: #5b3f1f;
+  font: 600 14px/1.1 var(--serif);
+  cursor: pointer;
+  box-shadow: 0 2px 4px #3d2b1733;
+}
+.settings-button:hover, .settings-button:focus-visible { background: linear-gradient(#fffdf6, #f6e9cc); outline: 2px solid #7a5528; outline-offset: 1px; }
+.game-dialog .settings-info { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #6b5539; }
+.settings-info strong { display: block; font: 600 12px/1.4 var(--display); letter-spacing: .12em; text-transform: uppercase; color: #6e5130; }
+
+/* Commandes: the Contrôles panel, inside its tab. */
+.settings-panel--controls .controls-panel > h2,
+.settings-panel--controls [data-back] { display: none; }
+.settings-panel--controls .controls-table-wrap { max-height: none; overflow: visible; }
+.settings-panel--controls .controls-table thead th { background: #f1e2c2; }
+.game-dialog .settings-panel--controls p { margin-bottom: 8px; color: #5a4630; }
+
+@media (max-width: 620px) {
+  .game-dialog:has(> .settings-sheet) { padding: 20px 18px 22px; border-width: 22px; }
+  .game-dialog .settings-sheet h2 { font-size: 24px; }
+  .settings-tabs [role="tab"] { letter-spacing: .06em; font-size: 12px; }
+}
