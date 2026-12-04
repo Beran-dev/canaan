@@ -37,6 +37,29 @@ export function approachSignals(element, objective, turn) {
   element.classList.add("has-approach-choice");
 }
 
+// When a danger strikes, drawn as a small sign on its seal (see the Symboles page of the rules).
+export const DANGER_TRIGGERS = Object.freeze({
+  everyturn: "À chaque tour",
+  incomplete: "Si le lieu reste incomplet",
+});
+const TRIGGER_OF = { "site-danger": "incomplete", damage: "incomplete", "occupied-damage": "everyturn", "random-member-damage": "everyturn" };
+
+/** What a local danger shows: its drawing, its value and when it strikes (pure, tested). */
+export function dangerSignal(objective) {
+  const t = objective.threat;
+  if (t) {
+    if (t.type === "increase-threshold") return { symbol: "hourglass", value: "+1", text: objective.threatLabel };
+    return { symbol: "wound", value: t.type === "main-danger" ? "" : `−${t.amount ?? 1}`, trigger: TRIGGER_OF[t.type], text: objective.threatLabel };
+  }
+  if (objective.successDamage) return { symbol: "wound", value: `−${objective.successDamage}`, text: `À la réussite : répartir ${objective.successDamage} blessure(s) sur les participants.` };
+  if (objective.threatLabel) {
+    if (objective.pressure === "doubt") return { symbol: "hourglass", value: "+1", text: objective.threatLabel };
+    if (objective.globalThreat) return { symbol: "wound", value: "−1", trigger: "everyturn", text: objective.threatLabel };
+    return { symbol: "scout", value: "", text: objective.threatLabel, safe: true };
+  }
+  return null;
+}
+
 export function threatSignals(objective, ready) {
   const row = html('<span class="objective-threat-signals" aria-label="Dangers et effets du lieu"></span>');
   const benefits = html('<span class="objective-safe-signals"></span>');
@@ -44,20 +67,22 @@ export function threatSignals(objective, ready) {
   row.append(benefits, dangers);
   const signals = [];
   if (ready) signals.push({ symbol: "shield", value: "✓", text: "Prêt à résoudre : les conditions de l’objectif sont remplies.", safe: true });
-  else if (objective.threat) signals.push({ symbol: objective.threat.type === "increase-threshold" ? "hourglass" : "hp", value: objective.threat.amount ? `−${objective.threat.amount}` : "!", text: objective.threatLabel });
-  else if (objective.successDamage) signals.push({symbol:"hp",value:`−${objective.successDamage}`,text:`À la réussite : répartir ${objective.successDamage} blessure(s) sur les participants.`});
-  else if (objective.threatLabel) signals.push({ symbol: objective.pressure === "doubt" ? "hourglass" : objective.globalThreat ? "hp" : "scout", value: objective.pressure === "doubt" ? "+1" : objective.globalThreat ? "−1" : "", text: objective.threatLabel, safe: !objective.globalThreat });
+  else {
+    const danger = dangerSignal(objective);
+    if (danger) signals.push(danger);
+  }
   if (objective.alarm && !objective.alarmFired) {
     for (const effect of objective.alarm.effects ?? []) signals.push({
-      symbol: effect.type === "lose-supplies" ? "vivres" : "hp",
-      value: effect.amount ? `−${effect.amount}` : "!",
+      symbol: effect.type === "lose-supplies" ? "vivres" : "wound",
+      value: `−${effect.amount ?? 1}`,
       deadline: objective.bornTurn + objective.alarm.after,
       text: `Fin du tour ${objective.bornTurn + objective.alarm.after} : ${objective.alarm.label}. ${objective.alarm.shortLabel ?? ""}`,
     });
   }
   for (const [index, s] of signals.entries()) {
-    const b = html(`<button type="button" class="objective-threat-icon${s.safe ? " is-safe" : ""}${s.deadline != null ? " has-deadline" : ""}">${icon(s.symbol)}<b>${esc(s.value)}</b>${s.deadline != null ? `<span class="threat-deadline-badge" aria-hidden="true">${icon("hourglass")}<b>${esc(String(s.deadline))}</b></span>` : ""}</button>`);
-    (s.safe ? benefits : dangers).append(b, explain(b, s.text ?? "Voir le détail du lieu.", `threat-${objective.id}-${index}`));
+    const b = html(`<button type="button" class="objective-threat-icon${s.safe ? " is-safe" : ""}${s.deadline != null ? " has-deadline" : ""}">${icon(s.symbol)}<b>${esc(s.value)}</b>${s.deadline != null ? `<span class="threat-deadline-badge" aria-hidden="true">${icon("hourglass")}<b>${esc(String(s.deadline))}</b></span>` : ""}${s.trigger ? `<span class="threat-trigger is-${s.trigger}" aria-hidden="true">${icon(s.trigger)}</span>` : ""}</button>`);
+    const when = s.trigger ? `${DANGER_TRIGGERS[s.trigger]}. ` : "";
+    (s.safe ? benefits : dangers).append(b, explain(b, when + (s.text ?? "Voir le détail du lieu."), `threat-${objective.id}-${index}`));
   }
   return row;
 }

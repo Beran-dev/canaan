@@ -60,6 +60,8 @@ export function RegionBoard(
       card = s.zones.hand.find((c) => c.id === selected);
     const possible = canTargetObjective(s, card, o);
     const type = objectiveType(o);
+    // The exceptional is marked by a gold star, whatever its reward (it used to borrow the basket).
+    const mark = o.exceptional ? { id: "exceptional", icon: "star", label: "Exceptionnel" } : { ...type, icon: type.id };
     const objective = html(
       '<article class="objective ' +
         (main ? "main-objective" : "secondary-objective") + (o.kind === "antagonist" ? " antagonist-objective" : "") +
@@ -78,13 +80,13 @@ export function RegionBoard(
         (main
           ? ""
           : '<span role="img" class="objective-type-mark type-' +
-            esc(type.id) +
+            esc(mark.id) +
             '" title="' +
-            esc(type.label) +
+            esc(mark.label) +
             '" aria-label="Type : ' +
-            esc(type.label) +
+            esc(mark.label) +
             '">' +
-            icon(type.id) +
+            icon(mark.icon) +
             "</span>") +
         '<div><small class="objective-type-label type-' +
         esc(type.id) +

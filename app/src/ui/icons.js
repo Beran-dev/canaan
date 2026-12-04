@@ -1,7 +1,8 @@
 const paths = {
   deck: "M3 7h13v15H3ZM6 4h13v15M9 1h13v15M7 12h5m-5 4h5",
   discard: "M4 11h11v11H4ZM10 4h8a4 4 0 0 1 4 4v5m0-1-3-3m3 3 2-4M10 4l3-3m-3 3 3 3",
-  exhausted: "M12 21 4 13C-2 6 7 1 12 7c5-6 14-1 8 6ZM8 12h8",
+  // A lying hourglass: out until the next region. The heart is kept for PV.
+  exhausted: "M2 6v12M22 6v12M2 7h5l10 10h5M2 17h5L17 7h5",
   burned: "M7 16C1 13 3 3 12 3s11 10 5 13v5H7ZM8 10h1m6 0h1m-5 4h2m-3 4v3m4-3v3",
   journal: "M12 5C8 2 3 3 2 4v16c3-2 7-2 10 0 3-2 7-2 10 0V4c-3-2-7-2-10 1Zm0 0v15M5 7l4 1M5 11l4 1m6-4 4-1m-4 5 4-1",
   music: "M9 18V5l11-3v13M9 8l11-3M9 18a3 3 0 1 1-3-3c2 0 3 1 3 3Zm11-3a3 3 0 1 1-3-3c2 0 3 1 3 3Z",
@@ -11,7 +12,8 @@ const paths = {
     "M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-3a5 5 0 0 1 10 0v3m6-11v8m-4-4h8",
   scout:
     "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm7 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0",
-  command: "M5 3h14v14l-7 5-7-5ZM8 7h8m-4 0v9",
+  // A crown, so that it is never taken for the protection shield.
+  command: "M3 19h18M4 19 3 8l5 4 4-7 4 7 5-4-1 11",
   hourglass: "M6 2h12M6 22h12M7 2v5l10 10v5M17 2v5L7 17v5",
   shield: "M4 3h16v8c0 6-8 11-8 11S4 17 4 11Z",
   guerre: "M12 2 8 9h3v12h2V9h3Z",
@@ -36,6 +38,12 @@ const paths = {
   vantail: "M6 3h12v18H6ZM6 9h12M6 15h12M14 12h1",
   relais: "M7 21c-2-3-3-6-3-9a8 8 0 0 1 16 0c0 3-1 6-3 9h-3c1.5-2.5 2-5 2-8a5 5 0 0 0-10 0c0 3 .5 5.5 2 8ZM6.5 14h.5m10 0h.5M8 9h.5m7 0h.5",
   hp: "M12 21 3 12C-3 3 8-1 12 6c4-7 15-3 9 6Z",
+  // Losing PV: the heart, cracked. When it strikes is a second, smaller sign.
+  wound: "M12 21 3 12C-3 3 8-1 12 6c4-7 15-3 9 6ZM12 6l-2 4 3 2-2 4",
+  everyturn: "M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4",
+  incomplete: "M3 8h18v8H3ZM6 12h5",
+  star: "m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z",
+  laurel: "M8 21C4 18 2.5 12 5 5M16 21c4-3 5.5-9 3-16M5 9l2.5 1M4.3 13.5l2.7.2M5.8 17.5l2.2-1.2M19 9l-2.5 1M19.7 13.5l-2.7.2M18.2 17.5 16 16.3",
   route: "m3 20 5-5-2-5 8-6 7 3m-5 12 5-4",
   sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
   lock: "M6 10h12v12H6Zm3 0V6a3 3 0 0 1 6 0v4",

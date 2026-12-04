@@ -1,0 +1,80 @@
+/* Visual language of the board (catalogue of 4 December 2026).
+   One rule per channel: the SHAPE says the family (round = person, hexagon = power
+   and command, parchment = place, stone = principal, dark medallion = adversary),
+   the COLOUR says the domain (red Guerre, blue Science, green Travail, nothing else),
+   the ICON says the effect (one meaning per drawing). */
+
+/* 1. Place types are told apart by their icon, in one neutral bronze:
+      red, blue and green belong to the three domains only. */
+.v2-shell .objective-type-mark,
+.v2-shell .objective-type-label,
+.v2-shell .preparation-chip { --type-color: #6b4e2a; }
+
+/* 2. Seals: the SHAPE tells a gain from a danger, before any colour.
+      Gain = round gold seal. Danger = pointed seal (a diamond), dark red.
+      A neutral signal (no danger, ready to resolve) stays plain parchment. */
+.v2-shell .objective-effects .reward-icon {
+  border: 3px double #a07a34;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 55%, #b98a35);
+  color: #4a3010;
+  box-shadow: inset 0 0 0 1px #fbe9b4, 0 2px 3px #34200f66;
+}
+.v2-shell .objective-effects .reward-icon.is-expired { background: #e2d9c8; color: #746b5e; border-color: #a69a83; }
+.v2-shell .objective-effects .objective-threat-icon.is-safe {
+  border: 2px solid #b39a6c;
+  border-radius: 50%;
+  background: #f6ecd6;
+  color: #5d4a2c;
+  box-shadow: 0 1px 2px #34200f40;
+}
+.v2-shell .objective-effects .objective-threat-icon:not(.is-safe) {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #fde8d6;
+}
+.v2-shell .objective-effects .objective-threat-icon:not(.is-safe)::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border: 2px solid #e0a184;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #a8402e, #6a1f15);
+  box-shadow: inset 0 0 0 1px #4a120b, 0 2px 4px #34200f80;
+  transform: rotate(45deg);
+}
+
+/* 3. When a danger strikes: a small round sign at the seal's lower corner
+      (a turning arrow: every turn; a half-filled bar: if the place stays incomplete). */
+.threat-trigger {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #6a1f15;
+  border-radius: 50%;
+  background: #fbefe2;
+  color: #7b2c1c;
+  pointer-events: none;
+}
+.v2-shell .objective-effects .threat-trigger .icon { width: 11px; height: 11px; stroke-width: 2.2; }
+
+/* 4. One meaning per drawing: the heart is PV only (a cracked heart is a wound),
+      the Épuisés pile is a lying hourglass, command is a crown (not a shield).
+      Drawn in ../icons.js. */
+
+/* 5. The exceptional place: a gold star, independent of what it rewards. */
+.v2-shell .objective-type-mark.type-exceptional {
+  color: #7a5414;
+  border-color: #b8892f;
+  background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #c59a43);
+  box-shadow: 0 0 0 2px #f3dc9a88;
+}
+.v2-shell .objective-effects .objective-threat-icon:not(.is-safe)::before { inset: 3px; }
