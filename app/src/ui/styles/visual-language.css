@@ -70,10 +70,41 @@
 }
 .v2-shell .objective-effects .threat-trigger .icon { width: 11px; height: 11px; stroke-width: 2.2; }
 
-/* On narrow boards the seals shrink: the badge moves out of the way of the figure. */
+/* Whom it strikes: the same small sign at the lower LEFT corner, dark, so that "when"
+   (light, right) and "whom" (dark, left) are never confused. */
+.threat-target {
+  position: absolute;
+  left: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #f0c9a8;
+  border-radius: 50%;
+  background: #4a120b;
+  color: #fde8d6;
+  pointer-events: none;
+}
+.v2-shell .objective-effects .threat-target .icon { width: 12px; height: 12px; stroke-width: 2; }
+.main-pressure-label .main-danger-target {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: #4a120b;
+  color: #fde8d6;
+  vertical-align: -4px;
+}
+.main-pressure-label .main-danger-target .icon { width: 12px; height: 12px; stroke-width: 2; }
+
+/* On narrow boards the seals shrink: the badges move out of the way of the figure. */
 @media (max-width: 900px) {
   .threat-trigger { width: 14px; height: 14px; right: -9px; bottom: -8px; }
-  .threat-trigger .icon { width: 10px !important; height: 10px !important; }
+  .threat-target { width: 14px; height: 14px; left: -9px; bottom: -8px; }
+  .threat-trigger .icon, .threat-target .icon { width: 10px !important; height: 10px !important; }
 }
 
 /* 4. One meaning per drawing: the heart is PV only (a cracked heart is a wound),
@@ -179,3 +210,5 @@
 .symbol-sample.trigger { width: 22px; height: 22px; margin-left: 4px; background: #f3e4c4; color: #7b2c1c; border-color: #9b3b2c; }
 .symbol-sample.trigger .icon { width: 14px; height: 14px; }
 .symbol-sample.pile { border-radius: 6px; }
+.symbol-sample.target { width: 22px; height: 22px; margin-left: 4px; background: #4a120b; color: #fde8d6; border-color: #f0c9a8; }
+.symbol-sample.target .icon { width: 15px; height: 15px; }

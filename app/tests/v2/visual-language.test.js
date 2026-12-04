@@ -2,8 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createCampaignEngine } from "../../src/application/v2/createCampaignEngine.js";
 import { allMembers } from "../../src/domain/v2/zones.js";
-import { dangerSignal, DANGER_TRIGGERS } from "../../src/ui/v2/ObjectiveSignals.js";
+import { dangerSignal, DANGER_TARGETS, DANGER_TRIGGERS } from "../../src/ui/v2/ObjectiveSignals.js";
 import { tokenMarkup } from "../../src/ui/v2/TokenFace.js";
+import { icon } from "../../src/ui/icons.js";
+import { mainDangerParts } from "../../src/domain/v2/region/objective-dangers.js";
 import { SYMBOL_GROUPS, symbolsLegend } from "../../src/ui/v2/symbols.js";
 
 test("a danger says what it costs and when it strikes, never with a bare exclamation mark", () => {
@@ -22,6 +24,22 @@ test("a danger says what it costs and when it strikes, never with a bare exclama
     assert.equal(signal.symbol, "wound");
     assert.ok(DANGER_TRIGGERS[signal.trigger]);
   }
+});
+
+test("a danger also says whom it strikes: the most robust, the most fragile, anyone, the group or the member placed", () => {
+  const site = (type, extra = {}) => dangerSignal({ threat: { type, ...extra }, threatLabel: "x" }).target;
+  assert.equal(site("site-danger", { target: "robust" }), "robust");
+  assert.equal(site("site-danger", { target: "fragile" }), "fragile");
+  assert.equal(site("damage"), "robust");
+  assert.equal(site("occupied-damage"), "robust");
+  assert.equal(site("random-member-damage"), "random");
+  assert.equal(site("increase-threshold"), undefined);
+  assert.equal(dangerSignal({ successDamage: 2 }).target, "group");
+  assert.equal(dangerSignal({ threatLabel: "x", globalThreat: true }).target, "robust");
+  const state = { region: { preparations: [] } };
+  const parts = mainDangerParts(state, { dangers: { entry: "toits", wave: { period: 2, target: "robust", mainOnly: true } } });
+  assert.deepEqual(parts.map((p) => p.target), ["entry", "robust"]);
+  for (const target of Object.keys(DANGER_TARGETS)) assert.ok(symbolsLegend().includes(icon("target-" + target)), target);
 });
 
 test("blue carvings mark a talent or a hero, gold a hero, and a power shows where it goes", () => {

@@ -1,4 +1,4 @@
-import { mainDangerSummary } from '../../domain/v2/region/objective-dangers.js';
+import { mainDangerSummary, mainDangerParts } from '../../domain/v2/region/objective-dangers.js';
 import { objectiveName, cardLabel } from "./names.js";
 import { html, escapeHtml as esc } from "../dom.js";
 import { assignedMemberPreview } from "./AssignedMemberPreview.js";
@@ -8,7 +8,7 @@ import { conditionText, score, talentLabels } from "./presenters.js";
 import { canTargetObjective, canPlayGlobalPower } from "./dragTargets.js";
 import { icon } from "../icons.js";
 import { objectiveType, preparationLegend } from "./objectiveTypes.js";
-import { approachSignals, threatSignals } from "./ObjectiveSignals.js";
+import { approachSignals, threatSignals, DANGER_TARGETS } from "./ObjectiveSignals.js";
 import { RewardIcons } from "./RewardIcons.js";
 import { objectiveThresholds } from "./ObjectiveThresholds.js";
 export function RegionBoard(
@@ -114,7 +114,11 @@ export function RegionBoard(
           ? preparationLegend(s, o) +
             (o.threatLabel
               ? '<span class="main-pressure-label">' +
-                esc(o.threatLabel) +
+                (o.dangers
+                  ? mainDangerParts(s, o)
+                      .map((p) => (p.target ? '<span class="main-danger-target is-' + p.target + '" role="img" title="' + esc(DANGER_TARGETS[p.target]) + '" aria-label="' + esc(DANGER_TARGETS[p.target]) + '">' + icon("target-" + p.target) + "</span>" : "") + esc(p.text))
+                      .join(" · ")
+                  : esc(o.threatLabel)) +
                 "</span>"
               : "")
           : "") +

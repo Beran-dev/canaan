@@ -1,6 +1,6 @@
 import { icon } from "../icons.js";
 import { escapeHtml as esc } from "../dom.js";
-import { DANGER_TRIGGERS } from "./ObjectiveSignals.js";
+import { DANGER_TARGETS, DANGER_TRIGGERS } from "./ObjectiveSignals.js";
 
 /* The visual language of the table, in one place: the shape tells the family,
    the colour the domain, the icon the effect. Each sign means one thing only. */
@@ -31,10 +31,20 @@ export const SYMBOL_GROUPS = [
       { shape: "type", icon: "passage", name: "Marque de bronze", text: "Le genre du lieu ou le préparatif qu’il donne." },
       { shape: "star", icon: "star", name: "Étoile dorée", text: "Lieu exceptionnel : facultatif et unique dans la région." },
       { shape: "gain", icon: "vivres", name: "Sceau rond doré", text: "Un gain, obtenu à la réussite du lieu." },
-      { shape: "danger", icon: "wound", name: "Losange rouge", text: "Un danger : perte de PV pour le groupe engagé." },
+      { shape: "danger", icon: "wound", name: "Losange rouge", text: "Un danger : les PV perdus. Ses deux badges disent quand il frappe et qui." },
       { shape: "danger", icon: "hourglass", name: "Sablier dans un losange", text: "Le seuil à atteindre augmente." },
-      { shape: "trigger", icon: "everyturn", name: DANGER_TRIGGERS.everyturn, text: "Petit badge du danger : il frappe à chaque tour." },
-      { shape: "trigger", icon: "incomplete", name: DANGER_TRIGGERS.incomplete, text: "Petit badge du danger : il frappe tant que le lieu n’est pas accompli." },
+      { shape: "trigger", icon: "everyturn", name: DANGER_TRIGGERS.everyturn, text: "Badge clair, en bas à droite du danger : il frappe à chaque tour." },
+      { shape: "trigger", icon: "incomplete", name: DANGER_TRIGGERS.incomplete, text: "Badge clair, en bas à droite du danger : il frappe tant que le lieu n’est pas accompli." },
+    ],
+  },
+  {
+    title: "Qui est touché : badge sombre, en bas à gauche du danger",
+    items: [
+      { shape: "target", icon: "target-robust", name: "Le plus robuste", text: DANGER_TARGETS.robust + "." },
+      { shape: "target", icon: "target-fragile", name: "Le plus fragile", text: DANGER_TARGETS.fragile + "." },
+      { shape: "target", icon: "target-random", name: "Au hasard", text: DANGER_TARGETS.random + ", même hors du lieu." },
+      { shape: "target", icon: "target-group", name: "Le groupe", text: "Blessures à répartir entre les membres engagés sur le lieu." },
+      { shape: "target", icon: "target-entry", name: "Le membre posé", text: "Le coût d’entrée du principal touche le membre que vous y posez." },
     ],
   },
   {

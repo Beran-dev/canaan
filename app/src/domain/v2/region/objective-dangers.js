@@ -28,11 +28,16 @@ export const objectiveDangerEffects={
 };
 export const objectiveDangerRules=[{id:'entry-danger',on:'assigned',effects:[{type:'entry-danger'}]}];
 
-export function mainDangerSummary(s,m){
- const d=m.dangers;if(!d)return m.threatLabel;
+/** The principal's dangers, one part each, with whom they strike (entry: the member placed; wave: robust or fragile). */
+export function mainDangerParts(s,m){
+ const d=m.dangers;if(!d)return [];
  const parts=[];
- if(d.entry)parts.push('Entrée : '+(s.region.preparations.includes(d.entry)?'protégée':'−1 PV'));
- if(d.wave)parts.push('Vague T'+(m.nextWave??d.wave.period)+' : −1 PV/'+(d.wave.mainOnly?'principal':'groupe'));
- if(d.growth){const g=d.growth;parts.push('Prochaine hausse : +'+mainGrowthStep(s,m)+(g.from&&s.turn<g.from?' · dès T'+g.from:'')+(g.accelerateFrom?' · T'+g.accelerateFrom+' : +'+g.acceleratedAmount:''));}
- return parts.join(' · ');
+ if(d.entry)parts.push({kind:'entry',target:'entry',text:'Entrée : '+(s.region.preparations.includes(d.entry)?'protégée':'−1 PV')});
+ if(d.wave)parts.push({kind:'wave',target:d.wave.target==='fragile'?'fragile':'robust',text:'Vague T'+(m.nextWave??d.wave.period)+' : −1 PV/'+(d.wave.mainOnly?'principal':'groupe')});
+ if(d.growth){const g=d.growth;parts.push({kind:'growth',text:'Prochaine hausse : +'+mainGrowthStep(s,m)+(g.from&&s.turn<g.from?' · dès T'+g.from:'')+(g.accelerateFrom?' · T'+g.accelerateFrom+' : +'+g.acceleratedAmount:'')});}
+ return parts;
+}
+export function mainDangerSummary(s,m){
+ if(!m.dangers)return m.threatLabel;
+ return mainDangerParts(s,m).map(p=>p.text).join(' · ');
 }

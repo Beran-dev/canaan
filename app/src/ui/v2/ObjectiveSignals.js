@@ -42,6 +42,16 @@ export const DANGER_TRIGGERS = Object.freeze({
   everyturn: "À chaque tour",
   incomplete: "Si le lieu reste incomplet",
 });
+// Whom a danger strikes, drawn as a second small sign (lower left). Robust and fragile
+// mean the current PV, as in the rules.
+export const DANGER_TARGETS = Object.freeze({
+  robust: "Le plus robuste du groupe (le plus de PV)",
+  fragile: "Le plus fragile du groupe (le moins de PV)",
+  random: "Un membre au hasard, dans toute la caravane",
+  group: "Le groupe : blessures à répartir entre ses membres",
+  entry: "Le membre que vous posez",
+});
+const TARGET_OF = { "site-danger": "robust", damage: "robust", "occupied-damage": "robust", "hold-damage": "robust", "random-member-damage": "random" };
 const TRIGGER_OF = { "site-danger": "incomplete", damage: "incomplete", "occupied-damage": "everyturn", "random-member-damage": "everyturn" };
 
 /** What a local danger shows: its drawing, its value and when it strikes (pure, tested). */
@@ -49,12 +59,13 @@ export function dangerSignal(objective) {
   const t = objective.threat;
   if (t) {
     if (t.type === "increase-threshold") return { symbol: "hourglass", value: "+1", text: objective.threatLabel };
-    return { symbol: "wound", value: t.type === "main-danger" ? "" : `−${t.amount ?? 1}`, trigger: TRIGGER_OF[t.type], text: objective.threatLabel };
+    const target = t.type === "site-danger" && t.target === "fragile" ? "fragile" : TARGET_OF[t.type];
+    return { symbol: "wound", value: t.type === "main-danger" ? "" : `−${t.amount ?? 1}`, trigger: TRIGGER_OF[t.type], target, text: objective.threatLabel };
   }
-  if (objective.successDamage) return { symbol: "wound", value: `−${objective.successDamage}`, text: `À la réussite : répartir ${objective.successDamage} blessure(s) sur les participants.` };
+  if (objective.successDamage) return { symbol: "wound", value: `−${objective.successDamage}`, target: "group", text: `À la réussite : répartir ${objective.successDamage} blessure(s) sur les participants.` };
   if (objective.threatLabel) {
     if (objective.pressure === "doubt") return { symbol: "hourglass", value: "+1", text: objective.threatLabel };
-    if (objective.globalThreat) return { symbol: "wound", value: "−1", trigger: "everyturn", text: objective.threatLabel };
+    if (objective.globalThreat) return { symbol: "wound", value: "−1", trigger: "everyturn", target: "robust", text: objective.threatLabel };
     return { symbol: "scout", value: "", text: objective.threatLabel, safe: true };
   }
   return null;
@@ -80,8 +91,8 @@ export function threatSignals(objective, ready) {
     });
   }
   for (const [index, s] of signals.entries()) {
-    const b = html(`<button type="button" class="objective-threat-icon${s.safe ? " is-safe" : ""}${s.deadline != null ? " has-deadline" : ""}">${icon(s.symbol)}<b>${esc(s.value)}</b>${s.deadline != null ? `<span class="threat-deadline-badge" aria-hidden="true">${icon("hourglass")}<b>${esc(String(s.deadline))}</b></span>` : ""}${s.trigger ? `<span class="threat-trigger is-${s.trigger}" aria-hidden="true">${icon(s.trigger)}</span>` : ""}</button>`);
-    const when = s.trigger ? `${DANGER_TRIGGERS[s.trigger]}. ` : "";
+    const b = html(`<button type="button" class="objective-threat-icon${s.safe ? " is-safe" : ""}${s.deadline != null ? " has-deadline" : ""}">${icon(s.symbol)}<b>${esc(s.value)}</b>${s.deadline != null ? `<span class="threat-deadline-badge" aria-hidden="true">${icon("hourglass")}<b>${esc(String(s.deadline))}</b></span>` : ""}${s.trigger ? `<span class="threat-trigger is-${s.trigger}" aria-hidden="true">${icon(s.trigger)}</span>` : ""}${s.target ? `<span class="threat-target is-${s.target}" aria-hidden="true">${icon("target-" + s.target)}</span>` : ""}</button>`);
+    const when = (s.trigger ? `${DANGER_TRIGGERS[s.trigger]}. ` : "") + (s.target ? `Cible : ${DANGER_TARGETS[s.target].charAt(0).toLowerCase()}${DANGER_TARGETS[s.target].slice(1)}. ` : "");
     (s.safe ? benefits : dangers).append(b, explain(b, when + (s.text ?? "Voir le détail du lieu."), `threat-${objective.id}-${index}`));
   }
   return row;

@@ -44,6 +44,12 @@ const paths = {
   incomplete: "M3 8h18v8H3ZM6 12h5",
   star: "m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z",
   laurel: "M8 21C4 18 2.5 12 5 5M16 21c4-3 5.5-9 3-16M5 9l2.5 1M4.3 13.5l2.7.2M5.8 17.5l2.2-1.2M19 9l-2.5 1M19.7 13.5l-2.7.2M18.2 17.5 16 16.3",
+  // Who a danger strikes: a small sign at the lower left of its seal.
+  "target-robust": "M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 21v-2a6 6 0 0 1 12 0v2M19 21V9m-3 3 3-3 3 3",
+  "target-fragile": "M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 21v-2a6 6 0 0 1 12 0v2M19 9v12m-3-3 3 3 3-3",
+  "target-random": "M4 4h16v16H4ZM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01",
+  "target-group": "M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 21v-2a6 6 0 0 1 12 0v2M5 12a2.5 2.5 0 1 1 0-5M19 12a2.5 2.5 0 1 0 0-5M1 20v-1a4 4 0 0 1 3-4M23 20v-1a4 4 0 0 0-3-4",
+  "target-entry": "M15 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M9 21v-2a6 6 0 0 1 12 0v2M1 14h6m-3-3 3 3-3 3",
   route: "m3 20 5-5-2-5 8-6 7 3m-5 12 5-4",
   sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
   lock: "M6 10h12v12H6Zm3 0V6a3 3 0 0 1 6 0v4",
