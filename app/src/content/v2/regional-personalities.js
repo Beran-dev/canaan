@@ -1,8 +1,8 @@
 /** Strategic benefits are authored in rules; route prose is derived from these definitions. */
 export const REGION_PERSONALITIES = Object.freeze({
   'salt-region': {label:'Partir tôt',benefit:'Traversée rapide ; le grand convoi est un détour facultatif.',risk:'Sans Itinéraire, chaque entrant du principal reçoit une blessure.'},
-  marsh: {label:'Sécuriser le terrain',benefit:'Une première réussite ouvre la source : 4 soins à répartir dans la caravane.',risk:'Les crues frappent les groupes engagés ; les protections couvrent des groupes différents.'},
-  pass: {label:'Payer le passage',benefit:'Passage pour éviter les blessures d’entrée, Ouvrage pour protéger le principal ensuite.',risk:'Forcer épargne du temps mais expose les membres aux blessures.'},
+  marsh: {label:'Sécuriser le terrain',benefit:'Une première réussite ouvre la source : 4 soins à répartir dans la caravane.',risk:'Les crues frappent les groupes engagés ; les préparatifs mettent à l’abri des groupes différents.'},
+  pass: {label:'Payer le passage',benefit:'Passage pour éviter les blessures d’entrée, Ouvrage pour mettre le principal à l’abri ensuite.',risk:'Forcer épargne du temps mais expose les membres aux blessures.'},
   oasis: {label:'Reconstituer ses forces',benefit:'Le puits propose vivres ou 4 soins ; les nomades offrent une recrue.',risk:'La chaleur et les vivres consommés limitent la durée du séjour.'},
   ruins: {label:'Investir dans la suite',benefit:'Un équipement Science +2 peut être trouvé après une première réussite ; Travail +2 reste disponible ensuite.',risk:'Les portes se referment : le seuil du principal augmente, jusqu’à +4.'},
   highlands: {label:'Éprouver ses acquis',benefit:'Membres préservés, préparatifs et équipements précédents soutiennent la traversée.',risk:'Blessure à l’entrée et gel périodique sur les plus robustes encore engagés.'},

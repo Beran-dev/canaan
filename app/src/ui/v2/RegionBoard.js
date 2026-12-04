@@ -148,7 +148,7 @@ export function RegionBoard(
         "</div></article>",
     );
     if (!main) {
-      const notes = [o.ward ? "Prochaine menace protégée" : "", o.divertedTurn === s.turn ? "Diversion ce tour" : "", o.prepared ? "Préparé" : "", o.alarm && !o.alarmFired ? `Danger T${o.bornTurn + o.alarm.after}` : ""].filter(Boolean);
+      const notes = [o.ward ? "Prochaine menace déjà écartée" : "", o.divertedTurn === s.turn ? "Diversion ce tour" : "", o.prepared ? "Préparé" : "", o.alarm && !o.alarmFired ? `Danger T${o.bornTurn + o.alarm.after}` : ""].filter(Boolean);
       if (notes.length) objective.querySelector(".objective-type-label").title = notes.join(" · ");
       objective.classList.toggle("has-ward", Boolean(o.ward || o.divertedTurn === s.turn));
     }

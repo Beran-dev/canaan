@@ -22,7 +22,7 @@ export const SYMBOL_GROUPS = [
       { shape: "hexagon", icon: "power", name: "Hexagone", text: "Un pouvoir, payé en commandement." },
       { shape: "stat", icon: "hp", name: "Points de vie", text: "PV actuels sur PV maximum. À 0, le membre est épuisé." },
       { shape: "stat", icon: "command", name: "Commandement", text: "Coût d’un pouvoir. Le commandement revient à chaque tour." },
-      { shape: "stat", icon: "shield", name: "Protection", text: "Annule la prochaine blessure ou menace indiquée." },
+      { shape: "stat", icon: "shield", name: "Protection", text: "Sur un membre : il évite sa prochaine blessure. En gain : écarter d’avance la prochaine menace d’un lieu." },
     ],
   },
   {

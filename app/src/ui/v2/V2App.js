@@ -450,7 +450,7 @@ export class V2App {
     const send = extra => this.send({ type: "HERO_ACTIVE", ...extra });
     if (validPhase && h === HEROES.elem) {
       for (const o of s.objectives.filter(o => o.kind === "secondary" && o.status === "active" && o.attached.length && o.threat && !o.heroWard)) {
-        const b = html(`<button class="primary-button" data-hero-target="${esc(o.id)}">Protéger ${esc(o.title)}${group && o.tags?.includes("ouvrage") ? " · deux charges" : " · une charge"}</button>`);
+        const b = html(`<button class="primary-button" data-hero-target="${esc(o.id)}">Écarter le prochain danger : ${esc(o.title)}${group && o.tags?.includes("ouvrage") ? " · deux fois" : " · une fois"}</button>`);
         b.onclick = () => send({ objectiveId: o.id }); targets.append(b);
       }
     } else if (validPhase && h === HEROES.tirsa) {
@@ -641,9 +641,9 @@ export class V2App {
     this.textDialog("rules", "Traverser les salines", [
       "Certains lieux proposent deux approches : au premier membre déposé, choisir une méthode et son éventuel coût. Annuler l’affectation laisse le membre en main ; après validation, méthode et affectation sont irréversibles.",
       "Les dangers propres à chaque région sont annoncés sur le principal : coût immédiat à l’affectation, vagues sur les groupes engagés ou seuil croissant. Les secondaires ne menacent que leur propre groupe.",
-      "Diversion et les protections de lieu couvrent seulement les menaces locales des secondaires, jamais un coût d’entrée, une vague du principal ou la famine. Les coûts de blessure d’un raccourci sont payés à sa réussite, avant ses gains.",
+      "Diversion et les menaces écartées d’avance ne valent que pour les menaces locales des secondaires, jamais un coût d’entrée, une vague du principal ou la famine. Les coûts de blessure d’un raccourci sont payés à sa réussite, avant ses gains.",
       "Marche forcée donne +3 au total d’un domaine sur un objectif pour ce tour contre 1 vivre ; Présages ordonne la pioche ; Travail de nuit avance une tenue au prix d’une blessure ; Préparatifs minutieux réduit un seuil d’un lieu vide sans approche.",
-      "Le principal demande uniquement son seuil d’influence courant. Les préparatifs sont facultatifs : chacun protège d’un danger indiqué. Une protection gagnée agit sur les effets suivants, sans annuler un coût déjà payé ni les hausses acquises.",
+      "Le principal demande uniquement son seuil d’influence courant. Les préparatifs sont facultatifs : chacun écarte un danger indiqué (une entrée devient libre, un groupe est mis à l’abri). Un danger écarté l’est pour les effets suivants, sans annuler un coût déjà payé ni les hausses acquises.",
       "Sélectionnez un membre puis son objectif. Les affectations sont irréversibles. Les pouvoirs coûtent du commandement, renouvelé à chaque tour.",
       ...rulesControlsText(controls.bindings, controls.context()),
       "Les refuges et convois proposent une recrue parmi deux ou trois cartes selon la région. Vous pouvez refuser ou consulter le plateau. Recrues et pouvoirs gagnés rejoignent la défausse, pas immédiatement la main.",

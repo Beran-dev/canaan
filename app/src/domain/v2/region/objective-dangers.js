@@ -9,10 +9,10 @@ export function mainGrowthStep(s,m){
 export function mainDangerLines(state, main){
  const d=main.dangers;if(!d)return [];
  const lines=[];
- if(d.entry)lines.push(`À l’affectation sur le principal : ${has(state,d.entry)?'protégé':'1 blessure par entrant'} · ${d.entry} supprime ce coût.`);
- if(d.wave){const w=d.wave;lines.push(`Sur ${w.mainOnly?'le principal':'le plateau'} : 1 blessure au plus ${w.target==='fragile'?'fragile':'robuste'} de chaque groupe admissible. Prochaine vague : fin du tour ${main.nextWave??w.period}. ${w.mainProtection?`${w.mainProtection} protège le principal. `:''}${w.secondaryProtection?`${w.secondaryProtection} protège les secondaires. `:''}${w.periodProtection?`${w.periodProtection} espace les vagues à ${w.protectedPeriod} tours, sans avancer la prochaine.`:''}`);}
+ if(d.entry)lines.push(`À l’affectation sur le principal : ${has(state,d.entry)?'entrée libre, aucune blessure':'1 blessure par entrant'} · ${d.entry} libère l’entrée.`);
+ if(d.wave){const w=d.wave;lines.push(`Sur ${w.mainOnly?'le principal':'le plateau'} : 1 blessure au plus ${w.target==='fragile'?'fragile':'robuste'} de chaque groupe admissible. Prochaine vague : fin du tour ${main.nextWave??w.period}. ${w.mainProtection?`${w.mainProtection} met le principal à l’abri des vagues. `:''}${w.secondaryProtection?`${w.secondaryProtection} met les secondaires à l’abri des vagues. `:''}${w.periodProtection?`${w.periodProtection} espace les vagues à ${w.protectedPeriod} tours, sans avancer la prochaine.`:''}`);}
  if(d.growth){const g=d.growth;lines.push(`Prochaine aggravation : influence +${mainGrowthStep(state,main)} après échec.${g.from?` Début : fin du tour ${g.from}.`:''}${g.accelerateFrom?` Dès la fin du tour ${g.accelerateFrom} : +${g.acceleratedAmount} par tour.`:''}${g.cap!=null?` Plafond des hausses : +${g.cap}.`:''}${g.protection?` ${g.protection} ${g.protectedCap!=null?`plafonne les hausses acquises à +${g.protectedCap}, sans les retirer`:`réduit les prochaines hausses à +${g.protectedAmount}`}.`:''} Hausses acquises : +${main.growth??0}.`);}
- lines.push(`Protections gagnées : ${state.region.preparations.join(', ')||'aucune'}.`);return lines;
+ lines.push(`Préparatifs obtenus : ${state.region.preparations.join(', ')||'aucune'}.`);return lines;
 }
 export const objectiveDangerEffects={
  'entry-danger'(ctx,e){const {cardId,objectiveId}=e.sourceEvent,o=ctx.state.objectives.find(o=>o.id===objectiveId);if(o?.dangers?.entry&&!has(ctx.state,o.dangers.entry))ctx.prepend([{type:'damage',cardId,objectiveId,amount:1,boardOnly:true,source:'entry'}]);},
@@ -32,7 +32,7 @@ export const objectiveDangerRules=[{id:'entry-danger',on:'assigned',effects:[{ty
 export function mainDangerParts(s,m){
  const d=m.dangers;if(!d)return [];
  const parts=[];
- if(d.entry)parts.push({kind:'entry',target:'entry',text:'Entrée : '+(s.region.preparations.includes(d.entry)?'protégée':'−1 PV')});
+ if(d.entry)parts.push({kind:'entry',target:'entry',text:'Entrée : '+(s.region.preparations.includes(d.entry)?'libre':'−1 PV')});
  if(d.wave)parts.push({kind:'wave',target:d.wave.target==='fragile'?'fragile':'robust',text:'Vague T'+(m.nextWave??d.wave.period)+' : −1 PV/'+(d.wave.mainOnly?'principal':'groupe')});
  if(d.growth){const g=d.growth;parts.push({kind:'growth',text:'Prochaine hausse : +'+mainGrowthStep(s,m)+(g.from&&s.turn<g.from?' · dès T'+g.from:'')+(g.accelerateFrom?' · T'+g.accelerateFrom+' : +'+g.acceleratedAmount:'')});}
  return parts;

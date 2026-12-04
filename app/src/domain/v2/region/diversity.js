@@ -116,7 +116,7 @@ export const diversityEffects = {
   },
   "ward-site"(ctx, e) {
     const o = active(ctx, e.objectiveId);
-    requireRule(o && o.kind !== "main" && !o.ward, "Protection locale indisponible.");
+    requireRule(o && o.kind !== "main" && !o.ward, "La menace de ce lieu ne peut pas être écartée.");
     o.ward = true;
     ctx.emit("site-warded", { objectiveId: o.id });
   },

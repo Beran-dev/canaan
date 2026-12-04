@@ -70,7 +70,7 @@ export const heroEffects = {
   "hero-spend"(ctx) { ctx.state.campaign.heroes.activeUsed = true; ctx.emit("hero-active", { hero: heroDefinition(ctx.state).name }); },
   "hero-ward"(ctx, e) {
     const o = ctx.state.objectives.find(o => o.id === e.objectiveId && o.kind === "secondary" && o.status === "active" && o.attached.length);
-    requireRule(o?.threat && !o.heroWard, "Objectif local occupé et non protégé requis.");
+    requireRule(o?.threat && !o.heroWard, "Lieu secondaire occupé, dont le prochain danger n’est pas déjà écarté, requis.");
     o.heroWard = heroGroup(ctx.state) && o.tags?.includes("ouvrage") ? 2 : 1;
     ctx.emit("site-warded", { objectiveId: o.id });
   },
