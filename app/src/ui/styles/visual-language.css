@@ -15,7 +15,7 @@
       A neutral signal (no danger, ready to resolve) stays plain parchment. */
 .v2-shell .objective-effects .reward-icon {
   border: 3px double #a07a34;
-  border-radius: 50%;
+  border-radius: 999px; /* a circle, or a rounded pill when the seal is lower than wide */
   background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 55%, #b98a35);
   color: #4a3010;
   box-shadow: inset 0 0 0 1px #fbe9b4, 0 2px 3px #34200f66;
@@ -23,7 +23,7 @@
 .v2-shell .objective-effects .reward-icon.is-expired { background: #e2d9c8; color: #746b5e; border-color: #a69a83; }
 .v2-shell .objective-effects .objective-threat-icon.is-safe {
   border: 2px solid #b39a6c;
-  border-radius: 50%;
+  border-radius: 999px;
   background: #f6ecd6;
   color: #5d4a2c;
   box-shadow: 0 1px 2px #34200f40;
@@ -39,13 +39,17 @@
 .v2-shell .objective-effects .objective-threat-icon:not(.is-safe)::before {
   content: "";
   position: absolute;
-  inset: 4px;
+  /* A square whatever the seal width: the narrow boards make the seal lower than wide. */
+  top: 50%;
+  left: 50%;
+  height: max(19px, calc(100% - 7px));
+  aspect-ratio: 1;
   z-index: -1;
   border: 2px solid #e0a184;
   border-radius: 4px;
   background: linear-gradient(135deg, #a8402e, #6a1f15);
   box-shadow: inset 0 0 0 1px #4a120b, 0 2px 4px #34200f80;
-  transform: rotate(45deg);
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
 /* 3. When a danger strikes: a small round sign at the seal's lower corner
@@ -66,6 +70,12 @@
 }
 .v2-shell .objective-effects .threat-trigger .icon { width: 11px; height: 11px; stroke-width: 2.2; }
 
+/* On narrow boards the seals shrink: the badge moves out of the way of the figure. */
+@media (max-width: 900px) {
+  .threat-trigger { width: 14px; height: 14px; right: -9px; bottom: -8px; }
+  .threat-trigger .icon { width: 10px !important; height: 10px !important; }
+}
+
 /* 4. One meaning per drawing: the heart is PV only (a cracked heart is a wound),
       the Épuisés pile is a lying hourglass, command is a crown (not a shield).
       Drawn in ../icons.js. */
@@ -77,7 +87,6 @@
   background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #c59a43);
   box-shadow: 0 0 0 2px #f3dc9a88;
 }
-.v2-shell .objective-effects .objective-threat-icon:not(.is-safe)::before { inset: 3px; }
 
 /* 6. A hero: a gold ring around the medallion and a laurel at the top left. */
 .bronze-token .token-face.is-hero-token::after {
@@ -123,3 +132,50 @@
   border: 2px solid #c99d52;
   background: #493822;
 }
+
+/* 8. The Symbols page of the rules: each sign drawn as it appears on the table. */
+.symbols-legend { margin-top: 18px; padding-top: 12px; border-top: 1px solid #a8834c66; }
+.symbols-legend h3 { margin: 0 0 4px; font: 700 18px var(--serif); color: #3a2814; }
+.symbols-legend .symbols-rule { margin: 0 0 8px; font-style: italic; color: #6c5a3c; }
+.symbols-legend h4 { margin: 12px 0 6px; font: 700 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #8a6430; }
+.symbols-legend .symbols-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.symbols-legend .symbols-list li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; line-height: 1.35; }
+.symbol-sample {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #f6dfad;
+  background: #493822;
+  border: 2px solid #c99d52;
+  box-shadow: 0 2px 3px #0006;
+}
+.symbol-sample .icon { width: 17px; height: 17px; }
+.symbol-sample.domain { color: #fbefcf; border-color: #d2aa62; }
+.symbol-sample.guerre { background: #814431; }
+.symbol-sample.science { background: #284d68; }
+.symbol-sample.travail { background: #536038; }
+.symbol-sample.medallion { background: radial-gradient(circle, #6b5233 55%, #a77a3e 56%, #5e4223); color: #f3dfb4; border-color: #8a6430; }
+.symbol-sample.medallion.is-carved { box-shadow: inset 0 0 0 3px #3d7fc4, 0 0 6px #5aa7ff99; }
+.symbol-sample.medallion.is-hero { color: #6a4510; border: 3px solid #e3bd5c; background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #c59a43); }
+.symbol-sample.hexagon { border: 0; border-radius: 0; background: linear-gradient(#b48a4f, #6b4e2a); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); box-shadow: none; }
+.symbol-sample.type { color: #6b4e2a; background: #f3e4c4; border-color: #8a6430; }
+.symbol-sample.star { color: #7a5414; border-color: #b8892f; background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #c59a43); }
+.symbol-sample.gain { color: #5a3a0e; border-color: #a8802f; background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #b98a35); }
+.symbol-sample.danger { border: 0; background: none; box-shadow: none; color: #fff0dc; }
+.symbol-sample.danger::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  transform: rotate(45deg);
+  border: 1px solid #f0c9a8;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #a8402e, #6a1f15);
+  box-shadow: 0 2px 3px #0006;
+}
+.symbol-sample.danger .icon { position: relative; width: 15px; height: 15px; }
+.symbol-sample.trigger { width: 22px; height: 22px; margin-left: 4px; background: #f3e4c4; color: #7b2c1c; border-color: #9b3b2c; }
+.symbol-sample.trigger .icon { width: 14px; height: 14px; }
+.symbol-sample.pile { border-radius: 6px; }

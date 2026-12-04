@@ -50,6 +50,7 @@ import { minimumPowerCost } from "../../domain/v2/modifiers.js";
 import { TacticalChoices } from "./TacticalChoices.js";
 import { illustrationUrl, objectiveIllustrationKey } from "../../infrastructure/illustrations.js";
 import { pressureLines, nextPressure } from "./pressure.js";
+import { symbolsLegend } from "./symbols.js";
 import {
   eventText,
 } from "./presenters.js";
@@ -607,7 +608,7 @@ export class V2App {
     el.querySelector("button").onclick = () => this.dialog.close();
     this.dialog.open("campaign-briefing", el);
   }
-  textDialog(id, title, lines, artKey) {
+  textDialog(id, title, lines, artKey, extra = "") {
     const regionId = this.session.getState().region.id;
     title = namedText(title, regionId);
     lines = lines.map(t => namedText(t, regionId));
@@ -615,8 +616,8 @@ export class V2App {
       "<section><h2>" +
         esc(title) +
         '</h2><ul class="v2-detail-list">' +
-        lines.map((t) => "<li>" + esc(t) + "</li>").join("") +
-        "</ul></section>",
+        lines.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>" + extra +
+        "</section>",
     );
     const art = illustrationUrl(artKey);
     if (art) el.querySelector('h2').after(html(`<img class="detail-illustration" src="${art}" alt="" width="360" height="160">`));
@@ -634,7 +635,7 @@ export class V2App {
         "Deux équipements par membre, tous deux comptés dans les domaines et l’influence. Un troisième remplace un seul objet ou se refuse.",
         "Halte : une activité, fourrager +3 vivres, soigner 4 PV (maximum 2 par membre), ou entraîner +1 XP aux non-épuisés à l’arrivée. Les épuisés reviennent à 1 PV sans participer à cet entraînement.",
         "Version de développement : Canaan assiégée, Sarel, Tazir puis cinq confrontations dans l’ordre de votre choix, une seule fois chacune. Les acquis centraux sont annoncés avant le départ ; aucun ne verrouille une autre route. Bassin et sceau sont conservés pour le récit du retour, sans bénédiction numérique de domaine. Méren, Rémat et les terres de Canaan préparent la libération finale. Les aides acquises sont annoncées dans le journal et la fiche du principal. Les quatre derniers principaux demandent aussi les domaines indiqués. Dans les terres de Canaan et la ville, les hausses suivent un calendrier annoncé et un plafond.",
-      ]);
+      ], undefined, symbolsLegend({ campaign: true }));
       return;
     }
     this.textDialog("rules", "Traverser les salines", [
@@ -655,7 +656,7 @@ export class V2App {
       "Traversez les Salines, les Marais ou le Défilé, l’Oasis ou la Cité ensevelie, les Hauts plateaux puis Canaan. Le trajet est consultable pendant la partie.",
       `Entre les régions : +${DIFFICULTIES[this.difficulty].supplies} vivres (plafond 12), retour des épuisés à 1 PV et ${DIFFICULTIES[this.difficulty].healing} soins à répartir. Les équipements restent, les renforcements expirent. La famine est remise à zéro à l’entrée de la région suivante ; les morts restent perdus.`,
       getCaravan(this.banner).name + " : " + getCaravan(this.banner).bonus,
-    ]);
+    ], undefined, symbolsLegend());
   }
   notice(text) {
     this.announcer.textContent = text;
