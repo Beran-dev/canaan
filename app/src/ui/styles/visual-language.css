@@ -78,3 +78,48 @@
   box-shadow: 0 0 0 2px #f3dc9a88;
 }
 .v2-shell .objective-effects .objective-threat-icon:not(.is-safe)::before { inset: 3px; }
+
+/* 6. A hero: a gold ring around the medallion and a laurel at the top left. */
+.bronze-token .token-face.is-hero-token::after {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  border: 3px solid #e3bd5c;
+  box-shadow: 0 0 0 1px #7a5414, inset 0 0 0 1px #7a5414, 0 0 10px #f3d27a99;
+  pointer-events: none;
+}
+.bronze-token .hero-laurel,
+.bronze-token .power-fate {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #0008;
+  pointer-events: auto;
+}
+.bronze-token .hero-laurel {
+  top: 4%;
+  left: 0;
+  color: #6a4510;
+  border: 2px solid #b8892f;
+  background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #c59a43);
+}
+.bronze-token .hero-laurel .icon,
+.bronze-token .power-fate .icon { width: 15px; height: 15px; }
+
+/* 7. A power: a plain bronze hexagon (blue is kept for talents) and, at the bottom,
+   where it goes once used: the same icon as the pile it joins. */
+.bronze-token .token-face.is-power-token {
+  background-image: url("../../../public/assets/ui/bronze-power-hexagon.png");
+}
+.bronze-token .power-fate {
+  right: 4%;
+  bottom: 6%;
+  color: #f6dfad;
+  border: 2px solid #c99d52;
+  background: #493822;
+}
