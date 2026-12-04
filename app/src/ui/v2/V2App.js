@@ -3,6 +3,7 @@ import { CampaignSession } from "../../application/v2/CampaignSession.js";
 import { CampaignSaveStore } from "../../infrastructure/CampaignSaveStore.js";
 import { CampaignMenu, CampaignStop, ConfrontationChoice } from "./CampaignScreens.js";
 import { titleStage, launcherHost } from "./TitleStage.js";
+import { profileNumber, saveKey } from "./saveSlots.js";
 import { CAMPAIGN_DIFFICULTIES, CAMPAIGN_REGIONS, campaignPlayableCount, campaignRouteLabel, campaignFactLines } from "../../content/v2/campaign.js";
 import { CAMPAIGN_OBSTACLES } from "../../content/v2/campaign-briefings.js";
 import { HEROES, heroDefinition } from "../../content/v2/heroes.js";
@@ -56,10 +57,14 @@ import {
 export class V2App {
   constructor(root) {
     this.root = root;
+    // The home screen (launcher) passes the profile, the mode and what to do with it.
+    const params = new URLSearchParams(location.search);
+    this.profile = profileNumber(params.get("profile"));
+    const launch = { mode: params.get("mode"), action: params.get("action"), replace: params.get("replace") === "1" };
     this.mode = "journey";
     this.heroId = "maira";
     this.session = new RegionSession({ seed: 42 });
-    this.saveStore = new RegionSaveStore(undefined, "canaan.v2.journey-save");
+    this.saveStore = new RegionSaveStore(undefined, saveKey(this.profile, "journey"));
     const stored = this.saveStore.read();
     this.savedRun = null;
     this.saveProblem = stored.error;
@@ -180,7 +185,15 @@ export class V2App {
     // First-turn guide; it only reads the app and the page.
     this.tutorial = new Tutorial(this);
     this.audio.setMenu(true);
-    this.renderMenu();
+    if (launch.mode === "journey" || launch.mode === "campaign") {
+      this.setMode(launch.mode);
+      if (launch.action === "resume" && this.savedRun) this.resume();
+      else {
+        // Replacing the save was already confirmed on the home screen.
+        this.replaceConfirmed = launch.replace;
+        this.chooseCaravan();
+      }
+    } else this.renderMenu();
   }
   /** Details action of the keyboard or gamepad: the focused objective, else the focused card. */
   inputDetails(el) {
@@ -217,7 +230,7 @@ export class V2App {
     this.dialog.close();
   }
   start(replace = false) {
-    if (!replace && (this.savedRun || this.saveProblem)) {
+    if (!replace && !this.replaceConfirmed && (this.savedRun || this.saveProblem)) {
       const el = html(
         '<section><h2>Commencer une nouvelle expédition ?</h2><p>La nouvelle partie remplacera l’emplacement actif. Une sauvegarde issue d’une ancienne version des règles sera conservée séparément, sans conversion.</p><div class="dialog-actions"><button class="primary-button" data-replace>Commencer et remplacer</button><button class="secondary-button" data-cancel>Annuler</button></div></section>',
       );
@@ -743,7 +756,7 @@ export class V2App {
     this.cancel();
     this.mode = mode;
     this.session = mode === "campaign" ? new CampaignSession() : new RegionSession();
-    this.saveStore = mode === "campaign" ? new CampaignSaveStore() : new RegionSaveStore(undefined, "canaan.v2.journey-save");
+    this.saveStore = mode === "campaign" ? new CampaignSaveStore(undefined, saveKey(this.profile, "campaign")) : new RegionSaveStore(undefined, saveKey(this.profile, "journey"));
     const stored = this.saveStore.read();
     this.savedRun = null;
     this.savedCampaignState = null;
@@ -1068,6 +1081,14 @@ export class V2App {
     this.targetPreview.bind(s, this.session.engine, this.selected, this.busy);
   }
   menu() {
+    // Inside the home screen (launcher), "Menu" goes back to it: one title, one menu.
+    const host = launcherHost();
+    if (host?.home) {
+      this.cancel();
+      this.audio.setMenu(false);
+      host.home();
+      return;
+    }
     this.cancel();
     this.screen = "menu";
     this.selected = null;

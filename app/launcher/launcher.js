@@ -5,11 +5,11 @@ import { controls } from "../src/ui/input/controls.js";
 import { GamepadReader } from "../src/ui/input/Gamepad.js";
 import { ControlsPanel } from "../src/ui/input/ControlsPanel.js";
 import { TUTORIAL_KEY } from "../src/ui/tutorial/steps.js";
+import { PROFILES, describeSave, clearProfile } from "../src/ui/v2/saveSlots.js";
 
 const AUDIO_KEY = "canaan.audio.v1"; // shared with src/infrastructure/preferences.js
 const LAUNCHER_KEY = "canaan.launcher.v1";
 const SPEED_KEY = "canaan.animation-speed"; // read by src/ui/v2/V2App.js
-const SAVE_KEYS = { campaign: "canaan.v2.campaign-save", journey: "canaan.v2.journey-save" };
 const GAME_URL = "../?engine=v2";
 const ASSETS = "../public/assets/";
 
@@ -111,7 +111,7 @@ function forgeTitle() {
   }));
 }
 
-const items = $$(".menu-item");
+let items = $$(".menu-item");
 items.forEach((item, i) => item.style.setProperty("--i", i));
 let current = 0;
 function select(index, { silent = false, focus = true } = {}) {
@@ -121,24 +121,139 @@ function select(index, { silent = false, focus = true } = {}) {
   items.forEach((item, i) => item.classList.toggle("is-current", i === current));
   if (focus) items[current].focus({ preventScroll: true });
 }
-items.forEach((item, i) => {
-  item.addEventListener("pointerenter", () => select(i, { focus: false }));
-  item.addEventListener("focus", () => select(i, { silent: true, focus: false }));
-  item.addEventListener("click", () => activate(item.dataset.action));
-});
+function bindItems() {
+  items.forEach((item, i) => {
+    item.style.setProperty("--i", i);
+    item.addEventListener("pointerenter", () => select(i, { focus: false }));
+    item.addEventListener("focus", () => select(i, { silent: true, focus: false }));
+    item.addEventListener("click", () => {
+      if (item.dataset.action) activate(item.dataset.action);
+      else menuEntries[i]?.run();
+    });
+  });
+}
+bindItems();
 
 function describeSaves() {
   const hint = $("[data-save-hint]");
-  const found = [];
-  for (const [mode, key] of Object.entries(SAVE_KEYS)) {
-    try { if (localStorage.getItem(key)) found.push(mode); } catch { /* ignore */ }
-  }
-  if (!found.length) return;
-  hint.classList.add("has-save");
-  hint.textContent = found.length === 2
-    ? "Une campagne et un voyage vous attendent"
-    : found[0] === "campaign" ? "Une campagne vous attend" : "Un voyage vous attend";
+  if (!hint) return;
+  const busy = PROFILES.filter((p) => ["journey", "campaign"].some((m) => describeSave(p, m).status === "save"));
+  hint.classList.toggle("has-save", busy.length > 0);
+  hint.textContent = !busy.length ? "Forgez votre chemin."
+    : busy.length === 1 ? `Une partie vous attend · profil ${busy[0]}`
+    : `Des parties vous attendent · profils ${busy.join(", ")}`;
 }
+
+// ---------- Play: profile, then mode, then resume or start ----------
+// The menu changes in place, under the same title: Jouer › Profil › Campagne or Voyage.
+const MODES = {
+  campaign: { name: "Campagne", the: "la campagne", explain: "Le récit complet en douze chapitres : un héros, des confrontations, une caravane qui progresse d’un chapitre à l’autre." },
+  journey: { name: "Voyage", the: "le voyage", explain: "Une partie qui se suffit à elle-même : cinq régions jusqu’à Canaan, une caravane à choisir, rejouable à volonté." },
+};
+let menuEntries = [];
+let menuBack = null;
+const MAIN_MENU = $(".main-menu").innerHTML;
+/**
+ * @param {string|null} crumb where the player is (null: main menu)
+ * @param {{ label: string, hint?: string, save?: string, run: () => void, big?: boolean }[]} entries
+ * @param {(() => void)|null} back what Échap or "Retour" does
+ */
+function showMenu(crumb, entries, back, focusIndex = 0) {
+  const nav = $(".main-menu");
+  menuEntries = entries;
+  menuBack = back;
+  $("[data-crumb]").hidden = !crumb;
+  $("[data-crumb]").textContent = crumb ?? "";
+  nav.classList.add("is-sub");
+  nav.replaceChildren(...entries.map((entry) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "menu-item" + (entry.big ? " menu-item--play" : "") + (entry.danger ? " menu-item--danger" : "");
+    button.innerHTML = '<span class="menu-label"></span>';
+    button.firstChild.textContent = entry.label;
+    for (const [text, cls] of [[entry.hint, ""], [entry.save, " has-save"]]) {
+      if (!text) continue;
+      const hint = document.createElement("span");
+      hint.className = "menu-hint" + cls;
+      hint.textContent = text;
+      button.append(hint);
+    }
+    return button;
+  }));
+  items = $$(".menu-item", nav);
+  bindItems();
+  select(Math.min(focusIndex, items.length - 1), { silent: true });
+}
+function mainMenu(focusIndex = 0) {
+  const nav = $(".main-menu");
+  nav.classList.remove("is-sub");
+  nav.innerHTML = MAIN_MENU;
+  $("[data-crumb]").hidden = true;
+  menuEntries = [];
+  menuBack = null;
+  items = $$(".menu-item", nav);
+  bindItems();
+  describeSaves();
+  select(focusIndex, { silent: true });
+}
+const back = (label = "Retour") => ({ label, run: () => { sound("cancel", 0.5); menuBack?.(); } });
+
+function profilesMenu(focus = 0) {
+  showMenu("Jouer · choisissez un profil", [
+    ...PROFILES.map((p) => {
+      const lines = ["campaign", "journey"].map((m) => [m, describeSave(p, m)]).filter(([, d]) => d.status !== "empty");
+      return {
+        label: `Profil ${p}`,
+        hint: lines.length ? "" : "Libre : commencez une campagne ou un voyage.",
+        save: lines.map(([m, d]) => `${MODES[m].name} : ${d.text}`).join("\n"),
+        run: () => { sound("unlock", 0.5); profileMenu(p); },
+      };
+    }),
+    back(),
+  ], () => mainMenu(0), focus);
+}
+function profileMenu(profile, focus = 0) {
+  const saves = { campaign: describeSave(profile, "campaign"), journey: describeSave(profile, "journey") };
+  const entries = ["campaign", "journey"].map((mode) => ({
+    label: MODES[mode].name,
+    hint: MODES[mode].explain,
+    save: saves[mode].status === "empty" ? "" : saves[mode].text,
+    run: () => {
+      sound("unlock", 0.5);
+      if (saves[mode].status === "empty") play({ profile, mode, action: "new" });
+      else modeMenu(profile, mode, saves[mode]);
+    },
+  }));
+  if (Object.values(saves).some((s) => s.status !== "empty"))
+    entries.push({ label: "Supprimer le profil", hint: "Efface sa campagne et son voyage.", danger: true, run: () => deleteMenu(profile) });
+  entries.push(back());
+  showMenu(`Profil ${profile}`, entries, () => profilesMenu(profile - 1), focus);
+}
+function modeMenu(profile, mode, save) {
+  const entries = [];
+  if (save.status === "save") entries.push({ label: `Reprendre ${MODES[mode].the}`, save: save.text, big: true, run: () => play({ profile, mode, action: "resume" }) });
+  entries.push({
+    label: mode === "campaign" ? "Nouvelle campagne" : "Nouveau voyage",
+    hint: save.status === "save" ? "Remplace la partie en cours de ce profil." : save.status === "unreadable" ? save.text : "La partie terminée laisse la place.",
+    run: () => save.status === "save" ? replaceMenu(profile, mode) : play({ profile, mode, action: "new", replace: true }),
+  });
+  entries.push(back());
+  showMenu(`Profil ${profile} · ${MODES[mode].name}`, entries, () => profileMenu(profile, mode === "campaign" ? 0 : 1));
+}
+function replaceMenu(profile, mode) {
+  showMenu(`Profil ${profile} · ${MODES[mode].name} · nouvelle partie`, [
+    { label: "Remplacer la partie", hint: "La partie en cours de ce profil sera perdue.", danger: true, run: () => play({ profile, mode, action: "new", replace: true }) },
+    back("Annuler"),
+  ], () => modeMenu(profile, mode, describeSave(profile, mode)), 1);
+}
+function deleteMenu(profile) {
+  showMenu(`Profil ${profile} · supprimer`, [
+    { label: "Supprimer définitivement", hint: "Sa campagne et son voyage seront effacés. Les autres profils ne changent pas.", danger: true,
+      run: () => { clearProfile(profile); sound("cancel", 0.7); announce(`Profil ${profile} supprimé.`); profilesMenu(profile - 1); } },
+    back("Annuler"),
+  ], () => profileMenu(profile), 1);
+}
+function announce(text) { $("[data-announcer]").textContent = text; }
 
 async function showVersion() {
   try {
@@ -301,7 +416,7 @@ $("[data-sound]").addEventListener("click", () => setMuted(!prefs.audio.muted));
 let leaving = false;
 function activate(action) {
   if (leaving) return;
-  if (action === "play") return play();
+  if (action === "play") { sound("unlock", 0.5); return profilesMenu(); }
   if (action === "quit") return quit();
   showPanel(action);
 }
@@ -332,7 +447,8 @@ function fitFrame(frame) {
     : { width: "", height: "", transform: "" });
 }
 
-function play() {
+/** Opens the game straight into a mode of a profile ({ profile, mode, action: "resume"|"new", replace }). */
+function play({ profile, mode, action, replace = false }) {
   leaving = true;
   enterFullscreen();
   if (!document.fullscreenElement && !prefs.launcher.fullscreen) {
@@ -363,7 +479,26 @@ function play() {
       document.title = "Canaan — Le bronze et le sel";
     }, 650);
   }, { once: true });
-  setTimeout(() => { frame.src = GAME_URL; document.body.append(frame); }, 450);
+  const url = `${GAME_URL}&profile=${profile}&mode=${mode}&action=${action}${replace ? "&replace=1" : ""}`;
+  setTimeout(() => { frame.src = url; document.body.append(frame); }, 450);
+  lastPlayed = { profile, mode };
+}
+
+/** Back from the game (its "Menu" buttons): the same menu, on the profile just played. */
+let lastPlayed = null;
+function home() {
+  const frame = $(".game-frame");
+  document.body.classList.add("is-leaving");
+  setTimeout(() => {
+    frame?.remove();
+    document.body.classList.remove("in-game");
+    document.title = "Canaan — Le bronze et le sel";
+    leaving = false;
+    if (lastPlayed) profileMenu(lastPlayed.profile, lastPlayed.mode === "campaign" ? 0 : 1);
+    else mainMenu();
+    requestAnimationFrame(() => document.body.classList.remove("is-leaving"));
+    startMusic();
+  }, 700);
 }
 
 function quit() {
@@ -379,7 +514,7 @@ function quit() {
 }
 
 // The game's title screen (src/ui/v2/TitleStage.js) offers "Quitter" through this hook.
-window.canaanLauncher = Object.freeze({ quit });
+window.canaanLauncher = Object.freeze({ quit, home });
 
 // ---------- Keyboard and gamepad (same bindings as the game: Paramètres › Contrôles) ----------
 const active = () => !document.body.classList.contains("in-game") && !leaving;
@@ -414,7 +549,8 @@ function act(action, source) {
   }
   if (action === "down" || action === "right") select(current + 1);
   else if (action === "up" || action === "left") select(current - 1);
-  else if (action === "confirm") activate(items[current].dataset.action);
+  else if (action === "confirm") items[current].click();
+  else if (action === "cancel" && menuBack) { sound("cancel", 0.5); menuBack(); }
   else if (action === "menu") activate("options");
 }
 
@@ -430,7 +566,7 @@ addEventListener("keydown", (e) => {
   if (action === "confirm" && (e.code === "Enter" || e.code === "Space") && native) return;
   // Arrows keep their meaning on sliders and lists; on the tabs they change tab.
   if (openPanel && (action === "left" || action === "right") && (native?.matches("input, select") || !native)) return;
-  if (action === "cancel" && !openPanel) return;
+  if (action === "cancel" && !openPanel && !menuBack) return;
   e.preventDefault();
   act(action, "keyboard");
 });

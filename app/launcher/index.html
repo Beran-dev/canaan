@@ -28,15 +28,18 @@
         <div class="brand-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
       </header>
 
-      <nav class="main-menu" aria-label="Menu principal">
-        <button type="button" class="menu-item menu-item--play" data-action="play">
-          <span class="menu-label">Jouer</span>
-          <span class="menu-hint" data-save-hint>Forgez votre chemin.</span>
-        </button>
-        <button type="button" class="menu-item" data-action="options"><span class="menu-label">Options</span></button>
-        <button type="button" class="menu-item" data-action="news"><span class="menu-label">Nouveautés</span></button>
-        <button type="button" class="menu-item" data-action="quit"><span class="menu-label">Quitter</span></button>
-      </nav>
+      <div class="menu-area">
+        <p class="menu-crumb" data-crumb hidden></p>
+        <nav class="main-menu" aria-label="Menu principal">
+          <button type="button" class="menu-item menu-item--play" data-action="play">
+            <span class="menu-label">Jouer</span>
+            <span class="menu-hint" data-save-hint>Forgez votre chemin.</span>
+          </button>
+          <button type="button" class="menu-item" data-action="options"><span class="menu-label">Options</span></button>
+          <button type="button" class="menu-item" data-action="news"><span class="menu-label">Nouveautés</span></button>
+          <button type="button" class="menu-item" data-action="quit"><span class="menu-label">Quitter</span></button>
+        </nav>
+      </div>
 
       <footer class="launcher-footer">
         <span class="version" data-version>Version —</span>

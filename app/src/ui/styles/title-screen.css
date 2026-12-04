@@ -90,7 +90,10 @@
 #app .title-screen .menu-copy h1 {
   margin: 0;
   width: fit-content;
-  max-width: 100%;
+  /* Wider than the 640 px copy block on large screens: never clip it, or the bronze
+     (painted only inside the box) stops before the last N. */
+  max-width: none;
+  white-space: nowrap;
   font-family: var(--display, "Cinzel", Georgia, serif);
   font-weight: 800;
   font-size: clamp(60px, 9.5vw, 136px);
