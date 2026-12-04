@@ -7,7 +7,7 @@ import { cardArtStyle, illustrationStyle, objectiveIllustrationKey } from "../..
 import { conditionText, score, talentLabels } from "./presenters.js";
 import { canTargetObjective, canPlayGlobalPower } from "./dragTargets.js";
 import { icon } from "../icons.js";
-import { objectiveType, preparationLegend } from "./objectiveTypes.js";
+import { objectiveType, preparationLegend, preparationEffect } from "./objectiveTypes.js";
 import { approachSignals, threatSignals, DANGER_TARGETS } from "./ObjectiveSignals.js";
 import { RewardIcons } from "./RewardIcons.js";
 import { fitPlaceArt } from "./placeArt.js";
@@ -152,6 +152,14 @@ export function RegionBoard(
       const notes = [o.ward ? "Prochaine menace déjà écartée" : "", o.divertedTurn === s.turn ? "Diversion ce tour" : "", o.prepared ? "Préparé" : "", o.alarm && !o.alarmFired ? `Danger T${o.bornTurn + o.alarm.after}` : ""].filter(Boolean);
       if (notes.length) objective.querySelector(".objective-type-label").title = notes.join(" · ");
       objective.classList.toggle("has-ward", Boolean(o.ward || o.divertedTurn === s.turn));
+      // A place whose preparation serves the principal says so under its name.
+      const principal = s.objectives.find((x) => x.kind === "main");
+      const serves = (o.rewards ?? []).filter((r) => r.type === "preparation").map((r) => preparationEffect(principal, r.tag)).filter(Boolean);
+      if (serves.length) {
+        const text = "Principal : " + serves.join(", ");
+        objective.classList.add("serves-main");
+        objective.querySelector(".objective-title > div").append(html('<span class="main-link" title="' + esc(text + " (facultatif)") + '">' + icon("route") + "<span>" + esc(text) + "</span></span>"));
+      }
     }
     if (!main) {
       if (!o.approaches || o.approachId) objective.querySelector(".objective-reward").append(RewardIcons(o, s.turn));

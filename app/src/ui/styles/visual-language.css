@@ -292,6 +292,33 @@
   .v2-shell .main-objective .objective-landscape { inset: auto 7% 9%; }
 }
 
+/* 11. The principal and the places that help it: each preparation chip names its place
+       and what it softens; that place carries a matching tag under its name. */
+.v2-shell .main-objective .preparation-legend { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
+.v2-shell .main-objective .preparation-chip em { font-style: normal; color: #6d5132; }
+.v2-shell .main-objective .preparation-chip em::before { content: "·"; margin: 0 4px 0 1px; }
+.v2-shell .main-objective .preparation-chip.is-obtained em { color: #466044; }
+.v2-shell .secondary-objective .main-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  margin-top: 3px;
+  padding: 1px 8px 1px 4px;
+  color: #573c1d;
+  background: #ead7ad;
+  border: 1px solid #a8864399;
+  border-radius: 999px;
+  font: 600 10.5px/1.35 var(--sans);
+}
+.v2-shell .secondary-objective .main-link > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v2-shell .secondary-objective .main-link .icon { flex: none; width: 13px; height: 13px; }
+/* Narrower cards: the tag shrinks to its icon, beside the info button, so it costs no line. */
+@media (max-width: 1199px) {
+  .v2-shell .secondary-objective .main-link { position: absolute; top: 7px; right: 34px; margin: 0; padding: 2px; z-index: 2; }
+  .v2-shell .secondary-objective .main-link > span { display: none; }
+}
+
 /* 12. Places on wide boards: the scroll's torn edge and rods keep a fixed size
        (stretched with a tall card, the torn edge used to eat the place's kind). */
 @media (min-width: 901px) {

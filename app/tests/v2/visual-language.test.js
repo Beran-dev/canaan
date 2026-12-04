@@ -7,6 +7,7 @@ import { tokenMarkup } from "../../src/ui/v2/TokenFace.js";
 import { icon } from "../../src/ui/icons.js";
 import { mainDangerParts } from "../../src/domain/v2/region/objective-dangers.js";
 import { SYMBOL_GROUPS, symbolsLegend } from "../../src/ui/v2/symbols.js";
+import { preparationEffect, preparationLegend, preparationSource } from "../../src/ui/v2/objectiveTypes.js";
 
 test("a danger says what it costs and when it strikes, never with a bare exclamation mark", () => {
   const site = (type, extra = {}) => dangerSignal({ threat: { type, ...extra }, threatLabel: "x" });
@@ -79,4 +80,19 @@ test("the three domains are concrete objects, each drawn once; the set-aside dra
   const all = [...domains, ...reserve, icon("route"), icon("journal"), icon("scout")];
   assert.equal(new Set(all).size, all.length, "no drawing is shared, and no name falls back to the route");
   assert.match(icon("guerre"), /M4 3l1.5 4 9 9/, "crossed swords");
+});
+
+test("the principal names the place that helps it, and that place says so; none is required", () => {
+  const main = { kind: "main", dangers: { entry: "toits", wave: { mainProtection: "abri", periodProtection: "relais" }, growth: { protection: "cloches" } } };
+  assert.equal(preparationEffect(main, "toits"), "libère l’entrée");
+  assert.equal(preparationEffect(main, "abri"), "abrite le principal des vagues");
+  assert.equal(preparationEffect(main, "relais"), "espace les vagues");
+  assert.equal(preparationEffect(main, "cloches"), "freine la hausse d’influence");
+  assert.equal(preparationEffect(main, "autre"), "");
+  const place = { id: "roofs", kind: "secondary", title: "Le passage des toits", rewards: [{ type: "preparation", tag: "toits" }] };
+  const state = { region: { id: "x", preparations: [] }, objectives: [main, place] };
+  assert.equal(preparationSource(state, "toits"), place);
+  const legend = preparationLegend(state, main);
+  assert.match(legend, /Le passage des toits<\/span><em>libère l’entrée<\/em>/);
+  assert.match(legend, /facultatif/);
 });
