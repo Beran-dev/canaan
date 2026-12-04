@@ -6,13 +6,13 @@ import { controlText, globalPowerHint } from "../input/labels.js";
 export const TUTORIAL_KEY = "canaan.tutorial.v1";
 
 /**
- * `anchor` is a CSS selector on the board; `waits` names what the player must do
- * (otherwise the bubble shows a "Suivant" button).
+ * `anchor` is a CSS selector on the board, lit up while the rest is dimmed; `waits`
+ * names the gesture that moves the guide on by itself. "Suivant" is always there too.
  */
 export const TUTORIAL_STEPS = Object.freeze([
   { id: "welcome", anchor: ".main-objective", title: "Le but de la région" },
   { id: "hand", anchor: ".hand-slot", title: "Votre caravane", waits: "select" },
-  { id: "target", anchor: ".hand-slot", title: "Choisir un objectif", waits: "assign" },
+  { id: "target", anchor: ".board-slot", title: "Choisir un objectif", waits: "assign" },
   { id: "final", anchor: ".board-slot", title: "Une affectation est définitive" },
   { id: "resources", anchor: ".v2-resources-values", title: "Vivres et commandement" },
   { id: "powers", anchor: ".hand-card.power-card", title: "Les pouvoirs", optional: "power" },
@@ -82,9 +82,27 @@ export function advance(index, now, start) {
 
 /** Step after a "Suivant" press, skipping optional steps that do not apply. */
 export function nextIndex(index, now) {
-  let next = index + 1;
+  const id = TUTORIAL_STEPS[index]?.id;
+  // Read without playing: the next steps that need a member placed are skipped.
+  let next = id === "hand" || id === "target" ? indexOf("resources") : index + 1;
   while (TUTORIAL_STEPS[next]?.optional === "power" && !now.hasPower) next++;
   return next;
+}
+
+/**
+ * Step to go back to ("Précédent"), taken from the steps already shown. A step that
+ * would move on by itself at once (choosing a target with no member chosen…) is passed.
+ * @param {number[]} history indices shown before the current one; the result is removed
+ */
+export function backIndex(history, now) {
+  while (history.length) {
+    const index = history.pop();
+    const id = TUTORIAL_STEPS[index]?.id;
+    if (id === "target" && now.selected !== "member") continue;
+    if (id === "hand" && now.selected === "member") continue;
+    return index;
+  }
+  return -1;
 }
 
 export function indexOf(id) {

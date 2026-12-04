@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { TUTORIAL_STEPS, stepText, advance, nextIndex, indexOf, shouldStart } from "../../src/ui/tutorial/steps.js";
+import { TUTORIAL_STEPS, stepText, advance, nextIndex, backIndex, indexOf, shouldStart } from "../../src/ui/tutorial/steps.js";
 import { defaultBindings, assignBinding } from "../../src/ui/input/bindings.js";
 
 const snap = (over = {}) => ({ selected: null, attached: 0, turn: 1, hasPower: false, ...over });
@@ -52,4 +52,20 @@ test("les textes nomment les commandes du joueur, souris, clavier ou manette", (
   for (const step of TUTORIAL_STEPS)
     for (const mode of ["mouse", "keyboard", "gamepad"])
       assert.doesNotMatch(stepText(step.id, bindings, { mode }), /\{\w+\}/, `${step.id} · ${mode}`);
+});
+
+test("« Suivant » est toujours possible, même sans jouer le geste attendu", () => {
+  assert.equal(nextIndex(indexOf("hand"), snap()), indexOf("resources"), "sans membre placé, l’étape « définitive » est sautée");
+  assert.equal(nextIndex(indexOf("target"), snap({ selected: "member" })), indexOf("resources"));
+  assert.equal(nextIndex(indexOf("end"), snap()), indexOf("done"));
+  assert.equal(nextIndex(indexOf("hand"), snap({ hasPower: true })), indexOf("resources"));
+});
+
+test("« Précédent » revient au conseil d’avant, sans s’arrêter sur une étape qui repartirait seule", () => {
+  const history = [indexOf("welcome"), indexOf("hand")];
+  assert.equal(backIndex(history, snap()), indexOf("hand"));
+  assert.deepEqual(history, [indexOf("welcome")]);
+  assert.equal(backIndex([indexOf("welcome"), indexOf("hand"), indexOf("target")], snap()), indexOf("hand"), "pas de choix d’objectif sans membre choisi");
+  assert.equal(backIndex([indexOf("welcome"), indexOf("hand")], snap({ selected: "member" })), indexOf("welcome"), "un membre choisi ferait repartir l’étape de la main");
+  assert.equal(backIndex([], snap()), -1);
 });

@@ -42,22 +42,34 @@
   cursor: pointer;
 }
 .tutorial-bubble .tutorial-skip:hover { color: #3a2814; }
-.tutorial-bubble .tutorial-next { margin-left: auto; min-height: 36px; padding: 6px 18px; }
-.tutorial-bubble .tutorial-next[hidden], .tutorial-bubble .tutorial-skip[hidden] { display: none; }
+.tutorial-bubble .tutorial-moves { display: flex; gap: 8px; margin-left: auto; }
+.tutorial-bubble .tutorial-next, .tutorial-bubble .tutorial-back { margin: 0; min-height: 36px; padding: 6px 16px; }
+.tutorial-bubble [hidden] { display: none !important; }
+.tutorial-domain { display: inline-flex; align-items: baseline; gap: 2px; font-weight: 700; white-space: nowrap; }
+.tutorial-domain .icon { width: 15px; height: 15px; align-self: center; }
+.tutorial-domain.guerre { color: #813e30; }
+.tutorial-domain.science { color: #364968; }
+.tutorial-domain.travail { color: #4e5c28; }
 
-/* What the guide is talking about. */
-.tutorial-target {
-  outline: 2px solid #f6dc9b;
-  outline-offset: 6px;
-  border-radius: 8px;
+/* What the guide is talking about: lit, in a bronze frame; the rest of the table is
+   dimmed. The veil lets every click through: the guide never blocks the board. */
+.tutorial-spot {
+  position: fixed;
+  z-index: 35;
+  border: 2px solid #f6dc9b;
+  border-radius: 10px;
+  box-shadow: 0 0 0 200vmax #05090cb0, 0 0 18px 2px #f6dc9b80, inset 0 0 14px #f6dc9b40;
+  pointer-events: none;
+  transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease;
   animation: tutorialPulse 1.8s ease-in-out infinite;
 }
+.tutorial-spot[hidden] { display: none; }
 @keyframes tutorialPulse {
-  0%, 100% { outline-color: #f6dc9bcc; }
-  50% { outline-color: #f6dc9b33; }
+  0%, 100% { border-color: #f6dc9bee; }
+  50% { border-color: #f6dc9b55; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tutorial-bubble { transition: none; }
-  .tutorial-target { animation: none; }
+  .tutorial-bubble, .tutorial-spot { transition: none; }
+  .tutorial-spot { animation: none; }
 }
 .game-dialog .settings-guide { display: block; margin: 10px 0 0; }
