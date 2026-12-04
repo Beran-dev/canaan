@@ -553,6 +553,7 @@ body:not(.is-loading) .curtain { opacity: 0; }
 body.is-leaving .curtain { opacity: 1; transition-duration: .9s; }
 body.in-game.is-leaving .curtain { z-index: 35; }
 .game-frame {
+  transform-origin: 0 0;
   position: fixed;
   inset: 0;
   z-index: 30;

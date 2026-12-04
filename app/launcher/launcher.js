@@ -316,6 +316,22 @@ function enterFullscreen() {
     .catch(() => {});
 }
 
+// ---------- Scale of the game ----------
+// The board is drawn for about 960 px of height. On a large screen at 100 % (3440 × 1440…)
+// it would stay small, lost in the middle: the frame shows it enlarged instead, as the
+// browser zoom would, and the game inside keeps one consistent size.
+const GAME_HEIGHT = 960;
+const GAME_MIN_WIDTH = 1280;
+function gameScale() {
+  return Math.max(1, Math.min(innerHeight / GAME_HEIGHT, innerWidth / GAME_MIN_WIDTH));
+}
+function fitFrame(frame) {
+  const scale = gameScale();
+  Object.assign(frame.style, scale > 1.02
+    ? { width: innerWidth / scale + "px", height: innerHeight / scale + "px", transform: `scale(${scale})` }
+    : { width: "", height: "", transform: "" });
+}
+
 function play() {
   leaving = true;
   enterFullscreen();
@@ -335,6 +351,8 @@ function play() {
   frame.className = "game-frame";
   frame.title = "Canaan — Le bronze et le sel";
   frame.allow = "autoplay; fullscreen; gamepad";
+  fitFrame(frame);
+  addEventListener("resize", () => fitFrame(frame));
   frame.addEventListener("load", () => {
     setTimeout(() => {
       document.body.classList.add("in-game");
