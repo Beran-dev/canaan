@@ -15,7 +15,7 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] « Protégé » réservé au bouclier d’un membre ; pour les lieux : entrée libre, danger écarté, groupe à l’abri (4 décembre).
 - [x] Lieux plus lisibles sur les plateaux larges : tailles de texte, gains en ligne, illustration sous les sceaux (4 décembre).
 - [x] Équilibrer l’espace de la tablette du principal, de l’antagoniste et des ressources (4 décembre 2026).
-- [ ] Lieu obligatoire pour le principal : le lien est affiché, mais rendre un lieu obligatoire changerait la règle validée des préparatifs facultatifs ; arbitrage de l’utilisateur attendu.
+- [x] Lieu obligatoire pour le principal : refusé par l’utilisateur le 4 décembre 2026. Les préparatifs restent facultatifs et l’équilibre voulu par l’auteur est conservé ; seul le lien principal–lieux est affiché.
 - [ ] Idée pour plus tard (utilisateur, 4 décembre) : distinguer des types d’attaque, par exemple à distance (arc) ou par surprise (dague et masque), en s’appuyant sur les dessins en réserve (lance, épée seule).
 - [ ] Faire valider le langage visuel par l’auteur du jeu (choix artistiques) ; l’hexagone de bronze nu est une recoloration de l’asset bleu, à remplacer par un dessin définitif si besoin.
 
