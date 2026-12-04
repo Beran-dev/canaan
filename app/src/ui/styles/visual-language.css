@@ -242,3 +242,90 @@
 @media (min-width: 1200px) {
   .v2-shell .secondary-objective .objective-landscape { height: 42%; max-height: 165px; }
 }
+
+/* 10. Main tablet: the stone frame keeps a fixed thickness whatever the tablet's size
+       (it used to stretch with it, and the text ran over the carved band). Its inner
+       panel is the writing area; the route label returns above the name. */
+@media (min-width: 621px) {
+  .v2-shell .main-objective::before,
+  .v2-shell .main-objective[data-region="pass"]::before {
+    inset: -14px -10px -16px;
+    background: none;
+    border-style: solid;
+    border-width: 28px 24px 32px;
+    border-image: url('../../../public/assets/ui/main-objective-stele-empty.png') 140 120 160 120 fill stretch;
+  }
+  .v2-shell .main-objective[data-region="pass"]::before {
+    border-image-source: url('../../../public/assets/ui/main-stele-pass-detailed.png');
+  }
+  .v2-shell .main-objective .objective-content,
+  .v2-shell .main-objective.is-ready .objective-content,
+  .v2-shell .campaign-board .main-objective .objective-content,
+  .v2-shell .campaign-board .main-objective.is-ready .objective-content,
+  .v2-shell .campaign-board .main-objective:has(.threshold-domain) .objective-content {
+    padding: 20px 30px 18px;
+    grid-template-rows: auto 22px 8px auto auto minmax(0, 1fr);
+    row-gap: 3px;
+  }
+  .v2-shell .main-objective .v2-objective-info { top: 18px; right: 22px; }
+  .v2-shell .main-objective .objective-title small {
+    display: block;
+    margin-bottom: 2px;
+    color: #6d5132;
+    font: 700 10px/1.2 var(--sans);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .v2-shell .main-objective .objective-title h2,
+  .v2-shell .campaign-board .main-objective .objective-title h2 { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.1; }
+  .v2-shell .main-objective .objective-progress { align-items: baseline; }
+  .v2-shell .main-objective .objective-progress span { font-size: 14px; }
+  .v2-shell .main-objective .objective-progress strong { font-size: 22px; }
+  .v2-shell .main-objective .objective-progress strong span { font-size: 13px; }
+  .v2-shell .main-objective .objective-reward { align-items: center; gap: 4px 10px; margin-top: 2px; }
+  .v2-shell .main-objective .preparation-legend,
+  .v2-shell .main-objective .main-pressure-label { padding: 3px 7px; border-radius: 4px; box-shadow: 0 0 0 1px #a8864355; }
+  .v2-shell .main-objective .preparation-chip { font-size: 13px; min-height: 18px; gap: 4px; }
+  .v2-shell .main-objective .preparation-chip .icon { width: 16px; height: 16px; }
+  .v2-shell .main-objective .main-pressure-label { font-size: 13px; }
+  .v2-shell .main-objective .main-pressure-label .main-danger-target { width: 18px; height: 18px; }
+  .v2-shell .main-objective .objective-landscape { inset: auto 7% 9%; }
+}
+
+/* 12. Places on wide boards: the scroll's torn edge and rods keep a fixed size
+       (stretched with a tall card, the torn edge used to eat the place's kind). */
+@media (min-width: 901px) {
+  .v2-shell .secondary-objective:not(.antagonist-objective)::before {
+    background: none;
+    border-style: solid;
+    border-width: 50px 34px;
+    border-image: var(--scroll) 150 180 fill stretch;
+  }
+}
+
+/* 13. Antagonist: a dark plaque behind its text (it used to float on the sky), the
+       portrait set over its left edge, and a name as large as a place's. */
+@media (min-width: 621px) {
+  .v2-shell .campaign-board .antagonist-objective::before {
+    inset: 8px 0 8px 52px;
+    background: linear-gradient(160deg, #20404af0, #12272ef5);
+    border: 1px solid #9e7942;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 3px #0c1c2266, 0 6px 14px #0007;
+  }
+  .v2-shell .campaign-board .antagonist-objective .objective-content,
+  .v2-shell .campaign-board .antagonist-objective.is-ready .objective-content { padding: 16px 16px 12px 8px; }
+  .v2-shell .campaign-board .antagonist-objective .objective-landscape { top: 40px; }
+  .v2-shell .antagonist-objective .objective-type-label { color: #e6c98f; }
+  .v2-shell .antagonist-objective .v2-objective-info { top: 16px; right: 12px; }
+}
+@media (min-width: 1000px) {
+  .v2-shell .antagonist-objective .objective-type-label { font-size: 11px; letter-spacing: .1em; }
+  .v2-shell .campaign-board .antagonist-objective .objective-title h2 { font-size: 19px; line-height: 1.15; }
+  .v2-shell .antagonist-objective .objective-progress span { font-size: 14px; }
+}
+
+/* 14. Caravan ledger: the turn line and the journal at a readable size. */
+.v2-shell .resources .turn-summary { font-size: 12px; line-height: 1.4; }
+.v2-shell .resources .journal li { font-size: 13px; line-height: 1.4; }
+.v2-shell .resources .v2-resources-values > span { font-size: 12px; }
