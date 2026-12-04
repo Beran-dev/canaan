@@ -7,7 +7,9 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 
 - [x] Préparer les commits du projet pour GitHub (2 décembre 2026) : 291 tests réussis ; distributions et fichiers de travail exclus.
 - [x] Traiter les retours de test du 4 décembre (branche ameliorations) : trois profils, menu unique accueil/jeu, paramètres à onglets, guide éclairé avec Précédent/Suivant, croix des fiches, piles en jetons, agrandissement sur grand écran. 308 tests réussis.
-- [ ] Essayer le lanceur réel (`start-canaan.bat`) : message « déjà lancé », plein écran retenu, profils, agrandissement sur l’écran large.
+- [x] Essayer le lanceur réel (`start-canaan.bat`) : double lancement confirmé par l’utilisateur le 4 décembre. Plein écran retenu, profils et agrandissement sur l’écran large encore à confirmer.
+- [x] Donner une icône et un nom aux douze préparatifs de campagne qui retombaient sur l’icône de la route (4 décembre), avec un test de couverture.
+- [ ] Harmoniser le langage visuel des cartes (forme = famille, couleur = domaine, icône = effet) d’après le catalogue du 4 décembre ; à valider avec l’auteur avant de coder.
 
 ## Présentation — audit du 31 octobre
 
