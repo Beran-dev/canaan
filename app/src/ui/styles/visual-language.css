@@ -1,0 +1,358 @@
+/* Visual language of the board (catalogue of 4 December 2026).
+   One rule per channel: the SHAPE says the family (round = person, hexagon = power
+   and command, parchment = place, stone = principal, dark medallion = adversary),
+   the COLOUR says the domain (red Guerre, blue Science, green Travail, nothing else),
+   the ICON says the effect (one meaning per drawing). */
+
+/* 1. Place types are told apart by their icon, in one neutral bronze:
+      red, blue and green belong to the three domains only. */
+.v2-shell .objective-type-mark,
+.v2-shell .objective-type-label,
+.v2-shell .preparation-chip { --type-color: #6b4e2a; }
+
+/* 2. Seals: the SHAPE tells a gain from a danger, before any colour.
+      Gain = round gold seal. Danger = pointed seal (a diamond), dark red.
+      A neutral signal (no danger, ready to resolve) stays plain parchment. */
+.v2-shell .objective-effects .reward-icon {
+  border: 3px double #a07a34;
+  border-radius: 999px; /* a circle, or a rounded pill when the seal is lower than wide */
+  background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 55%, #b98a35);
+  color: #4a3010;
+  box-shadow: inset 0 0 0 1px #fbe9b4, 0 2px 3px #34200f66;
+}
+.v2-shell .objective-effects .reward-icon.is-expired { background: #e2d9c8; color: #746b5e; border-color: #a69a83; }
+.v2-shell .objective-effects .objective-threat-icon.is-safe {
+  border: 2px solid #b39a6c;
+  border-radius: 999px;
+  background: #f6ecd6;
+  color: #5d4a2c;
+  box-shadow: 0 1px 2px #34200f40;
+}
+.v2-shell .objective-effects .objective-threat-icon:not(.is-safe) {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #fde8d6;
+}
+.v2-shell .objective-effects .objective-threat-icon:not(.is-safe)::before {
+  content: "";
+  position: absolute;
+  /* A square whatever the seal width: the narrow boards make the seal lower than wide. */
+  top: 50%;
+  left: 50%;
+  height: max(19px, calc(100% - 7px));
+  aspect-ratio: 1;
+  z-index: -1;
+  border: 2px solid #e0a184;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #a8402e, #6a1f15);
+  box-shadow: inset 0 0 0 1px #4a120b, 0 2px 4px #34200f80;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* 3. When a danger strikes: a small round sign at the seal's lower corner
+      (a turning arrow: every turn; a half-filled bar: if the place stays incomplete). */
+.threat-trigger {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #6a1f15;
+  border-radius: 50%;
+  background: #fbefe2;
+  color: #7b2c1c;
+  pointer-events: none;
+}
+.v2-shell .objective-effects .threat-trigger .icon { width: 11px; height: 11px; stroke-width: 2.2; }
+
+/* Whom it strikes: the same small sign at the lower LEFT corner, dark, so that "when"
+   (light, right) and "whom" (dark, left) are never confused. */
+.threat-target {
+  position: absolute;
+  left: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #f0c9a8;
+  border-radius: 50%;
+  background: #4a120b;
+  color: #fde8d6;
+  pointer-events: none;
+}
+.v2-shell .objective-effects .threat-target .icon { width: 12px; height: 12px; stroke-width: 2; }
+.main-pressure-label .main-danger-target {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: #4a120b;
+  color: #fde8d6;
+  vertical-align: -4px;
+}
+.main-pressure-label .main-danger-target .icon { width: 12px; height: 12px; stroke-width: 2; }
+
+/* On narrow boards the seals shrink: the badges move out of the way of the figure. */
+@media (max-width: 900px) {
+  .threat-trigger { width: 14px; height: 14px; right: -9px; bottom: -8px; }
+  .threat-target { width: 14px; height: 14px; left: -9px; bottom: -8px; }
+  .threat-trigger .icon, .threat-target .icon { width: 10px !important; height: 10px !important; }
+}
+
+/* 4. One meaning per drawing: the heart is PV only (a cracked heart is a wound),
+      the Épuisés pile is a lying hourglass, command is a crown (not a shield).
+      Drawn in ../icons.js. */
+
+/* 5. The exceptional place: a gold star, independent of what it rewards. */
+.v2-shell .objective-type-mark.type-exceptional {
+  color: #7a5414;
+  border-color: #b8892f;
+  background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #c59a43);
+  box-shadow: 0 0 0 2px #f3dc9a88;
+}
+
+/* 6. A hero: a gold ring around the medallion and a laurel at the top left. */
+.bronze-token .token-face.is-hero-token::after {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  border: 3px solid #e3bd5c;
+  box-shadow: 0 0 0 1px #7a5414, inset 0 0 0 1px #7a5414, 0 0 10px #f3d27a99;
+  pointer-events: none;
+}
+.bronze-token .hero-laurel,
+.bronze-token .power-fate {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #0008;
+  pointer-events: auto;
+}
+.bronze-token .hero-laurel {
+  top: 4%;
+  left: 0;
+  color: #6a4510;
+  border: 2px solid #b8892f;
+  background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #c59a43);
+}
+.bronze-token .hero-laurel .icon,
+.bronze-token .power-fate .icon { width: 15px; height: 15px; }
+
+/* 7. A power: a plain bronze hexagon (blue is kept for talents) and, at the bottom,
+   where it goes once used: the same icon as the pile it joins. */
+.bronze-token .token-face.is-power-token {
+  background-image: url("../../../public/assets/ui/bronze-power-hexagon.png");
+}
+.bronze-token .power-fate {
+  right: 4%;
+  bottom: 6%;
+  color: #f6dfad;
+  border: 2px solid #c99d52;
+  background: #493822;
+}
+
+/* 8. The Symbols page of the rules: each sign drawn as it appears on the table. */
+.symbols-legend { margin-top: 18px; padding-top: 12px; border-top: 1px solid #a8834c66; }
+.symbols-legend h3 { margin: 0 0 4px; font: 700 18px var(--serif); color: #3a2814; }
+.symbols-legend .symbols-rule { margin: 0 0 8px; font-style: italic; color: #6c5a3c; }
+.symbols-legend h4 { margin: 12px 0 6px; font: 700 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #8a6430; }
+.symbols-legend .symbols-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.symbols-legend .symbols-list li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; line-height: 1.35; }
+.symbol-sample {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #f6dfad;
+  background: #493822;
+  border: 2px solid #c99d52;
+  box-shadow: 0 2px 3px #0006;
+}
+.symbol-sample .icon { width: 17px; height: 17px; }
+.symbol-sample.domain { color: #fbefcf; border-color: #d2aa62; }
+.symbol-sample.guerre { background: #814431; }
+.symbol-sample.science { background: #284d68; }
+.symbol-sample.travail { background: #536038; }
+.symbol-sample.medallion { background: radial-gradient(circle, #6b5233 55%, #a77a3e 56%, #5e4223); color: #f3dfb4; border-color: #8a6430; }
+.symbol-sample.medallion.is-carved { box-shadow: inset 0 0 0 3px #3d7fc4, 0 0 6px #5aa7ff99; }
+.symbol-sample.medallion.is-hero { color: #6a4510; border: 3px solid #e3bd5c; background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #c59a43); }
+.symbol-sample.hexagon { border: 0; border-radius: 0; background: linear-gradient(#b48a4f, #6b4e2a); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); box-shadow: none; }
+.symbol-sample.type { color: #6b4e2a; background: #f3e4c4; border-color: #8a6430; }
+.symbol-sample.star { color: #7a5414; border-color: #b8892f; background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #c59a43); }
+.symbol-sample.gain { color: #5a3a0e; border-color: #a8802f; background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #b98a35); }
+.symbol-sample.danger { border: 0; background: none; box-shadow: none; color: #fff0dc; }
+.symbol-sample.danger::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  transform: rotate(45deg);
+  border: 1px solid #f0c9a8;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #a8402e, #6a1f15);
+  box-shadow: 0 2px 3px #0006;
+}
+.symbol-sample.danger .icon { position: relative; width: 15px; height: 15px; }
+.symbol-sample.trigger { width: 22px; height: 22px; margin-left: 4px; background: #f3e4c4; color: #7b2c1c; border-color: #9b3b2c; }
+.symbol-sample.trigger .icon { width: 14px; height: 14px; }
+.symbol-sample.pile { border-radius: 6px; }
+.symbol-sample.target { width: 22px; height: 22px; margin-left: 4px; background: #4a120b; color: #fde8d6; border-color: #f0c9a8; }
+.symbol-sample.target .icon { width: 15px; height: 15px; }
+
+/* 9. Places (secondary parchments) on wide boards: readable sizes and no empty band.
+      Top to bottom: kind and name, what is required, gains (left) and dangers (right),
+      then the illustration, taller, where the members gather. */
+@media (min-width: 901px) {
+  .v2-shell .secondary-objective .objective-type-label { font-size: 10px; letter-spacing: .1em; }
+  .v2-shell .secondary-objective .objective-progress span { font-size: 14px; }
+  .v2-shell .secondary-objective .objective-progress strong { font-size: 22px; }
+  .v2-shell .secondary-objective .objective-rule { font-size: 11.5px; }
+  .v2-shell .secondary-objective .threshold-domain { min-height: 21px; padding-inline: 7px; }
+  .v2-shell .secondary-objective .threshold-domain .icon { width: 14px; height: 14px; }
+  /* Gains and neutral signs stay on one line instead of stacking into a column. */
+  .v2-shell .secondary-objective .objective-effects .objective-reward { flex-direction: row; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 5px; }
+  .v2-shell .secondary-objective .objective-effects { margin-top: 4px; }
+  /* The illustration starts just under the seals: the parchment no longer has a blank middle. */
+  .v2-shell .secondary-objective .objective-landscape {
+    inset: auto 9% 6%;
+    height: 33%;
+    max-height: 130px;
+    mask-image: linear-gradient(transparent, #000 22%, #000 82%, transparent);
+  }
+  /* Members on the place: larger, on a soft light band so they read over the picture. */
+  .v2-shell .secondary-objective .attached-members { align-items: flex-end; }
+  /* Measured by placeArt.js: from just under the seals to the bottom edge. */
+  .v2-shell .secondary-objective[style*="--art-top"] .objective-landscape { top: var(--art-top); height: auto; max-height: none; }
+}
+/* Wide cards (from 1200 px) have room under their seals for a taller picture. */
+@media (min-width: 1200px) {
+  .v2-shell .secondary-objective .objective-landscape { height: 42%; max-height: 165px; }
+}
+
+/* 10. Main tablet: the stone frame keeps a fixed thickness whatever the tablet's size
+       (it used to stretch with it, and the text ran over the carved band). Its inner
+       panel is the writing area; the route label returns above the name. */
+@media (min-width: 621px) {
+  .v2-shell .main-objective::before,
+  .v2-shell .main-objective[data-region="pass"]::before {
+    inset: -14px -10px -16px;
+    background: none;
+    border-style: solid;
+    border-width: 28px 24px 32px;
+    border-image: url('../../../public/assets/ui/main-objective-stele-empty.png') 140 120 160 120 fill stretch;
+  }
+  .v2-shell .main-objective[data-region="pass"]::before {
+    border-image-source: url('../../../public/assets/ui/main-stele-pass-detailed.png');
+  }
+  .v2-shell .main-objective .objective-content,
+  .v2-shell .main-objective.is-ready .objective-content,
+  .v2-shell .campaign-board .main-objective .objective-content,
+  .v2-shell .campaign-board .main-objective.is-ready .objective-content,
+  .v2-shell .campaign-board .main-objective:has(.threshold-domain) .objective-content {
+    padding: 20px 30px 18px;
+    grid-template-rows: auto 22px 8px auto auto minmax(0, 1fr);
+    row-gap: 3px;
+  }
+  .v2-shell .main-objective .v2-objective-info { top: 18px; right: 22px; }
+  .v2-shell .main-objective .objective-title small {
+    display: block;
+    margin-bottom: 2px;
+    color: #6d5132;
+    font: 700 10px/1.2 var(--sans);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .v2-shell .main-objective .objective-title h2,
+  .v2-shell .campaign-board .main-objective .objective-title h2 { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.1; }
+  .v2-shell .main-objective .objective-progress { align-items: baseline; }
+  .v2-shell .main-objective .objective-progress span { font-size: 14px; }
+  .v2-shell .main-objective .objective-progress strong { font-size: 22px; }
+  .v2-shell .main-objective .objective-progress strong span { font-size: 13px; }
+  .v2-shell .main-objective .objective-reward { align-items: center; gap: 4px 10px; margin-top: 2px; }
+  .v2-shell .main-objective .preparation-legend,
+  .v2-shell .main-objective .main-pressure-label { padding: 3px 7px; border-radius: 4px; box-shadow: 0 0 0 1px #a8864355; }
+  .v2-shell .main-objective .preparation-chip { font-size: 13px; min-height: 18px; gap: 4px; }
+  .v2-shell .main-objective .preparation-chip .icon { width: 16px; height: 16px; }
+  .v2-shell .main-objective .main-pressure-label { font-size: 13px; }
+  .v2-shell .main-objective .main-pressure-label .main-danger-target { width: 18px; height: 18px; }
+  .v2-shell .main-objective .objective-landscape { inset: auto 7% 9%; }
+}
+
+/* 11. The principal and the places that help it: each preparation chip names its place
+       and what it softens; that place carries a matching tag under its name. */
+.v2-shell .main-objective .preparation-legend { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
+.v2-shell .main-objective .preparation-chip em { font-style: normal; color: #6d5132; }
+.v2-shell .main-objective .preparation-chip em::before { content: "·"; margin: 0 4px 0 1px; }
+.v2-shell .main-objective .preparation-chip.is-obtained em { color: #466044; }
+.v2-shell .secondary-objective .main-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  margin-top: 3px;
+  padding: 1px 8px 1px 4px;
+  color: #573c1d;
+  background: #ead7ad;
+  border: 1px solid #a8864399;
+  border-radius: 999px;
+  font: 600 10.5px/1.35 var(--sans);
+}
+.v2-shell .secondary-objective .main-link > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v2-shell .secondary-objective .main-link .icon { flex: none; width: 13px; height: 13px; }
+/* Narrower cards: the tag shrinks to its icon, beside the info button, so it costs no line. */
+@media (max-width: 1199px) {
+  .v2-shell .secondary-objective .main-link { position: absolute; top: 7px; right: 34px; margin: 0; padding: 2px; z-index: 2; }
+  .v2-shell .secondary-objective .main-link > span { display: none; }
+}
+
+/* 12. Places on wide boards: the scroll's torn edge and rods keep a fixed size
+       (stretched with a tall card, the torn edge used to eat the place's kind). */
+@media (min-width: 901px) {
+  .v2-shell .secondary-objective:not(.antagonist-objective)::before {
+    background: none;
+    border-style: solid;
+    border-width: 50px 34px;
+    border-image: var(--scroll) 150 180 fill stretch;
+  }
+}
+
+/* 13. Antagonist: a dark plaque behind its text (it used to float on the sky), the
+       portrait set over its left edge, and a name as large as a place's. */
+@media (min-width: 621px) {
+  .v2-shell .campaign-board .antagonist-objective::before {
+    inset: 8px 0 8px 52px;
+    background: linear-gradient(160deg, #20404af0, #12272ef5);
+    border: 1px solid #9e7942;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 3px #0c1c2266, 0 6px 14px #0007;
+  }
+  .v2-shell .campaign-board .antagonist-objective .objective-content,
+  .v2-shell .campaign-board .antagonist-objective.is-ready .objective-content { padding: 16px 16px 12px 8px; }
+  .v2-shell .campaign-board .antagonist-objective .objective-landscape { top: 40px; }
+  .v2-shell .antagonist-objective .objective-type-label { color: #e6c98f; }
+  .v2-shell .antagonist-objective .v2-objective-info { top: 16px; right: 12px; }
+}
+@media (min-width: 1000px) {
+  .v2-shell .antagonist-objective .objective-type-label { font-size: 11px; letter-spacing: .1em; }
+  .v2-shell .campaign-board .antagonist-objective .objective-title h2 { font-size: 19px; line-height: 1.15; }
+  .v2-shell .antagonist-objective .objective-progress span { font-size: 14px; }
+}
+
+/* 14. Caravan ledger: the turn line and the journal at a readable size. */
+.v2-shell .resources .turn-summary { font-size: 12px; line-height: 1.4; }
+.v2-shell .resources .journal li { font-size: 13px; line-height: 1.4; }
+.v2-shell .resources .v2-resources-values > span { font-size: 12px; }

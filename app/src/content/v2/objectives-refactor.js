@@ -29,7 +29,7 @@ export function refactorObjectives(original){
  r.main.condition={type:'total',amount:danger.threshold};
  r.main.dangers=structuredClone(danger);
  r.main.threat={type:'main-danger'};
- r.main.threatLabel='Dangers régionaux : consulter les coûts, protections et prochaines aggravations.';
+ r.main.threatLabel='Dangers régionaux : consulter les coûts, les préparatifs qui les écartent et les prochaines aggravations.';
  const get=id=>r.encounters.find(o=>o.id===id);
  for(const o of r.encounters){
   for(const k of ['alarm','reinforcements','approaches','payment','successDamage','threat'])delete o[k];

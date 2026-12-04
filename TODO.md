@@ -6,6 +6,20 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [ ] Écouter les fonds régionaux et les signaux de recrutement, famine et bilan en résolution normale et accélérée.
 
 - [x] Préparer les commits du projet pour GitHub (2 décembre 2026) : 291 tests réussis ; distributions et fichiers de travail exclus.
+- [x] Traiter les retours de test du 4 décembre (branche ameliorations) : trois profils, menu unique accueil/jeu, paramètres à onglets, guide éclairé avec Précédent/Suivant, croix des fiches, piles en jetons, agrandissement sur grand écran. 308 tests réussis.
+- [x] Essayer le lanceur réel (`start-canaan.bat`) : double lancement confirmé par l’utilisateur le 4 décembre. Plein écran retenu, profils et agrandissement sur l’écran large encore à confirmer.
+- [x] Donner une icône et un nom aux douze préparatifs de campagne qui retombaient sur l’icône de la route (4 décembre), avec un test de couverture.
+- [x] Harmoniser le langage visuel des cartes (forme = famille, couleur = domaine, icône = effet) d’après le catalogue du 4 décembre : sceaux de gain et de danger, moment et cible des dangers, héros, runes, sort des pouvoirs, page Symboles. 312 tests réussis.
+- [x] Icônes des domaines moins conceptuelles, choisies par l’utilisateur le 4 décembre : épées croisées (Guerre), rouleau (Science), pioche (Travail). Les autres dessins sont gardés en réserve dans `icons.js` (lance, épée, polyèdre, lampe, compas, outil, marteau).
+- [x] Échap ouvre les Paramètres ; « Sauvegarder et quitter » en partie (4 décembre).
+- [x] « Protégé » réservé au bouclier d’un membre ; pour les lieux : entrée libre, danger écarté, groupe à l’abri (4 décembre).
+- [x] Lieux plus lisibles sur les plateaux larges : tailles de texte, gains en ligne, illustration sous les sceaux (4 décembre).
+- [x] Équilibrer l’espace de la tablette du principal, de l’antagoniste et des ressources (4 décembre 2026).
+- [x] Lieu obligatoire pour le principal : refusé par l’utilisateur le 4 décembre 2026. Les préparatifs restent facultatifs et l’équilibre voulu par l’auteur est conservé ; seul le lien principal–lieux est affiché.
+- [ ] Idée pour plus tard (utilisateur, 4 décembre) : distinguer des types d’attaque, par exemple à distance (arc) ou par surprise (dague et masque), en s’appuyant sur les dessins en réserve (lance, épée seule).
+- [ ] Faire valider le langage visuel par l’auteur du jeu (choix artistiques) ; l’hexagone de bronze nu est une recoloration de l’asset bleu, à remplacer par un dessin définitif si besoin.
+
+- [ ] Terminer la validation de la PR #1 avant fusion : manette réelle, formats étroits et lanceur Windows natif. Premier essai local du 4 décembre : 315 tests, affectation/sortie/reprise vérifiées sur profil 3.
 
 ## Présentation — audit du 31 octobre
 

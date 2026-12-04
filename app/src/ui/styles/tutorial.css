@@ -1,0 +1,91 @@
+/* First-turn guide (src/ui/tutorial/). A parchment note pinned beside what it explains. */
+.tutorial-bubble {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 55;
+  width: min(360px, calc(100vw - 20px));
+  padding: 14px 18px 14px;
+  border: 1px solid #a8834c;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, #fffaf0f5, #f3e4c4f5),
+    var(--paper);
+  color: var(--ink);
+  box-shadow: 0 14px 40px #000a, 0 0 0 4px #13212a66;
+  font: 14px/1.5 var(--sans);
+  transition: left .25s ease, top .25s ease;
+}
+.tutorial-bubble[hidden] { display: none; }
+.tutorial-bubble .tutorial-count {
+  margin: 0 0 2px;
+  font: 700 11px var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #8a6430;
+}
+.tutorial-bubble .tutorial-title {
+  margin: 0 0 6px;
+  font: 700 19px/1.25 var(--serif);
+  color: #3a2814;
+}
+.tutorial-bubble .tutorial-text { margin: 0 0 12px; }
+/* A warning step: red rule on the left and a warning sign before the title. */
+.tutorial-bubble.is-warning { border-color: #9b3b2c; box-shadow: inset 5px 0 0 #9b3b2c, 0 14px 40px #000a, 0 0 0 4px #13212a66; }
+.tutorial-bubble.is-warning .tutorial-title { color: #7b2c1c; }
+.tutorial-bubble.is-warning .tutorial-title::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #9b3b2c;
+  color: #fff4e0;
+  font: 700 15px/1 var(--sans);
+  vertical-align: 2px;
+}
+.tutorial-bubble .tutorial-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.tutorial-bubble .tutorial-skip {
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: #6c5a3c;
+  font: 600 13px var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.tutorial-bubble .tutorial-skip:hover { color: #3a2814; }
+.tutorial-bubble .tutorial-moves { display: flex; gap: 8px; margin-left: auto; }
+.tutorial-bubble .tutorial-next, .tutorial-bubble .tutorial-back { margin: 0; min-height: 36px; padding: 6px 16px; }
+.tutorial-bubble [hidden] { display: none !important; }
+.tutorial-domain { display: inline-flex; align-items: baseline; gap: 2px; font-weight: 700; white-space: nowrap; }
+.tutorial-domain .icon { width: 15px; height: 15px; align-self: center; }
+.tutorial-domain.guerre { color: #813e30; }
+.tutorial-domain.science { color: #364968; }
+.tutorial-domain.travail { color: #4e5c28; }
+
+/* What the guide is talking about: lit, in a bronze frame; the rest of the table is
+   dimmed. The veil lets every click through: the guide never blocks the board. */
+.tutorial-spot {
+  position: fixed;
+  z-index: 35;
+  border: 2px solid #f6dc9b;
+  border-radius: 10px;
+  box-shadow: 0 0 0 200vmax #05090cb0, 0 0 18px 2px #f6dc9b80, inset 0 0 14px #f6dc9b40;
+  pointer-events: none;
+  transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease;
+  animation: tutorialPulse 1.8s ease-in-out infinite;
+}
+.tutorial-spot[hidden] { display: none; }
+@keyframes tutorialPulse {
+  0%, 100% { border-color: #f6dc9bee; }
+  50% { border-color: #f6dc9b55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-bubble, .tutorial-spot { transition: none; }
+  .tutorial-spot { animation: none; }
+}
+.game-dialog .settings-guide { display: block; margin: 10px 0 0; }

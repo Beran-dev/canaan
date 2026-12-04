@@ -38,7 +38,14 @@ export function tokenMarkup(state, card) {
         .filter(Boolean)
         .join(" · ");
   const illustrated = Boolean(cardIllustrationKey(card));
-  const face = `<span class="token-face${power ? " is-power-token" : ""}${caption ? " has-special-effect" : ""}"><span class="card-art ${power ? "power-art" : "portrait"}${illustrated ? " is-illustrated" : ""}" style="${cardArtStyle(card)}">${power && !illustrated ? `<span class="power-seal">${icon(symbol)}</span>` : ""}</span>${card.equipment ? `<span class="token-equipment-art" style="${illustrationStyle('item-equipment-' + card.equipment.domain)}" role="img" aria-label="${esc(equipmentLabel(card.equipment))}"></span>` : ''}`;
+  // Blue carvings mean a talent of one's own; an equipment alone leaves the bronze plain.
+  const carved = !power && Boolean(card.talent || card.heroId);
+  const hero = !power && Boolean(card.heroId);
+  const fate = power
+    ? `<span class="power-fate" title="${card.exhaustOnUse ? "Épuisé pour la région" : "Défaussé après usage"}">${icon(card.exhaustOnUse ? "exhausted" : "discard")}</span>`
+    : "";
+  const laurel = hero ? `<span class="hero-laurel" title="Héros">${icon("laurel")}</span>` : "";
+  const face = `<span class="token-face${power ? " is-power-token" : ""}${carved ? " has-special-effect" : ""}${hero ? " is-hero-token" : ""}"><span class="card-art ${power ? "power-art" : "portrait"}${illustrated ? " is-illustrated" : ""}" style="${cardArtStyle(card)}">${power && !illustrated ? `<span class="power-seal">${icon(symbol)}</span>` : ""}</span>${card.equipment ? `<span class="token-equipment-art" style="${illustrationStyle('item-equipment-' + card.equipment.domain)}" role="img" aria-label="${esc(equipmentLabel(card.equipment))}"></span>` : ''}`;
   const domains = power
     ? ""
     : `<span class="card-domains">${["guerre", "science", "travail"].map((domain) => `<span class="domain-value ${domain}" title="${labels[domain]}" aria-label="${labels[domain]} ${domainValue(state, card, domain)}">${icon(domain)}<b>${domainValue(state, card, domain)}</b></span>`).join("")}</span>`;
@@ -49,7 +56,9 @@ export function tokenMarkup(state, card) {
     face +
     domains +
     health +
-    (caption ? '<span class="token-special" role="img" aria-label="Gravures lumineuses : effet spécial"></span>' : "") +
+    (carved ? '<span class="token-special" role="img" aria-label="Gravures lumineuses : talent"></span>' : "") +
+    laurel +
+    fate +
     `</span><span class="card-name">${esc(cardName(card))}</span><span class="token-caption${power ? " power-copy" : ""}">${esc(caption)}</span>` +
     (power
       ? `<span class="card-footer">${card.exhaustOnUse ? "Épuisé pour la région" : "Défaussé après usage"}</span>`

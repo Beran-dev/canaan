@@ -1,6 +1,26 @@
 import { icon } from "../icons.js";
 import { escapeHtml as esc } from "../dom.js";
 import { labels } from "./presenters.js";
+import { objectiveName } from "./names.js";
+
+/** What a preparation does for the principal, in a few words. None is required:
+    each one softens one of its dangers. */
+export function preparationEffect(main, tag) {
+  const d = main?.dangers;
+  if (!d) return "aide la route";
+  if (d.entry === tag) return "libère l’entrée";
+  if (d.wave?.mainProtection === tag) return "abrite le principal des vagues";
+  if (d.wave?.secondaryProtection === tag) return "abrite les lieux des vagues";
+  if (d.wave?.periodProtection === tag) return "espace les vagues";
+  if (d.growth?.protection === tag) return "freine la hausse d’influence";
+  return "";
+}
+/** The place on the board that gives this preparation, if any. */
+export function preparationSource(state, tag) {
+  return (state.objectives ?? []).find(
+    (o) => o.kind !== "main" && (o.rewards ?? []).some((r) => r.type === "preparation" && r.tag === tag),
+  );
+}
 
 export function preparationTypes(objective) {
   if (objective.kind !== "main")
@@ -30,20 +50,25 @@ export function preparationLegend(state, objective) {
     preparationTypes(objective)
       .map((tag) => {
         const obtained = state.region.preparations.includes(tag),
-          label = labels[tag] ?? tag;
+          label = labels[tag] ?? tag,
+          source = preparationSource(state, tag),
+          place = source ? objectiveName(state.region, source) : label,
+          effect = preparationEffect(objective, tag);
         return (
           '<span class="preparation-chip type-' +
           esc(tag) +
           (obtained ? " is-obtained" : "") +
           '" title="' +
-          esc(label + (obtained ? " · obtenu" : " · à obtenir")) +
+          esc(place + (effect ? " " + effect : "") + (obtained ? " · obtenu" : " · facultatif, à obtenir sur ce lieu")) +
           '" aria-label="' +
-          esc(label + (obtained ? " obtenu" : " à obtenir")) +
+          esc(place + (effect ? " " + effect : "") + (obtained ? ", obtenu" : ", à obtenir")) +
           '">' +
           icon(tag) +
           "<span>" +
-          esc(label) +
-          '</span><b aria-hidden="true">' +
+          esc(place) +
+          "</span>" +
+          (effect ? "<em>" + esc(effect) + "</em>" : "") +
+          '<b aria-hidden="true">' +
           (obtained ? "✓" : "") +
           "</b></span>"
         );

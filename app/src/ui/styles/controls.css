@@ -1,0 +1,121 @@
+/* Keyboard and gamepad play (src/ui/input/). The pointer look is unchanged:
+   everything here applies only while html[data-input] is "keyboard" or "gamepad". */
+
+/* Cursor: a warm bronze frame on the focused button, or on the whole objective. */
+html:not([data-input="mouse"]) .nav-focus {
+  outline: 3px solid #f2cf7e !important;
+  outline-offset: 3px;
+  animation: navFocusGlow 1.6s ease-in-out infinite;
+}
+html:not([data-input="mouse"]) .objective.nav-focus {
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+html:not([data-input="mouse"]) .nav-focus :focus-visible { outline: none; }
+@keyframes navFocusGlow {
+  0%, 100% { outline-color: #f2cf7e; }
+  50% { outline-color: #c98a35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-input="mouse"]) .nav-focus { animation: none; }
+}
+
+/* Help bar for menus and dialogs (the board shows its controls in its own footer). */
+.input-hints {
+  position: fixed;
+  inset: auto auto 14px 50%;
+  translate: -50% 0;
+  margin: 0;
+  padding: 7px 16px;
+  border: 1px solid #a8834c;
+  border-radius: 999px;
+  background: #13212ae6;
+  color: #f1e3c2;
+  font: 600 12.5px/1.3 var(--sans);
+  letter-spacing: .02em;
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 60;
+  box-shadow: 0 8px 26px #0007;
+}
+.input-hints[hidden] { display: none; }
+
+/* Settings entry. */
+.game-dialog .settings-controls { display: block; margin: 14px 0 0; }
+
+/* Paramètres › Contrôles */
+.game-dialog:has(.controls-panel) { width: min(640px, calc(100% - 24px)); }
+.controls-panel .controls-intro,
+.controls-panel .controls-pad { font-size: 13.5px; line-height: 1.55; margin-bottom: 10px; }
+.controls-panel .controls-pad { color: var(--muted); }
+.controls-panel kbd {
+  font: 700 12px var(--sans);
+  padding: 1px 6px;
+  border: 1px solid #a8834c;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #fff8e8;
+}
+.controls-table-wrap { max-height: min(52dvh, 470px); overflow: auto; margin: 6px 0 8px; }
+.controls-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.controls-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  font: 700 11.5px var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #7a5a2c;
+  text-align: center;
+  padding: 4px 4px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.controls-table thead th:first-child { text-align: left; }
+.controls-table .controls-group th {
+  padding: 12px 0 4px;
+  font: 700 12px var(--sans);
+  color: var(--bronze);
+  text-align: left;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.controls-table tbody th[scope="row"] { text-align: left; font-weight: 600; padding: 3px 8px 3px 0; }
+.controls-table td { padding: 3px 4px; text-align: center; }
+.binding-button {
+  min-width: 96px;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid #a8834c;
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: linear-gradient(#fffaf0, #efe1c2);
+  color: var(--ink);
+  font: 700 14px var(--sans);
+  cursor: pointer;
+}
+.binding-button:hover { background: linear-gradient(#fffdf6, #f5e8cb); }
+.binding-button.is-empty { color: #9a8f7c; font-weight: 500; border-style: dashed; border-bottom-width: 1px; }
+.binding-button.is-waiting {
+  background: #2c3b44;
+  color: #f2cf7e;
+  border-color: #f2cf7e;
+  animation: bindingWait 1s ease-in-out infinite;
+}
+@keyframes bindingWait { 50% { color: #fff3d0; } }
+.controls-notice { min-height: 1.6em; margin: 0 0 4px !important; font-size: 13.5px; line-height: 1.5 !important; }
+.controls-notice[data-tone="warning"] { color: var(--clay); font-weight: 700; }
+.controls-notice[data-tone="info"] { color: #3c6a74; font-weight: 600; }
+.controls-panel .dialog-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.controls-panel .dialog-actions .primary-button { margin-top: 0; }
+
+@media (max-width: 560px) {
+  .binding-button { min-width: 64px; font-size: 13px; padding: 4px 6px; }
+  .controls-table { font-size: 13px; }
+}
+
+.input-hints[data-place="top"] { inset: 10px auto auto 50%; }
+.input-hints[data-place="corner"] { inset: auto auto 14px 14px; translate: none; }

@@ -10,6 +10,15 @@ export const labels = {
   toits: "Passage des toits",
   reperes: "Repères des passeurs",
   canal: "Canal dégagé",
+  galeries: "Plans des galeries",
+  cordes: "Prises de corde",
+  vergers: "Chemin des vergers",
+  traverse: "Traverse intérieure",
+  rampe: "Étais de la rampe",
+  derivation: "Petit canal",
+  poterne: "Poterne des mulets",
+  vantail: "Vantail disjoint",
+  relais: "Relais des chevaux",
 };
 export const talentLabels = {
   pathfinder: "Éclaireuse : révèle le prochain lieu à son affectation, une fois par région",

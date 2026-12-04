@@ -2,6 +2,8 @@ import { CardDetails, ObjectiveDetails } from "./DetailSheets.js";
 import { CampaignSession } from "../../application/v2/CampaignSession.js";
 import { CampaignSaveStore } from "../../infrastructure/CampaignSaveStore.js";
 import { CampaignMenu, CampaignStop, ConfrontationChoice } from "./CampaignScreens.js";
+import { titleStage, launcherHost } from "./TitleStage.js";
+import { profileNumber, saveKey } from "./saveSlots.js";
 import { CAMPAIGN_DIFFICULTIES, CAMPAIGN_REGIONS, campaignPlayableCount, campaignRouteLabel, campaignFactLines } from "../../content/v2/campaign.js";
 import { CAMPAIGN_OBSTACLES } from "../../content/v2/campaign-briefings.js";
 import { HEROES, heroDefinition } from "../../content/v2/heroes.js";
@@ -21,10 +23,15 @@ import { RouteScreen, CampScreen } from "./JourneyScreens.js";
 import { RegionSaveStore } from "../../infrastructure/RegionSaveStore.js";
 import { ResolutionDirector } from "../../application/ResolutionDirector.js";
 import { AudioManager } from "../../infrastructure/audio/AudioManager.js";
-import { html, escapeHtml as esc } from "../dom.js";
+import { html, escapeHtml as esc, closeButton } from "../dom.js";
+import { tokenMarkup } from "./TokenFace.js";
 import { icon } from "../icons.js";
 import { Dialog } from "../components/Dialog.js";
-import { AudioSettings } from "../components/AudioSettings.js";
+import { SettingsSheet, focusOpenTab } from "./SettingsSheet.js";
+import { InputController } from "../input/InputController.js";
+import { controls } from "../input/controls.js";
+import { targetingHint, browsingHint, rulesControlsText } from "../input/labels.js";
+import { Tutorial } from "../tutorial/Tutorial.js";
 import { RegionBoard } from "./RegionBoard.js";
 import { RegionHand } from "./RegionHand.js";
 import { CardChoices, hasCardChoices } from "./CardChoices.js";
@@ -43,16 +50,21 @@ import { minimumPowerCost } from "../../domain/v2/modifiers.js";
 import { TacticalChoices } from "./TacticalChoices.js";
 import { illustrationUrl, objectiveIllustrationKey } from "../../infrastructure/illustrations.js";
 import { pressureLines, nextPressure } from "./pressure.js";
+import { symbolsLegend } from "./symbols.js";
 import {
   eventText,
 } from "./presenters.js";
 export class V2App {
   constructor(root) {
     this.root = root;
+    // The home screen (launcher) passes the profile, the mode and what to do with it.
+    const params = new URLSearchParams(location.search);
+    this.profile = profileNumber(params.get("profile"));
+    const launch = { mode: params.get("mode"), action: params.get("action"), replace: params.get("replace") === "1" };
     this.mode = "journey";
     this.heroId = "maira";
     this.session = new RegionSession({ seed: 42 });
-    this.saveStore = new RegionSaveStore(undefined, "canaan.v2.journey-save");
+    this.saveStore = new RegionSaveStore(undefined, saveKey(this.profile, "journey"));
     const stored = this.saveStore.read();
     this.savedRun = null;
     this.saveProblem = stored.error;
@@ -152,6 +164,13 @@ export class V2App {
       )
         return;
       if (e.key === "Escape") {
+        // Escape first drops the chosen member; with nothing chosen it opens Paramètres,
+        // where the game can be saved and left. The gamepad's Back keeps only the first role.
+        if (!this.selected && !e.canaanSynthetic && !e.defaultPrevented) {
+          e.preventDefault();
+          this.settings();
+          return;
+        }
         this.selected = null;
         this.render(this.display);
       }
@@ -165,8 +184,47 @@ export class V2App {
     };
     document.addEventListener("visibilitychange", this.onVisibility);
     document.addEventListener("keydown", this.onKey);
+    // Keyboard and gamepad play: presses the same buttons as the pointer (see src/ui/input/).
+    this.input = new InputController(root, {
+      details: (el) => this.inputDetails(el),
+      onModeChange: () => this.refreshControlHints(),
+    });
+    // First-turn guide; it only reads the app and the page.
+    this.tutorial = new Tutorial(this);
     this.audio.setMenu(true);
-    this.renderMenu();
+    if (launch.mode === "journey" || launch.mode === "campaign") {
+      this.setMode(launch.mode);
+      if (launch.action === "resume" && this.savedRun) this.resume();
+      else {
+        // Replacing the save was already confirmed on the home screen.
+        this.replaceConfirmed = launch.replace;
+        this.chooseCaravan();
+      }
+    } else this.renderMenu();
+  }
+  /** Details action of the keyboard or gamepad: the focused objective, else the focused card. */
+  inputDetails(el) {
+    if (this.screen !== "game") return false;
+    const state = this.session.getState();
+    const objectiveEl = el.closest(".objective");
+    const objective = objectiveEl && state.objectives.find((o) => "objective-" + o.id === objectiveEl.id);
+    if (objective) { this.inspectObjective(state, objective); return true; }
+    const id = el.closest("[data-card-id]")?.dataset.cardId;
+    const card = id && [...state.zones.hand, ...state.objectives.flatMap((o) => o.attached)].find((c) => String(c.id) === id);
+    if (card) { this.inspect(card); return true; }
+    return false;
+  }
+  /** Board footer: digit shortcuts for the pointer, the configured controls otherwise. */
+  controlHint() {
+    const targets = Math.min(9, this.root.querySelectorAll(".board .objective-target").length);
+    const context = controls.context();
+    if (context.mode === "mouse") return this.selected ? `Touches ${targets > 1 ? `1–${targets}` : "1"} pour cibler · Échap pour annuler` : "Échap : paramètres, sauvegarder et quitter";
+    return this.selected ? targetingHint(controls.bindings, context, targets) : browsingHint(controls.bindings, context) + (context.mode === "keyboard" ? " · Échap paramètres" : "");
+  }
+  refreshControlHints() {
+    const footer = this.root.querySelector("[data-target-keys]");
+    if (footer) footer.textContent = this.controlHint();
+    if (this.screen === "game" && this.display) this.updateTargetingStatus(this.display);
   }
   cancel() {
     this.reviewingDecision = false;
@@ -179,7 +237,7 @@ export class V2App {
     this.dialog.close();
   }
   start(replace = false) {
-    if (!replace && (this.savedRun || this.saveProblem)) {
+    if (!replace && !this.replaceConfirmed && (this.savedRun || this.saveProblem)) {
       const el = html(
         '<section><h2>Commencer une nouvelle expédition ?</h2><p>La nouvelle partie remplacera l’emplacement actif. Une sauvegarde issue d’une ancienne version des règles sera conservée séparément, sans conversion.</p><div class="dialog-actions"><button class="primary-button" data-replace>Commencer et remplacer</button><button class="secondary-button" data-cancel>Annuler</button></div></section>',
       );
@@ -359,7 +417,7 @@ export class V2App {
     const card = state.zones.hand.find(c => c.id === this.selected);
     status.hidden = !card;
     status.querySelector("span").textContent = card
-      ? `${cardName(card)} · ${isGlobalPower(card) ? "Double-cliquez ou déposez sur le plateau" : "Choisissez un objectif"}`
+      ? `${cardName(card)} · ${isGlobalPower(card) ? (controls.mode === "mouse" ? "Double-cliquez ou déposez sur le plateau" : controls.text("{confirm} pour jouer, ou déposez sur le plateau")) : "Choisissez un objectif"}`
       : "";
   }
   playGlobal(id) {
@@ -399,7 +457,7 @@ export class V2App {
     const send = extra => this.send({ type: "HERO_ACTIVE", ...extra });
     if (validPhase && h === HEROES.elem) {
       for (const o of s.objectives.filter(o => o.kind === "secondary" && o.status === "active" && o.attached.length && o.threat && !o.heroWard)) {
-        const b = html(`<button class="primary-button" data-hero-target="${esc(o.id)}">Protéger ${esc(o.title)}${group && o.tags?.includes("ouvrage") ? " · deux charges" : " · une charge"}</button>`);
+        const b = html(`<button class="primary-button" data-hero-target="${esc(o.id)}">Écarter le prochain danger : ${esc(o.title)}${group && o.tags?.includes("ouvrage") ? " · deux fois" : " · une fois"}</button>`);
         b.onclick = () => send({ objectiveId: o.id }); targets.append(b);
       }
     } else if (validPhase && h === HEROES.tirsa) {
@@ -489,7 +547,10 @@ export class V2App {
   settings() {
     if (this.busy) return;
     this.audio.unlock();
-    const controls = AudioSettings(this.audio, () => this.dialog.close(), {
+    const options = this.screen === "game" || this.screen === "route-map" ? this.session.options : null;
+    const sheet = SettingsSheet({
+      audio: this.audio,
+      input: this.input,
       speed: this.director.speed,
       onSpeed: (value) => {
         this.director.setSpeed(value);
@@ -497,20 +558,19 @@ export class V2App {
           localStorage.setItem("canaan.animation-speed", String(value));
         } catch {}
       },
+      onGuide: () => { this.dialog.close(); this.tutorial.replay(); },
+      onClose: () => this.dialog.close(),
+      onQuit: options ? () => this.saveAndQuit() : undefined,
+      info: options ? `${DIFFICULTIES[options.difficulty].label} · Graine ${options.seed}` : "",
     });
-    if (this.screen === "game" || this.screen === "route-map") {
-      const options = this.session.options;
-      controls.append(
-        html(
-          '<p class="expedition-info">' +
-            esc(DIFFICULTIES[options.difficulty].label) +
-            " · Graine " +
-            options.seed +
-            "</p>",
-        ),
-      );
-    }
-    this.dialog.open("settings", controls);
+    this.dialog.open("settings", sheet);
+    focusOpenTab(sheet);
+  }
+  /** The game is saved after every action; this makes it explicit, then goes back to the home menu. */
+  saveAndQuit() {
+    this.saveCurrent();
+    this.dialog.close();
+    this.menu();
   }
   inspect(card) {
     this.dialog.open((card.type === "power" ? "inspect-power-" : "member-") + card.id,
@@ -520,23 +580,30 @@ export class V2App {
     this.dialog.open("objective-info-" + objective.id,
       ObjectiveDetails(state, objective, () => this.dialog.close()));
   }
+  /** A pile shown as its tokens (faces, domains, PV); a token opens its sheet. */
   list(zone) {
     const s = this.session.getState();
     const cards = s.zones[zone];
-    this.textDialog(
-      "zone-" + zone,
-      {
-        deck: "Pioche",
-        discard: "Défausse",
-        exhausted: "Épuisés",
-        burned: "Membres perdus",
-      }[zone],
-      cards.map(
-        (c) =>
-          cardLabel(c) +
-          (c.type === "minion" ? " · " + c.hp + "/" + c.maxHp + " PV" : ""),
-      ),
+    const title = { deck: "Pioche", discard: "Défausse", exhausted: "Épuisés", burned: "Membres perdus" }[zone];
+    const el = html(
+      '<section class="zone-sheet card-choice"><h2>' + esc(title) + ' <small>' + cards.length + (cards.length > 1 ? " cartes" : " carte") + "</small></h2>" +
+        (cards.length ? '<div class="zone-token-grid"></div>' : '<p class="zone-empty">Aucune carte pour l’instant.</p>') +
+      "</section>",
     );
+    const grid = el.querySelector(".zone-token-grid");
+    for (const card of cards) {
+      const token = html(
+        '<button type="button" class="hand-card bronze-token reward-member-card zone-token' + (card.type === "power" ? " power-card" : "") +
+          '" data-zone-card="' + esc(card.id) + '" aria-label="' + esc(cardLabel(card) + (card.type === "minion" ? " · " + card.hp + "/" + card.maxHp + " PV" : "")) + ' : voir la fiche">' +
+          tokenMarkup(s, card) + "</button>",
+      );
+      // The sheet comes back to the pile when closed.
+      token.onclick = () => this.dialog.open((card.type === "power" ? "zone-power-" : "zone-member-") + card.id,
+        CardDetails(this.session.getState(), card, () => this.list(zone)));
+      grid.append(token);
+    }
+    el.prepend(closeButton(() => this.dialog.close()));
+    this.dialog.open("zone-" + zone, el);
   }
   showCampaignBriefing(state) {
     if (!state.campaign || state.phase !== "playing") return;
@@ -555,7 +622,7 @@ export class V2App {
     el.querySelector("button").onclick = () => this.dialog.close();
     this.dialog.open("campaign-briefing", el);
   }
-  textDialog(id, title, lines, artKey) {
+  textDialog(id, title, lines, artKey, extra = "") {
     const regionId = this.session.getState().region.id;
     title = namedText(title, regionId);
     lines = lines.map(t => namedText(t, regionId));
@@ -563,12 +630,12 @@ export class V2App {
       "<section><h2>" +
         esc(title) +
         '</h2><ul class="v2-detail-list">' +
-        lines.map((t) => "<li>" + esc(t) + "</li>").join("") +
-        '</ul><button class="primary-button">Reprendre</button></section>',
+        lines.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>" + extra +
+        "</section>",
     );
     const art = illustrationUrl(artKey);
     if (art) el.querySelector('h2').after(html(`<img class="detail-illustration" src="${art}" alt="" width="360" height="160">`));
-    el.querySelector("button").onclick = () => this.dialog.close();
+    el.prepend(closeButton(() => this.dialog.close()));
     this.dialog.open(id, el);
   }
   rules() {
@@ -582,17 +649,17 @@ export class V2App {
         "Deux équipements par membre, tous deux comptés dans les domaines et l’influence. Un troisième remplace un seul objet ou se refuse.",
         "Halte : une activité, fourrager +3 vivres, soigner 4 PV (maximum 2 par membre), ou entraîner +1 XP aux non-épuisés à l’arrivée. Les épuisés reviennent à 1 PV sans participer à cet entraînement.",
         "Version de développement : Canaan assiégée, Sarel, Tazir puis cinq confrontations dans l’ordre de votre choix, une seule fois chacune. Les acquis centraux sont annoncés avant le départ ; aucun ne verrouille une autre route. Bassin et sceau sont conservés pour le récit du retour, sans bénédiction numérique de domaine. Méren, Rémat et les terres de Canaan préparent la libération finale. Les aides acquises sont annoncées dans le journal et la fiche du principal. Les quatre derniers principaux demandent aussi les domaines indiqués. Dans les terres de Canaan et la ville, les hausses suivent un calendrier annoncé et un plafond.",
-      ]);
+      ], undefined, symbolsLegend({ campaign: true }));
       return;
     }
     this.textDialog("rules", "Traverser les salines", [
       "Certains lieux proposent deux approches : au premier membre déposé, choisir une méthode et son éventuel coût. Annuler l’affectation laisse le membre en main ; après validation, méthode et affectation sont irréversibles.",
       "Les dangers propres à chaque région sont annoncés sur le principal : coût immédiat à l’affectation, vagues sur les groupes engagés ou seuil croissant. Les secondaires ne menacent que leur propre groupe.",
-      "Diversion et les protections de lieu couvrent seulement les menaces locales des secondaires, jamais un coût d’entrée, une vague du principal ou la famine. Les coûts de blessure d’un raccourci sont payés à sa réussite, avant ses gains.",
+      "Diversion et les menaces écartées d’avance ne valent que pour les menaces locales des secondaires, jamais un coût d’entrée, une vague du principal ou la famine. Les coûts de blessure d’un raccourci sont payés à sa réussite, avant ses gains.",
       "Marche forcée donne +3 au total d’un domaine sur un objectif pour ce tour contre 1 vivre ; Présages ordonne la pioche ; Travail de nuit avance une tenue au prix d’une blessure ; Préparatifs minutieux réduit un seuil d’un lieu vide sans approche.",
-      "Le principal demande uniquement son seuil d’influence courant. Les préparatifs sont facultatifs : chacun protège d’un danger indiqué. Une protection gagnée agit sur les effets suivants, sans annuler un coût déjà payé ni les hausses acquises.",
+      "Le principal demande uniquement son seuil d’influence courant. Les préparatifs sont facultatifs : chacun écarte un danger indiqué (une entrée devient libre, un groupe est mis à l’abri). Un danger écarté l’est pour les effets suivants, sans annuler un coût déjà payé ni les hausses acquises.",
       "Sélectionnez un membre puis son objectif. Les affectations sont irréversibles. Les pouvoirs coûtent du commandement, renouvelé à chaque tour.",
-      "Glissez un membre sur un objectif, ou sélectionnez-le puis cliquez sur cet objectif. Pour un pouvoir ciblé : clic puis objectif, ou glisser-déposer. Pour un pouvoir global : double-clic ou dépôt sur le plateau. Échap annule la sélection ou le déplacement en cours, jamais une affectation validée.",
+      ...rulesControlsText(controls.bindings, controls.context()),
       "Les refuges et convois proposent une recrue parmi deux ou trois cartes selon la région. Vous pouvez refuser ou consulter le plateau. Recrues et pouvoirs gagnés rejoignent la défausse, pas immédiatement la main.",
       "Chaque région propose un exceptionnel facultatif et unique parmi les quatre secondaires. Ses récompenses peuvent exiger des porteurs distincts ou soigner seulement ses participants survivants. Les réussites et leurs gains précèdent la vérification du principal ; une victoire annule les dangers restants et la consommation.",
       "La résolution suit le plateau de gauche à droite. Un groupe victorieux rejoint la défausse ; la main restante est ensuite défaussée puis repiochée à cinq. Les récupérations obtenues pendant la résolution s’ajoutent après ce renouvellement.",
@@ -603,7 +670,7 @@ export class V2App {
       "Traversez les Salines, les Marais ou le Défilé, l’Oasis ou la Cité ensevelie, les Hauts plateaux puis Canaan. Le trajet est consultable pendant la partie.",
       `Entre les régions : +${DIFFICULTIES[this.difficulty].supplies} vivres (plafond 12), retour des épuisés à 1 PV et ${DIFFICULTIES[this.difficulty].healing} soins à répartir. Les équipements restent, les renforcements expirent. La famine est remise à zéro à l’entrée de la région suivante ; les morts restent perdus.`,
       getCaravan(this.banner).name + " : " + getCaravan(this.banner).bonus,
-    ]);
+    ], undefined, symbolsLegend());
   }
   notice(text) {
     this.announcer.textContent = text;
@@ -626,7 +693,7 @@ export class V2App {
     }
     this.root.replaceChildren(
       html(
-        '<main class="menu home-menu"><div class="menu-header"><button class="quiet-button" data-music>Écouter la musique du menu</button><button class="quiet-button" data-settings>Paramètres</button></div><section class="menu-copy"><p class="eyebrow">Le bronze et le sel</p><h1>CANAAN</h1><div class="menu-actions" aria-label="Choisir une partie"><button class="primary-button menu-mode" data-start>Voyage<small>Cinq étapes jusqu’à Canaan</small></button></div></section></main>',
+        '<main class="menu home-menu title-screen"><div class="menu-header"><button class="quiet-button" data-music>Écouter la musique du menu</button><button class="quiet-button" data-settings>Paramètres</button></div><section class="menu-copy"><p class="eyebrow">Le bronze et le sel</p><h1>CANAAN</h1><div class="menu-actions" aria-label="Choisir une partie"><button class="primary-button menu-mode" data-start>Voyage<small>Cinq étapes jusqu’à Canaan</small></button></div></section></main>',
       ),
     );
     if (this.savedRun) {
@@ -666,6 +733,13 @@ export class V2App {
     this.root.querySelector(".menu-header").append(tools);
     this.root.querySelector("[data-settings]").onclick = () => this.settings();
     music.onclick = () => this.audio.unlock();
+    const host = launcherHost();
+    if (host?.quit) {
+      const quit = html('<button class="secondary-button title-quit" data-quit>Quitter<small>Fermer Canaan</small></button>');
+      quit.onclick = () => host.quit();
+      this.root.querySelector(".menu-actions").append(quit);
+    }
+    this.root.querySelector(".home-menu").prepend(titleStage());
   }
 
   chooseCaravan() {
@@ -682,7 +756,7 @@ export class V2App {
     this.cancel();
     this.mode = mode;
     this.session = mode === "campaign" ? new CampaignSession() : new RegionSession();
-    this.saveStore = mode === "campaign" ? new CampaignSaveStore() : new RegionSaveStore(undefined, "canaan.v2.journey-save");
+    this.saveStore = mode === "campaign" ? new CampaignSaveStore(undefined, saveKey(this.profile, "campaign")) : new RegionSaveStore(undefined, saveKey(this.profile, "journey"));
     const stored = this.saveStore.read();
     this.savedRun = null;
     this.savedCampaignState = null;
@@ -945,9 +1019,6 @@ export class V2App {
         },
       }),
     );
-    const targetCount = Math.min(9, shell.querySelectorAll(".objective-target").length);
-    shell.querySelector("[data-target-keys]").textContent =
-      `Touches ${targetCount > 1 ? `1–${targetCount}` : "1"} pour cibler · Échap pour annuler`;
     shell.querySelector(".targeting-status button").onclick = () => this.select(this.selected);
     shell.querySelector(".resources-slot").append(
       RegionResources(s, {
@@ -1002,6 +1073,7 @@ export class V2App {
       shell.querySelector("nav").replaceChildren(review);
     }
     this.root.replaceChildren(shell);
+    shell.querySelector("[data-target-keys]").textContent = this.controlHint();
     this.updateTargetingStatus(s);
     this.root.querySelector(".hand-cards").scrollLeft = scroll;
     this.assignmentMotion?.sync();
@@ -1009,6 +1081,14 @@ export class V2App {
     this.targetPreview.bind(s, this.session.engine, this.selected, this.busy);
   }
   menu() {
+    // Inside the home screen (launcher), "Menu" goes back to it: one title, one menu.
+    const host = launcherHost();
+    if (host?.home) {
+      this.cancel();
+      this.audio.setMenu(false);
+      host.home();
+      return;
+    }
     this.cancel();
     this.screen = "menu";
     this.selected = null;
@@ -1024,5 +1104,7 @@ export class V2App {
     document.querySelector(".v2-notice")?.remove();
     document.removeEventListener("visibilitychange", this.onVisibility);
     document.removeEventListener("keydown", this.onKey);
+    this.input?.destroy();
+    this.tutorial?.destroy();
   }
 }

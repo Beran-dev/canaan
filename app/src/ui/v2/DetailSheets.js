@@ -1,4 +1,4 @@
-import { html, escapeHtml as esc } from "../dom.js";
+import { html, escapeHtml as esc, closeButton } from "../dom.js";
 import { cardName, cardRole, cardLabel, objectiveName, equipmentLabel, namedText } from "./names.js";
 import { cardNarrative, equipmentNarrative } from "../../content/v2/narrative.js";
 import { cardIllustrationKey, illustrationUrl } from "../../infrastructure/illustrations.js";
@@ -12,8 +12,8 @@ import { CAMPAIGN_PROMOTIONS } from "../../content/v2/campaign.js";
 import { HEROES } from "../../content/v2/heroes.js";
 
 function sheet(title, role, art, portrait, flavor, onClose) {
-  const el = html(`<section class="detail-sheet"><header class="detail-sheet-heading"><h2>${esc(title)}</h2>${role ? `<p class="detail-card-role">${esc(role)}</p>` : ""}</header><div class="detail-sheet-body" tabindex="0" aria-label="Contenu de la fiche">${art ? `<img class="detail-illustration${portrait ? " detail-portrait" : ""}" src="${art}" alt="" width="${portrait ? 150 : 480}" height="${portrait ? 150 : 160}">` : ""}${flavor ? `<p class="detail-flavor">${esc(flavor)}</p>` : ""}</div><footer><button class="primary-button">Reprendre</button></footer></section>`);
-  el.querySelector("button").onclick = onClose;
+  const el = html(`<section class="detail-sheet"><header class="detail-sheet-heading"><h2>${esc(title)}</h2>${role ? `<p class="detail-card-role">${esc(role)}</p>` : ""}</header><div class="detail-sheet-body" tabindex="0" aria-label="Contenu de la fiche">${art ? `<img class="detail-illustration${portrait ? " detail-portrait" : ""}" src="${art}" alt="" width="${portrait ? 150 : 480}" height="${portrait ? 150 : 160}">` : ""}${flavor ? `<p class="detail-flavor">${esc(flavor)}</p>` : ""}</div></section>`);
+  el.prepend(closeButton(onClose));
   return el;
 }
 function information(body, title, lines) {

@@ -33,6 +33,11 @@
 @import "./presentation-feedback.css";
 @import "./menu-polish.css";
 @import "./review-priorities.css";
+@import "./title-screen.css";
+@import "./controls.css";
+@import "./tutorial.css";
+@import "./settings-sheet.css";
+@import "./visual-language.css";
 
 .v2-shell .objective.is-exceptional .objective-type-mark {
   color: #68441f;

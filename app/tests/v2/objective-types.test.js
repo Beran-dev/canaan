@@ -41,7 +41,7 @@ test("principal icons include only eligible preparations and mark obtained ones"
     main,
   );
   assert.match(html, /ouvrage is-obtained/);
-  assert.match(html, /Ouvrage obtenu/);
-  assert.match(html, /Itinéraire à obtenir/);
+  assert.match(html, /aria-label="Ouvrage [^"]*, obtenu"/);
+  assert.match(html, /aria-label="Itinéraire [^"]*, à obtenir"/);
   assert(!html.includes("type-passage"));
 });

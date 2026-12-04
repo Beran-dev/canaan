@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#13212a" />
+    <title>Canaan — Le bronze et le sel</title>
+    <link rel="icon" href="../public/assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../public/assets/salines.png" as="image" />
+    <link rel="preload" href="../public/assets/fonts/cinzel/Cinzel%5Bwght%5D.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="./launcher.css" />
+  </head>
+  <body class="is-loading">
+    <div class="stage" aria-hidden="true">
+      <div class="stage-art"></div>
+      <div class="stage-mist stage-mist--far"></div>
+      <div class="stage-mist stage-mist--near"></div>
+      <div class="stage-rays"></div>
+      <canvas class="stage-dust"></canvas>
+      <div class="stage-shade"></div>
+    </div>
+
+    <main class="launcher" id="launcher">
+      <header class="brand">
+        <p class="brand-eyebrow">Un voyage tactique</p>
+        <h1 class="brand-title" aria-label="Canaan"><span class="brand-letters">CANAAN</span></h1>
+        <p class="brand-subtitle">Le bronze et le sel</p>
+        <div class="brand-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+      </header>
+
+      <div class="menu-area">
+        <p class="menu-crumb" data-crumb hidden></p>
+        <nav class="main-menu" aria-label="Menu principal">
+          <button type="button" class="menu-item menu-item--play" data-action="play">
+            <span class="menu-label">Jouer</span>
+            <span class="menu-hint" data-save-hint>Forgez votre chemin.</span>
+          </button>
+          <button type="button" class="menu-item" data-action="options"><span class="menu-label">Options</span></button>
+          <button type="button" class="menu-item" data-action="news"><span class="menu-label">Nouveautés</span></button>
+          <button type="button" class="menu-item" data-action="quit"><span class="menu-label">Quitter</span></button>
+        </nav>
+      </div>
+
+      <footer class="launcher-footer">
+        <span class="version" data-version>Version —</span>
+        <span class="keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> choisir · <kbd>Entrée</kbd> valider</span>
+        <button type="button" class="sound-toggle" data-sound aria-pressed="true" title="Couper la musique">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sound-on" d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /><path class="sound-off" d="M4 9h4l5-4v14l-5-4H4zM17 9.5l5 5M22 9.5l-5 5" /></svg>
+          <span class="sr-only">Musique</span>
+        </button>
+      </footer>
+    </main>
+
+    <section class="panel" id="panel-options" role="dialog" aria-modal="true" aria-labelledby="options-title" hidden>
+      <div class="panel-scroll panel-scroll--tabs">
+        <h2 id="options-title">Options</h2>
+        <div class="tabs" role="tablist" aria-label="Catégories d’options">
+          <button type="button" role="tab" id="tab-display" aria-controls="tabpanel-display" data-tab="display">Affichage</button>
+          <button type="button" role="tab" id="tab-sound" aria-controls="tabpanel-sound" data-tab="sound">Son</button>
+          <button type="button" role="tab" id="tab-game" aria-controls="tabpanel-game" data-tab="game">Jeu</button>
+          <button type="button" role="tab" id="tab-controls" aria-controls="tabpanel-controls" data-tab="controls">Commandes</button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="tabpanel-display" aria-labelledby="tab-display">
+          <label class="option">
+            <input type="checkbox" data-option="fullscreen" />
+            <span class="option-text"><strong>Plein écran</strong><small>Cochée, la fenêtre passe tout de suite en plein écran. Canaan se rouvre comme vous l’avez quitté.</small></span>
+          </label>
+          <h3>Raccourcis</h3>
+          <dl class="shortcuts">
+            <div><dt><kbd>F11</kbd></dt><dd>Entrer ou sortir du plein écran</dd></div>
+            <div><dt>Maintenir <kbd>Échap</kbd></dt><dd>Sortir du plein écran pendant la partie</dd></div>
+            <div><dt><kbd>Alt</kbd> + <kbd>F4</kbd></dt><dd>Quitter Canaan</dd></div>
+          </dl>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="tabpanel-sound" aria-labelledby="tab-sound" hidden>
+          <label class="option">
+            <input type="checkbox" data-option="music" />
+            <span class="option-text"><strong>Sons et musique</strong><small>Décochée, Canaan reste silencieux : menu, régions et effets.</small></span>
+          </label>
+          <label class="option option--range">
+            <span class="option-text"><strong>Volume de la musique</strong></span>
+            <input type="range" min="0" max="100" step="1" data-option="volume" />
+            <output data-volume-output>35 %</output>
+          </label>
+          <label class="option option--range">
+            <span class="option-text"><strong>Volume des effets</strong></span>
+            <input type="range" min="0" max="100" step="1" data-option="effects" />
+            <output data-effects-output>30 %</output>
+          </label>
+          <div class="option-actions"><button type="button" class="panel-button" data-preview>Tester les effets</button></div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="tabpanel-game" aria-labelledby="tab-game" hidden>
+          <label class="option option--select">
+            <span class="option-text"><strong>Vitesse des animations</strong><small>Déplacements des cartes et résolution des effets.</small></span>
+            <select data-option="speed">
+              <option value="1">Normale ×1</option>
+              <option value="2">Rapide ×2</option>
+              <option value="4">Très rapide ×4</option>
+            </select>
+          </label>
+          <div class="option option--action">
+            <span class="option-text"><strong>Guide du premier tour</strong><small data-guide-status>Les bulles qui présentent le plateau, la main et la fin du tour.</small></span>
+            <button type="button" class="panel-button" data-guide>Revoir le guide</button>
+          </div>
+        </div>
+
+        <div class="tab-panel tab-panel--controls" role="tabpanel" id="tabpanel-controls" aria-labelledby="tab-controls" hidden></div>
+
+        <button type="button" class="panel-close" data-close>Retour</button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-news" role="dialog" aria-modal="true" aria-labelledby="news-title" hidden>
+      <div class="panel-scroll">
+        <h2 id="news-title">Nouveautés</h2>
+        <p class="panel-version" data-version-long></p>
+        <ul class="news">
+          <li><strong>Campagne complète</strong> — douze chapitres, de la fuite jusqu’à la libération de Canaan, avec des confrontations à mener dans l’ordre de votre choix.</li>
+          <li><strong>Voyage</strong> — cinq étapes à travers sept régions : préparatifs, dangers régionaux et un péril exceptionnel par région.</li>
+          <li><strong>Lanceur Windows</strong> — cette fenêtre d’accueil, le plein écran et un démarrage sans installation.</li>
+          <li><strong>Confort</strong> — les fenêtres facultatives se ferment d’un clic en dehors ou avec Échap.</li>
+        </ul>
+        <button type="button" class="panel-close" data-close>Retour</button>
+      </div>
+    </section>
+
+    <div class="curtain" aria-hidden="true"></div>
+    <p class="farewell" role="status" hidden>Vous pouvez fermer cette fenêtre.</p>
+    <div class="sr-only" role="status" aria-live="polite" data-announcer></div>
+
+    <script type="module" src="./launcher.js"></script>
+    <noscript>Canaan nécessite JavaScript pour jouer.</noscript>
+  </body>
+</html>

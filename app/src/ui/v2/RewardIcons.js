@@ -67,7 +67,7 @@ export function rewardDescriptors(objective, turn) {
       case "ward-offer":
         return { icon: "shield", value: "1", text: "Choisir un autre lieu : sa prochaine menace locale sera annulée. Non cumulable ; expire à la sortie de région." };
       case "early-ward":
-        return { icon: "shield", value: "1", conditional: true, expired: turn >= r.beforeTurn, text: `Protection locale offerte avant le tour ${r.beforeTurn}.${turn >= r.beforeTurn ? " Bonus expiré." : ""}` };
+        return { icon: "shield", value: "1", conditional: true, expired: turn >= r.beforeTurn, text: `Écarter d’avance la prochaine menace d’un lieu, offert avant le tour ${r.beforeTurn}.${turn >= r.beforeTurn ? " Bonus expiré." : ""}` };
       case "reveal-sites":
         return { icon: "scout", value: r.count, text: `Révéler les ${r.count} prochains lieux de la réserve, sans les remplacer.` };
       case "recover-power-offer":

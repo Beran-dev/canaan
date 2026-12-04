@@ -70,7 +70,8 @@
   padding: 8px;
 }
 .game-dialog input { accent-color: #91682e; }
-:is(.menu, .caravan-select, .journey-screen, .result-screen, .game-dialog) button:not(.bronze-token):not(.reward-icon) {
+/* Light parchment controls (close cross, tabs, settings and binding buttons) keep their own look. */
+:is(.menu, .caravan-select, .journey-screen, .result-screen, .game-dialog) button:not(.bronze-token):not(.reward-icon):not(.dialog-close, [role="tab"], .settings-button, .binding-button) {
   background: linear-gradient(115deg, #a47c42, #71522d 42%, #49371f);
   color: #fae8c2;
   border: 1px solid #c5a064;
@@ -78,7 +79,7 @@
   box-shadow: inset 0 0 0 2px #48351e, inset 0 0 0 3px #c6a06655, 0 3px 5px #0003;
   text-shadow: 0 1px 1px #0008;
 }
-:is(.menu, .caravan-select, .journey-screen, .result-screen, .game-dialog) button:not(.bronze-token):not(.reward-icon):hover:not(:disabled) {
+:is(.menu, .caravan-select, .journey-screen, .result-screen, .game-dialog) button:not(.bronze-token):not(.reward-icon):not(.dialog-close, [role="tab"], .settings-button, .binding-button):hover:not(:disabled) {
   background: linear-gradient(115deg, #b78b4a, #876437 42%, #584123);
 }
 :is(.caravan-tabs, .result-tabs) button[aria-pressed="true"] {

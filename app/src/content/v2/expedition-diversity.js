@@ -55,7 +55,7 @@ export function diversifyRegion(original) {
     well.tags = ["ravitaillement"];
     delete well.threat;
     well.threatLabel = "Aucune menace locale · choisir entre vitesse et durée";
-    Object.assign(get("spring"), { title: "Balise avant la tempête", condition: all(domain("travail", 4), domain("science", 2)), rewards: [prep("itineraire"), { type: "early-ward", beforeTurn: 3 }], rewardLabel: "Itinéraire · protection locale avant le tour 3", threatLabel: "Seule la protection bonus expire" });
+    Object.assign(get("spring"), { title: "Balise avant la tempête", condition: all(domain("travail", 4), domain("science", 2)), rewards: [prep("itineraire"), { type: "early-ward", beforeTurn: 3 }], rewardLabel: "Itinéraire · menace d’un lieu écartée avant le tour 3", threatLabel: "Seul ce bonus expire" });
   }
   if (r.id === "ruins") {
     Object.assign(get("stelae"), { title: "Archives sous les décombres", condition: all(domain("science", 6), domain("travail", 3)), rewards: [prep("itineraire"), { type: "recover-power-offer" }], rewardLabel: "Itinéraire · placer un pouvoir de défausse au sommet de la pioche", threatLabel: "Aucune menace" });

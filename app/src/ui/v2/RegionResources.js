@@ -58,7 +58,7 @@ export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {}
   if (s.campaign) zoneHelp.burned = "Cartes retirées de la campagne. La famine de campagne blesse puis défausse ; elle ne retire pas définitivement les victimes.";
   el.querySelectorAll("[data-zone]").forEach((b) => {
     const zone = b.dataset.zone;
-    const tip = explain(b, `${zoneHelp[zone]} Actuellement : ${s.zones[zone].length}. Cliquer pour consulter la liste.`, `pile-help-${zone}`);
+    const tip = explain(b, `${zoneHelp[zone]} Actuellement : ${s.zones[zone].length}. Cliquer pour voir ses jetons.`, `pile-help-${zone}`);
     el.append(tip);
     b.onclick = () => { tip.hidePopover(); onZone(zone); };
   });

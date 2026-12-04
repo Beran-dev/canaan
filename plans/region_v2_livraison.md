@@ -524,3 +524,11 @@ Les dialogues de présentation de chapitre se referment avant de rendre le plate
 ## 8 novembre 2026 — halte remaniée
 
 Récit sur parchemin à bord fixe dans une colonne, trois activités dans l’autre. Gains et limites séparés, choix retenu marqué et activités restantes verrouillées. Destination au-dessus, départ près du choix, accomplissements et registre dépliables en dessous. À 800 px et moins, les colonnes s’empilent. Quatre contrôles à 320, 390, 740 et 1140 px sans débordement horizontal des documents ni des cartes. Banc de halte synthétique avec moteur réel, sans stockage. Fourrager active le départ puis LEAVE_CAMP entre aux digues de Sarel. Consultation des 12 membres et des faits vérifiée. 35 tests campaign/heroes et syntaxe CampaignScreens réussis. Captures sous app/work/halte-2026-11-08/.
+
+## Essai de la PR #1 — 4 décembre 2026
+
+- Révision 5725df0, branche locale codex/pr-1 ; main conservée, aucune fusion ni push.
+- Depuis app/ : node --test, 315/315 réussis ; journal local ignoré pr-1-tests.log.
+- Serveur isolé 127.0.0.1:5188, lanceur web dans le navigateur intégré, format bureau 1280 × 720 observé. Profil 3 libre utilisé ; aucune action sur la sauvegarde du profil 1.
+- Campagne Bâtisseurs/Maïra : introduction, plateau et guide affichés ; Dalia affectée au four (4/4 Travail), paramètres ouverts, sauvegarde et retour au lanceur, reprise avec Dalia toujours affectée.
+- Limites : aucun tour résolu, aucune manette réelle, aucun contrôle mobile ou lancement du script Windows natif. Aucun exécutable régénéré.
