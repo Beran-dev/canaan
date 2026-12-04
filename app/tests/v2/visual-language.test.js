@@ -96,3 +96,13 @@ test("the principal names the place that helps it, and that place says so; none 
   assert.match(legend, /Le passage des toits<\/span><em>libère l’entrée<\/em>/);
   assert.match(legend, /facultatif/);
 });
+
+test("a power that strengthens a domain wears its colour; the others stay bronze", () => {
+  const engine = createCampaignEngine({ captureSnapshots: false });
+  const s = engine.createRun({ seed: 42, difficulty: "normal", banner: "builders", heroId: "hador" });
+  const face = (card) => tokenMarkup(s, card).match(/<span class="token-face([^"]*)"/)[1];
+  const base = { id: "x", type: "power", name: "x", commandCost: 1, exhaustOnUse: true };
+  for (const domain of ["guerre", "science", "travail"])
+    assert.match(face({ ...base, effects: [{ type: "boost-domain", domain, amount: 2 }] }), new RegExp("is-power-token domain-" + domain));
+  assert.doesNotMatch(face({ ...base, effects: [{ type: "draw", count: 2 }] }), /domain-/);
+});

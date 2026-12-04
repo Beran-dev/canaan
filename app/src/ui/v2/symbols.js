@@ -19,7 +19,7 @@ export const SYMBOL_GROUPS = [
       { shape: "medallion", icon: "recruit", name: "Médaillon rond", text: "Un membre de la caravane." },
       { shape: "medallion is-carved", icon: "recruit", name: "Runes bleues", text: "Le membre a un talent qui lui est propre." },
       { shape: "medallion is-hero", icon: "laurel", name: "Cercle doré et laurier", text: "Votre héros : à 0 PV, le chapitre est perdu.", campaign: true },
-      { shape: "hexagon", icon: "power", name: "Hexagone", text: "Un pouvoir, payé en commandement." },
+      { shape: "hexagon", icon: "power", name: "Hexagone", text: "Un pouvoir, payé en commandement. Sa bande gravée prend la couleur du domaine qu’il renforce ; en bronze, il ne renforce aucun domaine." },
       { shape: "stat", icon: "hp", name: "Points de vie", text: "PV actuels sur PV maximum. À 0, le membre est épuisé." },
       { shape: "stat", icon: "command", name: "Commandement", text: "Coût d’un pouvoir. Le commandement revient à chaque tour." },
       { shape: "stat", icon: "shield", name: "Protection", text: "Sur un membre : il évite sa prochaine blessure. En gain : écarter d’avance la prochaine menace d’un lieu." },

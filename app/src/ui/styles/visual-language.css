@@ -356,3 +356,23 @@
 .v2-shell .resources .turn-summary { font-size: 12px; line-height: 1.4; }
 .v2-shell .resources .journal li { font-size: 13px; line-height: 1.4; }
 .v2-shell .resources .v2-resources-values > span { font-size: 12px; }
+
+/* 15. A power that strengthens a domain: its carved band takes the domain's colour
+       (red Guerre, blue Science, green Travail); the bronze details stay visible.
+       Powers with no domain (draw, recall, care…) stay plain bronze. */
+.bronze-token .token-face.is-power-token[class*="domain-"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--power-domain);
+  mix-blend-mode: color;
+  opacity: .95;
+  clip-path: polygon(evenodd,
+    50% 4.6%, 90% 27.4%, 90% 72.6%, 50% 95.4%, 10% 72.6%, 10% 27.4%, 50% 4.6%,
+    50% 10.8%, 15.4% 30.5%, 15.4% 69.5%, 50% 89.2%, 84.6% 69.5%, 84.6% 30.5%, 50% 10.8%);
+}
+.bronze-token .token-face.is-power-token.domain-guerre { --power-domain: #d2412a; }
+.bronze-token .token-face.is-power-token.domain-science { --power-domain: #2f86d0; }
+.bronze-token .token-face.is-power-token.domain-travail { --power-domain: #6fa23a; }
