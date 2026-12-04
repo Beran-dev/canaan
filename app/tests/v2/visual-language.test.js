@@ -72,3 +72,11 @@ test("the Symbols page explains every sign once, and the hero only in the campai
   assert.doesNotMatch(symbolsLegend(), /Cercle doré et laurier/);
   for (const trigger of Object.values(DANGER_TRIGGERS)) assert.match(symbolsLegend(), new RegExp(trigger));
 });
+
+test("the three domains are concrete objects, each drawn once; the set-aside drawings stay available", () => {
+  const domains = ["guerre", "science", "travail"].map((d) => icon(d));
+  const reserve = ["lance", "epee", "polyedre", "lampe", "compas", "outil", "marteau"].map((d) => icon(d));
+  const all = [...domains, ...reserve, icon("route"), icon("journal"), icon("scout")];
+  assert.equal(new Set(all).size, all.length, "no drawing is shared, and no name falls back to the route");
+  assert.match(icon("guerre"), /M4 3l1.5 4 9 9/, "crossed swords");
+});

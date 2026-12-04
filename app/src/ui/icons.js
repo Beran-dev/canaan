@@ -16,9 +16,10 @@ const paths = {
   command: "M3 19h18M4 19 3 8l5 4 4-7 4 7 5-4-1 11",
   hourglass: "M6 2h12M6 22h12M7 2v5l10 10v5M17 2v5L7 17v5",
   shield: "M4 3h16v8c0 6-8 11-8 11S4 17 4 11Z",
-  guerre: "M12 2 8 9h3v12h2V9h3Z",
-  science: "m4 17 5-12 11 5-8 10-8-3M9 5l3 15M4 17l16-7",
-  travail: "m4 6 5-4 7 8-5 4-7-8m7 8-7 8",
+  // The three domains, concrete objects chosen on 2026-12-04: crossed swords, a scroll, a pickaxe.
+  guerre: "M4 3l1.5 4 9 9M4 3l4 1.5 9 9M20 3l-1.5 4-9 9M20 3l-4 1.5-9 9M5 15l4 4M19 15l-4 4M3 21l3-3M21 21l-3-3",
+  science: "M3.5 4h3v16h-3ZM17.5 4h3v16h-3ZM6.5 6h11M6.5 18h11M9.5 10h5M9.5 14h5",
+  travail: "M5 6.5C9 4 15 4 19.5 8.5M12.3 5.5 4 20",
   passage: "M3 21V8l9-6 9 6v13M8 21V12a4 4 0 0 1 8 0v9M2 21h20",
   ouvrage: "M2 20h20M4 20V8h16v12M4 11h16M9 20v-4a3 3 0 0 1 6 0v4M8 8V4h8v4",
   itineraire:
@@ -54,6 +55,15 @@ const paths = {
   sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
   lock: "M6 10h12v12H6Zm3 0V6a3 3 0 0 1 6 0v4",
   power: "m12 2 2 7 7 3-7 2-2 8-3-8-7-2 7-3Z",
+  // Reserve: drawings not used yet, kept for later ideas (kinds of attack: the spear or the
+  // sword alone, a bow for range, a dagger and mask for surprise...). See the catalogue, section 9.
+  lance: "M12 2 8 9h3v12h2V9h3Z",
+  epee: "M12 2l2.2 3.2V15H9.8V5.2ZM6.5 15h11M12 15v5M10 21.5h4",
+  polyedre: "m4 17 5-12 11 5-8 10-8-3M9 5l3 15M4 17l16-7",
+  lampe: "M2.5 15h12c3 0 4.5-1.5 6.5-3-1 4-4 7-8 7H7.5c-3 0-5-2-5-4ZM2.5 15c-1.5-1-1-3 1-3M20.5 9.5c-1.6-1.6-1.4-3.6.4-6 1.6 2.4 1.6 4.4-.4 6Z",
+  compas: "M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4M11 7 5 21M13 7l6 14M7.5 15.5h9",
+  outil: "m4 6 5-4 7 8-5 4-7-8m7 8-7 8",
+  marteau: "M11 6l4-4 7 7-4 4ZM14.5 9.5 3.5 20.5",
 };
 export function icon(name, cls = "") {
   return (

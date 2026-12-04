@@ -10,6 +10,8 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Essayer le lanceur réel (`start-canaan.bat`) : double lancement confirmé par l’utilisateur le 4 décembre. Plein écran retenu, profils et agrandissement sur l’écran large encore à confirmer.
 - [x] Donner une icône et un nom aux douze préparatifs de campagne qui retombaient sur l’icône de la route (4 décembre), avec un test de couverture.
 - [x] Harmoniser le langage visuel des cartes (forme = famille, couleur = domaine, icône = effet) d’après le catalogue du 4 décembre : sceaux de gain et de danger, moment et cible des dangers, héros, runes, sort des pouvoirs, page Symboles. 312 tests réussis.
+- [x] Icônes des domaines moins conceptuelles, choisies par l’utilisateur le 4 décembre : épées croisées (Guerre), rouleau (Science), pioche (Travail). Les autres dessins sont gardés en réserve dans `icons.js` (lance, épée, polyèdre, lampe, compas, outil, marteau).
+- [ ] Idée pour plus tard (utilisateur, 4 décembre) : distinguer des types d’attaque, par exemple à distance (arc) ou par surprise (dague et masque), en s’appuyant sur les dessins en réserve (lance, épée seule).
 - [ ] Faire valider le langage visuel par l’auteur du jeu (choix artistiques) ; l’hexagone de bronze nu est une recoloration de l’asset bleu, à remplacer par un dessin définitif si besoin.
 
 ## Présentation — audit du 31 octobre
