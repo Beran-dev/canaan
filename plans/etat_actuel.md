@@ -1,8 +1,10 @@
 # Canaan — état de reprise
 
-Mis à jour le 2 décembre 2026. Point d’entrée court ; les anciens comptes rendus restent historiques. Les vérifications ci-dessous sont celles du dernier lot, pas des contrôles relancés à chaque reprise.
+Mis à jour le 4 décembre 2026. Point d’entrée court ; les anciens comptes rendus restent historiques. Les vérifications ci-dessous sont celles du dernier lot, pas des contrôles relancés à chaque reprise.
 
 ## Ce qui est livré
+
+**Retours de test du 4 décembre 2026 (branche ameliorations)**. Jouer ouvre trois profils de sauvegarde dans le menu même de l’accueil (reprendre, commencer, supprimer ; Campagne et Voyage expliqués) ; le jeu démarre directement dans le mode choisi et son Menu ramène à l’accueil. Le profil 1 garde les sauvegardes existantes, sans conversion. Paramètres du jeu en parchemin à onglets (Son, Jeu, Commandes). Guide du premier tour : voile qui grise le reste et cadre autour de la zone désignée, Suivant toujours présent, Précédent, symboles de Guerre, Science et Travail. Fiches d’information fermées par une croix ; piles (défausse, pioche…) montrées en jetons. Jeu agrandi dans la fenêtre du lanceur au-delà de 1280 × 960 ; lanceur : relance fiabilisée, options à onglets, plein écran retenu. Suite générale : 308 tests réussis. Contrôles navigateur : profils (reprise, nouveau voyage sur le profil 2, suppression), retour à l’accueil, paramètres à 1280 et 640 px, agrandissement simulé à 3440 × 1440. Restent à essayer par l’utilisateur : le vrai `start-canaan.bat` (message « déjà lancé », plein écran retenu) et le rendu sur son écran large ; la manette PS5 a été confirmée.
 
 **Préparation GitHub — 2 décembre 2026**. État courant regroupé en lots assets, application et documentation pour le dépôt Beran-dev/canaan. Suite générale : 291 tests réussis. Distributions Electron et dossiers de travail restent ignorés ; les limites audio et visuelles ci-dessous restent ouvertes.
 

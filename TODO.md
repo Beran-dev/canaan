@@ -6,6 +6,8 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [ ] Écouter les fonds régionaux et les signaux de recrutement, famine et bilan en résolution normale et accélérée.
 
 - [x] Préparer les commits du projet pour GitHub (2 décembre 2026) : 291 tests réussis ; distributions et fichiers de travail exclus.
+- [x] Traiter les retours de test du 4 décembre (branche ameliorations) : trois profils, menu unique accueil/jeu, paramètres à onglets, guide éclairé avec Précédent/Suivant, croix des fiches, piles en jetons, agrandissement sur grand écran. 308 tests réussis.
+- [ ] Essayer le lanceur réel (`start-canaan.bat`) : message « déjà lancé », plein écran retenu, profils, agrandissement sur l’écran large.
 
 ## Présentation — audit du 31 octobre
 
