@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { CONFRONTATION_SITES, CAMPAIGN_ROADS } from "../../src/content/v2/geography.js";
 import { CAMPAIGN_CONFRONTATIONS, CAMPAIGN_REGIONS } from "../../src/content/v2/campaign.js";
+import { CARAVANS } from "../../src/content/v2/caravans.js";
 import { fillGauge, celebrate, rewardFlight, gaugeValue } from "../../src/ui/v2/BoardMotion.js";
 
 test("every campaign confrontation has a place on the painted map, reached from Tazir", () => {
@@ -15,6 +16,14 @@ test("every campaign confrontation has a place on the painted map, reached from 
   }
   assert.deepEqual(Object.keys(CONFRONTATION_SITES).sort(), CAMPAIGN_CONFRONTATIONS.map((c) => c.id).sort());
   assert.ok(CAMPAIGN_ROADS.flight);
+});
+
+test("each caravan has its scene, banner and landscape", () => {
+  for (const c of CARAVANS)
+    for (const part of ["scene", "banner", "backdrop"])
+      assert.ok(existsSync(new URL(`../../public/assets/ui/caravans/caravan-${c.id}-${part}.webp`, import.meta.url)), `${c.id} ${part}`);
+  const screen = readFileSync(new URL("../../src/ui/v2/CaravanSelection.js", import.meta.url), "utf8");
+  assert.match(screen, /caravan-backdrops/);
 });
 
 test("board motions stay out of the way when nothing can be animated", () => {

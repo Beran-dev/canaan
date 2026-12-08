@@ -2,6 +2,8 @@ import { DIFFICULTIES } from "../../content/v2/difficulties.js";
 import { html, escapeHtml as esc } from "../dom.js";
 import { icon } from "../icons.js";
 import { CARAVANS as caravans } from "../../content/v2/caravans.js";
+// Each caravan is shown by its own scene, banner and landscape (Annexes/caravanes-images).
+const art = (id, part) => new URL(`../../../public/assets/ui/caravans/caravan-${id}-${part}.webp`, import.meta.url).href;
 /** What each difficulty means, in a sentence, then what the camp gives between regions. */
 const DIFFICULTY_TEXT = {
   normal: "Pour découvrir Canaan : la halte entre deux régions soigne largement et refait les réserves.",
@@ -29,7 +31,7 @@ export function CaravanSelection({
   startLabel,
 }) {
   const el = html(
-    '<main class="caravan-select"><header class="caravan-select-header"><button class="quiet-button" data-back>← Retour au menu</button><span class="eyebrow">Préparer le départ</span><button class="quiet-button" data-settings>Paramètres</button></header><section class="caravan-select-content"><h1 tabindex="-1">Choisissez votre caravane</h1><p class="caravan-select-intro">Les compagnons de départ sont les mêmes. Choisissez le bonus de votre bannière.</p><div class="caravan-tabs" role="group" aria-label="Choisir une caravane">' +
+    '<main class="caravan-select has-caravan-art"><div class="caravan-backdrops" aria-hidden="true">' + caravans.map((c) => '<span data-backdrop="' + c.id + '" style="background-image:url(' + art(c.id, "backdrop") + ')"></span>').join("") + '</div><header class="caravan-select-header"><button class="quiet-button" data-back>← Retour au menu</button><span class="eyebrow">Préparer le départ</span><button class="quiet-button" data-settings>Paramètres</button></header><section class="caravan-select-content"><h1 tabindex="-1">Choisissez votre caravane</h1><p class="caravan-select-intro">Les compagnons de départ sont les mêmes. Choisissez le bonus de votre bannière.</p><div class="caravan-tabs" role="group" aria-label="Choisir une caravane">' +
       caravans
         .map(
           (c) =>
@@ -46,11 +48,11 @@ export function CaravanSelection({
       caravans
         .map(
           (c) =>
-            '<label class="caravan-option"><input type="radio" name="caravan" value="' +
+            '<label class="caravan-option" data-caravan="' + c.id + '"><input type="radio" name="caravan" value="' +
             c.id +
             '" ' +
             (selected === c.id ? "checked" : "") +
-            '><span class="caravan-emblem">' +
+            '><span class="caravan-art" aria-hidden="true" style="--scene:url(' + art(c.id, "scene") + ')"><img class="caravan-banner" src="' + art(c.id, "banner") + '" alt="" width="120" height="200" loading="lazy"></span><span class="caravan-motto">' + esc(c.motto) + '</span><span class="caravan-emblem">' +
             icon(c.domain) +
             '</span><span class="caravan-name">' +
             esc(c.name) +
@@ -80,6 +82,7 @@ export function CaravanSelection({
         String(b.dataset.caravanTab === choice?.id),
       ),
     );
+    el.dataset.caravan = choice?.id ?? "builders";
     el.querySelector("[data-depart]").textContent =
       startLabel ?? "Partir avec les " + (choice?.name ?? "Bâtisseurs") + " →";
   };
