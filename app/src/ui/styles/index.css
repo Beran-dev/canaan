@@ -40,6 +40,7 @@
 @import "./visual-language.css";
 @import "./table-layout.css";
 @import "./card-draft.css";
+@import "./board-motion.css";
 
 .v2-shell .objective.is-exceptional .objective-type-mark {
   color: #68441f;

@@ -44,6 +44,7 @@ import { RegionResources } from "./RegionResources.js";
 import { journalLines } from "./JournalEntries.js";
 import { RegionEffects } from "./RegionEffects.js";
 import { AssignmentMotion, canOverlapAssignment } from "./AssignmentMotion.js";
+import { gaugeValue, fillGauge } from "./BoardMotion.js";
 import { presentationPlan, holdCampaignBoard } from "./PresentationPlan.js";
 import { TargetPreview } from "./TargetPreview.js";
 import { minimumPowerCost } from "../../domain/v2/modifiers.js";
@@ -365,8 +366,12 @@ export class V2App {
     this.saveCurrent();
     if (canOverlapAssignment(command, result)) {
       const ready = newlyReadyObjectives(this.display, result.state, this.session.engine.evaluate).length > 0;
+      const placeOf = () => this.root?.querySelector?.(`[id="objective-${command.objectiveId}"]`);
+      const gauge = gaugeValue(placeOf());
       this.display = result.state;
       this.render(result.state);
+      // The place's gauge climbs to its new value while the member flies in.
+      fillGauge(placeOf(), gauge, { getSpeed: () => this.director.speed || 1, isSkipping: () => false });
       this.assignmentMotion.start(command.cardId, source);
       this.audio.play("assign");
       if (ready) this.audio.play("ready");

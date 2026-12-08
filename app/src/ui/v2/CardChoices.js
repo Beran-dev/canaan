@@ -17,6 +17,9 @@ let lastDealt = "";
 const stem = (title = "") => title.split(" · ")[0];
 /** A heal is given in one click: the choice is repeated for each point of care. */
 const isQuick = (option) => option.actionLabel === "Soigner +1 PV";
+// A card taken by hand has already flown to its pile: the board does not fly it a second time.
+let lastTaken = -Infinity;
+export const tookRecently = () => performance.now() - lastTaken < 2500;
 
 /** What choosing this card does, in the words of its button. */
 function actionText(state, option, card) {
@@ -123,6 +126,7 @@ export function CardChoices(state, decision, onChoose) {
   function choose() {
     if (taken || !picked) return;
     taken = true;
+    lastTaken = performance.now();
     const entry = picked;
     take.disabled = true;
     if (!isQuick(entry.option)) el.classList.add("is-taken");

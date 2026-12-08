@@ -1,0 +1,41 @@
+/* Board motions (BoardMotion.js): light over a won place, dust over a beaten opponent,
+   a gauge that fills, a reward that flies to its pile. */
+.objective > .fx-sweep,
+.objective > .fx-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.objective > .fx-sweep {
+  background: linear-gradient(100deg, transparent 20%, #fff3c400 32%, #fff3c4cc 50%, #fff3c400 68%, transparent 80%);
+  mix-blend-mode: screen;
+}
+.objective > .fx-dust {
+  background:
+    radial-gradient(circle at 18% 70%, #d8c7a2 0 2px, transparent 3px),
+    radial-gradient(circle at 34% 55%, #cbb894 0 3px, transparent 4px),
+    radial-gradient(circle at 52% 76%, #e2d3b0 0 2px, transparent 3px),
+    radial-gradient(circle at 66% 48%, #c4b08a 0 3px, transparent 4px),
+    radial-gradient(circle at 82% 66%, #d8c7a2 0 2px, transparent 3px),
+    radial-gradient(circle at 44% 35%, #e2d3b0 0 2px, transparent 3px),
+    radial-gradient(circle at 74% 30%, #cbb894 0 2px, transparent 3px);
+}
+.objective progress.is-filling { filter: drop-shadow(0 0 6px #f4d58d) brightness(1.15); }
+
+.reward-spark {
+  position: fixed;
+  z-index: 1000;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff6d4, #e7bf63 42%, #9a6524 78%, #5e3a14);
+  box-shadow: 0 0 18px 6px #f4d58d99, inset 0 -3px 6px #0005;
+}
+.reward-spark-power {
+  border-radius: 0;
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+  background: radial-gradient(circle at 40% 35%, #ffe9b8, #c99a52 50%, #6f4a1d);
+}

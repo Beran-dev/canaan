@@ -8,6 +8,8 @@ import { presentBatch } from "./BatchEffects.js";
 import { resourcesAnchor } from "./RegionResources.js";
 import { cardLabel } from "./names.js";
 import { findCard } from "../../domain/v2/zones.js";
+import { gaugeValue, fillGauge, celebrate, rewardFlight, bumpCounter } from "./BoardMotion.js";
+import { tookRecently } from "./CardChoices.js";
 export class RegionEffects {
   constructor(root, announce) {
     this.shared = new EffectsView(root, announce);
@@ -19,6 +21,9 @@ export class RegionEffects {
       cleanups = [];
     const previous = this.shared.card(e.cardId),
       source = previous?.closest(".objective");
+    // Gauges are read before the board is redrawn, so they can fill from there.
+    const mainNode = () => this.root.querySelector(".main-objective");
+    const gauges = { main: gaugeValue(mainNode()), target: e.objectiveId ? gaugeValue(this.shared.objective(e.objectiveId)) : null };
     try {
       if (ctx.isSkipping()) {
         commit();
@@ -70,7 +75,18 @@ export class RegionEffects {
         // Remove the viewport rollers before committing/rendering the next card.
         clearClosing();
       }
+      if (["recruited", "support-gained"].includes(e.type) && !tookRecently()) {
+        // A won recruit or power leaves its place and joins the discard pile, where it really goes.
+        const place = this.shared.objective(e.objectiveId);
+        const flew = rewardFlight(place?.querySelector(".objective-reward") ?? place, this.shared.zone("discard"), ctx, e.type === "recruited" ? "member" : "power");
+        if (flew) await wait(480);
+        if (signal.aborted) return;
+      }
       commit();
+      const target = e.objectiveId ? this.shared.objective(e.objectiveId) : null;
+      fillGauge(target, gauges.target, ctx);
+      if (target !== mainNode()) fillGauge(mainNode(), gauges.main, ctx);
+      if (e.type === "supplies" && e.after !== e.before) bumpCounter(this.root, e.after > e.before, ctx);
       const link = effectLink(e, ctx.before);
       if (link) {
         const objective = link.fromObjective ? this.shared.objective(link.fromObjective) : null;
@@ -148,6 +164,7 @@ export class RegionEffects {
       };
       const antagonist = e.type === "objective-completed" && ctx.before.objectives.find(o => o.id === e.objectiveId && o.kind === "antagonist");
       const subtitle = antagonist ? `${antagonist.title} : sa menace cesse.` : text;
+      if (e.type === "objective-completed") celebrate(this.shared.objective(e.objectiveId), ctx, { antagonist: Boolean(antagonist) });
       const duration = ["turn-started", "shuffle"].includes(e.type) ? 220 : e.type === "region-completed" ? 380 : 500;
       this.shared.caption(
         anchor,
