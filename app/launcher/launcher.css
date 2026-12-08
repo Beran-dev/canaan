@@ -616,3 +616,26 @@ body.in-game .stage, body.in-game .launcher { visibility: hidden; }
     animation-delay: 0s !important;
   }
 }
+
+/* A profile row: the profile, and beside it the smaller action that deletes it (confirmed next). */
+.menu-row { display: flex; align-items: center; gap: 18px; }
+.menu-side {
+  padding: 6px 14px;
+  border: 1px solid #e0705a55;
+  border-radius: 999px;
+  background: #2a140e99;
+  color: #e8b49bcc;
+  font: 600 12px/1 var(--display);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  animation: enter .45s var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * .05s + .1s);
+  outline: none;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+.menu-row:has(.menu-item.is-current) .menu-side,
+.menu-side.is-current, .menu-side:hover, .menu-side:focus-visible { opacity: 1; }
+.menu-side.is-current, .menu-side:hover, .menu-side:focus-visible { color: #ffd2bf; background: #5a221699; border-color: #e0705acc; }
+@media (prefers-reduced-motion: reduce) { .menu-side { animation: none; opacity: 1; } }

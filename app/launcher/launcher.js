@@ -114,7 +114,19 @@ function forgeTitle() {
 let items = $$(".menu-item");
 items.forEach((item, i) => item.style.setProperty("--i", i));
 let current = 0;
+// A row may carry a second, smaller action beside it (delete a profile): → reaches it, ← comes back.
+const sideOf = (item) => item?.parentElement?.classList.contains("menu-row") ? item.parentElement.querySelector(".menu-side") : null;
+function toSide(on) {
+  const side = sideOf(items[current]);
+  if (!side) return false;
+  side.classList.toggle("is-current", on);
+  items[current].classList.toggle("is-current", !on);
+  (on ? side : items[current]).focus({ preventScroll: true });
+  if (on) sound("select", 0.55);
+  return true;
+}
 function select(index, { silent = false, focus = true } = {}) {
+  $$(".menu-side.is-current").forEach((side) => side.classList.remove("is-current"));
   const next = (index + items.length) % items.length;
   if (next !== current && !silent) sound("select", 0.55);
   current = next;
@@ -178,7 +190,18 @@ function showMenu(crumb, entries, back, focusIndex = 0) {
       hint.textContent = text;
       button.append(hint);
     }
-    return button;
+    if (!entry.side) return button;
+    const row = document.createElement("div");
+    row.className = "menu-row";
+    const side = document.createElement("button");
+    side.type = "button";
+    side.className = "menu-side";
+    side.textContent = entry.side.label;
+    side.setAttribute("aria-label", `${entry.side.label} · ${entry.label}`);
+    side.addEventListener("click", (e) => { e.stopPropagation(); entry.side.run(); });
+    side.addEventListener("pointerenter", () => { select(entries.indexOf(entry), { focus: false }); toSide(true); });
+    row.append(button, side);
+    return row;
   }));
   items = $$(".menu-item", nav);
   bindItems();
@@ -207,6 +230,8 @@ function profilesMenu(focus = 0) {
         hint: lines.length ? "" : "Libre : commencez une campagne ou un voyage.",
         save: lines.map(([m, d]) => `${MODES[m].name} : ${d.text}`).join("\n"),
         run: () => { sound("unlock", 0.5); profileMenu(p); },
+        // Deleting is chosen where the profile is chosen, then confirmed on its own screen.
+        side: lines.length ? { label: "Supprimer", run: () => { sound("cancel", 0.5); deleteMenu(p); } } : undefined,
       };
     }),
     back(),
@@ -224,8 +249,6 @@ function profileMenu(profile, focus = 0) {
       else modeMenu(profile, mode, saves[mode]);
     },
   }));
-  if (Object.values(saves).some((s) => s.status !== "empty"))
-    entries.push({ label: "Supprimer le profil", hint: "Efface sa campagne et son voyage.", danger: true, run: () => deleteMenu(profile) });
   entries.push(back());
   showMenu(`Profil ${profile}`, entries, () => profilesMenu(profile - 1), focus);
 }
@@ -251,7 +274,7 @@ function deleteMenu(profile) {
     { label: "Supprimer définitivement", hint: "Sa campagne et son voyage seront effacés. Les autres profils ne changent pas.", danger: true,
       run: () => { clearProfile(profile); sound("cancel", 0.7); announce(`Profil ${profile} supprimé.`); profilesMenu(profile - 1); } },
     back("Annuler"),
-  ], () => profileMenu(profile), 1);
+  ], () => profilesMenu(profile - 1), 1);
 }
 function announce(text) { $("[data-announcer]").textContent = text; }
 
@@ -558,9 +581,12 @@ function act(action, source) {
     } else if (action === "confirm" && source === "gamepad") (el ?? list[0])?.click();
     return;
   }
+  const onSide = document.activeElement?.classList.contains("menu-side");
+  if (action === "right" && !onSide && toSide(true)) return;
+  if (action === "left" && onSide) { toSide(false); return; }
   if (action === "down" || action === "right") select(current + 1);
   else if (action === "up" || action === "left") select(current - 1);
-  else if (action === "confirm") items[current].click();
+  else if (action === "confirm") (onSide ? document.activeElement : items[current]).click();
   else if (action === "cancel" && menuBack) { sound("cancel", 0.5); menuBack(); }
   else if (action === "menu") activate("options");
 }
