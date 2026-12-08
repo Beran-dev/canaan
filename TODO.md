@@ -14,6 +14,15 @@ Référence d’état : plans/etat_actuel.md. Les listes anciennes de plans/refo
 - [x] Échap ouvre les Paramètres ; « Sauvegarder et quitter » en partie (4 décembre).
 - [x] « Protégé » réservé au bouclier d’un membre ; pour les lieux : entrée libre, danger écarté, groupe à l’abri (4 décembre).
 - [x] Lieux plus lisibles sur les plateaux larges : tailles de texte, gains en ligne, illustration sous les sceaux (4 décembre).
+- [x] Pouvoirs lisibles sans description : A (pastilles) et runes ivoire appliqués le 7 décembre ; liseré du meilleur domaine refusé.
+- [x] Table de jeu (zones autour de la main), choix de cartes en éventail sans pages, suppression de profil depuis la liste des profils (8 décembre, non commité).
+- [x] Un seul menu d’accueil : la version Windows (Electron) ouvre le lanceur avec ses profils ; le menu interne du jeu renvoie au lanceur (8 décembre, non commité).
+- [ ] Version Windows : essayer le paquet Electron (Electron absent de ce poste) et mettre à jour les scripts Playwright qui attendent l’ancien menu interne (desktop-smoke, testers-release…).
+- [ ] Sauvegardes : exporter une campagne sans pouvoir l’importer ; archives d’anciennes versions des règles jamais visibles ni effacées avec le profil.
+- [x] Campagne : choisir la confrontation sur la carte peinte (emplacements confirmés le 8 décembre, non commité).
+- [x] Animations du plateau (jauges, lieu accompli, opposition qui s’efface, récompenses qui volent, vivres) et caravanes en images (8 décembre, non commité).
+- [x] Barre du haut (Menu, Trajet, héros), écrans caravane/héros, survol seul à la souris, pioche dans le désordre, journal à droite (8 décembre au soir, non commité).
+- [x] Lieux en scène : les 15 décors de l’utilisateur (Annexes/decors-scenes) sont le fond du plateau de chaque région, voyage et campagne ; lieux grisés tant qu’ils ne sont pas gagnés (8 décembre, non commité). Reste : avis de l’utilisateur en partie réelle, emplacements peints fixes de la maquette non repris (les fiches gardent leur grille).
 - [x] Équilibrer l’espace de la tablette du principal, de l’antagoniste et des ressources (4 décembre 2026).
 - [x] Lieu obligatoire pour le principal : refusé par l’utilisateur le 4 décembre 2026. Les préparatifs restent facultatifs et l’équilibre voulu par l’auteur est conservé ; seul le lien principal–lieux est affiché.
 - [ ] Idée pour plus tard (utilisateur, 4 décembre) : distinguer des types d’attaque, par exemple à distance (arc) ou par surprise (dague et masque), en s’appuyant sur les dessins en réserve (lance, épée seule).
