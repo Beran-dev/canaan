@@ -124,26 +124,39 @@ export function CampaignStop(state, { busy, onActivity, onLeave, onMenu, onRetry
 
 export function ConfrontationChoice(state, { onChoose, onMenu, onExport }) {
   const completed = state.campaign.confrontations;
-  const el = html(`<main class="campaign-screen campaign-stop"><p class="eyebrow">Depuis le refuge de Tazir · ${completed.length}/5 confrontations accomplies</p><h1>Choisissez votre prochaine route</h1><p>Les guides connaissent cinq destinations. Chacune est accessible sans la récompense d’une autre et ne pourra être accomplie qu’une fois. Choisissez-la sur la carte.</p><div class="campaign-destinations"></div><div class="dialog-actions"><button class="secondary-button" data-export>Exporter la campagne</button><button class="secondary-button" data-menu>Menu</button></div></main>`);
+  const el = html(`<main class="campaign-screen campaign-stop confrontation-choice"><p class="eyebrow">Depuis le refuge de Tazir · ${completed.length}/5 confrontations accomplies</p><h1>Choisissez votre prochaine route</h1><p>Les guides connaissent cinq destinations. Chacune est accessible sans la récompense d’une autre et ne pourra être accomplie qu’une fois. Choisissez-la sur la carte.</p><div class="campaign-destinations"></div><div class="dialog-actions"><button class="secondary-button" data-export>Exporter la campagne</button><button class="secondary-button" data-menu>Menu</button></div></main>`);
   const clean = { ...state, region: { ...state.region, preparations: [] } };
   for (const c of CAMPAIGN_CONFRONTATIONS) {
     const r = CAMPAIGN_REGIONS[c.id], done = completed.includes(c.id);
     const condition = { ...r.main.condition, amount: r.main.condition.amount + CAMPAIGN_DIFFICULTIES[state.campaign.difficulty].threshold };
-    const card = html(`<article data-confrontation="${c.id}"><h2>${esc(c.name)}</h2><dl class="confrontation-summary"><dt>Seuil</dt><dd>${esc(conditionText(condition))}</dd><dt>Danger</dt><dd>${esc(mainDangerSummary(clean, r.main))}</dd><dt>Acquis</dt><dd>${esc(r.main.rewardLabel)}</dd></dl><details><summary>Lieu et opposition</summary><p>${esc(c.purpose)}</p><p>${esc(campaignAntagonistTitle(state, r))} · ${esc(r.antagonist.threatLabel)}</p></details>${done ? '<strong>Accomplie</strong>' : `<button class="primary-button" aria-label="Prendre la route vers ${esc(c.name)}" data-choose-confrontation="${c.id}">Prendre cette route</button>`}</article>`);
+    const card = html(`<article data-confrontation="${c.id}"${done ? ' class="is-done"' : ""}><h2><button type="button" class="confrontation-toggle" aria-expanded="false">${esc(c.name)}${done ? '<small>✓ Accomplie</small>' : ""}</button></h2><dl class="confrontation-summary"><dt>Seuil</dt><dd>${esc(conditionText(condition))}</dd><dt>Danger</dt><dd>${esc(mainDangerSummary(clean, r.main))}</dd><dt>Acquis</dt><dd>${esc(r.main.rewardLabel)}</dd></dl><details><summary>Lieu et opposition</summary><p>${esc(c.purpose)}</p><p>${esc(campaignAntagonistTitle(state, r))} · ${esc(r.antagonist.threatLabel)}</p></details>${done ? '<strong>Accomplie</strong>' : `<button class="primary-button" aria-label="Prendre la route vers ${esc(c.name)}" data-choose-confrontation="${c.id}">Prendre cette route</button>`}</article>`);
     card.querySelector('[data-choose-confrontation]')?.addEventListener('click', () => onChoose(c.id));
     el.querySelector('.campaign-destinations').append(card);
   }
-  // The map comes first: a diamond lifts its card below and puts the road's button in reach.
+  // The map and the destinations side by side: one destination open at a time (an accordion),
+  // chosen on the map or by its name; the road's button is then in reach. Nothing to scroll on a PC.
   const cards = el.querySelector('.campaign-destinations');
-  const show = (id) => {
-    cards.querySelectorAll('article.is-selected').forEach((a) => a.classList.remove('is-selected'));
+  const show = (id, focus = true) => {
+    for (const a of cards.querySelectorAll('article')) {
+      const on = a.dataset.confrontation === id;
+      a.classList.toggle('is-selected', on);
+      a.querySelector('.confrontation-toggle').setAttribute('aria-expanded', String(on));
+    }
     const card = cards.querySelector(`[data-confrontation="${id}"]`);
-    card?.classList.add('is-selected');
+    map.querySelectorAll('.campaign-site.is-picked').forEach((n) => n.classList.remove('is-picked'));
+    map.querySelector(`[data-site="${id}"]`)?.classList.add('is-picked');
+    if (!focus) return;
     card?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    card?.querySelector('[data-choose-confrontation]')?.focus({ preventScroll: true });
+    (card?.querySelector('[data-choose-confrontation]') ?? card?.querySelector('.confrontation-toggle'))?.focus({ preventScroll: true });
   };
-  const map = CampaignMap(state, { onPick: show });
-  cards.before(map);
+  const map = CampaignMap(state, { onPick: (id) => show(id) });
+  const layout = html('<div class="confrontation-layout"></div>');
+  cards.before(layout);
+  layout.append(map, cards);
+  for (const card of cards.querySelectorAll('article'))
+    card.querySelector('.confrontation-toggle').onclick = () => show(card.dataset.confrontation);
+  const first = CAMPAIGN_CONFRONTATIONS.find((c) => !completed.includes(c.id)) ?? CAMPAIGN_CONFRONTATIONS[0];
+  show(first.id, false);
   for (const card of cards.querySelectorAll('article')) {
     const site = map.querySelector(`[data-site="${card.dataset.confrontation}"]`);
     card.addEventListener('pointerenter', () => site?.classList.add('is-hovered'));
