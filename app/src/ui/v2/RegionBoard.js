@@ -12,6 +12,8 @@ import { approachSignals, threatSignals, DANGER_TARGETS } from "./ObjectiveSigna
 import { RewardIcons } from "./RewardIcons.js";
 import { fitPlaceArt } from "./placeArt.js";
 import { objectiveThresholds } from "./ObjectiveThresholds.js";
+// A mouse (or pen) can pass over things; a finger cannot.
+const canHover = () => globalThis.matchMedia?.("(hover: hover) and (pointer: fine)").matches ?? true;
 export function RegionBoard(
   s,
   engine,
@@ -218,7 +220,9 @@ export function RegionBoard(
     name.textContent = objectiveName(s.region, o);
     heading.replaceChildren(name);
     objective.append(objectivePreview(s, o, name));
-    name.onclick = event => { event.stopPropagation(); onDetails(o); };
+    // With a mouse, passing over the name shows everything: no second sheet to open.
+    // On a touch screen (no hover), a tap on the name or on « i » opens the sheet.
+    name.onclick = event => { event.stopPropagation(); if (!canHover()) onDetails(o); };
     objective.querySelector("[data-info]").onclick = () => onDetails(o);
     objective.querySelector(".objective-target").onclick = () => onAssign(o.id);
     objective

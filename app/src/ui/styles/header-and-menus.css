@@ -107,6 +107,12 @@
 .campaign-route li.is-done .campaign-route-mark { background: #b8904c; color: #fff6dc; border-color: #b8904c; }
 .campaign-route li.is-current .campaign-route-mark { background: #e7bf63; color: #3d2a0f; border-color: #8a5a1f; }
 
+/* ---------- Places: with a mouse the name's hover says everything; « i » only for touch ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .v2-shell .v2-objective-info { display: none; }
+  .v2-shell .objective-name-details { cursor: help; }
+}
+
 /* ---------- Caravan and hero screens: back and continue side by side at the bottom ---------- */
 .caravan-select-footer, .hero-selection-footer { display: flex; align-items: center; gap: 20px; }
 .caravan-select-footer > p, .hero-selection-footer > p { flex: 1; margin: 0; text-align: center; }

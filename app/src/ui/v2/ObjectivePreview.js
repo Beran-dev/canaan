@@ -26,9 +26,12 @@ export function objectivePreview(state, objective, anchor) {
   anchor.setAttribute("aria-describedby", preview.id);
   let timer;
   const hide = () => { clearTimeout(timer); if (preview.isConnected) preview.hidePopover(); };
+  // Kept while the pointer is on the name or the bubble, or while the keyboard focus is on the name;
+  // a focus left by a click (or given back when a sheet closes) does not hold it open.
+  const held = () => preview.matches(":hover") || anchor.matches(":hover") || anchor.matches(":focus-visible");
   const deferHide = () => {
     clearTimeout(timer);
-    timer = setTimeout(() => { if (!preview.matches(":hover") && document.activeElement !== anchor) hide(); }, 140);
+    timer = setTimeout(() => { if (!held()) hide(); }, 140);
   };
   const show = () => {
     clearTimeout(timer);
@@ -39,7 +42,8 @@ export function objectivePreview(state, objective, anchor) {
     preview.style.left = Math.max(8, Math.min(innerWidth - box.width - 8, r.left + r.width / 2 - box.width / 2)) + "px";
     preview.style.top = Math.max(8, Math.min(innerHeight - box.height - 8, r.top > box.height + 16 ? r.top - box.height - 10 : r.bottom + 10)) + "px";
   };
-  anchor.onmouseenter = anchor.onfocus = show;
+  anchor.onmouseenter = show;
+  anchor.onfocus = () => { if (anchor.matches(":focus-visible")) show(); };
   anchor.onmouseleave = anchor.onblur = deferHide;
   preview.onmouseenter = () => clearTimeout(timer);
   preview.onmouseleave = deferHide;
