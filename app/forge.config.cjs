@@ -19,6 +19,8 @@ module.exports = {
     // Only ship the runtime, never fixtures, reports or development tools.
     ignore: (name) =>
       name !== "" &&
+      name !== "/launcher" &&
+      !require("./desktop/paths.cjs").LAUNCHER.some((file) => name === "/" + file) &&
       !["/package.json", "/index.html", "/desktop", "/src", "/public"].some(
         (entry) => name === entry || name.startsWith(entry + "/"),
       ),

@@ -24,7 +24,8 @@ function openWindow() {
     const target = new URL(url);
     if (target.protocol !== "canaan:" || target.host !== "game") event.preventDefault();
   });
-  window.loadURL("canaan://game/?engine=v2").catch((error) => {
+  // Same home screen as start-canaan.bat: profiles, mode, resume or new game.
+  window.loadURL("canaan://game/launcher/index.html").catch((error) => {
     dialog.showErrorBox("Impossible de lancer Canaan", error.message);
     app.quit();
   });

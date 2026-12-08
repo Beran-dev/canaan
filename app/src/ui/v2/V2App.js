@@ -684,6 +684,14 @@ export class V2App {
     this.noticeTimer = setTimeout(() => el.remove(), 4000);
   }
   renderMenu() {
+    // Inside the home screen (launcher), its menu is the only one: profiles, mode, saves.
+    const launcher = launcherHost();
+    if (launcher?.home) {
+      this.cancel();
+      this.audio.setMenu(false);
+      launcher.home();
+      return;
+    }
     this.root.className = "screen-menu";
     if (this.mode === "campaign") {
       this.root.replaceChildren(CampaignMenu({ saved: this.savedRun, summaryState: this.savedCampaignState, problem: this.saveProblem,
