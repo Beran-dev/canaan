@@ -39,7 +39,7 @@ export function offerHeroDamage(ctx, e) {
   const distribution = h.distribution?.turn === s.turn && h.distribution.objectiveId === group.id ? h.distribution : null;
   const candidates = distribution ? group.attached.filter(c => c.hp > 0 && !distribution.used.includes(c.id)) : hero.id !== e.cardId && h.sharedTurn !== s.turn ? [hero] : [];
   if (!candidates.length) return false;
-  const options = candidates.map(c => ({ id: c.id, cardId: c.id, label: `${c.name} · reçoit 1 blessure · ${c.hp} PV${c.hp === 1 && !c.shield ? " · KO" : ""}${c.id === hero.id && c.hp === 1 && !c.shield ? " : échec de la tentative" : ""}`, actionLabel: "Recevoir la blessure", effects: [{ type: "hero-route-hit", hit: e, cardId: c.id, distributed: !!distribution }] }));
+  const options = candidates.map(c => ({ id: c.id, cardId: c.id, label: `${c.name} · reçoit 1 blessure · ${c.hp} PV${c.hp === 1 && !c.shield ? " · KO" : ""}${c.id === hero.id && c.hp === 1 && !c.shield ? " : échec, chapitre perdu" : ""}`, actionLabel: "Recevoir la blessure", effects: [{ type: "hero-route-hit", hit: e, cardId: c.id, distributed: !!distribution }] }));
   if (!options.some(o => o.id === e.cardId)) options.push({ id: "keep", cardId: e.cardId, label: "Conserver la cible initiale", actionLabel: "Conserver la cible initiale", effects: [{ ...e, heroRouted: true }] });
   ctx.prepend([{ type: "choose", forceChoice: true, title: "Partager le fardeau · choisir qui reçoit la blessure", options }]);
   return true;

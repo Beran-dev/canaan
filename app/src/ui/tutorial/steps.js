@@ -16,6 +16,7 @@ export const TUTORIAL_STEPS = Object.freeze([
   { id: "final", anchor: ".board-slot", title: "Attention : une affectation est définitive", warning: true },
   { id: "resources", anchor: ".v2-resources-values", title: "Vivres et commandement" },
   { id: "powers", anchor: ".hand-card.power-card", title: "Les pouvoirs", optional: "power" },
+  { id: "hero", anchor: ".hero-chip", title: "Votre héros", optional: "hero" },
   { id: "details", anchor: ".board-slot", title: "Tout est consultable" },
   { id: "end", anchor: ".end-turn", title: "Finir le tour", waits: "endTurn" },
   { id: "done", anchor: ".game-header nav", title: "Bon voyage" },
@@ -46,6 +47,8 @@ export function stepText(id, bindings, context) {
       return "Les pouvoirs coûtent du commandement. Pouvoir ciblé : " +
         (mouse ? "clic puis objectif, ou glisser-déposer. " : said("choisissez-le avec {confirm} puis un objectif. ", bindings, context)) +
         "Pouvoir global : " + globalPowerHint(bindings, context).replace(/^./, (c) => c.toLowerCase()) + ".";
+    case "hero":
+      return "Votre héros voyage avec la caravane. S’il tombe à 0 PV, le chapitre est perdu et se recommence depuis son début. Son portrait, en haut, montre ses PV et ouvre ses talents : un passif toujours actif, et un actif utilisable une fois par région.";
     case "details":
       return mouse
         ? "Survolez un membre pour voir ses domaines et ses PV. Le nom d’un objectif ouvre sa fiche (seuils, récompenses, dangers) ; un membre déjà affecté s’ouvre d’un clic. Les piles et le journal se lisent à droite."
@@ -65,7 +68,7 @@ export function stepText(id, bindings, context) {
 
 /**
  * What the board shows now, read by the tutorial to move on by itself.
- * @typedef {{ selected: "member"|"power"|null, attached: number, turn: number, hasPower: boolean }} Snapshot
+ * @typedef {{ selected: "member"|"power"|null, attached: number, turn: number, hasPower: boolean, hasHero?: boolean }} Snapshot
  */
 
 /** Index of the step to show after `index`, given the board now and when the step began. */
@@ -85,7 +88,7 @@ export function nextIndex(index, now) {
   const id = TUTORIAL_STEPS[index]?.id;
   // Read without playing: the selection steps are skipped, never the warning that follows them.
   let next = id === "hand" || id === "target" ? indexOf("final") : index + 1;
-  while (TUTORIAL_STEPS[next]?.optional === "power" && !now.hasPower) next++;
+  while (skipped(TUTORIAL_STEPS[next], now)) next++;
   return next;
 }
 
@@ -103,6 +106,11 @@ export function backIndex(history, now) {
     return index;
   }
   return -1;
+}
+
+/** An optional step that does not apply now: no power in hand, or no hero (outside a campaign). */
+function skipped(step, now) {
+  return (step?.optional === "power" && !now.hasPower) || (step?.optional === "hero" && !now.hasHero);
 }
 
 export function indexOf(id) {

@@ -676,7 +676,8 @@ export class V2App {
   rules() {
     if (this.mode === "campaign") {
       this.textDialog("campaign-rules", "Campagne · règles de cette tranche", [
-        "Votre héros est un membre du paquet, choisi au départ en plus de la bannière. À 0 PV après protections : échec immédiat, sans soin ni gain ultérieur. Réessai au début du chapitre avec même héros, bannière et graine.",
+        "Votre héros est un membre du paquet, choisi au départ en plus de la bannière. S’il tombe à 0 PV (après protections), le chapitre est perdu aussitôt, sans soin ni gain. Vous pouvez alors recommencer ce chapitre depuis son début, avec le même héros, la même bannière et la même graine ; les chapitres déjà gagnés restent acquis.",
+        "Le héros a un passif, toujours actif, et un actif, utilisable une fois par région : cliquez sur son portrait en haut de l’écran.",
         "Affectations irréversibles. Quatre secondaires au maximum et un antagoniste distinct, facultatif. Les réussites se résolvent de gauche à droite avant la vérification du principal. La victoire annule les dangers restants.",
         "L’antagoniste actif blesse le plus robuste du principal à chaque tour sans départ. Sa neutralisation annule ses prochains effets ; il ne suit pas la caravane hors de la région. Les autres dangers ne touchent que des groupes engagés.",
         "Sans vivres : 1, puis 2, puis 4 victimes vivantes tirées au sort, une blessure chacune puis défausse. À 0 PV, épuisement et XP remise à zéro. Les équipements et la rareté sont conservés. Le compteur de famine repart au changement de chapitre.",

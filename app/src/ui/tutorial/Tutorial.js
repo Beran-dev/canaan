@@ -66,6 +66,7 @@ export class Tutorial {
       attached: (state.objectives ?? []).reduce((sum, o) => sum + o.attached.length, 0),
       turn: state.turn,
       hasPower: Boolean(state.zones?.hand?.some((c) => c.type === "power")),
+      hasHero: Boolean(state.campaign?.heroes?.id),
     };
   }
 

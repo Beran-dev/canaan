@@ -117,7 +117,7 @@ export class RegionEffects {
         await wait(matchMedia('(prefers-reduced-motion: reduce)').matches ? 160 : 480);
         return;
       }
-      const text = e.type === "turn-started" ? `Tour ${e.turn} : renouvellement de la main.` : e.type === "shuffle" ? "La défausse reforme la pioche." : e.type === "defeat" ? e.reason === "hero-dead" ? "Le héros est tombé. La tentative se termine." : "La caravane ne peut plus poursuivre." : eventText(e, ctx.before);
+      const text = e.type === "turn-started" ? `Tour ${e.turn} : renouvellement de la main.` : e.type === "shuffle" ? "La défausse reforme la pioche." : e.type === "defeat" ? e.reason === "hero-dead" ? "Le héros est tombé : le chapitre est perdu." : "La caravane ne peut plus poursuivre." : eventText(e, ctx.before);
       if (!text) {
         await wait(["draw", "discard"].includes(e.type) ? 90 : 10);
         return;
@@ -160,7 +160,7 @@ export class RegionEffects {
         "campaign-promoted": "Promotion",
         "turn-started": `Tour ${e.turn}`,
         shuffle: "Pioche reformée",
-        defeat: "La tentative se termine",
+        defeat: ctx.before?.campaign ? "Le chapitre est perdu" : "Le voyage s’arrête",
       };
       const antagonist = e.type === "objective-completed" && ctx.before.objectives.find(o => o.id === e.objectiveId && o.kind === "antagonist");
       const subtitle = antagonist ? `${antagonist.title} : sa menace cesse.` : text;

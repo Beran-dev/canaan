@@ -64,11 +64,11 @@ export function CampaignStop(state, { busy, onActivity, onLeave, onMenu, onRetry
   const fixedIndex = CAMPAIGN_CHAPTERS.indexOf(state.region.id);
   const nextId = fixedIndex >= 0 ? CAMPAIGN_CHAPTERS[fixedIndex + 1] : state.campaign.confrontations.length === 5 ? CAMPAIGN_RETURN_PATH[CAMPAIGN_RETURN_PATH.indexOf(state.region.id) + 1] : null; const next = CAMPAIGN_REGIONS[nextId];
   const el = html(`<main class="campaign-screen campaign-stop${camp ? " campaign-halt" : ""}">
-    <p class="eyebrow">${camp ? "Campagne" : lost ? "Campagne · tentative terminée" : "Campagne · victoire"}</p>
+    <p class="eyebrow">${camp ? "Campagne" : lost ? "Campagne · chapitre perdu" : "Campagne · victoire"}</p>
     <h1>${esc(camp ? "Halte" : lost ? state.defeatReason === "hero-dead" ? `${heroDefinition(state)?.name ?? "Le héros"} est tombé` : "La caravane ne peut plus continuer" : "Canaan est libre")}</h1>
     ${camp ? `<p class="halt-next">Prochaine étape · ${esc(next?.name ?? "Choix d’une confrontation")}</p>` : ""}
     ${lost
-      ? "<p>Vous pouvez reprendre le chapitre avec le même héros, sa caravane et sa graine de départ. Les gains et pertes de cette tentative seront annulés.</p>"
+      ? "<p>Vous pouvez reprendre le chapitre avec le même héros, sa caravane et sa graine de départ. Les gains et pertes de cet essai seront annulés.</p>"
       : `<aside class="journey-story campaign-chapter-ending story-unfurl" aria-label="Fin du chapitre"><p>${esc(region.ending)}</p></aside>`}
     ${camp ? `<section class="halt-activity-panel"><h2>Une activité au choix</h2><p>Les membres épuisés reviennent à 1 PV.</p><div class="campaign-activities"><button data-activity="forage">Fourrager<small>+3 vivres</small><span>Réserve limitée à ${state.config.suppliesCap}</span></button><button data-activity="heal">Soigner<small>4 soins à répartir</small><span>Maximum 2 par membre</span></button><button data-activity="train">Entraîner<small>+1 XP par membre</small><span>Pour les non-épuisés à l’arrivée</span></button></div><p role="status">${state.campaign.halt.activity ? "Activité choisie · " + ({ forage: "Fourrager", heal: "Soigner", train: "Entraîner" }[state.campaign.halt.activity]) : "Choisissez une activité pour repartir."}</p></section>` : ""}
     <p class="campaign-summary">${state.resources.supplies}/${state.config.suppliesCap} vivres · ${state.campaign.totalTurns + (lost ? state.turn : 0)} tours · ${state.campaign.completed.length}/${campaignPlayableCount()} chapitres franchis · ${state.campaign.confrontations.length}/5 confrontations</p>
