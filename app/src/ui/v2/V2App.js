@@ -1074,12 +1074,11 @@ export class V2App {
         onPressure: () => this.textDialog("pressure", "Dangers de la région", pressureLines(s)),
         onEnd: () => this.endTurn(),
         onZone: (zone) => this.list(zone),
-        onLog: () =>
-          this.textDialog(
-            "log",
-            "Journal du voyage",
-            journalLines(s, Infinity),
-          ),
+        onLog: () => {
+          this.textDialog("log", "Journal du voyage", journalLines(s, Infinity));
+          // The journal opens as a panel along the right edge, beside its tab, not in the middle.
+          this.dialog.element.firstElementChild?.classList.add("journal-sheet");
+        },
       }),
     );
     // The title is no longer a way out: leaving goes through Menu › Sauvegarder et quitter.

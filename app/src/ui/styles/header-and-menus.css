@@ -110,6 +110,18 @@
 /* ---------- Draw pile ---------- */
 .zone-note { margin: -4px 0 12px; font-size: 12px; font-style: italic; opacity: .8; }
 
+/* ---------- Journal: a panel along the right edge, beside its tab ---------- */
+.game-dialog:has(> .journal-sheet) {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(440px, 92vw);
+  overflow-y: auto;
+  animation: journal-slide .28s ease-out;
+}
+@keyframes journal-slide { from { translate: 40px 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .game-dialog:has(> .journal-sheet) { animation: none; } }
+
 /* ---------- Places: with a mouse the name's hover says everything; « i » only for touch ---------- */
 @media (hover: hover) and (pointer: fine) {
   .v2-shell .v2-objective-info { display: none; }
