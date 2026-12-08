@@ -1,0 +1,109 @@
+/* In-game top bar (HeaderTools.js): the road as a row of stops, the hero's portrait,
+   one Menu button; the Menu sheet; the hero sheet; the campaign road; the journal panel;
+   the caravan and hero screens' buttons side by side at the bottom. */
+
+/* ---------- Top bar ---------- */
+.v2-shell .game-header nav { display: flex; align-items: center; gap: 10px; }
+.v2-shell .game-header .header-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+}
+.route-stops { display: inline-flex; align-items: center; gap: 4px; }
+.route-stops i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #c9a463aa;
+  background: transparent;
+}
+.route-stops i.is-done { background: #c9a463; border-color: #c9a463; }
+.route-stops i.is-current { width: 12px; height: 12px; background: #f4d58d; border-color: #fff3cf; box-shadow: 0 0 8px #f4d58d99; }
+.route-text { display: grid; line-height: 1.05; text-align: left; }
+.route-text small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+
+.v2-shell .game-header .header-menu {
+  padding: 7px 16px;
+  border: 1px solid #c9a46399;
+  border-radius: 6px;
+  letter-spacing: .06em;
+}
+.v2-shell .game-header .header-menu::before { content: "☰"; margin-right: 8px; }
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 3px 3px;
+  border: 1px solid #c9a46399;
+  border-radius: 999px;
+  background: #2a1f1499;
+  color: #f2e2bb;
+  font: inherit;
+  cursor: pointer;
+}
+.hero-chip:hover:not(:disabled) { background: #4a3923; }
+.hero-chip img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 1px solid #e3c27f; }
+.hero-chip-text { display: grid; line-height: 1.05; text-align: left; }
+.hero-chip-text b { font-weight: 600; font-size: 14px; }
+.hero-chip-text small { font-size: 11px; opacity: .85; }
+.hero-chip-active {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: #e7bf63;
+  color: #3d2a0f;
+}
+.hero-chip.is-used .hero-chip-active { background: #5c4a35; color: #d8c49c; }
+
+@media (max-width: 1000px) {
+  .route-stops { display: none; }
+  .hero-chip-active { display: none; }
+}
+
+/* ---------- Menu ---------- */
+.game-menu { text-align: center; }
+.game-menu h2 { margin-top: 0; }
+.game-menu-note { margin: 0 0 18px; font-size: 13px; opacity: .8; }
+.game-menu-actions { display: grid; gap: 10px; width: min(100%, 340px); margin: 0 auto; }
+.game-menu-actions .settings-button { width: 100%; min-height: 44px; font-size: 16px; }
+
+/* ---------- Hero sheet ---------- */
+.hero-sheet-heading { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+.hero-sheet-heading img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 2px solid #b8904c; box-shadow: 0 4px 10px #0005; }
+.hero-sheet-heading h2 { margin: 0; }
+.hero-sheet-heading .eyebrow { margin: 0; }
+.hero-sheet-talent { margin: 2px 0 6px; font-style: italic; }
+.hero-sheet-hp { margin: 0; font-weight: 700; }
+.hero-sheet-hp small { display: block; font-weight: 400; font-size: 12px; opacity: .8; }
+.hero-sheet-hp.is-low { color: #9b2c1b; }
+.hero-sheet-talents { display: grid; gap: 12px; margin-bottom: 12px; }
+.hero-sheet-talents > div { padding: 10px 12px; border: 1px solid #a27b4366; border-radius: 6px; background: #fff6e033; }
+.hero-sheet-talents h3 { margin: 0 0 4px; font-size: 15px; }
+.hero-sheet-talents h3 small { font-weight: 400; font-size: 11px; letter-spacing: .04em; opacity: .8; margin-left: 6px; }
+.hero-sheet-talents p { margin: 0; line-height: 1.4; }
+.hero-sheet-talents .is-used { opacity: .7; }
+.hero-sheet-talents .is-ready { border-color: #b8904c; box-shadow: inset 0 0 0 1px #e7bf6355; }
+
+/* ---------- Campaign road ---------- */
+.campaign-route { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 4px; }
+.campaign-route li { display: flex; align-items: center; gap: 10px; padding: 4px 6px; border-radius: 6px; opacity: .7; }
+.campaign-route li small { display: block; font-size: 11px; opacity: .8; }
+.campaign-route li.is-done { opacity: .85; }
+.campaign-route li.is-current { opacity: 1; background: #e7bf6333; font-weight: 700; }
+.campaign-route-mark {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #a27b43;
+  font-size: 12px;
+}
+.campaign-route li.is-done .campaign-route-mark { background: #b8904c; color: #fff6dc; border-color: #b8904c; }
+.campaign-route li.is-current .campaign-route-mark { background: #e7bf63; color: #3d2a0f; border-color: #8a5a1f; }
+

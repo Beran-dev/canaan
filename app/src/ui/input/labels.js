@@ -108,6 +108,6 @@ export function rulesControlsText(bindings, context) {
     "Glissez un membre sur un objectif, ou sélectionnez-le puis cliquez sur cet objectif. Pour un pouvoir ciblé : clic puis objectif, ou glisser-déposer. Pour un pouvoir global : double-clic ou dépôt sur le plateau. " +
       controlText("{cancel} annule la sélection ou le déplacement en cours, jamais une affectation validée.", bindings, keyboard),
     controlText("Au clavier : {move} pour se déplacer, {confirm} pour choisir un membre puis son objectif, ou pour jouer un pouvoir global ; {cancel} pour annuler, {details} pour les détails, {zones} pour passer de la main au plateau et aux réserves, {menu} pour les paramètres. Les touches 1 à 9 ciblent directement un objectif.", bindings, keyboard),
-    controlText("À la manette : {move} pour se déplacer, {confirm} pour valider, {cancel} pour annuler, {details} pour les détails, {zones} pour changer de zone, {menu} pour les paramètres. Les commandes se modifient dans Paramètres › Contrôles.", bindings, pad),
+    controlText("À la manette : {move} pour se déplacer, {confirm} pour valider, {cancel} pour annuler, {details} pour les détails, {zones} pour changer de zone, {menu} pour le menu. Les commandes se modifient dans Menu › Options › Commandes.", bindings, pad),
   ];
 }

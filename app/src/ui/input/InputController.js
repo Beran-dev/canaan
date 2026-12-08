@@ -334,7 +334,7 @@ export class InputController {
 
   menu() {
     const open = document.querySelector("dialog[open]");
-    if (open?.querySelector(".controls-panel, .volume-control")) { this.cancel(); return; }
+    if (open?.querySelector(".controls-panel, .volume-control, .game-menu, .settings-sheet")) { this.cancel(); return; }
     const settings = [...this.root.querySelectorAll("[data-settings]")].find(visible);
     settings?.click();
   }

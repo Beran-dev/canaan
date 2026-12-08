@@ -15,7 +15,7 @@ export const ACTIONS = Object.freeze([
   { id: "details", label: "Détails", group: "Agir" },
   { id: "prevZone", label: "Zone précédente", group: "Zones" },
   { id: "nextZone", label: "Zone suivante", group: "Zones" },
-  { id: "menu", label: "Paramètres", group: "Zones" },
+  { id: "menu", label: "Menu", group: "Zones" },
 ]);
 export const ACTION_IDS = ACTIONS.map((a) => a.id);
 export const SLOTS = Object.freeze(["key1", "key2", "pad"]);

@@ -46,11 +46,12 @@ import { RegionEffects } from "./RegionEffects.js";
 import { AssignmentMotion, canOverlapAssignment } from "./AssignmentMotion.js";
 import { gaugeValue, fillGauge } from "./BoardMotion.js";
 import { regionScene } from "./regionScenes.js";
+import { routeProgress, heroChip, CampaignRoute, GameMenu } from "./HeaderTools.js";
 import { presentationPlan, holdCampaignBoard } from "./PresentationPlan.js";
 import { TargetPreview } from "./TargetPreview.js";
 import { minimumPowerCost } from "../../domain/v2/modifiers.js";
 import { TacticalChoices } from "./TacticalChoices.js";
-import { illustrationUrl, objectiveIllustrationKey } from "../../infrastructure/illustrations.js";
+import { illustrationUrl, objectiveIllustrationKey, cardIllustrationKey } from "../../infrastructure/illustrations.js";
 import { pressureLines, nextPressure } from "./pressure.js";
 import { symbolsLegend } from "./symbols.js";
 import {
@@ -171,7 +172,7 @@ export class V2App {
         // where the game can be saved and left. The gamepad's Back keeps only the first role.
         if (!this.selected && !e.canaanSynthetic && !e.defaultPrevented) {
           e.preventDefault();
-          this.settings();
+          this.gameMenu();
           return;
         }
         this.selected = null;
@@ -221,8 +222,8 @@ export class V2App {
   controlHint() {
     const targets = Math.min(9, this.root.querySelectorAll(".board .objective-target").length);
     const context = controls.context();
-    if (context.mode === "mouse") return this.selected ? `Touches ${targets > 1 ? `1–${targets}` : "1"} pour cibler · Échap pour annuler` : "Échap : paramètres, sauvegarder et quitter";
-    return this.selected ? targetingHint(controls.bindings, context, targets) : browsingHint(controls.bindings, context) + (context.mode === "keyboard" ? " · Échap paramètres" : "");
+    if (context.mode === "mouse") return this.selected ? `Touches ${targets > 1 ? `1–${targets}` : "1"} pour cibler · Échap pour annuler` : "Échap : menu (règles, options, quitter)";
+    return this.selected ? targetingHint(controls.bindings, context, targets) : browsingHint(controls.bindings, context) + (context.mode === "keyboard" ? " · Échap menu" : "");
   }
   refreshControlHints() {
     const footer = this.root.querySelector("[data-target-keys]");
@@ -458,7 +459,11 @@ export class V2App {
     const s = this.session.getState(), h = heroDefinition(s);
     if (!h || this.busy) return;
     const hero = heroCard(s), group = heroGroup(s);
-    const el = html(`<section><h2>${esc(h.name)} · ${esc(h.talent)}</h2><p>Passif : ${esc(h.passive)}</p><p>Actif : ${esc(h.active)}</p><p>${s.campaign.heroes.activeUsed ? "Actif déjà utilisé dans cette région." : "Un actif disponible dans cette région."} ${hero.hp}/${hero.maxHp} PV.</p><div class="hero-active-targets"></div><div class="dialog-actions"><button class="secondary-button" data-close>Consulter le plateau</button></div></section>`);
+    const art = illustrationUrl(cardIllustrationKey(hero));
+    const used = s.campaign.heroes.activeUsed;
+    const el = html(`<section class="hero-sheet"><header class="hero-sheet-heading">${art ? `<img src="${esc(art)}" alt="" width="96" height="96">` : ""}<div><p class="eyebrow">Votre héros</p><h2>${esc(h.name)}</h2><p class="hero-sheet-talent">${esc(h.talent)}</p><p class="hero-sheet-hp${hero.hp <= 1 ? " is-low" : ""}">${hero.hp}/${hero.maxHp} PV<small>S’il tombe à 0 PV, le chapitre est perdu.</small></p></div></header>` +
+      `<div class="hero-sheet-talents"><div><h3>Passif <small>toujours actif</small></h3><p>${esc(h.passive)}</p></div><div class="${used ? "is-used" : "is-ready"}"><h3>Actif <small>une fois par région · ${used ? "déjà utilisé ici" : "disponible"}</small></h3><p>${esc(h.active)}</p></div></div>` +
+      `<div class="hero-active-targets"></div><div class="dialog-actions"><button class="secondary-button" data-close>Consulter le plateau</button></div></section>`);
     const targets = el.querySelector('.hero-active-targets');
     const validPhase = s.phase === "playing" && !s.campaign.heroes.activeUsed;
     const send = extra => this.send({ type: "HERO_ACTIVE", ...extra });
@@ -567,7 +572,6 @@ export class V2App {
       },
       onGuide: () => { this.dialog.close(); this.tutorial.replay(); },
       onClose: () => this.dialog.close(),
-      onQuit: options ? () => this.saveAndQuit() : undefined,
       info: options ? `${DIFFICULTIES[options.difficulty].label} · Graine ${options.seed}` : "",
     });
     this.dialog.open("settings", sheet);
@@ -578,6 +582,30 @@ export class V2App {
     this.saveCurrent();
     this.dialog.close();
     this.menu();
+  }
+  /** Menu, in game: rules, options, the home menu, or save and close the game itself. */
+  gameMenu() {
+    if (this.busy) return;
+    this.audio.unlock();
+    const sheet = GameMenu({
+      onRules: () => { this.dialog.close(); this.rules(); },
+      onOptions: () => { this.dialog.close(); this.settings(); },
+      onHome: () => this.saveAndQuit(),
+      onQuit: () => this.saveAndExit(),
+      onClose: () => this.dialog.close(),
+    });
+    this.dialog.open("game-menu", sheet);
+    sheet.querySelector("[data-menu-rules]")?.focus({ preventScroll: true });
+  }
+  /** Saves, then closes the game: the window inside the Windows launcher, else the page if it can. */
+  saveAndExit() {
+    this.saveCurrent();
+    this.dialog.close();
+    const host = launcherHost();
+    if (host?.quit) { this.cancel(); this.audio.setMenu(false); host.quit(); return; }
+    window.close();
+    // A browser refuses to close a tab it did not open: back to the home menu instead.
+    setTimeout(() => { if (!window.closed) { this.menu(); this.notice("Partie enregistrée. Vous pouvez fermer cet onglet."); } }, 200);
   }
   inspect(card) {
     this.dialog.open((card.type === "power" ? "inspect-power-" : "member-") + card.id,
@@ -708,7 +736,7 @@ export class V2App {
     }
     this.root.replaceChildren(
       html(
-        '<main class="menu home-menu title-screen"><div class="menu-header"><button class="quiet-button" data-music>Écouter la musique du menu</button><button class="quiet-button" data-settings>Paramètres</button></div><section class="menu-copy"><p class="eyebrow">Le bronze et le sel</p><h1>CANAAN</h1><div class="menu-actions" aria-label="Choisir une partie"><button class="primary-button menu-mode" data-start>Voyage<small>Cinq étapes jusqu’à Canaan</small></button></div></section></main>',
+        '<main class="menu home-menu title-screen"><div class="menu-header"><button class="quiet-button" data-music>Écouter la musique du menu</button><button class="quiet-button" data-settings>Options</button></div><section class="menu-copy"><p class="eyebrow">Le bronze et le sel</p><h1>CANAAN</h1><div class="menu-actions" aria-label="Choisir une partie"><button class="primary-button menu-mode" data-start>Voyage<small>Cinq étapes jusqu’à Canaan</small></button></div></section></main>',
       ),
     );
     if (this.savedRun) {
@@ -983,13 +1011,9 @@ export class V2App {
         " <small>" +
         getCaravan(this.banner).name +
         (nextPressure(s) ? " · événement T" + nextPressure(s).turn : "") +
-        '</small></div><div class="header-status">' + (s.campaign ? 'Chapitre ' : 'Région ') +
-        s.region.index +
-        "/" +
-        (s.campaign ? campaignPlayableCount() : JOURNEY_STAGES) +
-        " · Tour " +
+        '</small></div><div class="header-status">Tour ' +
         s.turn +
-        '</div><nav><button class="quiet-button" data-route>Trajet</button><button class="quiet-button" data-rules>Règles</button><button class="quiet-button" data-settings>Paramètres</button></nav></header><main class="game-layout"><div class="board-slot"></div><div class="hand-slot"><div class="targeting-status" hidden><span role="status"></span><button type="button" class="quiet-button">Annuler</button></div></div><div class="resources-slot"></div></main><footer class="game-footer"><span data-target-keys></span><span>' +
+        '</div><nav><button class="quiet-button header-route" data-route>' + routeProgress(s) + '</button><button class="quiet-button header-menu" data-settings aria-label="Menu : règles, options, quitter">Menu</button></nav></header><main class="game-layout"><div class="board-slot"></div><div class="hand-slot"><div class="targeting-status" hidden><span role="status"></span><button type="button" class="quiet-button">Annuler</button></div></div><div class="resources-slot"></div></main><footer class="game-footer"><span data-target-keys></span><span>' +
         esc(DIFFICULTIES[this.session.options.difficulty].label) +
         " · Graine " +
         this.session.options.seed +
@@ -1054,25 +1078,25 @@ export class V2App {
           ),
       }),
     );
-    // The title is no longer a way out: leaving goes through Paramètres › Sauvegarder et quitter.
+    // The title is no longer a way out: leaving goes through Menu › Sauvegarder et quitter.
     shell.querySelector("[data-route]").onclick = () => {
       if (s.campaign) {
-        this.textDialog("campaign-progress", "Campagne", [campaignRouteLabel(), `${s.campaign.confrontations.length}/5 confrontations accomplies, ordre libre après Tazir.`, "Après les confrontations : Méren, Rémat, les terres de Canaan et la libération finale.", `Héros : ${heroDefinition(s).name}.`, ...(s.region.aids ?? []), ...campaignFactLines(s.campaign.facts)]);
+        const sheet = CampaignRoute(s, [...(s.region.aids ?? []), ...campaignFactLines(s.campaign.facts)]);
+        sheet.prepend(closeButton(() => this.dialog.close()));
+        this.dialog.open("campaign-progress", sheet);
         return;
       }
       this.screen = "route-map";
       this.render(s);
     };
     shell.querySelector("[data-route]").disabled = this.busy;
-    shell.querySelector("[data-settings]").onclick = () => this.settings();
-    if (s.campaign) {
-      const hero = heroDefinition(s);
-      const b = html(`<button class="quiet-button" data-hero-talent>${esc(hero.name)} · ${s.campaign.heroes.activeUsed ? "actif utilisé" : "talent"}</button>`);
-      b.disabled = this.busy;
-      b.onclick = () => this.heroTalent();
-      shell.querySelector('nav').prepend(b);
+    shell.querySelector("[data-settings]").onclick = () => this.gameMenu();
+    const chip = s.campaign ? heroChip(s) : null;
+    if (chip) {
+      chip.disabled = this.busy;
+      chip.onclick = () => this.heroTalent();
+      shell.querySelector('nav').prepend(chip);
     }
-    shell.querySelector("[data-rules]").onclick = () => this.rules();
     const locked =
       this.busy || (s.phase !== "playing" && !this.reviewingDecision);
     shell.querySelector(".board-slot").inert = locked;
@@ -1081,7 +1105,6 @@ export class V2App {
     shell.querySelector(".end-turn").disabled =
       this.busy || s.phase !== "playing";
     shell.querySelector("[data-settings]").disabled = this.busy;
-    shell.querySelector("[data-rules]").disabled = this.busy;
     if (this.reviewingDecision && s.decision) {
       const review = html(
         '<div class="decision-review" role="status"><span>Consultation du plateau · choix en attente</span><button class="primary-button">Revenir au choix</button></div>',

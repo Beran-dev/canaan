@@ -51,7 +51,7 @@ export function RouteScreen(
   const el = html(
     '<main class="journey-screen route-screen"><header><button class="quiet-button" data-back>← ' +
       (choosing ? "Menu" : "Retour au jeu") +
-      '</button><button class="quiet-button" data-settings>Paramètres</button></header><section class="journey-content"><h1>' +
+      '</button><button class="quiet-button" data-settings>Options</button></header><section class="journey-content"><h1>' +
       (choosing ? "Choisissez votre route" : "Votre itinéraire") +
       '</h1><p class="journey-path">' +
       esc(pathText(s)) +
@@ -123,7 +123,7 @@ export function CampScreen(
     pages = Math.max(1, Math.ceil(wounded.length / pageSize));
   page = Math.min(page, pages - 1);
   const el = html(
-    '<main class="journey-screen camp-screen"><header><button class="quiet-button" data-menu>← Menu</button><span class="eyebrow">Une halte sur la route</span><button class="quiet-button" data-settings>Paramètres</button></header><section class="journey-content"><p class="eyebrow">' +
+    '<main class="journey-screen camp-screen"><header><button class="quiet-button" data-menu>← Menu</button><span class="eyebrow">Une halte sur la route</span><button class="quiet-button" data-settings>Options</button></header><section class="journey-content"><p class="eyebrow">' +
       esc(regionName(s.region)) +
       ' · région traversée</p><h1>Le camp de la caravane</h1><p class="camp-summary">' +
       s.resources.supplies +

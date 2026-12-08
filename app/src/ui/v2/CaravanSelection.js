@@ -31,7 +31,7 @@ export function CaravanSelection({
   startLabel,
 }) {
   const el = html(
-    '<main class="caravan-select has-caravan-art"><div class="caravan-backdrops" aria-hidden="true">' + caravans.map((c) => '<span data-backdrop="' + c.id + '" style="background-image:url(' + art(c.id, "backdrop") + ')"></span>').join("") + '</div><header class="caravan-select-header"><button class="quiet-button" data-back>← Retour au menu</button><span class="eyebrow">Préparer le départ</span><button class="quiet-button" data-settings>Paramètres</button></header><section class="caravan-select-content"><h1 tabindex="-1">Choisissez votre caravane</h1><p class="caravan-select-intro">Les compagnons de départ sont les mêmes. Choisissez le bonus de votre bannière.</p><div class="caravan-tabs" role="group" aria-label="Choisir une caravane">' +
+    '<main class="caravan-select has-caravan-art"><div class="caravan-backdrops" aria-hidden="true">' + caravans.map((c) => '<span data-backdrop="' + c.id + '" style="background-image:url(' + art(c.id, "backdrop") + ')"></span>').join("") + '</div><header class="caravan-select-header"><button class="quiet-button" data-back>← Retour au menu</button><span class="eyebrow">Préparer le départ</span><button class="quiet-button" data-settings>Options</button></header><section class="caravan-select-content"><h1 tabindex="-1">Choisissez votre caravane</h1><p class="caravan-select-intro">Les compagnons de départ sont les mêmes. Choisissez le bonus de votre bannière.</p><div class="caravan-tabs" role="group" aria-label="Choisir une caravane">' +
       caravans
         .map(
           (c) =>

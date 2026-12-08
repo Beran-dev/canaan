@@ -56,8 +56,8 @@ export function stepText(id, bindings, context) {
         : said("Quand vos affectations sont faites, allez sur Fin du tour ({zones} pour changer de zone) et appuyez sur {confirm}. La main restante est défaussée, puis vous repiochez cinq cartes.", bindings, context);
     case "done":
       return mouse
-        ? "Vous savez l’essentiel. Les Règles, en haut, détaillent tout ; ce guide se rejoue depuis Paramètres."
-        : said("Vous savez l’essentiel. Les Règles, en haut, détaillent tout ; {menu} ouvre les Paramètres, où ce guide se rejoue et où les commandes se modifient.", bindings, context);
+        ? "Vous savez l’essentiel. Le Menu, en haut à droite, affiche les règles complètes ; ses Options rejouent ce guide."
+        : said("Vous savez l’essentiel. {menu} ouvre le Menu : les règles complètes, et les Options qui rejouent ce guide et modifient les commandes.", bindings, context);
     default:
       return "";
   }

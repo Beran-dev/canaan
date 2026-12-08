@@ -39,8 +39,8 @@ export function SettingsSheet({ audio, input, speed, onSpeed, onGuide, onClose, 
   const screen = fullscreenControl();
   const percent = (value) => Math.round(value * 100);
   const el = html(
-    '<section class="settings-sheet"><h2>Paramètres</h2>' +
-      '<div class="settings-tabs" role="tablist" aria-label="Catégories de paramètres">' +
+    '<section class="settings-sheet"><h2>Options</h2>' +
+      '<div class="settings-tabs" role="tablist" aria-label="Catégories d’options">' +
         TABS.map((t) => `<button type="button" role="tab" id="settings-tab-${t.id}" aria-controls="settings-panel-${t.id}" data-tab="${t.id}">${t.label}</button>`).join("") +
       "</div>" +
       '<div class="settings-panel" role="tabpanel" id="settings-panel-sound" aria-labelledby="settings-tab-sound">' +

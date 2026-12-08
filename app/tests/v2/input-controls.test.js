@@ -110,7 +110,7 @@ test("les aides affichées reprennent les touches modifiées", () => {
   assert.equal(rules.length, 3);
   assert.match(rules[0], /double-clic ou dépôt sur le plateau/, "la règle des pouvoirs globaux reste écrite");
   assert.match(rules[1], /X \/ Échap pour annuler/);
-  assert.match(rules[2], /Paramètres › Contrôles/);
+  assert.match(rules[2], /Menu › Options › Commandes/);
 });
 
 test("la navigation spatiale choisit le voisin le plus naturel", () => {

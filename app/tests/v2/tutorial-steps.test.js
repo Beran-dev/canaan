@@ -48,7 +48,7 @@ test("les textes nomment les commandes du joueur, souris, clavier ou manette", (
   assert.doesNotMatch(pad, /touches 1 à 9/);
   assert.match(stepText("powers", bindings, { mode: "mouse" }), /double-clic ou glisser sur le plateau/);
   assert.match(stepText("end", bindings, { mode: "gamepad", family: "playstation" }), /L1 · R1/);
-  assert.match(stepText("done", bindings, { mode: "keyboard" }), /P ouvre les Paramètres/);
+  assert.match(stepText("done", bindings, { mode: "keyboard" }), /P ouvre le Menu/);
   for (const step of TUTORIAL_STEPS)
     for (const mode of ["mouse", "keyboard", "gamepad"])
       assert.doesNotMatch(stepText(step.id, bindings, { mode }), /\{\w+\}/, `${step.id} · ${mode}`);
