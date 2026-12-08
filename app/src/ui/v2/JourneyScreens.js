@@ -14,6 +14,32 @@ import {
 } from "../../content/v2/journey.js";
 import { conditionText } from "./presenters.js";
 
+/** One reachable stage: where it is, what it gives, what it risks and what it asks. */
+function routeCard(id, { choosing, busy, onChoose }) {
+  const node = routeNode(id),
+    definition = JOURNEY_REGIONS[id];
+  const card = html(
+    '<article class="route-card" data-route-card="' + esc(id) + '"><p class="eyebrow">' +
+      (!node.next.length ? "Destination finale" : "Étape suivante") +
+      "</p><h2>" +
+      esc(regionName(node.id)) +
+      '</h2><p class="route-place">' + esc(GEOGRAPHY[id].description) + '</p><p class="route-advantage">' +
+      esc(node.advantage) +
+      '</p><p class="route-risk">' +
+      esc(node.risk) +
+      '</p><p class="route-requirement">' +
+      esc(conditionText(definition.main.condition, definition.main)) +
+      "</p>" +
+      (choosing
+        ? '<button class="primary-button" data-choose ' +
+          (busy ? "disabled" : "") +
+          ">Vers " + esc(regionName(node.id)) + " →</button>"
+        : "") +
+      "</article>",
+  );
+  card.querySelector("[data-choose]")?.addEventListener("click", () => onChoose(id));
+  return card;
+}
 function pathText(s) {
   return s.journey.path.map((id) => regionName(id)).join(" → ");
 }
@@ -40,47 +66,49 @@ export function RouteScreen(
       "</footer></main>",
   );
   const geography = el.querySelector(".geography-slot");
-  geography.append(JourneyMap(s));
   const content = el.querySelector(".journey-content");
-  if (choosing) {
-    const map = html('<details class="route-map-details"><summary>Voir la carte du voyage</summary></details>');
-    map.append(geography);
-    content.after(map);
-    el.classList.add("choosing-route");
-  }
+  // The stages within reach glow on the map; a click opens their card beside them
+  // (with the button when the route is being chosen). The map replaces the list of cards.
+  let picked = null;
+  const popover = html('<aside class="route-pick" hidden aria-live="polite"></aside>');
+  const closePick = () => {
+    popover.hidden = true;
+    picked?.classList.remove("is-picked");
+    picked = null;
+  };
+  const openPick = (id, node) => {
+    if (picked === node) return closePick();
+    picked?.classList.remove("is-picked");
+    picked = node;
+    node.classList.add("is-picked");
+    const card = routeCard(id, { choosing, busy, onChoose });
+    const close = html('<button type="button" class="route-pick-close" aria-label="Fermer">×</button>');
+    close.onclick = () => { const back = picked; closePick(); back?.focus(); };
+    card.prepend(close);
+    popover.replaceChildren(card);
+    popover.hidden = false;
+    // Beside the stage, on the side with more room, kept within the map's height.
+    const frame = map.getBoundingClientRect(), dot = node.querySelector("circle:last-of-type").getBoundingClientRect();
+    const x = dot.left + dot.width / 2 - frame.left, y = dot.top + dot.height / 2 - frame.top;
+    const w = popover.offsetWidth, h = popover.offsetHeight;
+    const left = x > frame.width / 2 ? x - 34 - w : x + 34;
+    popover.style.setProperty("--pick-left", Math.round(Math.max(0, Math.min(left, frame.width - w))) + "px");
+    popover.style.setProperty("--pick-top", Math.round(Math.max(0, Math.min(y - h / 2, frame.height - h))) + "px");
+    card.querySelector("[data-choose]")?.focus({ preventScroll: true });
+  };
+  const map = JourneyMap(s, { onPick: openPick });
+  geography.append(map);
+  map.append(popover);
+  map.addEventListener("keydown", (e) => { if (e.key === "Escape" && picked) { e.stopPropagation(); const back = picked; closePick(); back.focus(); } });
+  if (choosing) el.classList.add("choosing-route");
   const parchment = html('<div class="route-parchment"></div>');
   for (const child of [...content.children]) {
     if (!child.classList.contains("route-options")) parchment.append(child);
   }
   content.prepend(parchment);
-  const candidates = choosing ? next : next.length ? next : [s.region.id];
-  for (const id of candidates) {
-    const node = routeNode(id),
-      definition = JOURNEY_REGIONS[id];
-    const option = html(
-      '<article class="route-card"><p class="eyebrow">' +
-        (!node.next.length ? "Destination finale" : "Étape suivante") +
-        "</p><h2>" +
-        esc(regionName(node.id)) +
-        '</h2><p class="route-place">' + esc(GEOGRAPHY[id].description) + '</p><p class="route-advantage">' +
-        esc(node.advantage) +
-        '</p><p class="route-risk">' +
-        esc(node.risk) +
-        '</p><p class="route-requirement">' +
-        esc(conditionText(definition.main.condition, definition.main)) +
-        "</p>" +
-        (choosing
-          ? '<button class="primary-button" data-choose ' +
-            (busy ? "disabled" : "") +
-            ">Vers " + esc(regionName(node.id)) + " →</button>"
-          : "") +
-        "</article>",
-    );
-    option
-      .querySelector("[data-choose]")
-      ?.addEventListener("click", () => onChoose(id));
-    el.querySelector(".route-options").append(option);
-  }
+  el.querySelector(".route-options").remove();
+  const hint = choosing ? "Cliquez une étape qui brille pour la découvrir et prendre sa route." : next.length ? "Cliquez une étape qui brille pour voir ce qui vous y attend." : "";
+  if (hint) parchment.querySelector(".journey-geography figcaption").prepend(html('<em class="route-map-hint">' + esc(hint) + "</em>"));
   el.querySelector("[data-back]").onclick = onBack;
   el.querySelector("[data-settings]").onclick = onSettings;
   el.querySelector("[data-settings]").disabled = busy;
