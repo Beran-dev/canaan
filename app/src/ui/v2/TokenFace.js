@@ -6,6 +6,36 @@ import { icon } from "../icons.js";
 import { labels, powerText, talentLabels } from "./presenters.js";
 import { HEROES } from "../../content/v2/heroes.js";
 
+// A power read without its text: what it gives, where it goes, whether it lasts only this
+// turn and what it costs besides. The same chips, on the same left edge, as a member's domains.
+const GROUP = ["target-group", "", "is-sign", "Sur les membres d’un lieu"];
+const PLACE = ["place", "", "is-sign", "Sur un lieu"];
+const TURN = ["sun", "", "is-sign", "Ce tour seulement ; sans soleil, l’effet dure la région"];
+const POWER_READING = {
+  draw: (e) => [["cards", "+" + e.count, "", `Piocher ${e.count} cartes`]],
+  recall: (e) => [["recruit", String(e.count ?? 1), "", "Rappeler un membre de la défausse"]],
+  "heal-objective": (e) => [["hp", "+" + e.amount, "is-care", `Soigner ${e.amount} PV à chaque membre blessé`], GROUP],
+  "shield-objective": (e) => [["shield", String(e.amount), "is-care", `Protéger chaque membre contre ${e.amount} blessure`], GROUP],
+  diversion: () => [["danger-off", "", "", "Écarter les menaces locales"], PLACE, TURN],
+  "forced-march": (e) => [["route", "+" + e.amount, "", `+${e.amount} à un domaine choisi`], ["vivres", "−1", "is-cost", "Coûte 1 vivre"], TURN],
+  "order-deck": (e) => [["deck-order", String(e.count), "", `Ordonner les ${e.count} prochaines cartes`]],
+  "night-work": () => [["hourglass", "+1", "", "Une validation de tenue en plus"], ["wound", "1", "is-cost", "Coûte 1 blessure au groupe"], PLACE],
+  "prepare-site": (e) => [["threshold-down", "−" + e.amount, "", `Seuil d’un lieu vide −${e.amount}`], PLACE],
+};
+export function powerReading(card) {
+  const e = card.effects?.[0];
+  const chips = e?.domain
+    ? [[e.domain, "+" + e.amount, e.domain, `+${e.amount} ${labels[e.domain]}`], GROUP]
+    : (POWER_READING[e?.type]?.(e) ?? []);
+  return (
+    '<span class="card-domains power-reading" aria-hidden="true">' +
+    chips
+      .map(([name, value, cls, title]) => `<span class="domain-value ${cls}" title="${esc(title)}">${icon(name)}${value ? `<b>${esc(value)}</b>` : ""}</span>`)
+      .join("") +
+    "</span>"
+  );
+}
+
 /** Pure presentation shared by the hand and card offers. */
 export function tokenMarkup(state, card) {
   const power = card.type === "power";
@@ -18,11 +48,11 @@ export function tokenMarkup(state, card) {
         "shield-objective": "shield",
         draw: "cards",
         recall: "recruit",
-        diversion: "scout",
+        diversion: "danger-off",
         "forced-march": "route",
-        "order-deck": "cards",
+        "order-deck": "deck-order",
         "night-work": "hourglass",
-        "prepare-site": "ouvrage",
+        "prepare-site": "threshold-down",
       }[card.effects[0].type] ??
       "power")
     : "";
@@ -49,7 +79,7 @@ export function tokenMarkup(state, card) {
   const laurel = hero ? `<span class="hero-laurel" title="Héros">${icon("laurel")}</span>` : "";
   const face = `<span class="token-face${power ? " is-power-token" : ""}${carved ? " has-special-effect" : ""}${hero ? " is-hero-token" : ""}${powerDomain ? " domain-" + powerDomain : ""}"><span class="card-art ${power ? "power-art" : "portrait"}${illustrated ? " is-illustrated" : ""}" style="${cardArtStyle(card)}">${power && !illustrated ? `<span class="power-seal">${icon(symbol)}</span>` : ""}</span>${card.equipment ? `<span class="token-equipment-art" style="${illustrationStyle('item-equipment-' + card.equipment.domain)}" role="img" aria-label="${esc(equipmentLabel(card.equipment))}"></span>` : ''}`;
   const domains = power
-    ? ""
+    ? powerReading(card)
     : `<span class="card-domains">${["guerre", "science", "travail"].map((domain) => `<span class="domain-value ${domain}" title="${labels[domain]}" aria-label="${labels[domain]} ${domainValue(state, card, domain)}">${icon(domain)}<b>${domainValue(state, card, domain)}</b></span>`).join("")}</span>`;
   const health = power
     ? `<span class="token-health" title="${discounted ? "Coût réduit avec la Chanteuse : " + minimumCost + " ; sinon " + card.commandCost : "Coût en commandement"}">${icon("command")}${discounted ? minimumCost + "–" : ""}${card.commandCost}</span>`

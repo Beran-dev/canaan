@@ -106,3 +106,24 @@ test("a power that strengthens a domain wears its colour; the others stay bronze
     assert.match(face({ ...base, effects: [{ type: "boost-domain", domain, amount: 2 }] }), new RegExp("is-power-token domain-" + domain));
   assert.doesNotMatch(face({ ...base, effects: [{ type: "draw", count: 2 }] }), /domain-/);
 });
+
+test("a power reads without its text: what it gives, where it goes, this turn only, its extra cost", async () => {
+  const { SUPPORT_POWERS } = await import("../../src/content/v2/support-powers.js");
+  const { foundationContent } = await import("../../src/content/v2/foundation.js");
+  const engine = createCampaignEngine({ captureSnapshots: false });
+  const s = engine.createRun({ seed: 42, difficulty: "normal", banner: "builders", heroId: "hador" });
+  const powers = [...foundationContent.cards.filter((c) => c.type === "power"), ...SUPPORT_POWERS];
+  const reading = (id) => tokenMarkup(s, powers.find((p) => p.id === id)).match(/<span class="card-domains power-reading"[^>]*>(.*?)<\/span><span class="token-health/)[1];
+  for (const p of powers) assert.match(reading(p.id), /class="domain-value/, p.id + " gives something");
+  for (const [id, domain] of [["p2", "guerre"], ["p3", "science"], ["p4", "travail"]]) {
+    assert.match(reading(id), new RegExp(`domain-value ${domain}"[^>]*>.*<b>[+]2</b>`));
+    assert.ok(reading(id).includes(icon("target-group")), id + " goes on a group");
+  }
+  for (const id of ["p1", "p5", "presages"]) assert.ok(!reading(id).includes(icon("target-group")) && !reading(id).includes(icon("place")), id + " needs no target");
+  for (const id of ["diversion", "forced-march"]) assert.ok(reading(id).includes(icon("sun")), id + " lasts this turn");
+  for (const id of ["p2", "careful-preparation", "night-work"]) assert.ok(!reading(id).includes(icon("sun")), id + " lasts longer");
+  assert.match(reading("forced-march"), /is-cost[^>]*>.*<b>−1<\/b>/);
+  assert.match(reading("night-work"), /is-cost/);
+  assert.match(symbolsLegend(), /Runes ivoire/);
+  assert.match(symbolsLegend(), /Soleil/);
+});

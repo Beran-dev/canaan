@@ -55,6 +55,11 @@ const paths = {
   sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
   lock: "M6 10h12v12H6Zm3 0V6a3 3 0 0 1 6 0v4",
   power: "m12 2 2 7 7 3-7 2-2 8-3-8-7-2 7-3Z",
+  // Reading a power without its text (catalogue, section 10).
+  place: "M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6",
+  "danger-off": "M12 3 21 12 12 21 3 12ZM4 20 20 4",
+  "threshold-down": "M4 6h16M4 18h16M12 8v8m-4-4 4 4 4-4",
+  "deck-order": "M3 5h10M3 12h10M3 19h10M18 4v15m-3-3 3 3 3-3",
   // Reserve: drawings not used yet, kept for later ideas (kinds of attack: the spear or the
   // sword alone, a bow for range, a dagger and mask for surprise...). See the catalogue, section 9.
   lance: "M12 2 8 9h3v12h2V9h3Z",

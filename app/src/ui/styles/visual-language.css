@@ -189,7 +189,7 @@
 .symbol-sample.science { background: #284d68; }
 .symbol-sample.travail { background: #536038; }
 .symbol-sample.medallion { background: radial-gradient(circle, #6b5233 55%, #a77a3e 56%, #5e4223); color: #f3dfb4; border-color: #8a6430; }
-.symbol-sample.medallion.is-carved { box-shadow: inset 0 0 0 3px #3d7fc4, 0 0 6px #5aa7ff99; }
+.symbol-sample.medallion.is-carved { box-shadow: inset 0 0 0 3px #efe3c4, 0 0 6px #fff4d699; }
 .symbol-sample.medallion.is-hero { color: #6a4510; border: 3px solid #e3bd5c; background: radial-gradient(circle at 35% 28%, #fff3c4, #e9c76f 60%, #c59a43); }
 .symbol-sample.hexagon { border: 0; border-radius: 0; background: linear-gradient(#b48a4f, #6b4e2a); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); box-shadow: none; }
 .symbol-sample.type { color: #6b4e2a; background: #f3e4c4; border-color: #8a6430; }
@@ -376,3 +376,102 @@
 .bronze-token .token-face.is-power-token.domain-guerre { --power-domain: #d2412a; }
 .bronze-token .token-face.is-power-token.domain-science { --power-domain: #2f86d0; }
 .bronze-token .token-face.is-power-token.domain-travail { --power-domain: #6fa23a; }
+
+/* 16. Choosing the next stage on the map: the stages within reach glow at the end of
+       their road; a click (or Enter) opens their card beside them, with the button. */
+.journey-geography { position: relative; }
+.geography-node.is-choice { cursor: pointer; }
+.geography-node.is-choice:focus { outline: none; }
+.geography-node.is-choice .choice-halo {
+  fill: #f3d27a66;
+  stroke: #d9a441;
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: choice-pulse 1.8s ease-in-out infinite;
+}
+.geography-node.is-choice circle:last-of-type { fill: #f6e2a8; stroke: #a8701f; stroke-width: 5; }
+.geography-node.is-choice:is(:hover, :focus-visible, .is-picked) circle:last-of-type { fill: #e9c76f; stroke: #7a4a12; stroke-width: 7; }
+.geography-node.is-choice:is(:hover, :focus-visible, .is-picked) .choice-halo { fill: #f3d27a99; stroke: #fff4d2; stroke-width: 5; }
+.geography-node.is-choice .geography-name { fill: #3a2410; }
+@keyframes choice-pulse {
+  0%, 100% { transform: scale(.8); opacity: .55; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .geography-node.is-choice .choice-halo { animation: none; }
+}
+.route-pick {
+  position: absolute;
+  z-index: 3;
+  left: var(--pick-left, 0);
+  top: var(--pick-top, 0);
+  width: 300px;
+}
+.route-screen .route-pick .route-card {
+  position: relative;
+  margin: 0;
+  padding: 16px 18px 14px;
+  border: 2px solid #9c7b43;
+  border-image: none;
+  border-radius: 8px;
+  background: #f6ead0f7;
+  box-shadow: 0 10px 24px #0008;
+}
+.route-screen .route-pick .route-card::before { display: none; }
+.route-screen .route-pick .route-card h2 { margin: 2px 26px 6px 0; font-size: 22px; }
+.route-screen .route-pick .route-card p { margin: 0 0 6px; font-size: 13px; line-height: 1.35; }
+.route-screen .route-pick .route-card .primary-button { width: 100%; margin-top: 6px; }
+.route-pick-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #9c7b43;
+  border-radius: 50%;
+  background: #f3e4c4;
+  color: #4b3523;
+  font: 700 16px/1 var(--sans);
+  cursor: pointer;
+}
+.journey-geography figcaption .route-map-hint { flex-basis: 100%; color: #5a3a12; font: 600 14px var(--sans); font-style: normal; }
+@media (max-width: 620px) {
+  .route-pick { position: fixed; inset: auto 8px 8px; width: auto; max-height: 62dvh; overflow: auto; }
+}
+
+/* 17. Difficulty: three tabs side by side and, under them, what the chosen one means. */
+.difficulty-choice { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.difficulty-title { font-weight: 700; color: var(--menu-ink, #3a2814); }
+.difficulty-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #a17c43; border-radius: 6px; overflow: hidden; background: #f3e4c5; }
+.expedition-options .difficulty-tabs button {
+  min-height: 0;
+  margin: 0;
+  padding: 9px 6px;
+  border: 0;
+  border-left: 1px solid #a17c4366;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  color: var(--menu-ink, #3a2814);
+  font: 600 15px var(--sans);
+  filter: none;
+  cursor: pointer;
+}
+.expedition-options .difficulty-tabs button:first-child { border-left: 0; }
+.expedition-options .difficulty-tabs button:hover { background: #e9d3a6; }
+.expedition-options .difficulty-tabs button[aria-checked="true"] { background: linear-gradient(#8a6430, #5e4223); color: #fbefcf; box-shadow: inset 0 0 0 1px #e4c17c; }
+.expedition-options .difficulty-tabs button:focus-visible { outline: 2px solid #e4c17c; outline-offset: -3px; }
+.difficulty-description { margin: 0; min-height: 3.9em; color: #5a4128; font: 13.5px/1.45 var(--sans); }
+
+/* 18. A power read without its text (catalogue, section 10): on the left edge, like a member's
+   domains, what it gives, where it goes, the sun when it lasts only this turn, and its extra cost. */
+.bronze-token .power-reading .domain-value:not(.guerre):not(.science):not(.travail) { background: #4b3c27; border-color: #c9a463; }
+.bronze-token .power-reading .domain-value.is-care { background: #6b2f2a; }
+.bronze-token .power-reading .domain-value.is-cost { background: #2a2622; border-style: dashed; color: #f0b9a8; }
+.bronze-token .power-reading .domain-value.is-sign { width: 27px; }
+.symbol-sample.stat.is-cost { background: #2a2622; border-style: dashed; color: #f0b9a8; }
+
+/* 19. Talent runes are ivory: blue only ever means Science, and gold stays the hero's. */
+.bronze-token .token-face.has-special-effect { background-image: url("../../../public/assets/ui/bronze-medallion-runes-ivory.png"); }
