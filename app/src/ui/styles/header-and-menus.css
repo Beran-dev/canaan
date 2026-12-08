@@ -107,3 +107,38 @@
 .campaign-route li.is-done .campaign-route-mark { background: #b8904c; color: #fff6dc; border-color: #b8904c; }
 .campaign-route li.is-current .campaign-route-mark { background: #e7bf63; color: #3d2a0f; border-color: #8a5a1f; }
 
+/* ---------- Caravan and hero screens: back and continue side by side at the bottom ---------- */
+.caravan-select-footer, .hero-selection-footer { display: flex; align-items: center; gap: 20px; }
+.caravan-select-footer > p, .hero-selection-footer > p { flex: 1; margin: 0; text-align: center; }
+.caravan-select-header, .hero-selection-header { justify-content: space-between; }
+.caravan-select-header > .eyebrow, .hero-selection-header > .eyebrow { margin-right: auto; }
+.caravan-select-header > [data-settings], .hero-selection-header > [data-settings] { margin-left: auto; }
+
+/* The chosen caravan stands out by itself: lifted, lit, the others dimmed; no caption needed. */
+.caravan-select .caravan-option { transition: transform .25s ease, filter .25s ease, opacity .25s ease; }
+.caravan-select .caravan-options:has(input:checked) .caravan-option:not(:has(input:checked)) { opacity: .72; filter: saturate(.7); }
+.caravan-select .caravan-options .caravan-option:not(:has(input:checked)):hover { opacity: .92; filter: none; }
+.caravan-select .caravan-option:has(input:checked) {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 0 3px #f4d58d) drop-shadow(0 0 14px #eac77bcc) drop-shadow(0 10px 14px #0006);
+}
+.caravan-select .caravan-option input { opacity: 0; pointer-events: none; }
+.caravan-select.has-caravan-art .caravan-option { padding-bottom: 44px; }
+@media (prefers-reduced-motion: reduce) { .caravan-select .caravan-option { transition: none; } }
+
+/* Hero talents: every hero's text in the same cell, only the chosen one visible. */
+.hero-selected-details { display: grid; grid-template-columns: 1fr; }
+.hero-selected-details > .hero-talent-set {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.hero-selected-details > .hero-talent-set[aria-hidden="true"] { visibility: hidden; }
+.hero-talent-copy h2 small { font-size: 12px; font-family: inherit; letter-spacing: .04em; font-weight: 400; opacity: .8; margin-left: 8px; text-transform: none; }
+@media (max-width: 620px) {
+  .hero-selected-details > .hero-talent-set { grid-template-columns: 1fr; gap: 10px; }
+  .caravan-select-footer, .hero-selection-footer { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .caravan-select-footer > p, .hero-selection-footer > p { flex-basis: 100%; order: -1; }
+  .caravan-select-footer > button, .hero-selection-footer > button { flex: 1 1 0; width: auto; min-width: 0; }
+}

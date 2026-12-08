@@ -5,13 +5,16 @@ import { icon } from "../icons.js";
 import { html, escapeHtml as esc } from "../dom.js";
 
 export function HeroChoices({ selected, onSelect, onBack, onStart, onSettings }) {
-  const el = html('<main class="hero-selection-screen"><header class="hero-selection-header"><button class="secondary-button" data-hero-back>← Votre caravane</button><span class="eyebrow">PRÉPARER LE DÉPART · 2 / 2</span><button class="quiet-button" data-settings>Options</button></header><section class="hero-selection"><h1 tabindex="-1">Choisissez votre héros</h1><div class="hero-selection-grid" role="group" aria-label="Héros de la campagne"></div><section class="hero-selected-details" aria-live="polite" aria-atomic="true"></section><footer class="hero-selection-footer"><p>À 0 PV, le héros met fin à la tentative.<br>Son actif est disponible une fois par région.</p><button class="primary-button" data-hero-depart></button></footer></section></main>');
+  const el = html('<main class="hero-selection-screen"><header class="hero-selection-header"><span class="eyebrow">PRÉPARER LE DÉPART · 2 / 2</span><button class="quiet-button" data-settings>Options</button></header><section class="hero-selection"><h1 tabindex="-1">Choisissez votre héros</h1><div class="hero-selection-grid" role="group" aria-label="Héros de la campagne"></div><section class="hero-selected-details" aria-live="polite" aria-atomic="true"></section><footer class="hero-selection-footer"><button class="secondary-button" data-hero-back>← Votre caravane</button><p>Votre héros fait partie de la caravane. S’il tombe à 0 PV, le chapitre est perdu : vous pourrez le recommencer avec le même héros.</p><button class="primary-button" data-hero-depart></button></footer></section></main>');
+  // Every hero's talents are laid in the same place and only the chosen one shows:
+  // the panel keeps the height of the longest, so nothing moves from one hero to the next.
+  const details = el.querySelector('.hero-selected-details');
+  details.innerHTML = Object.entries(HEROES).map(([id, h]) => `<div class="hero-talent-set" data-hero-talents="${id}"><div class="hero-talent-copy"><h2>Passif</h2><p>${esc(h.passive)}</p></div><div class="hero-talent-copy"><h2>Actif <small>une fois par région</small></h2><p>${esc(h.active)}</p></div></div>`).join("");
   const show = id => {
     const h = HEROES[id];
     for (const b of el.querySelectorAll('[data-hero-choice]')) b.setAttribute('aria-pressed', String(b.dataset.heroChoice === id));
-    const details = el.querySelector('.hero-selected-details');
     details.setAttribute('aria-label', `Talents de ${h.name}`);
-    details.innerHTML = `<div class="hero-talent-copy"><h2>Passif</h2><p>${esc(h.passive)}</p></div><div class="hero-talent-copy"><h2>Actif</h2><p>${esc(h.active)}</p></div>`;
+    for (const set of details.querySelectorAll('[data-hero-talents]')) set.setAttribute('aria-hidden', String(set.dataset.heroTalents !== id));
     el.querySelector('[data-hero-depart]').textContent = `Partir avec ${h.name} →`;
   };
   el.querySelector('.hero-selection-grid').after(html('<p class="hero-gallery-hint">Faites défiler les portraits pour découvrir les cinq héros.</p>'));

@@ -31,7 +31,7 @@ export function CaravanSelection({
   startLabel,
 }) {
   const el = html(
-    '<main class="caravan-select has-caravan-art"><div class="caravan-backdrops" aria-hidden="true">' + caravans.map((c) => '<span data-backdrop="' + c.id + '" style="background-image:url(' + art(c.id, "backdrop") + ')"></span>').join("") + '</div><header class="caravan-select-header"><button class="quiet-button" data-back>← Retour au menu</button><span class="eyebrow">Préparer le départ</span><button class="quiet-button" data-settings>Options</button></header><section class="caravan-select-content"><h1 tabindex="-1">Choisissez votre caravane</h1><p class="caravan-select-intro">Les compagnons de départ sont les mêmes. Choisissez le bonus de votre bannière.</p><div class="caravan-tabs" role="group" aria-label="Choisir une caravane">' +
+    '<main class="caravan-select has-caravan-art"><div class="caravan-backdrops" aria-hidden="true">' + caravans.map((c) => '<span data-backdrop="' + c.id + '" style="background-image:url(' + art(c.id, "backdrop") + ')"></span>').join("") + '</div><header class="caravan-select-header"><span class="eyebrow">Préparer le départ</span><button class="quiet-button" data-settings>Options</button></header><section class="caravan-select-content"><h1 tabindex="-1">Choisissez votre caravane</h1><p class="caravan-select-intro">Les compagnons de départ sont les mêmes. Choisissez le bonus de votre bannière.</p><div class="caravan-tabs" role="group" aria-label="Choisir une caravane">' +
       caravans
         .map(
           (c) =>
@@ -58,7 +58,7 @@ export function CaravanSelection({
             esc(c.name) +
             '</span><span class="caravan-bonus"><small>Votre bannière</small>' +
             esc(c.bonus) +
-            '</span><span class="caravan-choice-state" aria-hidden="true">Choisir cette caravane</span></label>',
+            '</span></label>',
         )
         .join("") +
       '</fieldset><div class="expedition-options"><div class="difficulty-choice"><span class="difficulty-title" id="difficulty-title">Difficulté</span><div class="difficulty-tabs" role="radiogroup" aria-labelledby="difficulty-title">' +
@@ -70,7 +70,7 @@ export function CaravanSelection({
         .join("") +
       '</div><p class="difficulty-description" aria-live="polite">' + esc(difficultyDescription(difficulty)) + '</p></div><label>Graine (facultatif)<input data-seed aria-label="Graine de l’expédition" inputmode="numeric" placeholder="Aléatoire à chaque départ" value="' +
       esc(seed) +
-      '"><small>Même graine et mêmes paramètres : même départ.</small></label></div></section><footer class="caravan-select-footer"><p>Votre choix s’applique à cette expédition.</p><button class="primary-button" data-depart></button></footer></main>',
+      '"><small>Même graine et mêmes paramètres : même départ.</small></label></div></section><footer class="caravan-select-footer"><button class="secondary-button" data-back>← Retour au menu</button><p>Votre choix s’applique à cette expédition.</p><button class="primary-button" data-depart></button></footer></main>',
   );
   const update = () => {
     const choice = caravans.find(
