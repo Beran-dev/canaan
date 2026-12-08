@@ -43,6 +43,7 @@
 @import "./board-motion.css";
 @import "./campaign-map.css";
 @import "./caravan-art.css";
+@import "./scene-board.css";
 
 .v2-shell .objective.is-exceptional .objective-type-mark {
   color: #68441f;

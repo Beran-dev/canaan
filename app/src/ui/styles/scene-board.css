@@ -1,0 +1,56 @@
+/* Places in the scene (regionScenes.js, Annexes/lieux-en-scene): the region's wide painting
+   is the board; places are windows opened in it, grey until won; the opponent stands apart
+   in a red round frame. Rules, counts and controls are unchanged. */
+.screen-game:has(> .v2-shell.has-scene) {
+  background:
+    linear-gradient(180deg, #0b08054d 0%, #0b080500 22%, #0b080526 55%, #0b0805b3 72%, #0b0805eb 86%),
+    var(--region-scene) center 42% / cover no-repeat;
+}
+
+/* A place keeps its colours for when it is won. */
+.v2-shell.has-scene .secondary-objective .objective-landscape {
+  border-radius: 46% 46% 8px 8px / 30% 30% 8px 8px;
+  box-shadow: inset 0 0 0 2px #c9a46399, 0 8px 18px #0007;
+  filter: grayscale(.75) sepia(.3) brightness(.86);
+  transition: filter .7s ease, box-shadow .4s ease;
+}
+.v2-shell.has-scene .secondary-objective:is(:hover, .is-over) .objective-landscape { filter: grayscale(.35) sepia(.15); }
+.v2-shell.has-scene .secondary-objective.is-ready .objective-landscape { filter: grayscale(.25) sepia(.1); box-shadow: inset 0 0 0 2px #f4d58d, 0 0 18px #f4d58d66; }
+.v2-shell.has-scene .v2-completed { opacity: 1; }
+.v2-shell.has-scene .secondary-objective.v2-completed .objective-landscape { filter: none; box-shadow: inset 0 0 0 3px #f4d58d, 0 0 26px #f4d58d88; }
+.v2-shell.has-scene .secondary-objective.v2-completed .objective-landscape::after {
+  content: "✓";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff6d4, #e7bf63 45%, #8a5a1f);
+  color: #3d2a0f;
+  font-weight: 700;
+}
+.v2-shell.has-scene .secondary-objective.v2-completed .objective-content { opacity: .72; }
+
+/* The opponent: a red round frame and a glow, like a figure standing on the road. */
+.v2-shell.has-scene .antagonist-objective:not(.antagonist-neutralized) .objective-landscape {
+  box-shadow: inset 0 0 0 3px #b0472a, 0 0 0 3px #4a160c, 0 0 24px #c8402a88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-shell.has-scene .secondary-objective .objective-landscape { transition: none; }
+}
+
+/* Wide screens: narrower windows, spaced and staggered, so the scene shows between them. */
+@media (min-width: 1001px) and (min-height: 700px) {
+  .v2-shell.has-scene .board:not(.campaign-board) .secondary-grid {
+    grid-template-columns: repeat(4, minmax(0, 272px));
+    justify-content: space-evenly;
+    gap: clamp(18px, 2.6vw, 48px);
+  }
+  .v2-shell.has-scene .board:not(.campaign-board) .secondary-grid > .objective:nth-child(odd) { translate: 0 -12px; }
+  .v2-shell.has-scene .board:not(.campaign-board) .secondary-grid > .objective:nth-child(even) { translate: 0 14px; }
+  .v2-shell.has-scene .main-slot { justify-content: center; }
+}

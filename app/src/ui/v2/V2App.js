@@ -45,6 +45,7 @@ import { journalLines } from "./JournalEntries.js";
 import { RegionEffects } from "./RegionEffects.js";
 import { AssignmentMotion, canOverlapAssignment } from "./AssignmentMotion.js";
 import { gaugeValue, fillGauge } from "./BoardMotion.js";
+import { regionScene } from "./regionScenes.js";
 import { presentationPlan, holdCampaignBoard } from "./PresentationPlan.js";
 import { TargetPreview } from "./TargetPreview.js";
 import { minimumPowerCost } from "../../domain/v2/modifiers.js";
@@ -994,6 +995,12 @@ export class V2App {
         this.session.options.seed +
         " · Affectations irréversibles</span></footer></div>",
     );
+    // The region's painted scene is the board itself: places open like windows in it.
+    const scene = regionScene(s.region.id);
+    if (scene) shell.classList.add("has-scene");
+    // Set on the page itself, so the scene also fills the margins of wide screens.
+    if (scene) this.root.style?.setProperty("--region-scene", `url("${scene}")`);
+    else this.root.style?.removeProperty("--region-scene");
     shell.querySelector(".board-slot").append(
       RegionBoard(s, this.session.engine, {
         selected: this.selected,

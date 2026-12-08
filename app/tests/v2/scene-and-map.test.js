@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { CONFRONTATION_SITES, CAMPAIGN_ROADS } from "../../src/content/v2/geography.js";
 import { CAMPAIGN_CONFRONTATIONS, CAMPAIGN_REGIONS } from "../../src/content/v2/campaign.js";
+import { JOURNEY_REGIONS } from "../../src/content/v2/journey.js";
+import { REGION_SCENES, regionScene } from "../../src/ui/v2/regionScenes.js";
 import { CARAVANS } from "../../src/content/v2/caravans.js";
 import { fillGauge, celebrate, rewardFlight, gaugeValue } from "../../src/ui/v2/BoardMotion.js";
 
@@ -24,6 +26,18 @@ test("each caravan has its scene, banner and landscape", () => {
       assert.ok(existsSync(new URL(`../../public/assets/ui/caravans/caravan-${c.id}-${part}.webp`, import.meta.url)), `${c.id} ${part}`);
   const screen = readFileSync(new URL("../../src/ui/v2/CaravanSelection.js", import.meta.url), "utf8");
   assert.match(screen, /caravan-backdrops/);
+});
+
+test("every journey and campaign region has its painted scene", () => {
+  const ids = [...Object.keys(JOURNEY_REGIONS), ...Object.keys(CAMPAIGN_REGIONS)];
+  for (const id of ids) {
+    const url = regionScene(id);
+    assert.ok(url, id);
+    assert.ok(existsSync(new URL(url)), id);
+  }
+  for (const key of REGION_SCENES)
+    assert.ok(existsSync(new URL(`../../public/assets/ui/scenes/scene-${key}.webp`, import.meta.url)), key);
+  assert.equal(regionScene("unknown-place"), null);
 });
 
 test("board motions stay out of the way when nothing can be animated", () => {
