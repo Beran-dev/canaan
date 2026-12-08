@@ -1,0 +1,155 @@
+/* The table: like a card game, every zone has its own place around the hand.
+   Reserves and draw pile on the left, discard and spent cards on the right, the end of
+   the turn at the right edge, the journal as a tab. The places get the whole width.
+   Below 1001 px wide or 700 px high the compact ledger column of the earlier layout stays. */
+.table-reserves { display: contents; }
+
+@media (min-width: 1001px) and (min-height: 700px) {
+  .v2-shell .game-layout {
+    grid-template-columns: 170px 116px minmax(0, 1fr) 70px 70px 168px;
+    grid-template-rows: minmax(0, 1fr) 104px 104px;
+    grid-template-areas:
+      "board board board board board board"
+      "reserves deck hand discard discard end"
+      "reserves deck hand exhausted burned end";
+    column-gap: 12px;
+    row-gap: 8px;
+  }
+  .v2-shell .game-layout .hand-slot { grid-row: 2 / 4; align-self: stretch; }
+  .v2-shell .game-layout .resources-slot,
+  .v2-shell .game-layout .resources,
+  .v2-shell .game-layout .resources .piles { display: contents; }
+
+  /* The ledger's parchment belongs to the old column; on the table each zone stands on its own. */
+  .v2-shell .game-layout .resources::before,
+  .v2-shell .game-layout .resources::after { display: none; }
+  .v2-shell .game-layout .table-reserves {
+    grid-area: reserves;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 8px;
+    min-width: 0;
+    color: var(--ivory);
+    border-radius: 18px;
+    background: radial-gradient(ellipse at 50% 50%, #140e08b8 0%, #140e0880 55%, transparent 75%);
+  }
+  .v2-shell .game-layout .table-reserves .v2-resources-values { display: flex; gap: 14px; margin: 0; padding: 0; border: 0; }
+  .v2-shell .game-layout .table-reserves .v2-resources-values > span {
+    display: flex; flex-direction: column-reverse; align-items: center; gap: 5px;
+    font-size: 11px; color: #e9d7ae;
+  }
+  .v2-shell .game-layout .table-reserves .turn-summary { margin: 0; text-align: center; font-size: 12px; line-height: 1.45; color: #e9d7ae; }
+  .v2-shell .game-layout .table-reserves .regional-pressure { margin: 0; width: 100%; font-size: 12px; padding: 5px 6px; }
+  .v2-shell .game-layout .table-reserves .regional-pressure small { display: none; }
+
+  /* Piles: a stack of bronze tokens; the thicker, the more cards it holds. */
+  .v2-shell .game-layout .resources .pile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 0;
+    width: auto;
+    margin: 0;
+    padding: 0 0 6px;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: #e9d7ae;
+  }
+  .v2-shell .game-layout .resources .pile-deck { grid-area: deck; }
+  .v2-shell .game-layout .resources .pile-discard { grid-area: discard; }
+  .v2-shell .game-layout .resources .pile-exhausted { grid-area: exhausted; }
+  .v2-shell .game-layout .resources .pile-burned { grid-area: burned; }
+  .v2-shell .game-layout .resources .pile-discard,
+  .v2-shell .game-layout .resources .pile-exhausted,
+  .v2-shell .game-layout .resources .pile-burned { background: none; }
+  .v2-shell .game-layout .resources .pile .pile-symbol {
+    --stack: 3;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: grid; place-items: center;
+    color: #f6e6c0;
+    background: radial-gradient(circle at 35% 30%, #c79a5a, #7a5427 60%, #4a3216);
+    border: 2px solid #e3c27f;
+    box-shadow: 0 2px 0 #3a2812, 0 4px 0 #6b4a22, 0 6px 0 #3a2812, 0 10px 14px #000a;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .v2-shell .game-layout .resources .pile .pile-symbol .icon { width: 26px; height: 26px; }
+  .v2-shell .game-layout .resources .pile-deck .pile-symbol {
+    width: 78px; height: 78px;
+    box-shadow: 0 2px 0 #3a2812, 0 4px 0 #6b4a22, 0 6px 0 #3a2812, 0 8px 0 #6b4a22, 0 10px 0 #3a2812, 0 12px 0 #6b4a22, 0 16px 18px #000a;
+  }
+  .v2-shell .game-layout .resources .pile-deck .pile-symbol .icon { width: 32px; height: 32px; }
+  .v2-shell .game-layout .resources .pile-exhausted .pile-symbol,
+  .v2-shell .game-layout .resources .pile-burned .pile-symbol { width: 44px; height: 44px; filter: saturate(.45) brightness(.85); }
+  .v2-shell .game-layout .resources .pile-exhausted .pile-symbol .icon,
+  .v2-shell .game-layout .resources .pile-burned .pile-symbol .icon { width: 20px; height: 20px; }
+  .v2-shell .game-layout .resources .pile-burned .pile-symbol { filter: grayscale(1) brightness(.7); }
+  .v2-shell .game-layout .resources .pile.is-empty .pile-symbol { background: none; border: 2px dashed #c9a46380; box-shadow: none; color: #c9a46390; filter: none; }
+  .v2-shell .game-layout .resources .pile:hover .pile-symbol,
+  .v2-shell .game-layout .resources .pile:focus-visible .pile-symbol { transform: translateY(-3px); filter: brightness(1.12); }
+  .v2-shell .game-layout .resources .pile .pile-label { font-size: 11px; line-height: 1; margin-top: 8px; color: #e9d7ae; }
+  .v2-shell .game-layout .resources .pile-deck .pile-label { margin-top: 12px; }
+  .v2-shell .game-layout .resources .pile b {
+    position: absolute; top: calc(50% - 46px); left: calc(50% + 14px);
+    min-width: 24px; height: 24px; padding: 0 5px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: #f4e8cc; color: #2b1d0f; font-size: 13px; line-height: 1;
+    box-shadow: 0 1px 3px #0008;
+  }
+  .v2-shell .game-layout .resources .pile-deck b { top: calc(50% - 54px); left: calc(50% + 20px); }
+  .v2-shell .game-layout .resources .pile-exhausted b,
+  .v2-shell .game-layout .resources .pile-burned b { top: calc(50% - 36px); left: calc(50% + 8px); min-width: 20px; height: 20px; font-size: 11px; }
+
+  /* The end of the turn: one large button at the right edge of the table. */
+  .v2-shell .game-layout .resources .end-turn {
+    grid-area: end;
+    align-self: center;
+    width: 100%;
+    min-height: 84px;
+    margin: 0;
+    justify-content: center;
+    gap: 6px;
+    font-size: 20px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* The journal becomes a tab on the right edge: always there, never in the way. */
+  .v2-shell .game-layout .resources .journal {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    z-index: 30;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    transform: translateY(-50%);
+  }
+  .v2-shell .game-layout .resources .journal h2 { margin: 0; padding: 0; border: 0; }
+  .v2-shell .game-layout .resources .journal h2 > span,
+  .v2-shell .game-layout .resources .journal ol { display: none; }
+  .v2-shell .game-layout .resources .journal [data-log] {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    width: auto; height: auto; flex: none;
+    padding: 14px 8px;
+    background: #3a2c1c; color: #f2e2bb;
+    border: 1px solid #c9a46380; border-right: 0; border-radius: 10px 0 0 10px;
+    box-shadow: -4px 0 12px #0007;
+  }
+  .v2-shell .game-layout .resources .journal [data-log] .icon { width: 22px; height: 22px; }
+  .v2-shell .game-layout .resources .journal [data-log] .mobile-journal-label {
+    display: block; writing-mode: vertical-rl; font: 13px Georgia, serif; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .v2-shell .game-layout .resources .journal [data-log]:hover { background: #4a3923; }
+}
+
+@media (min-width: 1001px) and (min-height: 700px) and (prefers-reduced-motion: reduce) {
+  .v2-shell .game-layout .resources .pile .pile-symbol { transition: none; }
+}

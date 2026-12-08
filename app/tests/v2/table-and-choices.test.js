@@ -5,6 +5,18 @@ import { readFileSync } from "node:fs";
 // Line endings depend on the checkout (CRLF on Windows): the patterns below expect LF.
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
+test("the wide table spreads the ledger around the hand: reserves and draw pile left, discard and spent right", () => {
+  const css = read("../../src/ui/styles/table-layout.css");
+  const areas = css.match(/grid-template-areas:([^;]+);/)[1];
+  assert.match(areas, /"reserves deck hand discard discard end"/);
+  assert.match(areas, /"reserves deck hand exhausted burned end"/);
+  assert.match(css, /board board board board board board/, "the places take the whole width");
+  assert.match(read("../../src/ui/styles/index.css"), /@import "\.\/table-layout\.css";/);
+  const resources = read("../../src/ui/v2/RegionResources.js");
+  assert.match(resources, /class="table-reserves"/);
+  assert.match(resources, /is-empty/, "an empty pile is drawn as an empty place");
+});
+
 test("a profile is deleted from the list of profiles, and only after its own confirmation", () => {
   const launcher = read("../../launcher/launcher.js");
   const profiles = launcher.slice(launcher.indexOf("function profilesMenu"), launcher.indexOf("function profileMenu"));

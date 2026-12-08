@@ -5,6 +5,7 @@ import { rollObjective } from "./RollObjective.js";
 import { effectArrow, effectLink } from "./EffectArrow.js";
 import { effectTone } from "./PresentationPlan.js";
 import { presentBatch } from "./BatchEffects.js";
+import { resourcesAnchor } from "./RegionResources.js";
 import { cardLabel } from "./names.js";
 import { findCard } from "../../domain/v2/zones.js";
 export class RegionEffects {
@@ -112,7 +113,7 @@ export class RegionEffects {
         this.shared.objective(e.objectiveId) ??
         card?.closest(".objective") ??
         source ??
-        this.root.querySelector(".resources");
+        resourcesAnchor(this.root);
       const kind = effectTone(e);
       if (e.type === "damage") this.shared.highlight(card, "damage-target", cleanups);
       if (e.type === "campaign-promoted") this.shared.highlight(card, "boost-target", cleanups);

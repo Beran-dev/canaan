@@ -38,6 +38,7 @@
 @import "./tutorial.css";
 @import "./settings-sheet.css";
 @import "./visual-language.css";
+@import "./table-layout.css";
 
 .v2-shell .objective.is-exceptional .objective-type-mark {
   color: #68441f;

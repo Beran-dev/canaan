@@ -3,13 +3,16 @@ import { journalLines } from "./JournalEntries.js";
 import { icon } from "../icons.js";
 import { nextPressure } from "./pressure.js";
 import { explain } from "./ObjectiveSignals.js";
+/** The visible box of the reserves: on the wide table the ledger is spread out and has no box of its own. */
+export const resourcesAnchor = (root) =>
+  [...(root.querySelectorAll?.(".table-reserves, .resources") ?? [])].find((e) => e.getClientRects?.().length) ?? root.querySelector(".resources");
 export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {} }) {
   const pressure = nextPressure(s);
   const ready = s.objectives.filter(
     (o) => o.kind !== "main" && o.status === "active",
   ).length;
   const el = html(
-    '<aside class="resources v2-resources"><button class="primary-button end-turn">Fin du tour →</button><div class="v2-resources-values"><span>Vivres<b><span class="resource-counter-symbol" aria-hidden="true">' + icon("vivres") + '</span>' +
+    '<aside class="resources v2-resources"><button class="primary-button end-turn">Fin du tour →</button><div class="table-reserves"><div class="v2-resources-values"><span>Vivres<b><span class="resource-counter-symbol" aria-hidden="true">' + icon("vivres") + '</span>' +
       s.resources.supplies +
       '</b></span><span>Commandement<b class="command-counter">' +
       s.resources.command +
@@ -19,7 +22,7 @@ export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {}
       s.region.preparations.length +
       " préparatif(s)<br>" +
       ready +
-      ' lieu(x) disponible(s)</p>' + (pressure ? `<button class="regional-pressure" data-pressure title="${esc(pressure.label)}">Échéance · fin du tour ${pressure.turn}<small>Voir les dangers annoncés</small></button>` : "") + '<div class="piles">' +
+      ' lieu(x) disponible(s)</p>' + (pressure ? `<button class="regional-pressure" data-pressure title="${esc(pressure.label)}">Échéance · fin du tour ${pressure.turn}<small>Voir les dangers annoncés</small></button>` : "") + '</div><div class="piles">' +
       [
         ["deck", "Pioche"],
         ["discard", "Défausse"],
@@ -29,7 +32,7 @@ export function RegionResources(s, { onEnd, onZone, onLog, onPressure = () => {}
         .map(
           ([zone, label]) =>
             '<button class="pile pile-' +
-            zone +
+            zone + (s.zones[zone].length ? '' : ' is-empty') +
             '" data-zone="' +
             zone +
             '" aria-label="Voir ' +

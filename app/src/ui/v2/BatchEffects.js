@@ -1,5 +1,6 @@
 import { findCard } from "../../domain/v2/zones.js";
 import { cardName } from "./names.js";
+import { resourcesAnchor } from "./RegionResources.js";
 
 /** Group presentation only. The event's final snapshot is already computed. */
 export async function presentBatch(ctx, view, root, cleanups) {
@@ -8,7 +9,7 @@ export async function presentBatch(ctx, view, root, cleanups) {
   if (batch.operation === "campaign-xp") {
     commit();
     const summary = events.map(e => `${cardName(findCard(ctx.after, e.cardId)?.card ?? { name: "Membre" })} +${e.amount ?? 1} XP`).join(" · ");
-    view.caption(root.querySelector(".resources"), { title: "Expérience du groupe", subtitle: summary }, "recover", cleanups, ctx, 450);
+    view.caption(resourcesAnchor(root), { title: "Expérience du groupe", subtitle: summary }, "recover", cleanups, ctx, 450);
     view.announce(`Expérience du groupe : ${summary}.`);
     await wait(450);
     return;
