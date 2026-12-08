@@ -17,6 +17,17 @@ test("the wide table spreads the ledger around the hand: reserves and draw pile 
   assert.match(resources, /is-empty/, "an empty pile is drawn as an empty place");
 });
 
+test("a card choice deals every card at once, without pages, and the chosen card is taken from the lifted one", () => {
+  const source = read("../../src/ui/v2/CardChoices.js");
+  assert.doesNotMatch(source, /reward-pagination|data-next|data-prev/);
+  assert.match(source, /draft-fan/);
+  assert.match(source, /draft-take/);
+  assert.match(source, /prefers-reduced-motion/, "the flight is skipped when motion is reduced");
+  const css = read("../../src/ui/styles/card-draft.css");
+  assert.match(css, /@keyframes draft-deal/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
 test("a profile is deleted from the list of profiles, and only after its own confirmation", () => {
   const launcher = read("../../launcher/launcher.js");
   const profiles = launcher.slice(launcher.indexOf("function profilesMenu"), launcher.indexOf("function profileMenu"));
