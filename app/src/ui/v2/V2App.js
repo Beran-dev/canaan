@@ -47,6 +47,7 @@ import { AssignmentMotion, canOverlapAssignment } from "./AssignmentMotion.js";
 import { gaugeValue, fillGauge } from "./BoardMotion.js";
 import { regionScene } from "./regionScenes.js";
 import { routeProgress, heroChip, CampaignRoute, GameMenu } from "./HeaderTools.js";
+import { shuffledForDisplay } from "./displayOrder.js";
 import { presentationPlan, holdCampaignBoard } from "./PresentationPlan.js";
 import { TargetPreview } from "./TargetPreview.js";
 import { minimumPowerCost } from "../../domain/v2/modifiers.js";
@@ -618,10 +619,12 @@ export class V2App {
   /** A pile shown as its tokens (faces, domains, PV); a token opens its sheet. */
   list(zone) {
     const s = this.session.getState();
-    const cards = s.zones[zone];
+    // The draw pile is shown shuffled: what it holds, never the order it will be drawn in.
+    const cards = zone === "deck" ? shuffledForDisplay(s.zones.deck) : s.zones[zone];
     const title = { deck: "Pioche", discard: "Défausse", exhausted: "Épuisés", burned: "Membres perdus" }[zone];
     const el = html(
       '<section class="zone-sheet card-choice"><h2>' + esc(title) + ' <small>' + cards.length + (cards.length > 1 ? " cartes" : " carte") + "</small></h2>" +
+        (zone === "deck" && cards.length > 1 ? '<p class="zone-note">Présentée dans le désordre : l’ordre de pioche reste caché.</p>' : "") +
         (cards.length ? '<div class="zone-token-grid"></div>' : '<p class="zone-empty">Aucune carte pour l’instant.</p>') +
       "</section>",
     );
