@@ -61,3 +61,20 @@ export const ROAD_GEOMETRY = Object.freeze({
   "ruins:highlands": "M697 635Q844 627 990 449",
   "highlands:canaan": "M990 449Q1081 396 1202 535"
 });
+// Campaign: the five confrontations around Tazir, placed on the same painted map
+// (positions validated by the user on 8 December 2026, Annexes/canaan-carte-campagne).
+export const CONFRONTATION_SITES = Object.freeze({
+  "quarry-captives": { "x": 478, "y": 505, "label": { "x": 478, "y": 560 }, "landscape": "Terrasses de calcaire", "road": "M694 302Q560 390 478 505" },
+  "water-sanctuary": { "x": 618, "y": 452, "label": { "x": 590, "y": 412 }, "landscape": "Source en ravine", "road": "M694 302Q640 380 618 452" },
+  "pass-fortress": { "x": 878, "y": 252, "label": { "x": 878, "y": 212 }, "landscape": "Pied nord de Rémat", "road": "M694 302Q800 250 878 252" },
+  "oath-house": { "x": 770, "y": 690, "label": { "x": 790, "y": 745 }, "landscape": "Près de Méren", "road": "M694 302Q790 520 770 690" },
+  "pursuer-camp": { "x": 806, "y": 418, "label": { "x": 880, "y": 470 }, "landscape": "Dunes ouvertes", "road": "M694 302Q820 360 806 418" }
+});
+// The fixed campaign route: the flight from Canaan by the south (told, not played), then the return.
+export const CAMPAIGN_ROADS = Object.freeze({
+  "flight": "M1202 535Q1120 770 880 775Q620 790 428 690Q330 620 330 480Q340 360 427 291",
+  "marsh:oasis": "M427 291Q557 248 694 302",
+  "oasis:ruins": "M694 302Q735 470 697 635",
+  "ruins:highlands": "M697 635Q844 627 990 449",
+  "highlands:canaan": "M990 449Q1081 396 1202 535"
+});

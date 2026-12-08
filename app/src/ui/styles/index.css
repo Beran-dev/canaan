@@ -41,6 +41,7 @@
 @import "./table-layout.css";
 @import "./card-draft.css";
 @import "./board-motion.css";
+@import "./campaign-map.css";
 
 .v2-shell .objective.is-exceptional .objective-type-mark {
   color: #68441f;

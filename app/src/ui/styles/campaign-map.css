@@ -1,0 +1,32 @@
+/* Campaign map (CampaignMap.js): the five confrontations as diamonds around Tazir. */
+.campaign-geography { margin: 14px 0 6px; }
+.campaign-geography .geography-road.is-told { stroke-dasharray: 10 10; opacity: .75; }
+.campaign-spoke { fill: none; stroke: #c8662f; stroke-width: 4; stroke-dasharray: 9 7; stroke-linecap: round; }
+.campaign-spoke.is-done { stroke: #6d4a29; stroke-dasharray: none; opacity: .55; }
+.campaign-site .site-diamond { fill: #f2dcae; stroke: #9a3f1c; stroke-width: 4; }
+.campaign-site .site-check { fill: #3d5a36; font-size: 22px; font-weight: 700; }
+.campaign-site.is-done .site-diamond { fill: #d9cdb6; stroke: #6d5a43; }
+.campaign-site.is-done text { opacity: .7; }
+.campaign-site.is-choice { cursor: pointer; }
+.campaign-site.is-choice:focus { outline: none; }
+.campaign-site.is-choice .choice-halo {
+  fill: #f3d27a44;
+  stroke: #f6e2a8;
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: campaign-site-glow 2.4s ease-in-out infinite;
+}
+.campaign-site.is-choice:is(:hover, :focus-visible, .is-picked, .is-hovered) .site-diamond { fill: #e9c76f; stroke: #7a2e10; stroke-width: 6; }
+.campaign-site.is-choice:is(:hover, :focus-visible, .is-picked, .is-hovered) .choice-halo { fill: #f3d27a99; stroke: #fff4d2; stroke-width: 5; }
+.campaign-site .geography-name { fill: #3a2410; }
+@keyframes campaign-site-glow { 50% { transform: scale(1.18); opacity: .55; } }
+.campaign-destinations article { transition: box-shadow .2s ease, transform .2s ease; }
+.campaign-destinations article.is-selected { box-shadow: inset 0 0 0 3px #c8662f, 0 6px 18px #5a3a1844; transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  .campaign-site.is-choice .choice-halo { animation: none; }
+  .campaign-destinations article { transition: none; }
+}
+.campaign-geography .map-legend-next::before { background: #c8662f; }
+.campaign-geography .geography-road:not(.visited) { stroke: #6e553faa; stroke-width: 4; }
+
