@@ -48,6 +48,7 @@ import { gaugeValue, fillGauge } from "./BoardMotion.js";
 import { regionScene } from "./regionScenes.js";
 import { routeProgress, heroChip, CampaignRoute, GameMenu } from "./HeaderTools.js";
 import { shuffledForDisplay } from "./displayOrder.js";
+import { installWheelScroll } from "../wheelScroll.js";
 import { presentationPlan, holdCampaignBoard } from "./PresentationPlan.js";
 import { TargetPreview } from "./TargetPreview.js";
 import { minimumPowerCost } from "../../domain/v2/modifiers.js";
@@ -189,6 +190,7 @@ export class V2App {
     };
     document.addEventListener("visibilitychange", this.onVisibility);
     document.addEventListener("keydown", this.onKey);
+    this.removeWheelScroll = installWheelScroll(document);
     // Keyboard and gamepad play: presses the same buttons as the pointer (see src/ui/input/).
     this.input = new InputController(root, {
       details: (el) => this.inputDetails(el),
@@ -1151,6 +1153,7 @@ export class V2App {
     document.querySelector(".v2-notice")?.remove();
     document.removeEventListener("visibilitychange", this.onVisibility);
     document.removeEventListener("keydown", this.onKey);
+    this.removeWheelScroll?.();
     this.input?.destroy();
     this.tutorial?.destroy();
   }

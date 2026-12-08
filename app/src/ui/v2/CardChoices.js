@@ -151,6 +151,34 @@ export function CardChoices(state, decision, onChoose) {
     setTimeout(finish, 900);
   }
   take.onclick = choose;
+  // Going through the fan without a finger: the mouse wheel, the arrows on either side,
+  // the keyboard arrows and the gamepad move the focus (InputController), which lifts the card.
+  const step = (delta) => {
+    if (taken || !entries.length) return;
+    const next = entries[(entries.indexOf(picked) + delta + entries.length) % entries.length];
+    pick(next);
+    next.button.focus({ preventScroll: true });
+  };
+  if (entries.length > 1) {
+    const prev = html('<button type="button" class="draft-step draft-prev" aria-label="Carte précédente">‹</button>');
+    const next = html('<button type="button" class="draft-step draft-next" aria-label="Carte suivante">›</button>');
+    prev.onclick = () => step(-1);
+    next.onclick = () => step(1);
+    const row = html('<div class="draft-row"></div>');
+    fan.before(row);
+    row.append(prev, fan, next);
+    el.querySelector(".draft-detail").after(html('<p class="draft-hint">Molette, flèches ‹ › ou clic pour parcourir ; second clic ou bouton pour prendre.</p>'));
+    let lastWheel = 0;
+    row.addEventListener("wheel", (e) => {
+      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (!delta) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - lastWheel < 160) return;
+      lastWheel = now;
+      step(delta > 0 ? 1 : -1);
+    }, { passive: false });
+  }
   if (entries.length) pick(entries[0]);
   else take.remove();
   return el;

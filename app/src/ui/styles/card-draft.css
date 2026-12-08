@@ -100,3 +100,22 @@
 /* The same choice asked again (care given point by point): no new deal, no fading. */
 .card-draft.is-redealt .draft-fan > .bronze-token.reward-member-card { animation: none; }
 
+/* Browsing the fan with a mouse: arrows on either side, the wheel, and a short hint. */
+.card-draft .draft-row { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.card-draft .draft-row > .draft-fan { flex: 1 1 auto; min-width: 0; }
+.card-draft .draft-step {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #c9a463;
+  background: radial-gradient(circle at 35% 30%, #c79a5a, #7a5427 60%, #4a3216);
+  color: #fff3d2;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 8px #0007;
+}
+.card-draft .draft-step:hover, .card-draft .draft-step:focus-visible { filter: brightness(1.15); }
+.card-draft .draft-hint { margin: 2px 0 0; font-size: 12px; opacity: .75; text-align: center; }
+@media (hover: none) { .card-draft .draft-hint { display: none; } }
