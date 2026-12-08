@@ -91,7 +91,8 @@ export class V2App {
     this.busy = false;
     this.screen = "menu";
     this.banner = "builders";
-    this.difficulty = "normal";
+    // The middle difficulty ("Normal", id "hard") is offered first.
+    this.difficulty = "hard";
     this.seedInput = "";
     this.generation = 0;
     this.announcer = html(
@@ -963,7 +964,7 @@ export class V2App {
     const shell = html(
       '<div class="game-shell v2-shell' + (s.campaign ? ' campaign-shell' : '') + '" data-resolving="' +
         this.busy +
-        '"><header class="game-header"><button class="wordmark" data-menu>CANAAN<small>LE BRONZE ET LE SEL</small></button><div class="v2-region-heading">' +
+        '"><header class="game-header"><div class="wordmark">CANAAN<small>LE BRONZE ET LE SEL</small></div><div class="v2-region-heading">' +
         esc(regionName(s.region)) +
         " <small>" +
         getCaravan(this.banner).name +
@@ -1033,7 +1034,7 @@ export class V2App {
           ),
       }),
     );
-    shell.querySelector("[data-menu]").onclick = () => this.menu();
+    // The title is no longer a way out: leaving goes through Paramètres › Sauvegarder et quitter.
     shell.querySelector("[data-route]").onclick = () => {
       if (s.campaign) {
         this.textDialog("campaign-progress", "Campagne", [campaignRouteLabel(), `${s.campaign.confrontations.length}/5 confrontations accomplies, ordre libre après Tazir.`, "Après les confrontations : Méren, Rémat, les terres de Canaan et la libération finale.", `Héros : ${heroDefinition(s).name}.`, ...(s.region.aids ?? []), ...campaignFactLines(s.campaign.facts)]);

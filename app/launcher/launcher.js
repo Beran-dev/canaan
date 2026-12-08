@@ -514,7 +514,18 @@ function quit() {
 }
 
 // The game's title screen (src/ui/v2/TitleStage.js) offers "Quitter" through this hook.
-window.canaanLauncher = Object.freeze({ quit, home });
+// The game's own Paramètres switch full screen through the launcher, which owns the window
+// and remembers the choice (same preference as the Options tick).
+const fullscreen = Object.freeze({
+  get: () => Boolean(document.fullscreenElement),
+  set(on) {
+    prefs.setLauncher({ fullscreen: on });
+    syncOptions();
+    if (on) enterFullscreen();
+    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  },
+});
+window.canaanLauncher = Object.freeze({ quit, home, fullscreen });
 
 // ---------- Keyboard and gamepad (same bindings as the game: Paramètres › Contrôles) ----------
 const active = () => !document.body.classList.contains("in-game") && !leaving;

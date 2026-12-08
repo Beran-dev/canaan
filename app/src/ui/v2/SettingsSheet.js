@@ -2,6 +2,18 @@
 // laid out like the home screen's Options. The panel keeps its height from tab to tab.
 import { html, escapeHtml as esc, closeButton } from "../dom.js";
 import { ControlsPanel } from "../input/ControlsPanel.js";
+import { launcherHost } from "./TitleStage.js";
+
+/** Full screen: through the Windows launcher when the game runs inside it, else the page itself. */
+function fullscreenControl() {
+  const host = launcherHost()?.fullscreen;
+  if (host) return host;
+  if (!document.fullscreenEnabled) return null;
+  return {
+    get: () => Boolean(document.fullscreenElement),
+    set: (on) => (on ? document.documentElement.requestFullscreen?.({ navigationUI: "hide" }) : document.exitFullscreen?.())?.catch?.(() => {}),
+  };
+}
 
 const TABS = [
   { id: "sound", label: "Son" },
@@ -24,6 +36,7 @@ let lastTab = "sound";
  */
 export function SettingsSheet({ audio, input, speed, onSpeed, onGuide, onClose, onQuit, info = "", tab = lastTab }) {
   const p = audio.preferences;
+  const screen = fullscreenControl();
   const percent = (value) => Math.round(value * 100);
   const el = html(
     '<section class="settings-sheet"><h2>Paramètres</h2>' +
@@ -37,6 +50,7 @@ export function SettingsSheet({ audio, input, speed, onSpeed, onGuide, onClose, 
         '<div class="settings-actions"><button type="button" class="settings-button" data-preview>Tester les effets</button></div>' +
       "</div>" +
       '<div class="settings-panel" role="tabpanel" id="settings-panel-game" aria-labelledby="settings-tab-game" hidden>' +
+        (screen ? `<label class="settings-option"><input type="checkbox" data-fullscreen ${screen.get() ? "checked" : ""}><span class="settings-text"><strong>Plein écran</strong><small>Cochée, Canaan occupe tout l’écran. Touche F11 ou Échap maintenue pour en sortir.</small></span></label>` : "") +
         '<label class="settings-option settings-option--select"><span class="settings-text"><strong>Vitesse des animations</strong><small>Déplacements des cartes et résolution des effets.</small></span>' +
           '<select data-speed><option value="1">Normale ×1</option><option value="2">Rapide ×2</option><option value="4">Très rapide ×4</option></select></label>' +
         '<div class="settings-option settings-option--action"><span class="settings-text"><strong>Guide du premier tour</strong><small>Les bulles qui présentent le plateau, la main et la fin du tour.</small></span><button type="button" class="settings-button" data-guide>Revoir le guide</button></div>' +
@@ -59,6 +73,17 @@ export function SettingsSheet({ audio, input, speed, onSpeed, onGuide, onClose, 
   el.querySelector("[data-preview]").onclick = () => { audio.unlock(); audio.play("science"); };
 
   // Jeu
+  const fullscreenBox = el.querySelector("[data-fullscreen]");
+  if (fullscreenBox) {
+    fullscreenBox.onchange = () => screen.set(fullscreenBox.checked);
+    // The tick follows the window (F11, Escape held…) while the sheet is open.
+    const docs = launcherHost() ? [document, window.parent.document] : [document];
+    const sync = () => {
+      if (!el.isConnected) return docs.forEach((d) => d.removeEventListener("fullscreenchange", sync));
+      fullscreenBox.checked = screen.get();
+    };
+    docs.forEach((d) => d.addEventListener("fullscreenchange", sync));
+  }
   const select = el.querySelector("[data-speed]");
   select.value = String(speed);
   select.onchange = () => onSpeed(Number(select.value));

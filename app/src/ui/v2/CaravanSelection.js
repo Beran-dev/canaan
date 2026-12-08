@@ -2,6 +2,19 @@ import { DIFFICULTIES } from "../../content/v2/difficulties.js";
 import { html, escapeHtml as esc } from "../dom.js";
 import { icon } from "../icons.js";
 import { CARAVANS as caravans } from "../../content/v2/caravans.js";
+/** What each difficulty means, in a sentence, then what the camp gives between regions. */
+const DIFFICULTY_TEXT = {
+  normal: "Pour découvrir Canaan : la halte entre deux régions soigne largement et refait les réserves.",
+  hard: "La halte aide sans tout réparer : il faut ménager ses membres et ses vivres.",
+  extreme: "Aucune aide à la halte : chaque blessure et chaque vivre perdus le restent.",
+};
+export function difficultyDescription(id) {
+  const d = DIFFICULTIES[id];
+  const camp = d.healing || d.supplies
+    ? `À chaque halte : ${d.healing} soins à répartir et +${d.supplies} vivres`
+    : "À chaque halte : ni soins ni vivres";
+  return `${DIFFICULTY_TEXT[id] ?? ""} ${camp} ; les membres épuisés reviennent à ${d.recoveredHp} PV.`.trim();
+}
 /** Choosing a caravan configures a future run; it never dispatches a game command. */
 export function CaravanSelection({
   selected,
@@ -46,24 +59,14 @@ export function CaravanSelection({
             '</span><span class="caravan-choice-state" aria-hidden="true">Choisir cette caravane</span></label>',
         )
         .join("") +
-      '</fieldset><div class="expedition-options"><label>Difficulté<select data-difficulty aria-label="Difficulté">' +
+      '</fieldset><div class="expedition-options"><div class="difficulty-choice"><span class="difficulty-title" id="difficulty-title">Difficulté</span><div class="difficulty-tabs" role="radiogroup" aria-labelledby="difficulty-title">' +
       Object.entries(DIFFICULTIES)
         .map(
           ([id, d]) =>
-            '<option value="' +
-            id +
-            '" ' +
-            (id === difficulty ? "selected" : "") +
-            ">" +
-            esc(d.label) +
-            " · " +
-            d.healing +
-            " soins / +" +
-            d.supplies +
-            " vivres au camp</option>",
+            '<button type="button" role="radio" data-difficulty="' + id + '" aria-checked="' + (id === difficulty) + '" tabindex="' + (id === difficulty ? 0 : -1) + '">' + esc(d.label) + "</button>",
         )
         .join("") +
-      '</select></label><label>Graine (facultatif)<input data-seed aria-label="Graine de l’expédition" inputmode="numeric" placeholder="Aléatoire à chaque départ" value="' +
+      '</div><p class="difficulty-description" aria-live="polite">' + esc(difficultyDescription(difficulty)) + '</p></div><label>Graine (facultatif)<input data-seed aria-label="Graine de l’expédition" inputmode="numeric" placeholder="Aléatoire à chaque départ" value="' +
       esc(seed) +
       '"><small>Même graine et mêmes paramètres : même départ.</small></label></div></section><footer class="caravan-select-footer"><p>Votre choix s’applique à cette expédition.</p><button class="primary-button" data-depart></button></footer></main>',
   );
@@ -102,8 +105,27 @@ export function CaravanSelection({
     onSeed(seedInput.value);
     seedInput.setCustomValidity("");
   };
-  el.querySelector("[data-difficulty]").onchange = (e) =>
-    onDifficulty(e.target.value);
+  // Difficulty: one tab per level; the sentence under them explains the one chosen.
+  const levels = [...el.querySelectorAll("[data-difficulty]")];
+  const choose = (button, focus = false) => {
+    for (const b of levels) {
+      const on = b === button;
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+    }
+    el.querySelector(".difficulty-description").textContent = difficultyDescription(button.dataset.difficulty);
+    if (focus) button.focus();
+    onDifficulty(button.dataset.difficulty);
+  };
+  for (const b of levels) {
+    b.onclick = () => choose(b);
+    b.onkeydown = (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      choose(levels[(levels.indexOf(b) + step + levels.length) % levels.length], true);
+    };
+  }
   el.querySelector("[data-depart]").onclick = () => {
     const v = seedInput.value.trim();
     seedInput.setCustomValidity(
